@@ -5,15 +5,16 @@ Mỗi ca tự động có một flow `flows/<khu>/<mã ca>.yaml` (khu viết th�
 Script:
   1. Kiểm flow trước khi chạy: mỗi `assertVisible` là thước đo của ca, nên chuỗi của nó phải nằm
      nguyên văn trong `mong_doi` (hoặc `du_lieu`) của ca (testcases/*.yaml). Lệch thì không chạy.
-  2. Chạy `maestro test` từng ca (tuần tự: emulator là tài nguyên dùng chung), đo thời gian thật.
-     Bằng chứng (ảnh, log Maestro, ảnh lúc hỏng) ở runs/<runId>/evidence/ca/<mã>/lan<N>/.
+  2. Chạy mọi ca đã chọn trong một lần gọi `maestro test` (tuần tự, emulator là tài nguyên dùng chung),
+     lấy kết quả và thời gian từng ca từ báo cáo JUnit. Ca đỏ được chạy lại một lần ngay sau đó, để
+     Fail luôn là lỗi tái hiện được. Bằng chứng ở runs/<runId>/evidence/ca/dot-<giờ>/.
   3. Ghi kết quả: Pass khi flow xanh. Flow đỏ ghi Fail kèm bước hỏng và `phan_loai: false`:
      người chạy xem ảnh lúc hỏng rồi mới chốt. Lỗi sản phẩm → đặt `phan_loai: true`, `bug: BUG-nn`
      (nháp trong results/bugs.yaml, bước 6 đẩy lên Jira); lỗi flow → sửa flow, chạy lại.
      `ghi_chu` do người viết, được giữ qua các lần chạy và nối vào `comment`.
 
 Chạy: python3 automation/chay_ca.py TC-MB-CK-01-01 TC-MB-CK-01-05   # một vài ca
-      python3 automation/chay_ca.py --khu CK-XT [--lap 2]          # mọi flow của khu, mỗi ca N lần
+      python3 automation/chay_ca.py --khu CK-XT [--khong-chay-lai] # mọi flow của khu
       python3 automation/chay_ca.py --kiem                          # chỉ kiểm flow + kết quả, không chạy
 """
 import argparse
@@ -23,7 +24,7 @@ import os
 import re
 import subprocess
 import sys
-import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import yaml
@@ -60,7 +61,12 @@ def kiem_flow(path, ca):
     loi, mong_doi = [], norm(ca["mong_doi"] + " " + str(ca.get("du_lieu") or ""))
     if ca["thuc_thi"] != "tu-dong":
         loi.append(f"ca là '{ca['thuc_thi']}', không phải tu-dong")
-    for buoc in yaml.safe_load_all(path.read_text()):
+    van_ban = path.read_text()
+    if "_chung/mo.yaml" not in van_ban and "_chung/dang-xuat-sach.yaml" not in van_ban:
+        loi.append("phải mở đầu bằng flow con _chung/mo.yaml (ca khách) hoặc _chung/dang-xuat-sach.yaml")
+    if "_chung/dang-nhap" in van_ban and "onFlowComplete" not in van_ban.split("---")[0]:
+        loi.append("flow có đăng nhập phải khai onFlowComplete chạy _chung/dang-xuat-sach.yaml")
+    for buoc in yaml.safe_load_all(van_ban):
         for b in buoc if isinstance(buoc, list) else []:
             chuoi = b.get("assertVisible") if isinstance(b, dict) else None
             if isinstance(chuoi, dict):
@@ -79,25 +85,41 @@ def moi_truong():
     return run, st, mb
 
 
-def buoc_hong(log):
-    for dong in log.splitlines():
-        if re.search(r"FAILED|Assertion is false|not found|Element not found", dong):
-            return dong.strip()[:300]
-    return "flow đỏ, xem maestro.txt"
-
-
-def chay(ma, ca, run, st, mb, lan):
-    out = run / "evidence/ca" / ma / f"lan{lan}"
+def chay_dot(cac_ma, ca, run, st, mb):
+    """Chạy nhiều ca trong MỘT lần gọi Maestro (đỡ khởi động JVM mỗi ca, khoảng 3–4 giây đo được), đọc
+    kết quả từng ca từ báo cáo JUnit. Bằng chứng ca X ở runs/<runId>/evidence/ca/dot-<giờ>/<giờ Maestro>/X/."""
+    luc = datetime.datetime.now()
+    out = run / "evidence/ca" / f"dot-{luc:%H%M%S}"
     out.mkdir(parents=True, exist_ok=True)
-    t0 = time.monotonic()
+    subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", "-e", f"METRO={mb['metroPort']}",
+                    str(FLOWS / "_chung/khoi-dong.yaml")], env=ENV, capture_output=True, text=True)
     p = subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", "-e", f"METRO={mb['metroPort']}",
-                        "--test-output-dir", str(out), str(flow_cua(ma, ca["khu"]))],
+                        "--format", "JUNIT", "--output", str(out / "junit.xml"), "--test-output-dir", str(out),
+                        *[str(flow_cua(ma, ca[ma]["khu"])) for ma in cac_ma]],
                        env=ENV, capture_output=True, text=True)
-    sec = round(time.monotonic() - t0)
     (out / "maestro.txt").write_text(p.stdout + p.stderr)
-    return {"rc": p.returncode, "sec": sec, "luc": datetime.datetime.now().isoformat(timespec="seconds"),
-            "runId": st["runId"], "commit": st.get("gitRev"), "evidence": str(out.relative_to(ROOT)),
-            "hong": None if p.returncode == 0 else buoc_hong(p.stdout + p.stderr)}
+    bao_cao = {}
+    if (out / "junit.xml").exists():
+        for tc in ET.parse(out / "junit.xml").iter("testcase"):
+            hong = tc.find("failure")
+            if hong is None:
+                hong = tc.find("error")
+            bao_cao[tc.get("name")] = {"sec": round(float(tc.get("time") or 0)),
+                                       "hong": None if hong is None else (hong.get("message") or hong.text or "flow đỏ").strip()[:300]}
+    kq = {}
+    for ma in cac_ma:
+        r = bao_cao.get(ma, {"sec": 0, "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt"})
+        thu_muc = next(out.glob(f"*/{ma}"), out)
+        kq[ma] = {"rc": 0 if r["hong"] is None else 1, "sec": r["sec"], "luc": luc.isoformat(timespec="seconds"),
+                  "runId": st["runId"], "commit": st.get("gitRev"), "evidence": str(thu_muc.relative_to(ROOT)),
+                  "hong": r["hong"]}
+    return kq
+
+
+def khoa_hong(hong):
+    """Chuỗi bị assert trong câu báo hỏng: log và JUnit của Maestro viết câu báo khác nhau cho cùng một bước."""
+    m = re.search(r'"([^"]+)"', hong or "")
+    return m.group(1) if m else hong
 
 
 def ghi(ket_qua, ma, lan):
@@ -105,7 +127,7 @@ def ghi(ket_qua, ma, lan):
     hỏng ở bước khác lần trước: khi đó phải phân loại lại."""
     cu = ket_qua.get(ma, {})
     xanh = lan["rc"] == 0
-    giu = not xanh and cu.get("status") == "Fail" and cu.get("lan", [{}])[-1].get("hong") == lan["hong"]
+    giu = not xanh and cu.get("status") == "Fail" and khoa_hong(cu.get("lan", [{}])[-1].get("hong")) == khoa_hong(lan["hong"])
     ket_qua[ma] = {
         "status": "Pass" if xanh else "Fail",
         "sec": lan["sec"],
@@ -141,7 +163,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ma", nargs="*")
     ap.add_argument("--khu")
-    ap.add_argument("--lap", type=int, default=1)
+    ap.add_argument("--khong-chay-lai", action="store_true", help="không tự chạy lại ca đỏ")
     ap.add_argument("--kiem", action="store_true")
     a = ap.parse_args()
 
@@ -167,15 +189,19 @@ def main():
 
     run, st, mb = moi_truong()
     KQ.parent.mkdir(exist_ok=True)
-    for ma in chon:
-        for _ in range(a.lap):
-            so = len(list((run / "evidence/ca" / ma).glob("lan*"))) + 1 if (run / "evidence/ca" / ma).exists() else 1
-            lan = chay(ma, ca[ma], run, st, mb, so)
-            ghi(ket_qua, ma, lan)
-            KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
-            print(f"{ma} lan{so} {'XANH' if lan['rc'] == 0 else 'ĐỎ'} {lan['sec']}s  {lan['evidence']}"
-                  + (f"\n   {lan['hong']}" if lan["hong"] else ""))
 
+    def dot(cac_ma, nhan):
+        kq = chay_dot(cac_ma, ca, run, st, mb)
+        for ma in cac_ma:
+            ghi(ket_qua, ma, kq[ma])
+            print(f"{nhan} {ma} {'XANH' if kq[ma]['rc'] == 0 else 'ĐỎ'} {kq[ma]['sec']}s  {kq[ma]['evidence']}"
+                  + (f"\n   {kq[ma]['hong']}" if kq[ma]["hong"] else ""))
+        KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
+        return [ma for ma in cac_ma if kq[ma]["rc"] != 0]
+
+    do = dot(chon, "lần 1")
+    if do and not a.khong_chay_lai:
+        dot(do, "chạy lại ca đỏ")  # Fail phải tái hiện được; xanh ở lần lại thì kết quả là Pass, lịch sử giữ ở `lan`
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,15 @@
+# Chạy MỘT lần trước mỗi đợt (runner tự gọi), không phải ca. Expo Go chỉ bật menu dev ở lần mở dự án đầu
+# tiên sau `M up` (đo: 2/2 run, 41 lần mở sau đó không thấy), nên đóng nó ở đây thay vì dò ở mỗi ca:
+# bước dò khi menu không hiện tốn khoảng 7 giây mỗi ca.
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}/--/tra-cuu
+- extendedWaitUntil:
+    visible: "Mã truy xuất|Toggle performance monitor"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Toggle performance monitor"
+    commands:
+      - back

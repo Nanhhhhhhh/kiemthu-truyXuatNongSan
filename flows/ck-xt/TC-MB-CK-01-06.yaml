@@ -1,10 +1,12 @@
 # TC-MB-CK-01-06: từ Trang chủ mở màn nhập mã, tra "abc" → báo sai định dạng, ô giữ mã (viết hoa ABC).
 appId: host.exp.exponent
 ---
-- runFlow: ../_chung/dang-xuat-sach.yaml
 # Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai), vì deep link / khi chưa đăng nhập
 # mở màn Đăng nhập (xem TC-MB-CK-01-01).
-- openLink: exp://127.0.0.1:${METRO}/--/(cong-khai)
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
 - extendedWaitUntil:
     visible: "Nhập mã in dưới tem"
     timeout: 15000

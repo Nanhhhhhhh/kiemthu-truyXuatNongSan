@@ -1,8 +1,8 @@
 {
  "TC-MB-CK-01-01": {
   "bug": "BUG-01",
-  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
-  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan4",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-210210/2026-12-08_210222/TC-MB-CK-01-01",
   "ghi_chu": "Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
   "lan": [
    {
@@ -40,16 +40,52 @@
     "rc": 1,
     "runId": "20261208-133745",
     "sec": 30
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-01-01",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T20:59:28",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210049/2026-12-08_210101/TC-MB-CK-01-01",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T21:00:49",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210132/2026-12-08_210147/TC-MB-CK-01-01",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T21:01:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210210/2026-12-08_210222/TC-MB-CK-01-01",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T21:02:10",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
    }
   ],
   "phan_loai": true,
-  "sec": 30,
+  "sec": 21,
   "status": "Fail"
  },
  "TC-MB-CK-01-05": {
   "bug": null,
-  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
-  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-05/lan3",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-01-05",
   "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
   "lan": [
    {
@@ -78,16 +114,61 @@
     "rc": 0,
     "runId": "20261208-133745",
     "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205416/2026-12-08_205417/TC-MB-CK-01-05",
+    "hong": null,
+    "luc": "2026-12-08T20:54:16",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 19
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205551/2026-12-08_205552/TC-MB-CK-01-05",
+    "hong": null,
+    "luc": "2026-12-08T20:55:51",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205653/2026-12-08_205654/TC-MB-CK-01-05",
+    "hong": null,
+    "luc": "2026-12-08T20:56:53",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205823/2026-12-08_205835/TC-MB-CK-01-05",
+    "hong": null,
+    "luc": "2026-12-08T20:58:23",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 9
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-01-05",
+    "hong": null,
+    "luc": "2026-12-08T20:59:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 8
    }
   ],
   "phan_loai": true,
-  "sec": 18,
+  "sec": 8,
   "status": "Pass"
  },
  "TC-MB-CK-01-06": {
   "bug": null,
-  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô hiện \"abc\" (chữ thường) chứ không phải \"ABC\": Maestro gõ qua adb, không qua bàn phím ảo; phần viết hoa không kiểm được, phần giữ nguyên mã thì đạt.",
-  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-06/lan3",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô hiện \"abc\" (chữ thường) chứ không phải \"ABC\": Maestro gõ qua adb, không qua bàn phím ảo; phần viết hoa không kiểm được, phần giữ nguyên mã thì đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-01-06",
   "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô hiện \"abc\" (chữ thường) chứ không phải \"ABC\": Maestro gõ qua adb, không qua bàn phím ảo; phần viết hoa không kiểm được, phần giữ nguyên mã thì đạt.",
   "lan": [
    {
@@ -116,16 +197,62 @@
     "rc": 0,
     "runId": "20261208-133745",
     "sec": 26
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205416/2026-12-08_205417/TC-MB-CK-01-06",
+    "hong": null,
+    "luc": "2026-12-08T20:54:16",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 23
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205551/2026-12-08_205552/TC-MB-CK-01-06",
+    "hong": null,
+    "luc": "2026-12-08T20:55:51",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205653/2026-12-08_205654/TC-MB-CK-01-06",
+    "hong": null,
+    "luc": "2026-12-08T20:56:53",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205823/2026-12-08_205835/TC-MB-CK-01-06",
+    "hong": null,
+    "luc": "2026-12-08T20:58:23",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-01-06",
+    "hong": null,
+    "luc": "2026-12-08T20:59:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
    }
   ],
   "phan_loai": true,
-  "sec": 26,
+  "sec": 13,
   "status": "Pass"
  },
  "TC-MB-CK-03-06": {
   "bug": null,
-  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135).",
-  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-03-06/lan3",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-03-06",
+  "ghi_chu": null,
   "lan": [
    {
     "commit": "5f8e135",
@@ -153,16 +280,61 @@
     "rc": 0,
     "runId": "20261208-133745",
     "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205416/2026-12-08_205417/TC-MB-CK-03-06",
+    "hong": null,
+    "luc": "2026-12-08T20:54:16",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205551/2026-12-08_205552/TC-MB-CK-03-06",
+    "hong": null,
+    "luc": "2026-12-08T20:55:51",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 19
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205653/2026-12-08_205654/TC-MB-CK-03-06",
+    "hong": null,
+    "luc": "2026-12-08T20:56:53",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 19
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205823/2026-12-08_205835/TC-MB-CK-03-06",
+    "hong": null,
+    "luc": "2026-12-08T20:58:23",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-CK-03-06",
+    "hong": null,
+    "luc": "2026-12-08T20:59:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
    }
   ],
   "phan_loai": true,
-  "sec": 21,
+  "sec": 13,
   "status": "Pass"
  },
  "TC-MB-XT-01-04": {
   "bug": null,
-  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
-  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-XT-01-04/lan3",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-XT-01-04",
   "ghi_chu": "Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
   "lan": [
    {
@@ -191,10 +363,28 @@
     "rc": 0,
     "runId": "20261208-133745",
     "sec": 24
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205416/2026-12-08_205417/TC-MB-XT-01-04",
+    "hong": null,
+    "luc": "2026-12-08T20:54:16",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-205928/2026-12-08_205940/TC-MB-XT-01-04",
+    "hong": null,
+    "luc": "2026-12-08T20:59:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 12
    }
   ],
   "phan_loai": true,
-  "sec": 24,
+  "sec": 12,
   "status": "Pass"
  }
 }

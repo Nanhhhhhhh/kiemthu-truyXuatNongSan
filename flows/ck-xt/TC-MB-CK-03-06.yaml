@@ -1,8 +1,10 @@
 # TC-MB-CK-03-06: mã có chữ số kiểm tra GTIN sai (…451, đúng là …450) → báo sai định dạng, giữ nguyên mã.
 appId: host.exp.exponent
 ---
-- runFlow: ../_chung/dang-xuat-sach.yaml
-- openLink: exp://127.0.0.1:${METRO}/--/tra-cuu
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
 - extendedWaitUntil:
     visible: "Mã truy xuất"
     timeout: 15000
