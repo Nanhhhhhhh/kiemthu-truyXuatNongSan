@@ -1,4 +1,5 @@
 # TC-MB-CK-10-10: Mã số thuế 13 chữ số phải bị từ chối theo SRS (UC_NT_04 BR02: 10 chữ số), không tạo đơn vị.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 appId: host.exp.exponent
 ---
 - runFlow:

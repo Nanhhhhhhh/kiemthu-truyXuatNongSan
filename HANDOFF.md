@@ -1,6 +1,6 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-08 (cuối phiên 2).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-09 (cuối phiên 2).
 
 ## Bắt đầu phiên mới: làm tiếp bước 5 (mở rộng sau lát dọc)
 
@@ -12,17 +12,24 @@
 
 **Việc tiếp theo:** viết flow cho các ca `tu-dong` còn lại theo khu (subagent viết song song, mỗi agent một thư mục `flows/<khu>/`), rồi **chạy tuần tự** bằng `chay_ca.py --khu <KHU> --lap 2`, phân loại từng Fail theo ảnh lúc hỏng. Sau đó các ca `tay` (adb khi được) và Not Executed kèm lý do.
 
-**Tạm dừng CK-XT (2026-12-08 ~21:40, người dùng ra ngoài):** đã viết flow cả 66 ca, đã chạy 34 ca: 27 Pass, 7 Fail (BUG-01..06 nháp trong `results/bugs.yaml`; TC-MB-CK-10-05 Fail **chưa phân loại**, nghiêng về lỗi flow, flow đã sửa nhưng chưa chạy lại). Còn 32 ca chưa chạy. Môi trường run `20261208-135311` để nguyên (máy ngủ thì `M doctor`; hỏng thì `M down && V down && V up && M up`, nhưng CSDL mới sẽ reset hạn mức và dữ liệu).
-- **Hạn mức đã dùng:** đăng ký thí điểm 4/5 (lượt cuối lúc 21:36, đủ 5 lại sau 22:36); sai mật khẩu admin 1/5; OTP 0; báo tem giả 0. demo-data **chưa nạp**. Quyền camera Expo Go phải bấm ALLOW một lần sau mỗi `M up`.
-- **Thứ tự chạy tiếp** (đợt chạm giới hạn dùng `--khong-chay-lai`):
-  1. `XT-01-22 CK-07-04 CK-07-06 XT-01-12` (OTP 3 lượt, cách 60 s).
-  2. `XT-03-07 XT-03-11 XT-04-07 XT-04-01 XT-03-04 XT-03-02 XT-03-08`; `M text` ngay sau để xem ô nhập lại của XT-03-08; rồi đặt lại mật khẩu kythuat về Admin@123.
-  3. Sau bước 1 ≥ 15 phút: `XT-01-17` rồi `XT-01-20`.
-  4. Nạp demo-data, kiểm phần `VIEC: tem` của `flows/_chung/api.js` (trạng thái đợt tem là suy đoán), rồi CK-01-04, CK-01-07, CK-03-01, CK-04-*, CK-05-*, CK-06-*, CK-07-03, XT-01-08.
-  5. Báo tem giả: đếm `fake_report` theo `ip_hash` trong 1 giờ (demo-data tự gửi vài cái), rồi CK-07-21 (khi ≥ 5) / CK-07-02 (khi < 5).
-  6. CK-10-05: MST 0312345682 đã tồn tại, cần đổi dữ liệu ca hoặc CSDL mới, tốn 1 lượt đăng ký.
-- **Runner cần sửa** (đề xuất của agent, chưa làm): gộp với tệp kết quả trên đĩa trước khi ghi (đang đè phân loại sửa tay lúc runner chạy); cho `assertVisible` đuôi `.*`; truyền `-e API=` từ state.json; cờ `--ghi-chu` để ghi phân loại.
-- **Cần xem lại trước bước 6:** 6 Fail đã phân loại chưa được người kiểm lại theo ảnh; BUG-06 (MST 13 số) cần nhóm chốt có tính là lỗi.
+**CK-XT XONG (2026-12-09 01:02):** 66/66 ca `tu-dong` có kết quả: **49 Pass, 17 Fail**, `--kiem` 0 lỗi. 16 bug nháp BUG-01..16 trong `results/bugs.yaml` (BUG-01 High, BUG-14 High "Tem chính hãng" hiện khi chưa kiểm chữ ký, BUG-07 Medium, còn lại Low). Môi trường run `20261208-135311` vẫn chạy (demo-data đã nạp lúc 23:39; thiếu 1 báo cáo tem giả kèm ảnh vì chạm giới hạn, khu QL có thể bị ảnh hưởng).
+- Đã kiểm lại theo ảnh và bảng đối chiếu: BUG-01..06, BUG-09..16. BUG-07, BUG-08 (đặt lại mật khẩu khi đang đăng nhập; liên kết mời sai) chưa được người thứ hai xem ảnh.
+- Cần nhóm chốt: BUG-06 (MST 13 số, đội phát triển ghi "nhận 10 hoặc 13 số").
+
+**Việc tiếp theo:** khu khác theo cùng cách (một subagent một khu, chạy tuần tự trên emulator): NH 14 ca tự động, SX 42, QL 77, QT-NT 48, CHUNG 14. Sau đó ca `tay` (adb khi được) và Not Executed kèm lý do; rồi bước 6.
+
+**Runner (`automation/chay_ca.py`) hiện có:** gộp đợt một lần gọi Maestro; tự chạy lại ca đỏ một lần, trừ flow có dòng `# chay-lai: khong` (ca tiêu hạn mức, đánh dấu rộng tay); `--ghi` để phân loại/Blocked; đọc lại tệp kết quả trước khi ghi; truyền `-e API=`. Flow con chung: `mo.yaml`, `dang-xuat-sach.yaml`, `khoi-dong.yaml`, `dang-nhap-nhanh.yaml`, `dien-dang-ky.yaml`, `nhan-otp.yaml`, `api.js` (dựng tiền điều kiện qua API: URL tem, liên kết đặt lại/kích hoạt, OTP, tạm ngừng HTX B).
+
+**Bài học từ CK-XT:**
+- Maestro gõ từng ký tự, kể cả `pasteText`: màn kích hoạt/đặt lại mật khẩu đọc token ngay khi ô có "?token=" + 1 ký tự nên token cụt. Dán thật qua Android: hộp thư giả lập → chạm giữ thân thư → Select all → Copy; ô đích → chạm giữ → Paste.
+- Chạm lại vào ô đặt con trỏ giữa chuỗi; chạm mép phải trong ô để con trỏ về cuối. Bàn phím số che nút ở 320×640: `hideKeyboard` trước khi kiểm nút.
+- `assertVisible` khớp cả chuỗi (regex): câu có đuôi động dùng `"tiền tố.*"`.
+- Khóa OTP: 15 phút tính từ lượt gửi thứ 3 (không trượt); sai 5 lần khóa cả xác nhận lẫn gửi. Hộp thư giả lập còn OTP cũ của số khác: chọn đúng tin theo mã mới.
+- Đặt lại mật khẩu trong 60 giây cooldown bị bỏ im lặng. Báo tem giả: giới hạn 5/giờ theo `ip_hash`, demo-data dùng chung IP với emulator.
+- Quyền camera Expo Go cấp theo dự án: sau mỗi `M up` bấm "Cho phép dùng camera" → ALLOW một lần.
+- Hồ sơ hành trình có khi mở ra đã cuộn giữa trang (chưa rõ vì sao): cuộn lên "Số lô" trước khi kiểm. Nhật ký dài cần timeout 60–120 giây.
+- Đợt tem theo lô sau kích hoạt ở trạng thái ACTIVATED.
+- Thời gian máy CK-XT: khoảng 21 phút (phiên đầu) + 64 phút (phiên nối, gồm chờ cooldown OTP). Ca 5–105 giây; OTP chậm nhất.
 
 **Bài học từ lát dọc (đọc trước khi viết flow):**
 - **BUG-01 chặn Trang chủ:** ca cần "đang ở Trang chủ" làm tiền điều kiện thì mở `exp://127.0.0.1:${METRO}/--/(cong-khai)` và ghi `ghi_chu` nói rõ. Chỉ ca kiểm chính việc mở app mới đi qua `/--/`.
@@ -163,7 +170,7 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.
      - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
-5. **Chạy** (đang làm): lát dọc 5 ca xong (xem đầu tệp). Còn: flow cho các ca tự động khác, ca tay, Not Executed.
+5. **Chạy** (đang làm): CK-XT xong 66/66 (xem đầu tệp). Còn: NH, SX, QL, QT-NT, CHUNG; ca tay; Not Executed.
 6. **Cycle + execution + bug:** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority.
 7. **Dashboard + báo cáo.**
 

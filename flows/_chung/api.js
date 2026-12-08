@@ -82,9 +82,12 @@ if (viec === 'tam-ngung-htx-b') {
   goi(null, 'POST', '/auth/password/reset', { token: TOKEN, newPassword: MAT_KHAU, confirmPassword: MAT_KHAU });
   output.daDat = true;
 } else if (viec === 'moi') {
-  // admin@htx-demo.local mời EMAIL (vai trò VAI_TRO), lấy liên kết kích hoạt trong thư mời
+  // admin@htx-demo.local mời EMAIL (vai trò VAI_TRO), lấy liên kết kích hoạt trong thư mời. Chạy lại khi EMAIL
+  // đã được mời (chưa kích hoạt) thì gửi lại lời mời thay vì mời mới (mời trùng email bị từ chối).
   var a = dangNhap('admin@htx-demo.local');
-  goi(a, 'POST', '/iam/users', { email: EMAIL, fullName: TEN, roleKey: VAI_TRO });
+  var daMoi = (docJson(goi(a, 'GET', '/iam/users')) || []).filter(function (u) { return u.email === EMAIL; })[0];
+  if (daMoi) goi(a, 'POST', '/iam/users/' + daMoi.id + '/resend-invitation');
+  else goi(a, 'POST', '/iam/users', { email: EMAIL, fullName: TEN, roleKey: VAI_TRO });
   var k = tinMoi(EMAIL, luc, /(https?:\/\/\S+\/kich-hoat\?token=([A-Za-z0-9_\-.~%]+))/);
   output.lienKet = k[1];
 } else if (viec === 'otp') {
@@ -97,7 +100,9 @@ if (viec === 'tam-ngung-htx-b') {
   var dot = docJson(goi(s, 'GET', '/label/batches?size=100'));
   dot = dot.items || dot;
   var chon = {
-    lo: function (b) { return b.status === 'ASSIGNED' && b.kind === 'LOT' && b.productName === 'Bưởi da xanh'; },
+    // Đợt tem theo lô tạo kèm lô P-2026-0001 nên kích hoạt xong ở ACTIVATED, không qua ASSIGNED (đo sau demo-data
+    // 23:39); URL dạng /01/08931234560010/10/P-2026-0001?s=…&v=1
+    lo: function (b) { return b.kind === 'LOT' && b.productName === 'Bưởi da xanh' && !!b.lotCode && (b.status === 'ACTIVATED' || b.status === 'ASSIGNED'); },
     thuHoi: function (b) { return b.status === 'REVOKED'; },
     chuaKichHoat: function (b) { return b.status === 'CREATED'; },
     sauRieng: function (b) { return b.status === 'ASSIGNED' && /Sầu riêng/i.test(b.productName || ''); },

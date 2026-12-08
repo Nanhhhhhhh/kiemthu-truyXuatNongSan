@@ -229,11 +229,13 @@ def main():
         for ma in cac_ma:
             ghi(ket_qua, ma, kq[ma])
             print(f"{nhan} {ma} {'XANH' if kq[ma]['rc'] == 0 else 'ĐỎ'} {kq[ma]['sec']}s  {kq[ma]['evidence']}"
-                  + (f"\n   {kq[ma]['hong']}" if kq[ma]["hong"] else ""))
+                  + (f"\n   {kq[ma]['hong']}" if kq[ma]["hong"] else ""), flush=True)
         KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
         return [ma for ma in cac_ma if kq[ma]["rc"] != 0]
 
     do = dot(chon, "lần 1")
+    # Flow chạm hạn mức/cooldown (OTP, đặt lại mật khẩu...) khai dòng `# chay-lai: khong` để không tự chạy lại.
+    do = [ma for ma in do if "# chay-lai: khong" not in flow_cua(ma, ca[ma]["khu"]).read_text()]
     if do and not a.khong_chay_lai:
         dot(do, "chạy lại ca đỏ")  # Fail phải tái hiện được; xanh ở lần lại thì kết quả là Pass, lịch sử giữ ở `lan`
 

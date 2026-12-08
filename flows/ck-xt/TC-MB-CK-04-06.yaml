@@ -11,9 +11,17 @@ appId: host.exp.exponent
     env:
       ROUTE: "tra-cuu"
 - openLink: ${output.tem.lo}
-- extendedWaitUntil:
-    visible: "Tự kiểm chứng"
+# Khối kiểm chứng nằm dưới thẻ sản phẩm (thẻ có ảnh, dài hơn màn 320×640): đợi tải xong rồi cuộn tới nút, đặt nút
+# giữa màn để thấy cả khối (lần chạy 23:41: nút ở dưới mép màn nên đợi "Tự kiểm chứng" hết giờ)
+# Đợi hồ sơ tải xong ở đầu trang. Hai lần (23:56, CK-04-13 và CK-07-03) hồ sơ mở ra đã cuộn xuống giữa nhật ký nên
+# "Số lô" nằm trên mép màn: cuộn lên tới thẻ sản phẩm thay vì chỉ đợi (đang tải thì lệnh này cũng chờ tới 30 giây).
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
     timeout: 30000
+- scrollUntilVisible:
+    element: "Tự kiểm chứng"
+    centerElement: true
 - takeScreenshot: 01-truoc-khi-kiem
 - assertNotVisible: "Tem chính hãng"
 - tapOn: "Tự kiểm chứng"

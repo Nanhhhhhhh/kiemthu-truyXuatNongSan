@@ -1,4 +1,5 @@
 # TC-MB-XT-03-04: dán liên kết đặt lại mật khẩu đã dùng → báo hết hạn, không hiện form, có link "Gửi lại hướng dẫn"
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # mở màn Quên mật khẩu. Tiền điều kiện qua API: yêu cầu đặt lại cho kythuat@htx-demo.local rồi dùng liên kết đó
 # đặt mật khẩu MatKhauMoi@2026 (cũng là tiền điều kiện của TC-MB-XT-03-02, chạy ngay sau ca này).
 appId: host.exp.exponent
@@ -14,19 +15,33 @@ appId: host.exp.exponent
       VIEC: dat-mat-khau
       TOKEN: ${output.token}
       MAT_KHAU: "MatKhauMoi@2026"
+# Dán liên kết đã dùng như người dùng: sao chép ở hộp thư giả lập (thư mới nhất, chạm giữ → "Select all" → "Copy"),
+# dán bằng menu "Paste" của Android. Không dùng setClipboard + pasteText: Maestro gõ từng ký tự, màn lấy token ngay khi
+# ô có "?token=" + 1 ký tự, nên sẽ kiểm một token cụt chứ không phải liên kết đã dùng.
 - runFlow:
     file: ../_chung/mo.yaml
     env:
-      ROUTE: "dat-lai-mat-khau"
+      ROUTE: "hop-thu"
+- extendedWaitUntil:
+    visible: ".*dat-lai-mat-khau\\?token=.*"
+    timeout: 30000
+- longPressOn: ".*dat-lai-mat-khau\\?token=.*"
+# Chạm giữ trên liên kết thì Android chọn riêng URL và cất "Select all" vào "More options" (lần chạy 23:27)
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn: "More options"
+- tapOn: "Select all"
+- tapOn: "Copy"
+- openLink: exp://127.0.0.1:${METRO}/--/dat-lai-mat-khau
 - extendedWaitUntil:
     visible: "Dán liên kết đặt lại mật khẩu trong email vào ô dưới."
     timeout: 15000
-# Ô không bắt buộc: nhãn và ô cùng chữ, index 1 là ô nhập
-- tapOn:
+- longPressOn:
     text: "Liên kết trong email"
     index: 1
-- setClipboard: ${output.lienKet}
-- pasteText
+- tapOn: "Paste"
 - extendedWaitUntil:
     visible: "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."
     timeout: 15000

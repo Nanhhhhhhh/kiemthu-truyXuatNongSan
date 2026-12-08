@@ -1,4 +1,5 @@
 # TC-MB-XT-01-20: nhập sai OTP 5 lần (AUTH_OTP_MAX_ATTEMPTS = 5) rồi nhập đúng mã → bị tạm dừng xác nhận,
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # mã đúng cũng không vào được. Dùng 1 lượt gửi OTP của 0912345678 và khóa số này 15 phút: chạy sau cùng.
 # Mã đúng đọc trong hộp thư giả lập qua API (flows/_chung/api.js).
 appId: host.exp.exponent

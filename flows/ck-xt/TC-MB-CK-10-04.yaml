@@ -1,4 +1,5 @@
 # TC-MB-CK-10-04: nhập Tên đơn vị, Mã số thuế rồi bấm quay lại ở thanh đầu → về Trang chủ; mở lại form thì trống.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # "Không có đơn vị mới ở khu Nền tảng" kiểm ngoài flow: bảng tenant không có MST 0312345681.
 appId: host.exp.exponent
 ---

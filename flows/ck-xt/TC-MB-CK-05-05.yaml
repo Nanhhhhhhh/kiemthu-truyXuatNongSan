@@ -1,4 +1,5 @@
 # TC-MB-CK-05-05: ở trang tem không hợp lệ bấm "Gửi báo cáo tem giả" → form có ô "Mã tem" điền đúng "Mã vừa quét"
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # và không sửa được. So khớp mã: extendedWaitUntil trên URL tem đã sửa (…/01/<gtin>/10/<lô>?s=…).
 appId: host.exp.exponent
 ---
@@ -27,7 +28,8 @@ appId: host.exp.exponent
 - tapOn: "Mã tem"
 - inputText: "SUA"
 - hideKeyboard
-- assertNotVisible: ".*SUA"
+# Ô "Mã tem" khóa nên chữ gõ rơi vào ô đang focus ("Mô tả điều bất thường", lần chạy 23:41): chỉ kiểm ô chứa URL tem
+- assertNotVisible: ".*/01/.*SUA.*"
 - assertVisible:
     text: "Mã tem"
     enabled: false

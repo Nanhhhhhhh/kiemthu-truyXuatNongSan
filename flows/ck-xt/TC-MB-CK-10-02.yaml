@@ -1,4 +1,5 @@
 # TC-MB-CK-10-02: gửi đăng ký không kèm bản scan ĐKKD → gửi thành công; ở khu Nền tảng, danh sách Chờ duyệt ghi
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # "Thiếu ĐKKD". Bước 4 đăng nhập platform@agri.local bằng đăng nhập nhanh (không phải ca đăng nhập).
 # Danh sách xếp mới nhất lên đầu; huy hiệu thuộc đúng dòng MST 0312345679 kiểm bằng mắt trên ảnh 03 và ở CSDL.
 appId: host.exp.exponent

@@ -1,4 +1,5 @@
 # TC-MB-XT-01-17: nhập sai OTP (000000) → banner "Mã OTP không đúng. Bạn còn …" kèm số lần thử, ô mã bị xóa,
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # vẫn ở bước nhập OTP. Dùng 1 lượt gửi OTP của 0912345678. Câu lỗi có phần số lần thử ở sau nên kiểm bằng
 # extendedWaitUntil với ".*" (assertVisible của Maestro so khớp toàn chuỗi).
 appId: host.exp.exponent

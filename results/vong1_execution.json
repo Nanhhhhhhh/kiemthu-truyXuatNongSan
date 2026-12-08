@@ -82,6 +82,35 @@
   "sec": 21,
   "status": "Fail"
  },
+ "TC-MB-CK-01-04": {
+  "bug": "BUG-11",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"mã truy xuất\" is visible Lỗi sản phẩm (BUG-11): khối đầu Trang chủ chỉ có \"Quét tem QR\" và \"Nhập mã in dưới tem\", không có ô mã truy xuất và nút kiểm tra; bước 2–3 không làm được. Tái hiện 2/2 (23:40, 23:47). Trang chủ mở bằng deep link /(cong-khai) vì BUG-01.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-01-04",
+  "ghi_chu": "Lỗi sản phẩm (BUG-11): khối đầu Trang chủ chỉ có \"Quét tem QR\" và \"Nhập mã in dưới tem\", không có ô mã truy xuất và nút kiểm tra; bước 2–3 không làm được. Tái hiện 2/2 (23:40, 23:47). Trang chủ mở bằng deep link /(cong-khai) vì BUG-01.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-01-04",
+    "hong": "Assertion is false: \"mã truy xuất\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-01-04",
+    "hong": "Assertion is false: \"mã truy xuất\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   }
+  ],
+  "phan_loai": true,
+  "sec": 21,
+  "status": "Fail"
+ },
  "TC-MB-CK-01-05": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
@@ -246,6 +275,26 @@
   ],
   "phan_loai": true,
   "sec": 13,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-01-07",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-01-07",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 14
+   }
+  ],
+  "phan_loai": true,
+  "sec": 14,
   "status": "Pass"
  },
  "TC-MB-CK-01-08": {
@@ -480,6 +529,35 @@
   "sec": 14,
   "status": "Fail"
  },
+ "TC-MB-CK-03-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đường dẫn GTIN 14 số và AI 10 kiểm ở CSDL: scan_log 23:41:31 url /api/public/trace/08931234560010/10/P-2026-0002, method CODE, user_agent okhttp (db-scan_log.txt ở lần chạy 23:40).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-03-01",
+  "ghi_chu": "Đường dẫn GTIN 14 số và AI 10 kiểm ở CSDL: scan_log 23:41:31 url /api/public/trace/08931234560010/10/P-2026-0002, method CODE, user_agent okhttp (db-scan_log.txt ở lần chạy 23:40).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-03-01",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-03-01",
+    "hong": null,
+    "luc": "2026-12-09T00:07:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 14
+   }
+  ],
+  "phan_loai": true,
+  "sec": 14,
+  "status": "Pass"
+ },
  "TC-MB-CK-03-05": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
@@ -612,6 +690,623 @@
   "sec": 13,
   "status": "Fail"
  },
+ "TC-MB-CK-04-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-01",
+    "hong": "Assertion is false: \"Cách ly thuốc\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 22
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-01",
+    "hong": "Assertion is false: \"Cách ly thuốc\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-01",
+    "hong": null,
+    "luc": "2026-12-08T23:56:06",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 44
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-01",
+    "hong": null,
+    "luc": "2026-12-09T00:07:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 43
+   }
+  ],
+  "phan_loai": true,
+  "sec": 43,
+  "status": "Pass"
+ },
+ "TC-MB-CK-04-06": {
+  "bug": "BUG-14",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Tem chính hãng\" is not visible Lỗi sản phẩm, tái hiện 2/2 lần với flow cuối: khối \"Tem chính hãng\" hiện trước khi kiểm chữ ký (ảnh lúc hỏng step-013).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-06",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần với flow cuối: khối \"Tem chính hãng\" hiện trước khi kiểm chữ ký (ảnh lúc hỏng step-013).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 35
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 26
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:01:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 27
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:07:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 26
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-06",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:12:59",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 27
+   }
+  ],
+  "phan_loai": true,
+  "sec": 27,
+  "status": "Fail"
+ },
+ "TC-MB-CK-04-07": {
+  "bug": "BUG-14",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Tem chính hãng\" is not visible Lỗi sản phẩm, tái hiện 2/2 lần: mở bằng mã gõ tay vẫn hiện \"Tem chính hãng\". Cùng gốc với CK-04-06.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-07",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: mở bằng mã gõ tay vẫn hiện \"Tem chính hãng\". Cùng gốc với CK-04-06.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 42
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 43
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 37
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:01:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 37
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:07:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 36
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-07",
+    "hong": "Assertion is false: \"Tem chính hãng\" is not visible",
+    "luc": "2026-12-09T00:12:59",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 37
+   }
+  ],
+  "phan_loai": true,
+  "sec": 37,
+  "status": "Fail"
+ },
+ "TC-MB-CK-04-08": {
+  "bug": "BUG-15",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Element not found: Text matching regex: Thu gọn kết quả Lỗi sản phẩm, tái hiện 2/2 lần: không có nút \"Thu gọn kết quả\" sau khi tự kiểm chứng.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-08",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: không có nút \"Thu gọn kết quả\" sau khi tự kiểm chứng.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-08",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-08",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-08",
+    "hong": "Element not found: Text matching regex: Thu gọn kết quả",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 29
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-CK-04-08",
+    "hong": "Element not found: Text matching regex: Thu gọn kết quả",
+    "luc": "2026-12-09T00:01:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 29
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-08",
+    "hong": "Element not found: Text matching regex: Thu gọn kết quả",
+    "luc": "2026-12-09T00:07:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 29
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-08",
+    "hong": "Element not found: Text matching regex: Thu gọn kết quả",
+    "luc": "2026-12-09T00:12:59",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 29
+   }
+  ],
+  "phan_loai": true,
+  "sec": 29,
+  "status": "Fail"
+ },
+ "TC-MB-CK-04-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-10",
+    "hong": "No visible element found: \"Nghi ngờ tem giả?\"",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 24
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-10",
+    "hong": "No visible element found: \"Nghi ngờ tem giả?\"",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 25
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-10",
+    "hong": null,
+    "luc": "2026-12-08T23:56:06",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 49
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-10",
+    "hong": null,
+    "luc": "2026-12-09T00:07:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 48
+   }
+  ],
+  "phan_loai": true,
+  "sec": 48,
+  "status": "Pass"
+ },
+ "TC-MB-CK-04-13": {
+  "bug": "BUG-16",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Báo tem nghi giả\", Below \"Lịch sử quét\", Above \"Kiểm chứng lại\" is visible Lỗi sản phẩm, tái hiện 2/2 lần: dòng \"! Lần thứ 39 · bất thường\" hiện nhưng không kèm link \"Báo tem nghi giả\" (ảnh lúc hỏng step-017).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-13",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: dòng \"! Lần thứ 39 · bất thường\" hiện nhưng không kèm link \"Báo tem nghi giả\" (ảnh lúc hỏng step-017).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Tự kiểm chứng\" is visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Số lô\" is visible",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Báo tem nghi giả\", Below \"Lịch sử quét\", Above \"Kiểm chứng lại\" is visible",
+    "luc": "2026-12-09T00:01:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 28
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Báo tem nghi giả\", Below \"Lịch sử quét\", Above \"Kiểm chứng lại\" is visible",
+    "luc": "2026-12-09T00:07:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 35
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-13",
+    "hong": "Assertion is false: \"Báo tem nghi giả\", Below \"Lịch sử quét\", Above \"Kiểm chứng lại\" is visible",
+    "luc": "2026-12-09T00:12:59",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 28
+   }
+  ],
+  "phan_loai": true,
+  "sec": 28,
+  "status": "Fail"
+ },
+ "TC-MB-CK-05-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-01",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 11
+   }
+  ],
+  "phan_loai": true,
+  "sec": 11,
+  "status": "Pass"
+ },
+ "TC-MB-CK-05-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Khung camera kiểm bằng mắt trên ảnh 01-man-quet: màn \"Quét tem\" có khung ngắm trên hình camera ảo của emulator, \"Bật đèn\", \"Nhập mã in dưới tem\".",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-04",
+  "ghi_chu": "Khung camera kiểm bằng mắt trên ảnh 01-man-quet: màn \"Quét tem\" có khung ngắm trên hình camera ảo của emulator, \"Bật đèn\", \"Nhập mã in dưới tem\".",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-04",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 17
+   }
+  ],
+  "phan_loai": true,
+  "sec": 17,
+  "status": "Pass"
+ },
+ "TC-MB-CK-05-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Lần đỏ 23:44 và 23:49 là lỗi flow: ô \"Mã tem\" khóa (enabled=false, giữ URL tem) nên chữ SUA rơi vào ô \"Mô tả điều bất thường\" đang focus, và kiểm \".*SUA\" bắt nhầm ô đó; nay chỉ kiểm ô chứa URL tem. Ô Mã tem điền đúng mã vừa quét (URL có s đã sửa).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-05-05",
+  "ghi_chu": "Lần đỏ 23:44 và 23:49 là lỗi flow: ô \"Mã tem\" khóa (enabled=false, giữ URL tem) nên chữ SUA rơi vào ô \"Mô tả điều bất thường\" đang focus, và kiểm \".*SUA\" bắt nhầm ô đó; nay chỉ kiểm ô chứa URL tem. Ô Mã tem điền đúng mã vừa quét (URL có s đã sửa).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-05",
+    "hong": "Assertion is false: \".*SUA\" is not visible",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 32
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-05-05",
+    "hong": "Assertion is false: \".*SUA\" is not visible",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 32
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-05-05",
+    "hong": null,
+    "luc": "2026-12-08T23:56:06",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 16
+   }
+  ],
+  "phan_loai": true,
+  "sec": 16,
+  "status": "Pass"
+ },
+ "TC-MB-CK-05-06": {
+  "bug": "BUG-12",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Về trang chủ\" Lỗi sản phẩm (BUG-12): cuộn hết trang tem không hợp lệ chỉ có \"Quét lại\", \"Gửi báo cáo tem giả\", không có \"Về trang chủ\". Tái hiện 2/2 (23:45, 23:49).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-05-06",
+  "ghi_chu": "Lỗi sản phẩm (BUG-12): cuộn hết trang tem không hợp lệ chỉ có \"Quét lại\", \"Gửi báo cáo tem giả\", không có \"Về trang chủ\". Tái hiện 2/2 (23:45, 23:49).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-06",
+    "hong": "No visible element found: \"Về trang chủ\"",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-05-06",
+    "hong": "No visible element found: \"Về trang chủ\"",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 15
+   }
+  ],
+  "phan_loai": true,
+  "sec": 15,
+  "status": "Fail"
+ },
+ "TC-MB-CK-06-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Lượt quét mới kết quả Đã thu hồi kiểm ở CSDL: scan_log 23:46:01 result REVOKED, url /api/public/trace/08931234560010/21/S0000041 (db-scan_log.txt).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-06-01",
+  "ghi_chu": "Lượt quét mới kết quả Đã thu hồi kiểm ở CSDL: scan_log 23:46:01 result REVOKED, url /api/public/trace/08931234560010/21/S0000041 (db-scan_log.txt).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-06-01",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 6
+   }
+  ],
+  "phan_loai": true,
+  "sec": 6,
+  "status": "Pass"
+ },
+ "TC-MB-CK-06-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-06-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-06-03",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 5
+   }
+  ],
+  "phan_loai": true,
+  "sec": 5,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-001524/2026-12-09_001536/TC-MB-CK-07-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-001524/2026-12-09_001536/TC-MB-CK-07-02",
+    "hong": null,
+    "luc": "2026-12-09T00:15:24",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 21
+   }
+  ],
+  "phan_loai": true,
+  "sec": 21,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-07-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-07-03",
+    "hong": "No visible element found: \"Nghi ngờ tem giả?\"",
+    "luc": "2026-12-08T23:40:32",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 25
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-07-03",
+    "hong": "No visible element found: \"Nghi ngờ tem giả?\"",
+    "luc": "2026-12-08T23:46:52",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 27
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-CK-07-03",
+    "hong": "Assertion is false: \"Số lô\" is visible",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-CK-07-03",
+    "hong": null,
+    "luc": "2026-12-09T00:01:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 53
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-07-03",
+    "hong": null,
+    "luc": "2026-12-09T00:07:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 53
+   }
+  ],
+  "phan_loai": true,
+  "sec": 53,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-CK-07-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-CK-07-04",
+    "hong": null,
+    "luc": "2026-12-08T23:11:45",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 22
+   }
+  ],
+  "phan_loai": true,
+  "sec": 22,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Phần \"báo cáo được lưu, chưa gắn đơn vị\" kiểm ở CSDL: fake_report có dòng mới 23:14:33, scanned_code 8938500123450-L0412, mô tả đúng, tenant_id và stamp_id trống (db-fake_report.txt trong thư mục bằng chứng).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-CK-07-06",
+  "ghi_chu": "Phần \"báo cáo được lưu, chưa gắn đơn vị\" kiểm ở CSDL: fake_report có dòng mới 23:14:33, scanned_code 8938500123450-L0412, mô tả đúng, tenant_id và stamp_id trống (db-fake_report.txt trong thư mục bằng chứng).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-CK-07-06",
+    "hong": null,
+    "luc": "2026-12-08T23:11:45",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   }
+  ],
+  "phan_loai": true,
+  "sec": 20,
+  "status": "Pass"
+ },
  "TC-MB-CK-07-08": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: bảng fake_report vẫn 0 dòng sau đợt (V psql).",
@@ -691,6 +1386,35 @@
   "phan_loai": true,
   "sec": 30,
   "status": "Pass"
+ },
+ "TC-MB-CK-07-21": {
+  "bug": "BUG-13",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.\" Lỗi sản phẩm (BUG-13): tiền điều kiện kiểm ở CSDL trước khi chạy: 5 báo cáo cùng ip_hash trong 1 giờ (2 của TC-MB-CK-07-04/06 lúc 23:14, 3 của demo-data lúc 23:39). App hiện \"Chưa gửi được báo cáo. Vui lòng thử lại.\" thay câu vượt giới hạn; dữ liệu đã nhập giữ nguyên (ảnh 01); không lưu báo cáo (fake_report vẫn 5 dòng, db-fake_report.txt ở lần 23:53). Tái hiện 2/2 (23:53, 23:55).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-235506/2026-12-08_235520/TC-MB-CK-07-21",
+  "ghi_chu": "Lỗi sản phẩm (BUG-13): tiền điều kiện kiểm ở CSDL trước khi chạy: 5 báo cáo cùng ip_hash trong 1 giờ (2 của TC-MB-CK-07-04/06 lúc 23:14, 3 của demo-data lúc 23:39). App hiện \"Chưa gửi được báo cáo. Vui lòng thử lại.\" thay câu vượt giới hạn; dữ liệu đã nhập giữ nguyên (ảnh 01); không lưu báo cáo (fake_report vẫn 5 dòng, db-fake_report.txt ở lần 23:53). Tái hiện 2/2 (23:53, 23:55).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235211/2026-12-08_235226/TC-MB-CK-07-21",
+    "hong": "No visible element found: \"Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.\"",
+    "luc": "2026-12-08T23:52:11",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 41
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235506/2026-12-08_235520/TC-MB-CK-07-21",
+    "hong": "No visible element found: \"Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.\"",
+    "luc": "2026-12-08T23:55:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 42
+   }
+  ],
+  "phan_loai": true,
+  "sec": 42,
+  "status": "Fail"
  },
  "TC-MB-CK-10-02": {
   "bug": null,
@@ -772,9 +1496,9 @@
  },
  "TC-MB-CK-10-05": {
   "bug": null,
-  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Truy xuất nông sản\" is visible CHƯA PHÂN LOẠI, nghiêng về lỗi flow: ảnh lúc hỏng cho thấy app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn (giống lần đầu của TC-MB-CK-10-04). Flow đã sửa (cuộn lên trước khi kiểm), chưa chạy lại. Chạy lại cần MST khác 0312345682 hoặc CSDL mới, vì đơn vị MST 0312345682 đã tạo ở lần chạy này, và tốn 1 lượt đăng ký thí điểm.",
-  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-05",
-  "ghi_chu": "CHƯA PHÂN LOẠI, nghiêng về lỗi flow: ảnh lúc hỏng cho thấy app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn (giống lần đầu của TC-MB-CK-10-04). Flow đã sửa (cuộn lên trước khi kiểm), chưa chạy lại. Chạy lại cần MST khác 0312345682 hoặc CSDL mới, vì đơn vị MST 0312345682 đã tạo ở lần chạy này, và tốn 1 lượt đăng ký thí điểm.",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Dữ liệu flow khác du_lieu của ca: Mã số thuế 0312345698 thay 0312345682 (đơn vị MST 0312345682 đã tạo ở lần chạy 21:30, gửi lại sẽ bị từ chối trùng MST); 0312345698 là MST 10 số chưa dùng, số kiểm tra đúng. Lần đỏ 21:30 là lỗi flow: app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn; flow đã cuộn lên trước khi kiểm. CSDL: tenant MST 0312345698 PENDING tạo 23:36:09 (db-tenant.txt). Tốn 1 lượt đăng ký thí điểm.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-CK-10-05",
+  "ghi_chu": "Dữ liệu flow khác du_lieu của ca: Mã số thuế 0312345698 thay 0312345682 (đơn vị MST 0312345682 đã tạo ở lần chạy 21:30, gửi lại sẽ bị từ chối trùng MST); 0312345698 là MST 10 số chưa dùng, số kiểm tra đúng. Lần đỏ 21:30 là lỗi flow: app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn; flow đã cuộn lên trước khi kiểm. CSDL: tenant MST 0312345698 PENDING tạo 23:36:09 (db-tenant.txt). Tốn 1 lượt đăng ký thí điểm.",
   "lan": [
    {
     "commit": "5f8e135",
@@ -784,11 +1508,20 @@
     "rc": 1,
     "runId": "20261208-135311",
     "sec": 65
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-CK-10-05",
+    "hong": null,
+    "luc": "2026-12-08T23:32:40",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 56
    }
   ],
-  "phan_loai": false,
-  "sec": 65,
-  "status": "Fail"
+  "phan_loai": true,
+  "sec": 56,
+  "status": "Pass"
  },
  "TC-MB-CK-10-06": {
   "bug": null,
@@ -926,6 +1659,26 @@
   "sec": 12,
   "status": "Pass"
  },
+ "TC-MB-XT-01-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-XT-01-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-XT-01-08",
+    "hong": null,
+    "luc": "2026-12-08T23:40:32",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   }
+  ],
+  "phan_loai": true,
+  "sec": 20,
+  "status": "Pass"
+ },
  "TC-MB-XT-01-10": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện tạm ngừng HTX B và hậu điều kiện mở lại làm qua API nền tảng (flows/_chung/api.js); sau ca HTX B ACTIVE (V psql). Không có refresh_token của admin@htx-b.local. Hai lần đỏ trước là lỗi flow (đọc sai trường status trong JSON, POST mở lại thiếu thân), đã sửa.",
@@ -982,6 +1735,71 @@
   "sec": 28,
   "status": "Pass"
  },
+ "TC-MB-XT-01-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-010144/2026-12-09_010200/TC-MB-XT-01-12",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-XT-01-12",
+    "hong": "Assertion is false: \"Xác nhận\", disabled is visible",
+    "luc": "2026-12-08T23:11:45",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 48
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232833/2026-12-08_232845/TC-MB-XT-01-12",
+    "hong": "Assertion is false: \"Mã 6 số đã gửi tới.*\" is visible",
+    "luc": "2026-12-08T23:28:33",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 39
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235211/2026-12-08_235226/TC-MB-XT-01-12",
+    "hong": "Assertion is false: \"Trang chính\" is visible",
+    "luc": "2026-12-08T23:52:11",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 61
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-235606/2026-12-08_235620/TC-MB-XT-01-12",
+    "hong": "Assertion is false: \"Trang chính\" is visible",
+    "luc": "2026-12-08T23:56:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 65
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-000156/2026-12-09_000211/TC-MB-XT-01-12",
+    "hong": "Assertion is false: \"Trang chính\" is visible",
+    "luc": "2026-12-09T00:01:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 65
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-010144/2026-12-09_010200/TC-MB-XT-01-12",
+    "hong": null,
+    "luc": "2026-12-09T01:01:44",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 51
+   }
+  ],
+  "phan_loai": true,
+  "sec": 51,
+  "status": "Pass"
+ },
  "TC-MB-XT-01-13": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Không gửi OTP: bảng otp_code vẫn 0 dòng sau ca (V psql).",
@@ -1020,6 +1838,66 @@
   ],
   "phan_loai": true,
   "sec": 17,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-17": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Ảnh 01: banner đỏ \"Mã OTP không đúng. Bạn còn 4 lần thử.\", ô mã trống, vẫn ở bước nhập OTP (còn \"Đổi số điện thoại\").",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-232927/2026-12-08_232939/TC-MB-XT-01-17",
+  "ghi_chu": "Ảnh 01: banner đỏ \"Mã OTP không đúng. Bạn còn 4 lần thử.\", ô mã trống, vẫn ở bước nhập OTP (còn \"Đổi số điện thoại\").",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232927/2026-12-08_232939/TC-MB-XT-01-17",
+    "hong": null,
+    "luc": "2026-12-08T23:29:27",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 32
+   }
+  ],
+  "phan_loai": true,
+  "sec": 32,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-20": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Ảnh 02: sau 5 lần sai, nhập mã đúng (đọc ở hộp thư giả lập) vẫn bị chặn với \"Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau 15 phút.\", không vào khu nông dân. CSDL (db-otp.txt): otp_code 23:31:29 attempts 5; auth_throttle khóa số này tới 23:47:04. \"Tới hết thời gian chờ\": chỉ kiểm ngay sau khi khóa, chưa kiểm cả 15 phút.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233059/2026-12-08_233114/TC-MB-XT-01-20",
+  "ghi_chu": "Ảnh 02: sau 5 lần sai, nhập mã đúng (đọc ở hộp thư giả lập) vẫn bị chặn với \"Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau 15 phút.\", không vào khu nông dân. CSDL (db-otp.txt): otp_code 23:31:29 attempts 5; auth_throttle khóa số này tới 23:47:04. \"Tới hết thời gian chờ\": chỉ kiểm ngay sau khi khóa, chưa kiểm cả 15 phút.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233059/2026-12-08_233114/TC-MB-XT-01-20",
+    "hong": null,
+    "luc": "2026-12-08T23:30:59",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 67
+   }
+  ],
+  "phan_loai": true,
+  "sec": 67,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-22": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Ảnh 02: về bước nhập số, ô số còn 0912345678, không còn ô mã và banner lỗi. Ảnh 03: mã cũ bị từ chối (\"Mã OTP không đúng. Bạn còn 4 lần thử.\"), ô mã trống.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-XT-01-22",
+  "ghi_chu": "Ảnh 02: về bước nhập số, ô số còn 0912345678, không còn ô mã và banner lỗi. Ảnh 03: mã cũ bị từ chối (\"Mã OTP không đúng. Bạn còn 4 lần thử.\"), ô mã trống.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231145/2026-12-08_231159/TC-MB-XT-01-22",
+    "hong": null,
+    "luc": "2026-12-08T23:11:45",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 105
+   }
+  ],
+  "phan_loai": true,
+  "sec": 105,
   "status": "Pass"
  },
  "TC-MB-XT-01-23": {
@@ -1110,5 +1988,217 @@
   "phan_loai": true,
   "sec": 11,
   "status": "Pass"
+ },
+ "TC-MB-XT-03-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện do TC-MB-XT-03-04 dựng qua API (kythuat đặt lại thành MatKhauMoi@2026 lúc 23:19:07). Sau đợt, mật khẩu kythuat đã đặt lại về Admin@123 qua API (23:23:52) cho các khu khác.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-02",
+  "ghi_chu": "Tiền điều kiện do TC-MB-XT-03-04 dựng qua API (kythuat đặt lại thành MatKhauMoi@2026 lúc 23:19:07). Sau đợt, mật khẩu kythuat đã đặt lại về Admin@123 qua API (23:23:52) cho các khu khác.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-02",
+    "hong": null,
+    "luc": "2026-12-08T23:16:08",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 19
+   }
+  ],
+  "phan_loai": true,
+  "sec": 19,
+  "status": "Pass"
+ },
+ "TC-MB-XT-03-04": {
+  "bug": "BUG-09",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Gửi lại hướng dẫn\" Lỗi sản phẩm (BUG-09): ảnh 01 hiện \"Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.\", không có form; cuộn hết màn không có \"Gửi lại hướng dẫn\" (chuỗi này không có trong apps/mobile/src). Tái hiện 2/2: lần 23:19 dán bằng pasteText (Maestro gõ từng ký tự nên màn kiểm token cụt), lần 23:33 sao chép liên kết đã dùng ở hộp thư giả lập rồi dán bằng menu Paste của Android. Token đã dùng lúc 23:33:07 (db-reset-token.txt). Ca đổi mật khẩu kythuat; sau đợt đã đặt lại về Admin@123 qua API (23:38).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-04",
+  "ghi_chu": "Lỗi sản phẩm (BUG-09): ảnh 01 hiện \"Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.\", không có form; cuộn hết màn không có \"Gửi lại hướng dẫn\" (chuỗi này không có trong apps/mobile/src). Tái hiện 2/2: lần 23:19 dán bằng pasteText (Maestro gõ từng ký tự nên màn kiểm token cụt), lần 23:33 sao chép liên kết đã dùng ở hộp thư giả lập rồi dán bằng menu Paste của Android. Token đã dùng lúc 23:33:07 (db-reset-token.txt). Ca đổi mật khẩu kythuat; sau đợt đã đặt lại về Admin@123 qua API (23:38).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-04",
+    "hong": "No visible element found: \"Gửi lại hướng dẫn\"",
+    "luc": "2026-12-08T23:16:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 32
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-04",
+    "hong": "No visible element found: \"Gửi lại hướng dẫn\"",
+    "luc": "2026-12-08T23:32:40",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 49
+   }
+  ],
+  "phan_loai": true,
+  "sec": 49,
+  "status": "Fail"
+ },
+ "TC-MB-XT-03-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Ảnh 01: banner \"Mật khẩu chưa đạt yêu cầu: từ 8 đến 72 ký tự, có ít nhất một chữ cái và một chữ số.\", vẫn ở màn Đặt lại mật khẩu. Mật khẩu không đổi kiểm ở CSDL: app_user donggoi cập nhật lần cuối lúc seed (20:53), token đặt lại chưa dùng (db-mat-khau.txt).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-07",
+  "ghi_chu": "Ảnh 01: banner \"Mật khẩu chưa đạt yêu cầu: từ 8 đến 72 ký tự, có ít nhất một chữ cái và một chữ số.\", vẫn ở màn Đặt lại mật khẩu. Mật khẩu không đổi kiểm ở CSDL: app_user donggoi cập nhật lần cuối lúc seed (20:53), token đặt lại chưa dùng (db-mat-khau.txt).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-07",
+    "hong": null,
+    "luc": "2026-12-08T23:16:08",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 30
+   }
+  ],
+  "phan_loai": true,
+  "sec": 30,
+  "status": "Pass"
+ },
+ "TC-MB-XT-03-08": {
+  "bug": "BUG-10",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"•+\", Below \"Nhập lại mật khẩu \\*\" is not visible Lỗi sản phẩm (BUG-10): ảnh lúc hỏng cho thấy \"Mật khẩu nhập lại không khớp.\" nhưng ô \"Nhập lại mật khẩu\" vẫn còn 15 chấm; tái hiện 2/2 (23:24, 23:26). Lần 23:20 flow chưa kiểm phần xóa ô nên xanh, M text ngay sau đó cũng thấy ô còn 15 chấm; đã thêm bước kiểm. Mật khẩu không đổi: chưa kiểm ở CSDL (lỗi bắt ở app, không gọi API).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-232558/2026-12-08_232610/TC-MB-XT-03-08",
+  "ghi_chu": "Lỗi sản phẩm (BUG-10): ảnh lúc hỏng cho thấy \"Mật khẩu nhập lại không khớp.\" nhưng ô \"Nhập lại mật khẩu\" vẫn còn 15 chấm; tái hiện 2/2 (23:24, 23:26). Lần 23:20 flow chưa kiểm phần xóa ô nên xanh, M text ngay sau đó cũng thấy ô còn 15 chấm; đã thêm bước kiểm. Mật khẩu không đổi: chưa kiểm ở CSDL (lỗi bắt ở app, không gọi API).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-08",
+    "hong": null,
+    "luc": "2026-12-08T23:16:08",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 31
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232407/2026-12-08_232420/TC-MB-XT-03-08",
+    "hong": "Assertion is false: \"•+\", Below \"Nhập lại mật khẩu \\*\" is not visible",
+    "luc": "2026-12-08T23:24:07",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 50
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232558/2026-12-08_232610/TC-MB-XT-03-08",
+    "hong": "Assertion is false: \"•+\", Below \"Nhập lại mật khẩu \\*\" is not visible",
+    "luc": "2026-12-08T23:25:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 45
+   }
+  ],
+  "phan_loai": true,
+  "sec": 45,
+  "status": "Fail"
+ },
+ "TC-MB-XT-03-11": {
+  "bug": "BUG-07",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"đặt lại mật khẩu\" is visible Lỗi sản phẩm (BUG-07): đang đăng nhập admin, mở liên kết đặt lại của kythuat thì app về Trang chủ công khai (thẻ \"Đang đăng nhập · Quản trị HTX\"), không có màn đặt lại, không báo phải đăng xuất. Tái hiện 2/2 (23:17, 23:36).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-11",
+  "ghi_chu": "Lỗi sản phẩm (BUG-07): đang đăng nhập admin, mở liên kết đặt lại của kythuat thì app về Trang chủ công khai (thẻ \"Đang đăng nhập · Quản trị HTX\"), không có màn đặt lại, không báo phải đăng xuất. Tái hiện 2/2 (23:17, 23:36).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-11",
+    "hong": "Assertion is false: \"đặt lại mật khẩu\" is visible",
+    "luc": "2026-12-08T23:16:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 51
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-11",
+    "hong": "Assertion is false: \"đặt lại mật khẩu\" is visible",
+    "luc": "2026-12-08T23:32:40",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 46
+   }
+  ],
+  "phan_loai": true,
+  "sec": 46,
+  "status": "Fail"
+ },
+ "TC-MB-XT-04-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Flow sửa sau lần đỏ 23:18 (lỗi flow): setClipboard + pasteText của Maestro gõ từng ký tự, màn kích hoạt lấy token ngay khi ô có \"?token=\" + 1 ký tự nên báo hết hạn; nay sao chép thân thư ở hộp thư giả lập (chạm giữ, Select all, Copy) và dán bằng menu Paste của Android như người dùng. Lời mời moi.kt01 gửi lại qua API (resend-invitation) vì đã mời ở lần đầu. Trạng thái Hoạt động kiểm ở CSDL, không qua màn Quản lý của admin: app_user moi.kt01 status ACTIVE, active true (db-app_user.txt).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-01",
+  "ghi_chu": "Flow sửa sau lần đỏ 23:18 (lỗi flow): setClipboard + pasteText của Maestro gõ từng ký tự, màn kích hoạt lấy token ngay khi ô có \"?token=\" + 1 ký tự nên báo hết hạn; nay sao chép thân thư ở hộp thư giả lập (chạm giữ, Select all, Copy) và dán bằng menu Paste của Android như người dùng. Lời mời moi.kt01 gửi lại qua API (resend-invitation) vì đã mời ở lần đầu. Trạng thái Hoạt động kiểm ở CSDL, không qua màn Quản lý của admin: app_user moi.kt01 status ACTIVE, active true (db-app_user.txt).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-04-01",
+    "hong": "Assertion is false: \"Xin chào.*Trần Văn Mời.*moi.kt01@htx-demo.local.*\" is visible",
+    "luc": "2026-12-08T23:16:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 44
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232407/2026-12-08_232420/TC-MB-XT-04-01",
+    "hong": "Element not found: Text matching regex: Select all",
+    "luc": "2026-12-08T23:24:07",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 45
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-232558/2026-12-08_232610/TC-MB-XT-04-01",
+    "hong": "Element not found: Text matching regex: Select all",
+    "luc": "2026-12-08T23:25:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 45
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-01",
+    "hong": null,
+    "luc": "2026-12-08T23:32:40",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 60
+   }
+  ],
+  "phan_loai": true,
+  "sec": 60,
+  "status": "Pass"
+ },
+ "TC-MB-XT-04-07": {
+  "bug": "BUG-08",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Liên kết trong email\" is visible Lỗi sản phẩm (BUG-08): sau chuỗi rác chỉ còn banner \"Đường dẫn lời mời đã hết hạn hoặc đã được sử dụng. Vui lòng nhờ quản trị viên gửi lại lời mời.\", không còn ô \"Liên kết trong email\" hay nút thử lại; bước 3 không làm được. Tái hiện 2/2 (23:18, 23:34). Chuỗi rác nhập bằng pasteText (Maestro gõ từng ký tự): màn chuyển sang báo lỗi khi đủ 16 ký tự; dán cả 20 ký tự một lần cũng ra token (tokenFrom nhận chuỗi ≥ 16 ký tự) nên cùng kết quả, suy ra từ đọc mã kich-hoat.tsx.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-07",
+  "ghi_chu": "Lỗi sản phẩm (BUG-08): sau chuỗi rác chỉ còn banner \"Đường dẫn lời mời đã hết hạn hoặc đã được sử dụng. Vui lòng nhờ quản trị viên gửi lại lời mời.\", không còn ô \"Liên kết trong email\" hay nút thử lại; bước 3 không làm được. Tái hiện 2/2 (23:18, 23:34). Chuỗi rác nhập bằng pasteText (Maestro gõ từng ký tự): màn chuyển sang báo lỗi khi đủ 16 ký tự; dán cả 20 ký tự một lần cũng ra token (tokenFrom nhận chuỗi ≥ 16 ký tự) nên cùng kết quả, suy ra từ đọc mã kich-hoat.tsx.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-04-07",
+    "hong": "Assertion is false: \"Liên kết trong email\" is visible",
+    "luc": "2026-12-08T23:16:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-07",
+    "hong": "Assertion is false: \"Liên kết trong email\" is visible",
+    "luc": "2026-12-08T23:32:40",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 35
+   }
+  ],
+  "phan_loai": true,
+  "sec": 35,
+  "status": "Fail"
  }
 }

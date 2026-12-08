@@ -18,6 +18,9 @@ BUG-01:
     Theo đặc tả MB-CK-01 (Trang chủ "Mở từ: Mở app; ... sau đăng xuất") và UC_CK_01 MF01: khách mở app thấy
     Trang chủ "Biết rõ nông sản bạn mua đến từ đâu", với nút "Quét tem QR", "Nhập mã in dưới tem", không bị yêu cầu đăng nhập.
   anh_huong: Người tiêu dùng (khách) mở app không tới được quét tem, tra mã, báo tem giả, đăng ký thí điểm.
+  ghi_chu: >-
+    Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 88) ghi UC_NT_01 AF05 "Trang chủ từ Login" là Bỏ,
+    lý do "Dùng nút quay lại"; nhưng khi app mở nguội vào màn Đăng nhập thì nút quay lại thoát app, nên lối thay thế đó không có.
   nguyen_nhan_nghi_ngo: >-
     Suy đoán, chưa kiểm: (auth)/_layout.tsx đặt unstable_settings.anchor = 'dang-nhap' và nhóm (auth) được
     Stack.Protected mở khi chưa có phiên, nên route "/" rơi vào màn Đăng nhập thay vì (cong-khai)/index.
@@ -130,4 +133,233 @@ BUG-06:
   ca: [TC-MB-CK-10-10]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10   # ảnh 01-da-dien, 02-sau-khi-gui; chạy 1 lần (ca chạm giới hạn đăng ký 5/giờ, không chạy lại); dòng tenant MST 0312345678001 (V psql)
+  jira: null
+BUG-07:
+  tom_tat: Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì app im lặng về Trang chủ, không mở màn đặt lại cũng không báo phải đăng xuất
+  priority: Medium
+  man: [MB-XT-03]
+  uc: UC_NT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Đăng nhập admin@htx-demo.local (khu Quản lý, "Tổng quan").
+    - Yêu cầu đặt lại mật khẩu cho kythuat@htx-demo.local, lấy liên kết trong thư (hộp thư giả lập).
+    - Mở liên kết trong app (deep link /dat-lai-mat-khau?token=<token>).
+  thuc_te: >-
+    App chuyển sang Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập · Quản trị HTX"),
+    không có màn "Đặt lại mật khẩu" và không có thông báo nào. Liên kết bị bỏ qua, token vẫn chưa dùng.
+  mong_doi: >-
+    Theo SRS UC_NT_01 MF04 bước 4: mở liên kết thì hiện màn đặt lại mật khẩu và kiểm liên kết; nếu app không cho đặt
+    lại khi đang có phiên thì phải báo rõ cần đăng xuất trước, không im lặng bỏ qua (câu hỏi mở CH-CK-XT-07).
+  anh_huong: Người dùng đang đăng nhập (máy dùng chung, hoặc quản trị đặt lại hộ) bấm liên kết trong thư không biết vì sao không có gì xảy ra.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán từ mã nguồn, chưa kiểm: apps/mobile/src/app/_layout.tsx bọc nhóm (auth), trong đó có dat-lai-mat-khau,
+    bằng Stack.Protected guard={!area}; khi có phiên route bị chặn và Expo Router đưa về màn gốc.
+  ca: [TC-MB-XT-03-11]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-11   # ảnh 01-da-dang-nhap, 02-sau-khi-mo-lien-ket, ảnh lúc hỏng step-017
+    - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-11   # lần 2 (23:36), tái hiện 2/2
+  jira: null
+BUG-08:
+  tom_tat: Màn kích hoạt tài khoản gặp liên kết mời sai thì chỉ còn banner lỗi, không có ô dán liên kết khác hay nút thử lại
+  priority: Low
+  man: [MB-XT-04]
+  uc: UC_NT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở màn kích hoạt (deep link /kich-hoat).
+    - Vào ô "Liên kết trong email" nhập chuỗi rác abcdefghij0123456789.
+    - Tìm ô hoặc nút để dán liên kết đúng.
+  thuc_te: >-
+    Màn chỉ còn banner "Đường dẫn lời mời đã hết hạn hoặc đã được sử dụng. Vui lòng nhờ quản trị viên gửi lại lời mời.";
+    ô "Liên kết trong email" biến mất, không có nút thử lại. Muốn dán liên kết đúng phải thoát màn rồi mở lại.
+  mong_doi: >-
+    Theo test case (UC_NT_02 AF01, câu hỏi mở CH-CK-XT-12): sau banner lỗi vẫn có ô "Liên kết trong email" (hoặc nút thử
+    lại) để dán liên kết khác mà không phải thoát màn.
+  anh_huong: Người được mời dán nhầm (thiếu ký tự, nhầm thư) bị kẹt ở màn lỗi; mức thấp vì thoát ra mở lại được.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã, chưa kiểm bằng sửa: apps/mobile/src/app/(auth)/kich-hoat.tsx thay hẳn ô nhập bằng ActivateForm ngay khi
+    tokenFrom(link) ra một token (chuỗi ≥ 16 ký tự [A-Za-z0-9_-.~] hoặc có "?token="), lỗi tải chỉ hiện Banner.
+  ca: [TC-MB-XT-04-07]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-04-07   # ảnh 01-chuoi-rac, ảnh lúc hỏng step-015
+    - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-07   # lần 2 (23:34), tái hiện 2/2
+  jira: null
+BUG-09:
+  tom_tat: Liên kết đặt lại mật khẩu đã dùng hoặc hết hạn chỉ báo lỗi, thiếu link "Gửi lại hướng dẫn" (UC_NT_01 EX12)
+  priority: Low
+  man: [MB-XT-03]
+  uc: UC_NT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Yêu cầu đặt lại mật khẩu cho kythuat@htx-demo.local và dùng liên kết đó đặt mật khẩu mới.
+    - Chưa đăng nhập, mở màn đặt lại mật khẩu (deep link /dat-lai-mat-khau), dán liên kết đã dùng vào ô "Liên kết trong email".
+    - Cuộn hết màn, tìm "Gửi lại hướng dẫn".
+  thuc_te: >-
+    Hiện banner "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.", không có form; màn không có link
+    "Gửi lại hướng dẫn" (chuỗi này không có trong apps/mobile/src). Đối chiếu của đội phát triển ghi EX12 "Một phần"
+    ("Không có 'Gửi lại hướng dẫn'"), không có duyệt bỏ.
+  mong_doi: Theo SRS UC_NT_01 EX12, ngoài câu báo hết hạn còn hiện link "Gửi lại hướng dẫn" về màn Quên mật khẩu (MH02).
+  anh_huong: Người dùng có liên kết hết hạn phải tự tìm đường về màn Quên mật khẩu; thiếu tính năng phụ.
+  ca: [TC-MB-XT-03-04]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-04   # ảnh 01-lien-ket-da-dung, ảnh lúc hỏng step-024; liên kết đã dùng sao chép ở hộp thư giả lập, dán bằng menu Paste; db-reset-token.txt
+    - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-04   # lần 1 (23:19), cùng kết quả nhưng dán bằng pasteText (token cụt); tái hiện 2/2
+  jira: null
+BUG-10:
+  tom_tat: Đặt lại mật khẩu với hai ô không khớp thì báo lỗi nhưng không xóa ô "Nhập lại mật khẩu" (UC_NT_01 EX14)
+  priority: Low
+  man: [MB-XT-03]
+  uc: UC_NT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Yêu cầu đặt lại mật khẩu cho chixem@htx-demo.local, mở liên kết trong thư bằng app (form đặt lại mật khẩu).
+    - Nhập "Mật khẩu mới" MatKhauMoi@2026, "Nhập lại mật khẩu" MatKhauMoi@2027.
+    - Bấm "Đặt lại mật khẩu".
+  thuc_te: >-
+    Hiện "Mật khẩu nhập lại không khớp." dưới ô nhập lại (viền đỏ) nhưng ô "Nhập lại mật khẩu" vẫn giữ 15 ký tự
+    (cây giao diện ghi 15 chấm, M text và Maestro đều thấy). Đối chiếu của đội phát triển ghi EX14 "Một phần"
+    ("Không xóa ô nhập lại"), không có duyệt bỏ.
+  mong_doi: Theo SRS UC_NT_01 EX14, báo "Mật khẩu nhập lại không khớp." và xóa ô "Nhập lại mật khẩu".
+  anh_huong: Người dùng phải tự xóa ô che chữ trước khi gõ lại; lệch nhỏ so với SRS.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã, chưa kiểm bằng sửa: submit() trong apps/mobile/src/app/(auth)/dat-lai-mat-khau.tsx chỉ setErrors({confirm}),
+    không setConfirm('').
+  ca: [TC-MB-XT-03-08]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-232407/2026-12-08_232420/TC-MB-XT-03-08   # ảnh 01-da-nhap, 02-khong-khop, ảnh lúc hỏng step-022
+    - runs/20261208-135311/evidence/ca/dot-232558/2026-12-08_232610/TC-MB-XT-03-08   # lần chạy lại, tái hiện 2/2 (thêm lần 23:20 flow cũ xanh, M text thấy ô còn 15 chấm)
+  jira: null
+BUG-11:
+  tom_tat: Trang chủ không có ô mã truy xuất và nút kiểm tra ở khối đầu (UC_CK_01 MF02, MH01 STT 9–10)
+  priority: Low
+  man: [MB-CK-01]
+  uc: UC_CK_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở Trang chủ (deep link /(cong-khai), vì BUG-01 mở app không vào Trang chủ).
+    - Tìm ô mã truy xuất và nút kiểm tra ở khối đầu "Biết rõ nông sản bạn mua đến từ đâu".
+  thuc_te: >-
+    Khối đầu chỉ có nút "Quét tem QR" và "Nhập mã in dưới tem" (mở màn nhập mã riêng), không có ô nhập mã hay nút
+    kiểm tra. Đối chiếu của đội phát triển ghi MF02 "Một phần" ("Không có ô trên trang chủ; nút mở màn nhập mã"),
+    không có duyệt bỏ.
+  mong_doi: >-
+    Theo SRS UC_CK_01 MF02 và MH01 STT 9–10: khối đầu Trang chủ có ô mã truy xuất và nút kiểm tra; nhập mã của lô rồi
+    bấm thì mở "Hành trình sản phẩm" của lô đó (AC03).
+  anh_huong: Người mua phải qua thêm một màn để tra mã gõ tay; vẫn tra được nên mức thấp.
+  ca: [TC-MB-CK-01-04]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-01-04   # ảnh 01-khoi-dau, ảnh lúc hỏng step-010
+    - runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-01-04   # lần chạy lại, tái hiện 2/2
+  jira: null
+BUG-12:
+  tom_tat: Trang tem không hợp lệ thiếu nút "Về trang chủ" (UC_CK_03 AF07, MH02 STT 10)
+  priority: Low
+  man: [MB-CK-05]
+  uc: UC_CK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Lấy URL tem có chữ ký của một tem đã kích hoạt (preview đợt tem), đổi một ký tự của tham số s.
+    - Mở URL đã sửa trong app (deep link /01/<gtin>/10/<lô>?s=…&v=1).
+    - Cuộn hết trang "Con tem này không xác thực được", tìm "Về trang chủ".
+  thuc_te: >-
+    Cuối trang chỉ có "Quét lại", "Gửi báo cáo tem giả" và dòng "Tem thật luôn mở ra hồ sơ hành trình đầy đủ và dòng chữ
+    “Tem chính hãng”."; không có "Về trang chủ" (chuỗi này chỉ có ở màn đăng ký thí điểm và báo tem giả). Đối chiếu của
+    đội phát triển ghi AF07 "Chưa làm", không có duyệt bỏ.
+  mong_doi: Theo SRS UC_CK_03 AF07 (MH02 STT 10), trang tem không hợp lệ có nút "Về trang chủ" mở Trang chủ.
+  anh_huong: Người mua vừa gặp tem giả muốn về Trang chủ phải dùng nút quay lại; thiếu tính năng phụ.
+  ca: [TC-MB-CK-05-06]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-06   # ảnh 01-tem-khong-hop-le, ảnh lúc hỏng step-012
+    - runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-05-06   # lần chạy lại, tái hiện 2/2
+  jira: null
+BUG-13:
+  tom_tat: Báo tem nghi giả vượt giới hạn của thiết bị thì app báo chung "Chưa gửi được báo cáo. Vui lòng thử lại." thay câu vượt giới hạn
+  priority: Low
+  man: [MB-CK-07]
+  uc: UC_CK_04
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Từ cùng một máy (cùng IP), gửi 5 báo cáo tem nghi giả trong 1 giờ (ngưỡng mặc định agri.publictrace.report = 5/1h).
+    - Chưa đăng nhập, mở Trang chủ, bấm "Báo tem nghi giả", nhập mã tem 8938500123450-L0412 và mô tả "Lần gửi thứ sáu trong giờ".
+    - Bấm "Gửi báo cáo".
+  thuc_te: >-
+    App hiện "Chưa gửi được báo cáo. Vui lòng thử lại." dưới form, không có câu vượt giới hạn. Máy chủ có câu đó:
+    demo-data gửi POST /public/fake-reports/with-photos từ cùng IP lúc 23:39 nhận 409 "Bạn đã gửi nhiều báo cáo trong
+    thời gian ngắn. Vui lòng thử lại sau." (cùng hàm kiểm giới hạn FakeReportService.ensureUnderLimit). Báo cáo không được lưu (fake_report vẫn 5 dòng trong 1 giờ), dữ liệu đã nhập giữ nguyên.
+  mong_doi: >-
+    Theo test case (UC_CK_04 BR03, TBD01): hiện "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.",
+    không lưu báo cáo, giữ dữ liệu đã nhập.
+  anh_huong: Người mua bị chặn không biết vì sao và có thể bấm gửi lại nhiều lần; mức thấp vì không mất dữ liệu.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã, chưa kiểm bằng sửa: apps/mobile/src/app/(cong-khai)/bao-tem-gia.tsx chỉ dùng chi tiết lỗi khi máy chủ trả
+    400; lỗi khác (409) rơi về câu chung MSG.failed trong features/cong-khai/report.ts.
+  ca: [TC-MB-CK-07-21]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-235211/2026-12-08_235226/TC-MB-CK-07-21   # ảnh 01-sau-khi-gui, ảnh lúc hỏng step-022; db-fake_report.txt
+    - runs/20261208-135311/evidence/ca/dot-235506/2026-12-08_235520/TC-MB-CK-07-21   # lần 2 (23:55), tái hiện 2/2
+  jira: null
+BUG-14:
+  tom_tat: Hồ sơ hành trình hiện khối "Tem chính hãng" trước khi kiểm chữ ký, kể cả khi mở bằng mã gõ tay (không có chữ ký để kiểm)
+  priority: High
+  man: [MB-CK-04]
+  uc: UC_CK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Mở URL tem có chữ ký của một lô đã kích hoạt (CK-04-06), hoặc tra bằng mã gõ tay <GTIN>-<số lô> ở màn "Nhập mã tem" (CK-04-07).
+    - Cuộn tới khối kiểm chứng, chưa bấm "Tự kiểm chứng".
+  thuc_te: >-
+    Khối mang tiêu đề "Tem chính hãng" ("Dữ liệu hành trình được ký số và nối chuỗi, không sửa được sau khi ghi.") hiện ngay,
+    khi chưa có kết quả kiểm chữ ký nào. Với mã gõ tay cũng vậy, dù không có chữ ký tem để kiểm.
+  mong_doi: >-
+    UC_CK_03 BR01: chỉ hiện "Tem chính hãng" sau khi chữ ký tem đã kiểm và khớp. AF01 (mở từ mã gõ tay): không khẳng định
+    tem chính hãng; dòng "Chữ ký tem" ghi chưa kiểm.
+  anh_huong: >-
+    App khẳng định tem chính hãng khi chưa kiểm, đi ngược mục đích chống hàng giả: người mua tra một mã chép từ tem giả
+    vẫn thấy "Tem chính hãng". Vì vậy để High.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã, chưa kiểm bằng sửa: apps/mobile/src/features/cong-khai/JourneyView.tsx (khối VerifyBox, dòng 135–147) luôn vẽ
+    tiêu đề "Tem chính hãng", chỉ đổi khi có dòng kết quả ✕. Bảng đối chiếu của đội phát triển cũng ghi BR01 "Một phần,
+    hiện cả khi chưa kiểm" và AF01 "Một phần, vẫn hiện Tem chính hãng".
+  ca: [TC-MB-CK-04-06, TC-MB-CK-04-07]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-06   # lần 1
+    - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-06   # lần 2, ảnh lúc hỏng step-013 (khối "Tem chính hãng" + nút "Tự kiểm chứng")
+    - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-07
+    - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-07
+  jira: null
+BUG-15:
+  tom_tat: Hồ sơ hành trình không có nút "Thu gọn kết quả" sau khi tự kiểm chứng
+  priority: Low
+  man: [MB-CK-04]
+  uc: UC_CK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Mở URL tem có chữ ký, bấm "Tự kiểm chứng", đợi kết quả.
+    - Tìm nút "Thu gọn kết quả".
+  thuc_te: Không có nút "Thu gọn kết quả"; sau khi kiểm chỉ có "Kiểm chứng lại", khối kết quả không ẩn được.
+  mong_doi: UC_CK_03 AF02, bấm "Thu gọn kết quả" thì ẩn khối kết quả, nút trở lại "Tự kiểm chứng dữ liệu"; bấm lại thì kiểm từ đầu.
+  anh_huong: Thiếu tính năng phụ, không ảnh hưởng kết quả kiểm. Bảng đối chiếu ghi AF02 "Chưa làm, thay bằng Kiểm chứng lại" (không có duyệt bỏ).
+  ca: [TC-MB-CK-04-08]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-08
+    - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-08   # tái hiện 2/2, không tìm thấy "Thu gọn kết quả"
+  jira: null
+BUG-16:
+  tom_tat: Dòng "Lịch sử quét" báo quét bất thường nhưng không kèm link "Báo tem nghi giả"
+  priority: Low
+  man: [MB-CK-04]
+  uc: UC_CK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Mở URL của một tem đã quét nhiều lần (có cảnh báo quét bất thường sau demo-data).
+    - Bấm "Tự kiểm chứng", xem dòng "Lịch sử quét".
+  thuc_te: Dòng "Lịch sử quét" hiện "! Lần thứ 39 · bất thường" màu cảnh báo, nhưng không có link "Báo tem nghi giả" ngay đó.
+  mong_doi: UC_CK_03 EX03, dòng cảnh báo kèm link "Báo tem nghi giả" mở form có mã tem tự điền.
+  anh_huong: >-
+    Người mua vẫn tới được form báo tem giả bằng nút khác của hồ sơ (CK-04-10 Pass), nên mức thấp. Bảng đối chiếu ghi
+    EX01–EX03 "Đủ", lệch với quan sát này.
+  ca: [TC-MB-CK-04-13]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-13
+    - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-13   # ảnh lúc hỏng step-017: "! Lần thứ 39 · bất thường", không có link
   jira: null

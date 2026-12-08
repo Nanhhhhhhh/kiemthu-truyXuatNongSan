@@ -11,15 +11,23 @@ appId: host.exp.exponent
     env:
       ROUTE: "tra-cuu"
 - openLink: ${output.tem.lo}
-- extendedWaitUntil:
-    visible: "Số lô"
+# Đợi hồ sơ tải xong ở đầu trang. Hai lần (23:56, CK-04-13 và CK-07-03) hồ sơ mở ra đã cuộn xuống giữa nhật ký nên
+# "Số lô" nằm trên mép màn: cuộn lên tới thẻ sản phẩm thay vì chỉ đợi (đang tải thì lệnh này cũng chờ tới 30 giây).
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
     timeout: 30000
 - assertVisible: "Hành trình sản phẩm"
 - assertVisible: "Số lô"
 - assertVisible: "Ngày thu hái"
-- assertVisible: "Ngày đóng gói"
-- assertVisible: "Cách ly thuốc"
 - takeScreenshot: 01-the-san-pham
+# Thẻ sản phẩm (có ảnh) dài hơn màn 320×640: cuộn tới từng dòng trước khi kiểm (lần chạy 23:41)
+- scrollUntilVisible:
+    element: "Ngày đóng gói"
+- assertVisible: "Ngày đóng gói"
+- scrollUntilVisible:
+    element: "Cách ly thuốc"
+- assertVisible: "Cách ly thuốc"
 - scrollUntilVisible:
     element: "Tóm tắt hành trình"
 - assertVisible: "Tóm tắt hành trình"
@@ -27,8 +35,10 @@ appId: host.exp.exponent
 - scrollUntilVisible:
     element: "Nhật ký hành trình"
 - assertVisible: "Nhật ký hành trình"
+# Nhật ký hành trình dài nhiều màn: 20 giây mặc định không đủ
 - scrollUntilVisible:
     element: "Bản đồ vùng trồng"
+    timeout: 120000
 - assertVisible: "Bản đồ vùng trồng"
 - takeScreenshot: 03-ban-do
 - scrollUntilVisible:
@@ -36,5 +46,6 @@ appId: host.exp.exponent
 - assertVisible: "Giấy tờ đi kèm"
 - scrollUntilVisible:
     element: "Nghi ngờ tem giả?"
+    timeout: 60000
 - assertVisible: "Nghi ngờ tem giả?"
 - takeScreenshot: 04-cuoi-ho-so

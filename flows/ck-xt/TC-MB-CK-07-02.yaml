@@ -1,4 +1,5 @@
 # TC-MB-CK-07-02: từ Trang chủ mở form báo tem nghi giả (ô "Mã tem" trống, sửa được), tự nhập mã GTIN-lô có thật
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # (8931234560010-P-2026-0002, demo-data) và mô tả rồi gửi → lời cảm ơn. Ca chạm giới hạn 5 báo cáo/giờ mỗi IP.
 appId: host.exp.exponent
 ---

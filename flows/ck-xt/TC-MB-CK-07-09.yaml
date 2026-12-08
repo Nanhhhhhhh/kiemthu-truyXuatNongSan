@@ -1,4 +1,5 @@
 # TC-MB-CK-07-09: mô tả 9 ký tự ("Tem giả 1") bị từ chối, không gửi, dữ liệu giữ nguyên.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 # Ô "Mã tem" giữ mã kiểm bằng mắt trên ảnh: placeholder của ô trùng đúng mã thử nên flow không phân biệt được.
 appId: host.exp.exponent
 ---

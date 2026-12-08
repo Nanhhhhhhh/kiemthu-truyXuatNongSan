@@ -1,4 +1,5 @@
 # TC-MB-CK-07-12: mã tem nhập tay sai định dạng ("ABC123") → báo sai định dạng, không gửi.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
 appId: host.exp.exponent
 ---
 # Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
