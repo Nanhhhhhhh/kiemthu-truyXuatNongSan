@@ -1,6 +1,44 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-08.
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-08 (cuối phiên 1).
+
+## Bắt đầu phiên mới: làm bước 5
+
+**Trạng thái:** bước 1–4 xong, đã commit trên nhánh `buoc-1-4` (repo chưa có remote).
+- Jira `TXNS` có 26 Story.
+- Zephyr có 391 ca vòng 1: Approved, đã đặt estimate, có link Story.
+- Chưa có test cycle hay execution nào.
+- Không tiến trình nào đang chạy. Emulator và backend đã tắt (`M down && V down`).
+
+**Bước 5** (chạy ca và ghi kết quả thật). Gợi ý cách làm, phiên sau tự quyết:
+
+1. **Lát dọc trước.** Chọn khoảng 5 ca `tu-dong` của một khu và đi trọn đường:
+   - flow Maestro → chạy trên emulator → ảnh và log ở `runs/<runId>/evidence/` → một bản ghi kết quả.
+   - Bản ghi kết quả là `results/vong1_execution.json`, dạng `{ma: {status, sec, evidence, comment, bug}}`.
+   - Chỉ mở rộng khi lát này chạy ổn định 2 lần.
+2. **Flow ở `flows/<khu>/<ma-ca>.yaml`.**
+   - Dùng lại khuôn của `prototype/maestro/`: flow con `_dang-xuat-sach.yaml`, deep link `exp://127.0.0.1:${METRO}/--/<route>`, `run.sh` tự đọc serial và cổng Metro.
+   - Thêm flow con đăng nhập theo vai trò. Màn Đăng nhập có "Đăng nhập nhanh tài khoản demo", chỉ dùng để dựng tiền điều kiện, không dùng làm bằng chứng cho ca đăng nhập.
+   - Mọi chuỗi kiểm lấy nguyên văn từ `mong_doi` của ca.
+3. **Emulator là tài nguyên dùng chung duy nhất** (một bản `M up` cho mỗi checkout).
+   - Viết flow song song được (mỗi agent một khu, mỗi agent ghi thư mục riêng).
+   - **Chạy** thì phải tuần tự.
+4. **Thứ tự chạy** (xem "Lưu ý cho bước 5" ở mục bước 3):
+   - ca trạng thái rỗng chạy trước `demo-data.mjs`;
+   - nhóm ca chạm giới hạn tần suất (OTP, sai mật khẩu, báo tem giả, đăng ký thí điểm) xếp cuối, hoặc `V down/up` giữa các nhóm.
+5. **Ca `tay`:**
+   - Nhiều ca làm được bằng adb thay cho thao tác tay: `adb shell svc wifi disable` / `svc data disable`, `pm revoke host.exp.exponent android.permission.CAMERA`, `adb emu geo fix`, `settings put system font_scale 1.3`. Đánh dấu cách đã chạy trong comment.
+   - Ca thật sự cần người thì lập danh sách theo owner.
+6. **Không bịa kết quả.**
+   - Pass/Fail chỉ khi đã chạy thật và có bằng chứng.
+   - Ca không chạy được thì Not Executed (hoặc Blocked) kèm lý do.
+   - `ghi_chu` "dự kiến Fail" trong YAML chỉ là dự đoán.
+7. **Xong bước 5** thì sang bước 6: tạo cycle, rồi tạo execution qua API. Tạo mới, không PUT, để execution kế thừa estimate. Đặt `executedById` = owner. Mỗi Fail link tới bug. Đọc `references/workflow.md` của skill.
+
+**Công cụ:**
+- Maestro ở `~/.maestro/bin/maestro` (không có trên PATH), cần `JAVA_HOME=/opt/homebrew/opt/openjdk@17` và `MAESTRO_CLI_NO_ANALYTICS=1`.
+- Gemini CLI **không dùng được** (tài khoản bị Google ngừng hỗ trợ), nên việc nặng giao cho subagent Claude.
+- Script trong `automation/` đều chạy lại được: `trich_yeu_cau.py`, `testcase.py`, `jira_setup.py`, `zephyr_import.py`, `zephyr_kiem.py`. Kiểm nhanh trạng thái: `python3 automation/testcase.py && python3 automation/zephyr_kiem.py`, cả hai phải ra 0 lỗi.
 
 ## Mục tiêu
 
@@ -27,10 +65,15 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
 2. **Phạm vi:** toàn bộ app mobile, gồm cả phi chức năng (bảo mật: tách dữ liệu hai HTX, phân quyền vai trò, lưu token; khả năng truy cập: nhãn, vùng bấm 44pt; tương thích khổ màn nhỏ; mất mạng; quyền camera/vị trí; thời gian mở màn). Không chạy tải nặng. Ước 300–400 test case (ước tính).
 3. **Môi trường chạy:** bản cô lập dựng bằng skill `verify-agritrace` (Postgres/S3/backend riêng, CSDL trống mỗi run, mật khẩu seed `Admin@123`, hộp thư OTP giả). **Không** dùng máy chủ demo chung `tsng.hopphu.vn`.
 4. **Thiết bị:** Android emulator `Pixel_API_30` (Android 11, 320×640) trên máy này. Ca riêng iOS, máy thật, camera thật → Not Executed kèm lý do, giao thành viên chạy tay nếu có.
-5. **Công cụ tự động hóa:** ứng viên chính **Maestro** (flow YAML, đọc như kịch bản tay, có screenshot/video/JUnit, flow con dùng chung). Chưa cài. Việc đầu tiên: prototype một flow (đăng nhập + một màn có chữ tiếng Việt có dấu) bằng Maestro, so với `mobile.mjs`, rồi chốt. Rủi ro cần đo: Maestro gõ tiếng Việt có dấu trên Android (chưa biết). Appium là phương án dự phòng (nặng hơn). Luật "không thêm thư viện" của SUT không áp dụng cho repo này.
+5. **Công cụ tự động hóa: đã chốt Maestro** (2026-12-08, bước 1). Bằng chứng ở run `20261208-090834` (`runs/.../evidence/mobile/maestro/`):
+   - `dang-nhap.yaml` (đăng nhập form thật → "Tổng quan" → đăng xuất) xanh 2 lần liên tiếp, khoảng 45 giây mỗi lần.
+   - `tieng-viet.yaml` (`inputText` "Hợp tác xã Nông nghiệp Đồng Tháp", "Nguyễn Thị Hằng") xanh 2 lần, khoảng 40 giây mỗi lần. `uiautomator` xác nhận ô chứa đúng nguyên văn. Vậy Maestro 2.13 gõ tiếng Việt có dấu trên Android 11 được.
+   - `tieng-viet-clipboard.yaml` (`setClipboard` + `pasteText`) cũng xanh 2 lần, khoảng 25 giây. Giữ làm phương án dự phòng.
+   - `mobile.mjs` bị loại cho việc chạy ca vì `fill` từ chối ký tự ngoài ASCII (giới hạn `adb input text`). Nó vẫn dùng để dựng môi trường (`M up/down`) và đọc màn (`M text`).
+   - Prototype (bản bỏ đi, chỉ làm mẫu) ở `prototype/maestro/`, gồm cả `run.sh` (chạy một flow N lần, tự đọc serial và cổng Metro từ `runs/current.json`). Bản thật làm ở bước 5.
 6. **Jira:** site `https://nanhyeager.atlassian.net` (cloudId `6b1a2110-2942-4230-9f77-fb4b86f33caf`). Tạo project **company-managed (classic) software**, key `TXNS`, tên "kiemthu-truyXuatNongSan". Không dùng `SCRUM` (team-managed, script và gadget Zephyr chưa thử trên loại này). Bật Zephyr cho project phải làm **tay trên giao diện** (Space settings → Apps → Zephyr), cần người dùng.
 7. **Story:** một Story cho mỗi UC của SRS (25 UC: `UC_CK_01..05`, `UC_LT_01..04`, `UC_NK_01..04`, `UC_NT_01..07`, `UC_SX_01..05`). Mã màn mobile `MB-xx-nn` nằm trong tên test case. Thêm Story cho nhóm ca phi chức năng nếu cần truy vết.
-8. **Thành viên và owner** (accountId trong `automation/config.json`): chia theo 5 tệp đặc tả `apps/mobile/docs/dac-ta-man-hinh/`: Bá Bách = công khai + xác thực; Đoàn Huy = nông hộ + quản lý sản xuất; Hoàng Nam = nhật ký, lô, tem; Nam Anh = quản trị + nền tảng. Cân lại theo số test case thực tế. accountId của Nam Anh còn TODO (lấy bằng `atlassianUserInfo`).
+8. **Thành viên và owner** (accountId đủ 4 người trong `automation/config.json`): Bá Bách = công khai + xác thực; Đoàn Huy = nông hộ + quản lý sản xuất; Hoàng Nam = nhật ký, lô, tem; Nam Anh = quản trị + nền tảng + nhóm chung (chủ site Jira). Vòng 1: 91–103 ca mỗi người.
 9. **Không mời giáo viên** vào project.
 10. **Bug** chỉ ghi trong Jira của dự án kiểm thử; báo cáo MD có bảng bug để người dùng tự chuyển cho đội phát triển. Không sửa code SUT.
 11. **Lịch:** một vòng chạy, kết thúc kế hoạch sau 7 ngày (2026-12-15).
@@ -45,13 +88,72 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
 
 ## Các bước tiếp theo (theo thứ tự, mỗi bước kết thúc bằng một kiểm tra)
 
-1. **Prototype công cụ:** cài Maestro, viết flow đăng nhập + một ca nhập tiếng Việt, chạy trên emulator của `M up`. Chốt Maestro hay `mobile.mjs`. Kiểm tra: flow chạy xanh 2 lần liên tiếp, có screenshot.
-2. **Trích yêu cầu:** sinh `requirements/` (UC → luồng → màn → thông báo lỗi) từ `doi-chieu-srs.md` + đặc tả màn bằng script (không chép tay). Kiểm tra: 25 UC, mọi dòng của `doi-chieu-srs.md` đều có chỗ.
-3. **Thiết kế test case:** nguồn chuẩn là tệp dữ liệu có cấu trúc (YAML/CSV) trong `testcases/`, mỗi khu một tệp; script sinh CSV import Zephyr (Owner = accountId). Kiểm tra: mọi UC có ca, mọi ca có coverage.
-4. **Jira + Zephyr:** tạo project `TXNS`, 25 Story; người dùng bật Zephyr; import, approve, đặt estimate.
+1. ~~**Prototype công cụ**~~ **XONG 2026-12-08**: chốt Maestro (quyết định 5). Xem "Maestro: điều đã học" bên dưới trước khi viết flow ở bước 5.
+2. ~~**Trích yêu cầu**~~ **XONG 2026-12-08**: `python3 automation/trich_yeu_cau.py` sinh `requirements/` và tự kiểm tra (thoát mã 1 nếu sai). Đọc `requirements/README.md` trước (ma trận UC, kết quả kiểm). Kết quả:
+   - **Tệp sinh ra:** 25 tệp `requirements/uc/UC_*.yaml` (luồng MF, bảng AF/EX/BR kèm thông báo nguyên văn, dòng đối chiếu, màn), `man-hinh.yaml` (78 màn và 2 thành phần dùng chung), `cau-hoi-mo.yaml` (65 câu hỏi), `ngoai-uc.yaml` (2 dòng). Mọi mục có `nguon: tệp:dòng`.
+   - **Dòng đối chiếu:** 282 dòng, mỗi dòng nằm đúng một chỗ. Trong đó 1 dòng trạng thái lạ (dòng 90, "(ngoài phạm vi tệp này)") được giữ nhưng không đếm, theo quy ước của chính tài liệu.
+   - **Script đọc tài liệu ở commit ghim** bằng `git show 0f65843:…`, không phụ thuộc nhánh SUT đang checkout. SUT hiện ở `5f8e135` (nhánh `feature/verify-agritrace-skill`), commit này chỉ thêm `.claude/skills/` lên trên `0f65843`. Đã kiểm bằng `git diff --stat`: mã app và tài liệu giống hệt, nên `V up`/`M up` vẫn chạy đúng phiên bản được kiểm.
+   - **Lỗi tài liệu SUT:** bảng "Tóm tắt" của `doi-chieu-srs.md` ghi khu SX có Chỉ xem 3 và Bỏ 7. Bảng chi tiết thực có 2 và 8. Dòng 193 có trạng thái "Bỏ", ghi chú "Chỉ xem trên mobile". Script ghi lệch này ở `LECH_DA_BIET`; tài liệu đổi thì kiểm tra báo SAI lại. Có thể đưa vào báo cáo như một lỗi tài liệu (mức thấp).
+   - **25 mục MF/AF/EX của SRS chưa có dòng đối chiếu nào** (cột "Chưa đối chiếu" trong README; khóa `muc_srs_chua_doi_chieu` trong từng UC). Ví dụ UC_CK_01 EX01–EX03, UC_NK_02 AF01/AF04/EX05. Đã kiểm tay với bảng gốc. Bước 3 vẫn phải có ca cho chúng, lấy SRS làm thước đo.
+   - **Câu hỏi mở:** 25/65 câu gắn được màn, qua mã màn hoặc tệp nguồn nhắc trong câu. 40 câu còn lại là vấn đề chung của khu (`roles.ts`, `ui/index.tsx`, backend), ghi `pham_vi: chung (khu X)`. Không ép gắn.
+3. ~~**Thiết kế test case**~~ **XONG 2026-12-08**: bộ vòng 1 có **391 ca**. `python3 automation/testcase.py` → `391 ca, 0 lỗi, 0 lỗ hổng coverage`, sinh `testcases/zephyr_import.csv` (dự phòng, không cần nữa vì đẩy bằng API) và `testcases/README.md`. Chi tiết:
+   - **Nguồn chuẩn** là `testcases/0[1-6]-*.yaml`, mỗi khu một tệp; nhóm `06-chung-va-phi-chuc-nang` phủ BR-C, NFR, phân quyền và mục 5 của hướng dẫn kiểm thử. Quy tắc viết ở `testcases/_dau-vao/HUONG-DAN-VIET.md`. Phiếu việc từng khu `_dau-vao/<khu>.yaml` do script sinh, gán mỗi mục SRS cho đúng một khu.
+   - **Script kiểm từng ca:**
+     - cấu trúc, mã ca, tham chiếu (UC, mục, màn, câu hỏi mở);
+     - ca chỉ phủ mục "Bỏ" phải ghi `khong-chay`;
+     - **chống bịa**: mọi chuỗi trong ngoặc kép (từ 4 ký tự) ở `mong_doi` phải có nguyên văn trong SRS, tài liệu mobile hoặc `apps/mobile/src` ở commit ghim.
+   - **Coverage:** đủ 25 UC, 380 mục MF/AF/EX, 78 màn, 65 câu hỏi mở và 23 mục chung.
+   - **Rút gọn** (người dùng yêu cầu khoảng 1/3): 6 subagent viết ban đầu 1043 ca. `automation/rut_gon.py` (chạy một lần) rút về 391:
+     - gộp 23 ca chỉ phủ mục "Bỏ" thành một ca mỗi UC;
+     - set cover tham lam: giữ ít ca nhất mà vẫn phủ mọi đích, cộng mỗi nhóm ca chung và ở mỗi khu ít nhất một ca Security/Permission/Network;
+     - 656 ca bị loại nằm ở `testcases/_du-phong/`, dùng lại được, không đẩy Zephyr. Dưới khoảng 390 ca thì phải bỏ phủ mục SRS, nên không rút thêm.
+   - **Phân bổ:**
+
+     | Khu | Ca | Tự động | Tay | Không chạy | Owner |
+     |---|---|---|---|---|---|
+     | CK-XT | 97 | 66 | 24 | 7 | Bá Bách |
+     | NH | 34 | 14 | 18 | 2 | Đoàn Huy |
+     | SX | 69 | 42 | 23 | 4 | Đoàn Huy |
+     | QL | 100 | 77 | 22 | 1 | Hoàng Nam |
+     | QT-NT | 67 | 48 | 14 | 5 | Nam Anh |
+     | CHUNG | 24 | 14 | 7 | 3 | Nam Anh |
+
+     Tải theo owner: Đoàn Huy 103, Hoàng Nam 100, Bá Bách 97, Nam Anh 91.
+   - Ca dự kiến Fail có `ghi_chu` "→ dự kiến Fail" nêu chỗ đặc tả mobile lệch SRS. Đây chỉ là dự đoán, **không phải kết quả**.
+   - **Cách làm:** 6 subagent Claude viết song song, mỗi agent một khu, tự chạy `--khu` tới khi sạch. Gemini CLI không dùng được: lỗi `IneligibleTierError`, Google ngừng hỗ trợ tài khoản cá nhân trên client này, mọi model đều lỗi. Đây không phải lỗi OAuth.
+   - **Chưa chốt (nhóm quyết):**
+     - Thông báo mẫu SRS ghi ngày dạng `dd/mm` (không năm), còn app hiện `dd/MM/yyyy`. Khoảng 10 ca NH ghi "dự kiến Fail" vì điểm này, trong khi BR-C13 lại ghi định dạng chung là `dd/mm/yyyy`. Cần chốt có tính là lỗi không (nếu có thì mức thấp).
+     - Câu không có quyền "Bạn không có quyền truy cập trang này." (thay câu EX01 của SRS) lặp ở hàng chục ca nhiều khu. Khi log bug, gom thành **một** bug gốc, các ca Fail cùng link tới nó.
+   - **Lưu ý cho bước 5** (rút từ báo cáo của agent, chưa kiểm bằng chạy thật):
+     - **Giới hạn tần suất của backend:** OTP 3 lần/15 phút mỗi số, báo tem giả 5 lần mỗi IP, đăng ký thí điểm 5 lần/giờ mỗi IP, sai mật khẩu 5 lần thì khóa 15 phút. Phải xếp thứ tự chạy hoặc `V down/up` giữa các nhóm ca, không thì có Fail giả.
+     - **Thứ tự dữ liệu:** ca trạng thái rỗng của HTX B và của lô/cảnh báo phải chạy **trước** `demo-data.mjs`. Một số ca SX dùng dữ liệu do ca trước tạo (Vùng xoài Kiểm thử, thửa T-01/T-02, Bưởi Kiểm thử).
+     - **Bản đồ:** khoảng 15 ca tự động cần Google Maps hiển thị trên emulator. Chưa có API key thì các ca này chuyển sang `tay` hoặc Blocked.
+     - **Mã kiểm tra GS1** agent tự tính cho dữ liệu thử đều đúng (đã kiểm bằng script).
+4. ~~**Jira + Zephyr**~~ **XONG 2026-12-08**:
+   - **Project `TXNS`** (company-managed, id 10003) và 26 Story (TXNS-1..25 = UC, TXNS-26 = CHUNG) tạo bằng `python3 automation/jira_setup.py`. Script chạy lại không tạo trùng (tìm theo nhãn mã UC). Map ở `automation/stories.json`, id số ở `stories_ids.json`.
+   - **Zephyr:** người dùng bật trên giao diện (API không có endpoint bật). `python3 automation/zephyr_import.py [--cap-nhat]` đẩy test case bằng REST API, không qua CSV:
+     - mỗi ca được tạo với thư mục khu/UC, Approved, owner, nhãn, estimatedTime, từng bước thành step, link Coverage tới Story;
+     - mỗi ca tự hoàn tất (thiếu link hoặc bước thì bổ sung), 8 luồng song song;
+     - ca không còn trong vòng 1 **không xóa** mà chuyển vào thư mục "Dự phòng (ngoài vòng 1)", trạng thái Deprecated (hiện 37 ca, do đẩy trước khi rút gọn). Muốn xóa hẳn thì người dùng xóa trên giao diện.
+   - **Kiểm:** `python3 automation/zephyr_kiem.py` → `428 ca (37 dự phòng Deprecated), YAML vòng 1 391 ca, 0 chỗ lệch`, đối chiếu từng ca: tên, owner, priority, trạng thái, ước lượng, nhãn, thư mục, số bước, link.
+   - **estimatedTime là quy ước của nhóm, không phải số đo:** tay High 10 phút, Normal 6, Low 4; tu-dong 3; khong-chay 0 (`UOC_LUONG_PHUT` trong `zephyr_import.py`).
+   - **Bài học:**
+     - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.
+     - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
+   - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
 5. **Chạy:** flow tự động cho mọi ca chạy được trên emulator; đo thời gian; bằng chứng ở `evidence/`; kết quả `*_execution.json`.
 6. **Cycle + execution + bug:** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority.
 7. **Dashboard + báo cáo.**
+
+## Maestro: điều đã học (bước 1)
+
+- Cài ở `~/.maestro/bin/maestro` (2.13.0), **không** có trên PATH. Cần `JAVA_HOME=/opt/homebrew/opt/openjdk@17` (Java mặc định là 11, không đủ). Đặt `MAESTRO_CLI_NO_ANALYTICS=1` để tắt gửi analytics.
+- `appId: host.exp.exponent` (Expo Go). Mở dự án bằng `openLink: exp://127.0.0.1:${METRO}`. Mỗi ca mở thẳng màn bắt đầu bằng deep link Expo Router: `exp://127.0.0.1:${METRO}/--/dang-ky-thi-diem`, `/--/dang-nhap`.
+- Ca phải chạy lại được (idempotent). Mỗi ca mở đầu bằng flow con `_dang-xuat-sach.yaml`: `stopApp`, mở dự án, đóng menu dev của Expo Go (bật lên sau mỗi lần mở nguội), đăng xuất nếu còn phiên. Phiên nằm trong SecureStore nên vẫn còn sau `stopApp`.
+- Sau khi đăng xuất, mở nguội vào thẳng màn Đăng nhập. Ở đó bấm Back là thoát khỏi app, nên không dùng `back` để về trang chủ. Hành vi này cần đối chiếu SRS ở bước 3, **chưa** kết luận là bug.
+- Màn 320×640: bàn phím che ô phía dưới, nên `hideKeyboard` sau mỗi lần gõ. Sau `hideKeyboard` form có thể cuộn về đầu, nên kiểm chữ bằng `scrollUntilVisible` thay vì `assertVisible`.
+- `eraseText` chỉ xóa lùi từ con trỏ, mà cú chạm đặt con trỏ giữa chuỗi. Không dựa vào nó để làm trống ô, hãy làm form mới bằng `stopApp` + deep link.
+- `takeScreenshot` chỉ nhận đường dẫn tương đối, ghi vào `--test-output-dir`.
 
 ## Lệnh nhanh
 
