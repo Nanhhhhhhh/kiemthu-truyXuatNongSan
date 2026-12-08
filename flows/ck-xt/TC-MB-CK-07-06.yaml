@@ -1,0 +1,29 @@
+# TC-MB-CK-07-06: mã tem không thuộc sản phẩm nào (không chọn ảnh) vẫn lưu báo cáo; hiện lời cảm ơn.
+# "Báo cáo được lưu, chưa gắn đơn vị" kiểm ngoài flow: fake_report có dòng mới, tenant_id trống.
+# Ca chạm giới hạn 5 báo cáo/giờ mỗi IP: chạy với --khong-chay-lai.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Không tìm thấy thông tin trên mạng"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- extendedWaitUntil:
+    visible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+    timeout: 20000
+- assertVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 01-da-gui

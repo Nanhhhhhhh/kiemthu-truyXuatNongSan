@@ -1,0 +1,36 @@
+# TC-MB-CK-04-10: ở hồ sơ, thẻ "Nghi ngờ tem giả?" → "Báo tem nghi giả" mở form; ô "Mã tem" đã điền mã tem đang xem
+# (URL tem) và không sửa được (RN đặt editable=false thành enabled=false của EditText). URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+- extendedWaitUntil:
+    visible: "Số lô"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Nghi ngờ tem giả?"
+- scrollUntilVisible:
+    element: "Báo tem nghi giả"
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+# Ô đã điền URL tem đang xem (…/01/<gtin>/10/<lô>?s=…)
+- extendedWaitUntil:
+    visible: ".*/01/08931234560010/10/.*s=.*"
+    timeout: 3000
+- tapOn: "Mã tem"
+- inputText: "SUA"
+- hideKeyboard
+- assertNotVisible: ".*SUA"
+- assertVisible:
+    text: "Mã tem"
+    enabled: false
+- takeScreenshot: 01-ma-tem-khoa

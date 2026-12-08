@@ -1,0 +1,20 @@
+# TC-MB-XT-01-13: số điện thoại nông hộ 9 chữ số → báo lỗi, số giữ nguyên, không gửi OTP.
+# "Không gửi OTP" còn kiểm ngoài flow: bảng otp_code không có dòng mới.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "Nông hộ"
+# Ô không bắt buộc nên nhãn và ô cùng chữ: chạm placeholder của ô
+- tapOn: "09xx xxx xxx"
+- inputText: "091234567"
+- hideKeyboard
+- tapOn: "Nhận mã OTP"
+- assertVisible: "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0."
+- assertVisible: "091234567"
+- takeScreenshot: 01-loi-so-9-chu-so

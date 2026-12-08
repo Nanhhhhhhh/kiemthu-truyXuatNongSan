@@ -1,0 +1,33 @@
+# TC-MB-CK-04-07: hồ sơ mở bằng mã gõ tay (không có chữ ký) không được khẳng định "Tem chính hãng"; sau tự kiểm chứng
+# dòng "Chữ ký tem" là "Chưa kiểm – hãy quét QR để kiểm", dòng "Chuỗi dữ liệu" vẫn có kết quả.
+# Kiểm các dòng trước, "Tem chính hãng" sau cùng, để một lần chạy cho biết cả hai phần.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 15000
+- tapOn: "8938500123450-L0412"
+- inputText: "8931234560010-P-2026-0002"
+- hideKeyboard
+- tapOn: "Tra cứu"
+- extendedWaitUntil:
+    visible: "Tự kiểm chứng"
+    timeout: 30000
+- takeScreenshot: 01-truoc-khi-kiem
+- tapOn: "Tự kiểm chứng"
+- extendedWaitUntil:
+    visible: "Chữ ký tem"
+    timeout: 15000
+- assertVisible: "Chữ ký tem"
+- assertVisible: "Chưa kiểm – hãy quét QR để kiểm"
+- assertVisible: "Chuỗi dữ liệu"
+# Có kết quả kiểm chuỗi (✓ n/n hoặc ✕ …), không phải "Chưa có dữ liệu để kiểm"
+- extendedWaitUntil:
+    visible: "[✓✕] .*"
+    timeout: 3000
+- takeScreenshot: 02-sau-khi-kiem
+- assertNotVisible: "Tem chính hãng"

@@ -1,0 +1,28 @@
+# TC-MB-CK-03-01: tra mã gõ tay đúng (8931234560010-P-2026-0002, lô Bưởi da xanh có sự kiện đã duyệt của demo-data)
+# → "Hành trình sản phẩm" của đúng lô. Số lô khớp kiểm bằng extendedWaitUntil (giá trị lấy từ dữ liệu thử).
+# Đường dẫn GTIN 14 số + AI 10 kiểm ngoài flow: scan_log.url mới nhất là /api/public/trace/08931234560010/10/P-2026-0002.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 15000
+- tapOn: "8938500123450-L0412"
+- inputText: "8931234560010-P-2026-0002"
+- hideKeyboard
+- tapOn: "Tra cứu"
+- extendedWaitUntil:
+    visible: "Số lô"
+    timeout: 30000
+- assertVisible: "Hành trình sản phẩm"
+- assertVisible: "Số lô"
+- extendedWaitUntil:
+    visible: "P-2026-0002"
+    timeout: 3000
+- extendedWaitUntil:
+    visible: "Bưởi da xanh"
+    timeout: 3000
+- takeScreenshot: 01-hanh-trinh

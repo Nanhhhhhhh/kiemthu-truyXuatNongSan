@@ -1,0 +1,24 @@
+# TC-MB-CK-01-04: khối đầu Trang chủ có ô mã truy xuất và nút kiểm tra (MH01 STT 9–10); nhập mã lô có thật rồi bấm
+# kiểm tra thì mở "Hành trình sản phẩm" của đúng lô. Mã lô: 8931234560010-P-2026-0002 (Bưởi da xanh, demo-data).
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- takeScreenshot: 01-khoi-dau
+# Ô mã truy xuất ở khối đầu (Maestro không phân biệt hoa thường)
+- assertVisible: "mã truy xuất"
+- tapOn: "mã truy xuất"
+- inputText: "8931234560010-P-2026-0002"
+- hideKeyboard
+- tapOn: "kiểm tra"
+- extendedWaitUntil:
+    visible: "P-2026-0002"
+    timeout: 30000
+- assertVisible: "Hành trình sản phẩm"
+- takeScreenshot: 02-hanh-trinh

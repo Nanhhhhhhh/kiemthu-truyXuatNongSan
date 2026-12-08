@@ -1,0 +1,33 @@
+# TC-MB-CK-07-21: thiết bị đã gửi 5 báo cáo trong 1 giờ (FAKE_REPORT max-per-window 5) → gửi lần nữa phải báo
+# "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.", không lưu, giữ dữ liệu.
+# Tiền điều kiện đếm ở CSDL trước khi chạy (fake_report cùng ip_hash trong 1 giờ qua ≥ 5).
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Lần gửi thứ sáu trong giờ"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 01-sau-khi-gui
+- assertNotVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- assertVisible: "Lần gửi thứ sáu trong giờ"
+- scrollUntilVisible:
+    element: "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau."
+- assertVisible: "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau."
+- takeScreenshot: 02-thong-bao

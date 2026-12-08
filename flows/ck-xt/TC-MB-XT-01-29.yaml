@@ -1,0 +1,18 @@
+# TC-MB-XT-01-29: màn Đăng nhập có liên kết "Đăng ký thí điểm" mở form đăng ký (UC_NT_04).
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- takeScreenshot: 01-man-dang-nhap
+- scrollUntilVisible:
+    element: "Đăng ký thí điểm"
+    timeout: 10000
+- tapOn: "Đăng ký thí điểm"
+# Maestro so chữ không phân biệt hoa thường: khớp tiêu đề "Đăng ký thí điểm" của form
+- assertVisible: "đăng ký thí điểm"
+- takeScreenshot: 02-form-dang-ky

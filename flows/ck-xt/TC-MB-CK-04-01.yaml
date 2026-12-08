@@ -1,0 +1,40 @@
+# TC-MB-CK-04-01: mở URL tem có chữ ký (tem lô Bưởi da xanh, preview đợt tem lấy qua API) → hồ sơ hành trình đủ khối.
+# Bản đồ: emulator không có khóa Google Maps nên chỉ kiểm tiêu đề khối, phần bản đồ kiểm bằng mắt trên ảnh.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+- extendedWaitUntil:
+    visible: "Số lô"
+    timeout: 30000
+- assertVisible: "Hành trình sản phẩm"
+- assertVisible: "Số lô"
+- assertVisible: "Ngày thu hái"
+- assertVisible: "Ngày đóng gói"
+- assertVisible: "Cách ly thuốc"
+- takeScreenshot: 01-the-san-pham
+- scrollUntilVisible:
+    element: "Tóm tắt hành trình"
+- assertVisible: "Tóm tắt hành trình"
+- takeScreenshot: 02-kiem-chung-tom-tat
+- scrollUntilVisible:
+    element: "Nhật ký hành trình"
+- assertVisible: "Nhật ký hành trình"
+- scrollUntilVisible:
+    element: "Bản đồ vùng trồng"
+- assertVisible: "Bản đồ vùng trồng"
+- takeScreenshot: 03-ban-do
+- scrollUntilVisible:
+    element: "Giấy tờ đi kèm"
+- assertVisible: "Giấy tờ đi kèm"
+- scrollUntilVisible:
+    element: "Nghi ngờ tem giả?"
+- assertVisible: "Nghi ngờ tem giả?"
+- takeScreenshot: 04-cuoi-ho-so

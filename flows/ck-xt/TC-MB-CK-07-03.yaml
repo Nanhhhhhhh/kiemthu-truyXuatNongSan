@@ -1,0 +1,35 @@
+# TC-MB-CK-07-03: ở hồ sơ bấm "Báo tem nghi giả", nhập mô tả rồi "Hủy" → quay lại "Hành trình sản phẩm", không lưu.
+# "Không có báo cáo mới" kiểm ngoài flow: fake_report không có dòng mang mô tả này. URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+- extendedWaitUntil:
+    visible: "Số lô"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Nghi ngờ tem giả?"
+- scrollUntilVisible:
+    element: "Báo tem nghi giả"
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Nhập thử rồi hủy bỏ"
+- hideKeyboard
+- takeScreenshot: 01-da-nhap
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Nghi ngờ tem giả?"
+    timeout: 10000
+- assertVisible: "Hành trình sản phẩm"
+- assertNotVisible: "Gửi báo cáo"
+- takeScreenshot: 02-ve-hanh-trinh

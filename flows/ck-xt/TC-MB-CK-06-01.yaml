@@ -1,0 +1,22 @@
+# TC-MB-CK-06-01: tem thuộc đợt in lỗi đã thu hồi (demo-data) → "Tem đã bị thu hồi", banner đỏ, nút "Báo tem nghi
+# giả", không có hồ sơ hành trình. Lượt quét kết quả Đã thu hồi kiểm ngoài flow (scan_log). URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.thuHoi}
+- extendedWaitUntil:
+    visible: "Tem đã bị thu hồi"
+    timeout: 30000
+- assertVisible: "Tem đã bị thu hồi"
+- assertVisible: "Tem này đã bị đơn vị sản xuất thu hồi và không còn hiệu lực."
+- assertVisible: "Báo tem nghi giả"
+- assertNotVisible: "Số lô"
+- assertNotVisible: "Nhật ký hành trình"
+- takeScreenshot: 01-tem-thu-hoi

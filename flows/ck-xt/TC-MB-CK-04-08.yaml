@@ -1,0 +1,27 @@
+# TC-MB-CK-04-08: sau tự kiểm chứng, "Thu gọn kết quả" ẩn khối kết quả, nút trở lại "Tự kiểm chứng dữ liệu";
+# bấm lại thì kiểm từ đầu. URL tem có chữ ký lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+- extendedWaitUntil:
+    visible: "Tự kiểm chứng"
+    timeout: 30000
+- tapOn: "Tự kiểm chứng"
+- extendedWaitUntil:
+    visible: "Chữ ký tem"
+    timeout: 15000
+- takeScreenshot: 01-da-kiem
+- tapOn: "Thu gọn kết quả"
+- assertNotVisible: "Chữ ký tem"
+- assertVisible: "Tự kiểm chứng dữ liệu"
+- takeScreenshot: 02-da-thu-gon
+- tapOn: "Tự kiểm chứng dữ liệu"
+- takeScreenshot: 03-kiem-lai

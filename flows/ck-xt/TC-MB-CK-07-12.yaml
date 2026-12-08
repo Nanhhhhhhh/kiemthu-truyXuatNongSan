@@ -1,0 +1,29 @@
+# TC-MB-CK-07-12: mã tem nhập tay sai định dạng ("ABC123") → báo sai định dạng, không gửi.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "ABC123"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Tem không có số in dưới"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- scrollUntilVisible:
+    element: "Mã tem không đúng định dạng. Hãy nhập dãy số in dưới mã QR."
+    direction: UP
+- assertVisible: "Mã tem không đúng định dạng. Hãy nhập dãy số in dưới mã QR."
+- assertVisible: "ABC123"
+- assertNotVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 01-loi-dinh-dang-ma

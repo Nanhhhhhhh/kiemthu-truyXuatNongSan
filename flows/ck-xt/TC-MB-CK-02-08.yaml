@@ -1,0 +1,23 @@
+# TC-MB-CK-02-08: ở màn quét bấm "Nhập mã in dưới tem" → màn nhập mã; camera tắt.
+# Camera tắt kiểm ngoài flow (adb shell dumpsys media.camera ngay sau khi chạy); Android 11 không có đèn báo camera.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "quet"
+- extendedWaitUntil:
+    visible: "Đưa mã QR trên tem vào trong khung"
+    timeout: 15000
+# Chờ camera mở hẳn để bước chuyển màn thật sự phải tắt một camera đang chạy
+- extendedWaitUntil:
+    notVisible: "Đang mở camera…"
+    timeout: 10000
+- takeScreenshot: 01-man-quet-camera
+- tapOn: "Nhập mã in dưới tem"
+- extendedWaitUntil:
+    visible: "Tra cứu"
+    timeout: 10000
+- assertVisible: "Mã truy xuất"
+- assertNotVisible: "Đưa mã QR trên tem vào trong khung"
+- takeScreenshot: 02-man-nhap-ma

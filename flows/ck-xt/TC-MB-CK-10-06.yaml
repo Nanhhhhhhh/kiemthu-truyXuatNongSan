@@ -1,0 +1,36 @@
+# TC-MB-CK-10-06: gửi form đăng ký trống → báo lỗi ở từng trường bắt buộc, không gửi.
+# Viền đỏ của trường lỗi kiểm bằng mắt trên ảnh.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-ky-thi-diem"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 15000
+- tapOn: "Gửi đăng ký"
+- assertVisible: "Vui lòng nhập Tên đơn vị."
+- assertVisible: "Vui lòng nhập Mã số thuế."
+- takeScreenshot: 01-loi-dau-form
+- scrollUntilVisible:
+    element: "Vui lòng chọn Loại hình."
+- assertVisible: "Vui lòng chọn Loại hình."
+- scrollUntilVisible:
+    element: "Vui lòng chọn Chữ ký số."
+- assertVisible: "Vui lòng chọn Chữ ký số."
+- takeScreenshot: 02-loi-giua-form
+- scrollUntilVisible:
+    element: "Vui lòng nhập Họ tên người liên hệ."
+- assertVisible: "Vui lòng nhập Họ tên người liên hệ."
+- scrollUntilVisible:
+    element: "Vui lòng nhập Email liên hệ."
+- assertVisible: "Vui lòng nhập Email liên hệ."
+- scrollUntilVisible:
+    element: "Vui lòng nhập Điện thoại liên hệ."
+- assertVisible: "Vui lòng nhập Điện thoại liên hệ."
+- scrollUntilVisible:
+    element: "Vui lòng xác nhận đồng ý trước khi gửi."
+- assertVisible: "Vui lòng xác nhận đồng ý trước khi gửi."
+- assertNotVisible: "Đã gửi đăng ký"
+- takeScreenshot: 03-loi-cuoi-form

@@ -1,0 +1,29 @@
+# TC-MB-CK-10-13: Mã số thuế của đơn vị đang Chờ duyệt (seed "HTX A (hồ sơ mẫu)", 0100000001) bị từ chối, báo dưới ô.
+# "Không tạo đơn vị mới" kiểm ngoài flow: bảng tenant vẫn chỉ một dòng MST 0100000001.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-ky-thi-diem"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/dien-dang-ky.yaml
+    env:
+      TEN: "HTX Rau sạch Tân Hòa"
+      MST: "0100000001"
+      CHU_KY: "Đã có"
+      HO_TEN: "Nguyễn Thị Hằng"
+      EMAIL: "lienhe.tanhoa@example.vn"
+      SDT: "0987654321"
+- takeScreenshot: 01-da-dien
+- tapOn: "Gửi đăng ký"
+- scrollUntilVisible:
+    element: "Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ."
+    direction: UP
+    timeout: 20000
+- assertVisible: "Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ."
+- assertNotVisible: "Đã gửi đăng ký"
+- takeScreenshot: 02-loi-mst-trung

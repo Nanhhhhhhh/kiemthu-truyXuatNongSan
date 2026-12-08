@@ -1,0 +1,60 @@
+# TC-MB-XT-04-01: người được mời (moi.kt01@htx-demo.local, Kỹ thuật) sao chép liên kết trong hộp thư giả lập của app,
+# dán ở màn kích hoạt, đặt mật khẩu → "Đã kích hoạt tài khoản." rồi vào khu Quản lý ("Tổng quan").
+# Tiền điều kiện mời qua API của admin@htx-demo.local. Trạng thái Hoạt động kiểm ở CSDL (app_user.status).
+# Ca không chạy lại được trên cùng CSDL (tài khoản đã kích hoạt): chạy với --khong-chay-lai.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: moi
+      EMAIL: "moi.kt01@htx-demo.local"
+      TEN: "Trần Văn Mời"
+      VAI_TRO: "TECHNICIAN"
+# Bước 1: mở hộp thư giả lập trong app, sao chép liên kết kích hoạt
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "hop-thu"
+- extendedWaitUntil:
+    visible: ".*kich-hoat\\?token=.*"
+    timeout: 30000
+- takeScreenshot: 01-hop-thu
+- copyTextFrom: ".*kich-hoat\\?token=.*"
+- evalScript: ${output.lienKetApp = maestro.copiedText.match(/https?:\/\/\S+kich-hoat\?token=\S+/)[0]}
+- setClipboard: ${output.lienKetApp}
+# Bước 2
+- openLink: exp://127.0.0.1:${METRO}/--/kich-hoat
+- extendedWaitUntil:
+    visible: "Dán liên kết kích hoạt trong email mời vào ô dưới."
+    timeout: 15000
+- tapOn:
+    text: "Liên kết trong email"
+    index: 1
+- pasteText
+- extendedWaitUntil:
+    visible: "Xin chào.*Trần Văn Mời.*moi.kt01@htx-demo.local.*"
+    timeout: 15000
+- takeScreenshot: 02-loi-chao
+# Bước 3
+- tapOn: "Mật khẩu"
+- inputText: "KichHoat@2026"
+- hideKeyboard
+- tapOn: "Nhập lại mật khẩu"
+- inputText: "KichHoat@2026"
+- hideKeyboard
+- tapOn: "Kích hoạt"
+- extendedWaitUntil:
+    visible: "Đã kích hoạt tài khoản."
+    timeout: 20000
+- assertVisible: "Đã kích hoạt tài khoản."
+- takeScreenshot: 03-da-kich-hoat
+- tapOn:
+    id: "android:id/button1"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 20000
+- assertVisible: "Tổng quan"
+- takeScreenshot: 04-khu-quan-ly

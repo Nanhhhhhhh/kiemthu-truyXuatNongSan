@@ -1,0 +1,30 @@
+# TC-MB-CK-10-10: Mã số thuế 13 chữ số phải bị từ chối theo SRS (UC_NT_04 BR02: 10 chữ số), không tạo đơn vị.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-ky-thi-diem"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/dien-dang-ky.yaml
+    env:
+      TEN: "HTX Rau sạch Tân Hòa"
+      MST: "0312345678001"
+      CHU_KY: "Đã có"
+      HO_TEN: "Nguyễn Thị Hằng"
+      EMAIL: "lienhe.tanhoa@example.vn"
+      SDT: "0987654321"
+- takeScreenshot: 01-da-dien
+- tapOn: "Gửi đăng ký"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 02-sau-khi-gui
+- assertNotVisible: "Đã gửi đăng ký"
+- scrollUntilVisible:
+    element: "Mã số thuế phải gồm 10 chữ số."
+    direction: UP
+- assertVisible: "Mã số thuế phải gồm 10 chữ số."
+- takeScreenshot: 03-loi-mst

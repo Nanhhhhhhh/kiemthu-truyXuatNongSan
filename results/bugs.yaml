@@ -26,3 +26,108 @@ BUG-01:
     - runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan1   # ảnh lúc hỏng screenshots/step-016-*.png, tái hiện 3/3 lần (lan1..lan3)
     - runs/20261208-133745/evidence/mobile/actions.log       # dò tay bằng M text/scroll/back: không có lối về Trang chủ, Back ra launcher
   jira: null
+BUG-02:
+  tom_tat: Màn quét tem và màn nhập mã thiếu nút "Xem ví dụ kết quả tem không hợp lệ" (UC_CK_02 AF04)
+  priority: Low
+  man: [MB-CK-02, MB-CK-03]
+  uc: UC_CK_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở màn quét tem (deep link /quet), rồi màn nhập mã (deep link /tra-cuu).
+    - Cuộn hết từng màn, tìm "Xem ví dụ kết quả tem không hợp lệ".
+  thuc_te: >-
+    Màn "Quét tem" chỉ có khung camera, "Bật đèn", "Nhập mã in dưới tem"; màn "Nhập mã tem" chỉ có ô "Mã truy xuất",
+    "Tra cứu", "Quét mã QR". Không màn nào có nút xem ví dụ tem không hợp lệ. Đối chiếu của đội phát triển ghi
+    AF04 "Chưa làm" (apps/mobile/docs/doi-chieu-srs.md), không có duyệt bỏ.
+  mong_doi: >-
+    Theo SRS UC_CK_02 AF04: bấm "Xem ví dụ kết quả tem không hợp lệ" mở trang tem không hợp lệ bằng dữ liệu mẫu
+    (khối "Con tem này không xác thực được"), không ghi lượt quét.
+  anh_huong: Người mua không xem trước được trang cảnh báo tem giả trông thế nào; thiếu tính năng phụ.
+  ca: [TC-MB-CK-02-09]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-02-09   # ảnh 01-man-quet, 02-man-nhap-ma, ảnh lúc hỏng step-013; tái hiện 2/2 lần
+  jira: null
+BUG-03:
+  tom_tat: Màn nhập mã tem không có nút "Báo tem nghi giả" ở chân màn (UC_CK_02 AF05)
+  priority: Low
+  man: [MB-CK-03, MB-CK-07]
+  uc: UC_CK_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở màn nhập mã (deep link /tra-cuu, hoặc từ Trang chủ bấm "Nhập mã in dưới tem").
+    - Cuộn xuống chân màn, tìm "Báo tem nghi giả".
+  thuc_te: >-
+    Màn "Nhập mã tem" chỉ có ô "Mã truy xuất", "Tra cứu", "Quét mã QR"; không có "Báo tem nghi giả". Nút này chỉ ghim
+    ở đáy Trang chủ. Đối chiếu của đội phát triển ghi AF05 "Một phần" ("Màn tra cứu không có nút này"), không có duyệt bỏ.
+  mong_doi: >-
+    Theo SRS UC_CK_02 AF05: ở màn tra cứu, bấm "Báo tem nghi giả" ở footer mở form báo tem nghi giả với ô mã tem trống.
+  anh_huong: Người mua đang ở màn tra cứu (nhất là khi tra không ra) phải quay về Trang chủ mới báo được tem giả.
+  ca: [TC-MB-CK-03-15]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-03-15   # ảnh 01-man-nhap-ma, ảnh lúc hỏng step-010; tái hiện 2/2 lần
+  jira: null
+BUG-04:
+  tom_tat: Màn Đăng nhập thiếu liên kết "Đăng ký thí điểm" (UC_NT_01 AF04)
+  priority: Low
+  man: [MB-XT-01]
+  uc: UC_NT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở màn Đăng nhập (deep link /dang-nhap).
+    - Cuộn hết màn, tìm liên kết "Đăng ký thí điểm".
+  thuc_te: >-
+    Màn có tab "Cán bộ HTX"/"Nông hộ", ô Tài khoản, Mật khẩu, "Quên mật khẩu?", "Vào bảng điều khiển", "Đăng nhập nhanh
+    tài khoản demo", "Hộp thư giả lập (xem mã OTP)"; không có "Đăng ký thí điểm". Đối chiếu của đội phát triển ghi AF04
+    "Chưa làm" ("Chỉ có ở Trang chủ"), không có duyệt bỏ. Kết hợp BUG-01 (mở app vào thẳng màn Đăng nhập, không có
+    lối về Trang chủ), HTX mới không có đường nào tới form đăng ký thí điểm từ màn đầu tiên.
+  mong_doi: Theo SRS UC_NT_01 AF04, màn Đăng nhập có "Đăng ký thí điểm" chuyển sang UC_NT_04.
+  anh_huong: HTX chưa có tài khoản mở app không tìm được nơi đăng ký thí điểm.
+  ca: [TC-MB-XT-01-29]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-XT-01-29   # ảnh 01-man-dang-nhap, ảnh lúc hỏng step-010; tái hiện 2/2 lần
+  jira: null
+BUG-05:
+  tom_tat: Đăng xuất (nông hộ, mục "Tôi") đưa về Trang chủ thay vì màn Đăng nhập (UC_NT_01 MF03 bước 3)
+  priority: Low
+  man: [MB-NH-08, MB-XT-01]
+  uc: UC_NT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Đăng nhập nông hộ (nongho@htx-demo.local), vào khu nông dân.
+    - Bấm tab "Tôi", bấm "Đăng xuất", xác nhận "Đăng xuất" ở hộp thoại.
+    - Quan sát màn hiện ra.
+  thuc_te: >-
+    App về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu"), không phải màn Đăng nhập. Phần còn lại của
+    đăng xuất đạt: mở deep link /nong-dan sau đó chỉ ra màn Đăng nhập, không vào lại khu nông dân. Đặc tả mobile ghi
+    MF03 "Một phần" (đăng xuất về "/"), không có duyệt bỏ. Ngược với BUG-01: mở nguội app thì "/" lại ra màn Đăng nhập.
+  mong_doi: Theo SRS UC_NT_01 MF03 bước 3, sau khi đăng xuất app về màn Đăng nhập.
+  anh_huong: Người dùng dùng chung máy muốn đăng nhập tài khoản khác phải thêm một bước; lệch luồng SRS, mức thấp.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán từ mã nguồn, chưa kiểm: signOut() trong apps/mobile/src/auth/session.tsx gọi router.replace('/'), và khi
+    app đang chạy thì "/" là (cong-khai)/index.
+  ca: [TC-MB-CK-01-22]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-CK-01-22   # ảnh 01-muc-toi, 02-sau-dang-xuat, 03-mo-lai-nong-dan; tái hiện 3/3 lần (2 lần trước ở dot-212613, dot-212729)
+  jira: null
+BUG-06:
+  tom_tat: Form đăng ký thí điểm nhận Mã số thuế 13 chữ số và tạo đơn vị, SRS chỉ cho 10 chữ số (UC_NT_04 BR02)
+  priority: Low
+  man: [MB-CK-10]
+  uc: UC_NT_04
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Chưa đăng nhập, mở màn đăng ký thí điểm (deep link /dang-ky-thi-diem).
+    - Nhập đủ ô bắt buộc (Tên đơn vị "HTX Rau sạch Tân Hòa", Loại hình "Hợp tác xã", Chữ ký số "Đã có", người liên hệ, email, điện thoại, tick đồng ý) với Mã số thuế 0312345678001.
+    - Bấm "Gửi đăng ký".
+  thuc_te: >-
+    Gửi thành công, hiện "Đã gửi đăng ký"; bảng tenant có đơn vị mới MST 0312345678001, trạng thái PENDING. App kiểm
+    /^\d{10}(\d{3})?$/ và backend (TenantFields.TAX_CODE) cũng nhận 10 hoặc 13 chữ số, câu lỗi là "Mã số thuế phải gồm
+    10 hoặc 13 chữ số.". Đặc tả mobile ghi nhận MST 10 hoặc 13 chữ số, không có duyệt lệch SRS.
+  mong_doi: Theo SRS UC_NT_04 BR02, MST gồm 10 chữ số; MST 13 chữ số bị từ chối với "Mã số thuế phải gồm 10 chữ số.", không tạo đơn vị.
+  anh_huong: >-
+    Lệch quy tắc nghiệp vụ giữa SRS và sản phẩm (app lẫn backend). Cần nhóm chốt với đội phát triển: MST 13 số (mã
+    chi nhánh) có thể là chủ ý; nếu SRS đúng thì sửa cả app và backend.
+  ca: [TC-MB-CK-10-10]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10   # ảnh 01-da-dien, 02-sau-khi-gui; chạy 1 lần (ca chạm giới hạn đăng ký 5/giờ, không chạy lại); dòng tenant MST 0312345678001 (V psql)
+  jira: null

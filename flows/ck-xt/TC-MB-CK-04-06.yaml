@@ -1,0 +1,24 @@
+# TC-MB-CK-04-06: trước khi tự kiểm chứng, khối kiểm chứng không được khẳng định "Tem chính hãng"; chỉ sau khi chữ
+# ký tem đã kiểm và khớp mới hiện (UC_CK_03 BR01). URL tem có chữ ký lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+- extendedWaitUntil:
+    visible: "Tự kiểm chứng"
+    timeout: 30000
+- takeScreenshot: 01-truoc-khi-kiem
+- assertNotVisible: "Tem chính hãng"
+- tapOn: "Tự kiểm chứng"
+- extendedWaitUntil:
+    visible: "Chữ ký tem"
+    timeout: 15000
+- assertVisible: "Tem chính hãng"
+- takeScreenshot: 02-sau-khi-kiem

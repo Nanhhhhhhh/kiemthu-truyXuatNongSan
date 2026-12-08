@@ -1,0 +1,33 @@
+# TC-MB-CK-07-02: từ Trang chủ mở form báo tem nghi giả (ô "Mã tem" trống, sửa được), tự nhập mã GTIN-lô có thật
+# (8931234560010-P-2026-0002, demo-data) và mô tả rồi gửi → lời cảm ơn. Ca chạm giới hạn 5 báo cáo/giờ mỗi IP.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- assertVisible:
+    text: "Mã tem"
+    enabled: true
+- takeScreenshot: 01-form-trong
+- tapOn: "Mã tem"
+- inputText: "8931234560010-P-2026-0002"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Tem in mờ, số lô khác hóa đơn"
+- hideKeyboard
+- takeScreenshot: 02-da-nhap
+- tapOn: "Gửi báo cáo"
+- extendedWaitUntil:
+    visible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+    timeout: 20000
+- assertVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 03-da-gui

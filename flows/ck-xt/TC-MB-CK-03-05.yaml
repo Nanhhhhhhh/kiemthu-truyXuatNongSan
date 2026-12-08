@@ -1,0 +1,17 @@
+# TC-MB-CK-03-05: ô mã chỉ có ba dấu cách → báo bắt nhập, không tra cứu, không chuyển màn.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 15000
+- tapOn: "8938500123450-L0412"
+- inputText: "   "
+- hideKeyboard
+- tapOn: "Tra cứu"
+- assertVisible: "Vui lòng nhập mã truy xuất."
+- assertNotVisible: "Hành trình sản phẩm"
+- takeScreenshot: 01-loi-o-khoang-trang

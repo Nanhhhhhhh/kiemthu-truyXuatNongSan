@@ -1,0 +1,37 @@
+# TC-MB-XT-01-23: đổi tab Cán bộ HTX ↔ Nông hộ thì xóa dữ liệu tab cũ.
+# Ô Mật khẩu là ô che chữ: trống hay không kiểm bằng mắt trên ảnh 03 (so với ảnh 01).
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-demo.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- assertVisible: "admin@htx-demo.local"
+- takeScreenshot: 01-tab-can-bo-da-nhap
+- tapOn: "Nông hộ"
+- tapOn: "09xx xxx xxx"
+- inputText: "0912345678"
+- hideKeyboard
+- assertVisible: "0912345678"
+- takeScreenshot: 02-tab-nong-ho-da-nhap
+- tapOn: "Cán bộ HTX"
+- extendedWaitUntil:
+    visible: "Vào bảng điều khiển"
+    timeout: 5000
+- assertNotVisible: "admin@htx-demo.local"
+- takeScreenshot: 03-tab-can-bo-sau-doi
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Nhận mã OTP"
+    timeout: 5000
+- assertNotVisible: "0912345678"
+- takeScreenshot: 04-tab-nong-ho-sau-doi

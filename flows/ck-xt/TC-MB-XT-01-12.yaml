@@ -1,0 +1,59 @@
+# TC-MB-XT-01-12: nông hộ đăng nhập bằng OTP đọc ở "Hộp thư giả lập (xem mã OTP)" của app → vào khu nông dân.
+# Dùng 1 lượt gửi OTP của 0912345678. Số che dạng "0912 *** 678" (4 số đầu, ***, 3 số cuối) kiểm bằng
+# extendedWaitUntil vì mong_doi chỉ tả, không ghi nguyên văn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/nhan-otp.yaml
+    env:
+      SDT: "0912345678"
+- extendedWaitUntil:
+    visible: "Mã 6 số đã gửi tới 0912 \\*\\*\\* 678"
+    timeout: 5000
+# Chưa nhập mã: nút "Xác nhận" tắt
+- assertVisible:
+    text: "Xác nhận"
+    enabled: false
+- takeScreenshot: 01-da-gui-ma
+- scrollUntilVisible:
+    element: "Hộp thư giả lập \\(xem mã OTP\\)"
+- tapOn: "Hộp thư giả lập \\(xem mã OTP\\)"
+# Tin SMS đi qua hàng đợi job, có thể chậm vài chục giây; màn hộp thư tự tải lại 5 giây một lần
+- extendedWaitUntil:
+    visible: "Mã OTP đăng nhập.*"
+    timeout: 90000
+- takeScreenshot: 02-hop-thu
+- copyTextFrom: "Mã OTP đăng nhập.*"
+- evalScript: ${output.otp = maestro.copiedText.match(/\d{6}/)[0]}
+- tapOn: "Navigate up"
+- extendedWaitUntil:
+    visible: "Đổi số điện thoại"
+    timeout: 10000
+# Ô "Mã OTP" không bắt buộc: nhãn và ô cùng chữ, index 1 là ô nhập
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: ${output.otp.substring(0, 5)}
+- assertVisible:
+    text: "Xác nhận"
+    enabled: false
+- inputText: ${output.otp.substring(5)}
+- hideKeyboard
+- assertNotVisible:
+    text: "Xác nhận"
+    enabled: false
+- takeScreenshot: 03-du-6-so
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Trang chính"
+    timeout: 20000
+- takeScreenshot: 04-khu-nong-dan

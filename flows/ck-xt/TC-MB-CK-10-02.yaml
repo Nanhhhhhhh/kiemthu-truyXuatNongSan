@@ -1,0 +1,48 @@
+# TC-MB-CK-10-02: gửi đăng ký không kèm bản scan ĐKKD → gửi thành công; ở khu Nền tảng, danh sách Chờ duyệt ghi
+# "Thiếu ĐKKD". Bước 4 đăng nhập platform@agri.local bằng đăng nhập nhanh (không phải ca đăng nhập).
+# Danh sách xếp mới nhất lên đầu; huy hiệu thuộc đúng dòng MST 0312345679 kiểm bằng mắt trên ảnh 03 và ở CSDL.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-ky-thi-diem"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/dien-dang-ky.yaml
+    env:
+      TEN: "HTX Rau sạch Tân Hòa"
+      MST: "0312345679"
+      CHU_KY: "Đã có"
+      HO_TEN: "Nguyễn Thị Hằng"
+      EMAIL: "lienhe.af01@example.vn"
+      SDT: "0987654321"
+- takeScreenshot: 01-da-dien
+- tapOn: "Gửi đăng ký"
+- extendedWaitUntil:
+    visible: "Đã gửi đăng ký"
+    timeout: 20000
+- assertVisible: "Đã gửi đăng ký"
+- takeScreenshot: 02-da-gui
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ".*MST 0312345679.*"
+    timeout: 15000
+- assertVisible: "Thiếu ĐKKD"
+- takeScreenshot: 03-cho-duyet
+- tapOn: ".*MST 0312345679.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 10000
+- assertVisible: "0312345679"
+- takeScreenshot: 04-ho-so

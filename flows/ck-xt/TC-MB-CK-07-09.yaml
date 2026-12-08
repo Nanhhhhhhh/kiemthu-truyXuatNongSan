@@ -1,0 +1,29 @@
+# TC-MB-CK-07-09: mô tả 9 ký tự ("Tem giả 1") bị từ chối, không gửi, dữ liệu giữ nguyên.
+# Ô "Mã tem" giữ mã kiểm bằng mắt trên ảnh: placeholder của ô trùng đúng mã thử nên flow không phân biệt được.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Tem giả 1"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- scrollUntilVisible:
+    element: "Vui lòng mô tả điều bất thường (ít nhất 10 ký tự)."
+- assertVisible: "Vui lòng mô tả điều bất thường (ít nhất 10 ký tự)."
+- assertVisible: "Tem giả 1"
+- assertNotVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 01-loi-mo-ta-ngan

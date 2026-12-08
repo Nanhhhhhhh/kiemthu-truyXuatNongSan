@@ -1,0 +1,43 @@
+# TC-MB-XT-03-04: dán liên kết đặt lại mật khẩu đã dùng → báo hết hạn, không hiện form, có link "Gửi lại hướng dẫn"
+# mở màn Quên mật khẩu. Tiền điều kiện qua API: yêu cầu đặt lại cho kythuat@htx-demo.local rồi dùng liên kết đó
+# đặt mật khẩu MatKhauMoi@2026 (cũng là tiền điều kiện của TC-MB-XT-03-02, chạy ngay sau ca này).
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dat-lai
+      EMAIL: "kythuat@htx-demo.local"
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dat-mat-khau
+      TOKEN: ${output.token}
+      MAT_KHAU: "MatKhauMoi@2026"
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dat-lai-mat-khau"
+- extendedWaitUntil:
+    visible: "Dán liên kết đặt lại mật khẩu trong email vào ô dưới."
+    timeout: 15000
+# Ô không bắt buộc: nhãn và ô cùng chữ, index 1 là ô nhập
+- tapOn:
+    text: "Liên kết trong email"
+    index: 1
+- setClipboard: ${output.lienKet}
+- pasteText
+- extendedWaitUntil:
+    visible: "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."
+    timeout: 15000
+- assertVisible: "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."
+- assertNotVisible: "Mật khẩu mới"
+- takeScreenshot: 01-lien-ket-da-dung
+- scrollUntilVisible:
+    element: "Gửi lại hướng dẫn"
+    timeout: 10000
+- tapOn: "Gửi lại hướng dẫn"
+- extendedWaitUntil:
+    visible: "Gửi hướng dẫn"
+    timeout: 10000
+- takeScreenshot: 02-quen-mat-khau

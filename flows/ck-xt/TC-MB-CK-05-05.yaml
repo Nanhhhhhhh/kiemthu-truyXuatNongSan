@@ -1,0 +1,34 @@
+# TC-MB-CK-05-05: ở trang tem không hợp lệ bấm "Gửi báo cáo tem giả" → form có ô "Mã tem" điền đúng "Mã vừa quét"
+# và không sửa được. So khớp mã: extendedWaitUntil trên URL tem đã sửa (…/01/<gtin>/10/<lô>?s=…).
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.suaChuKy}
+- extendedWaitUntil:
+    visible: "Con tem này không xác thực được"
+    timeout: 30000
+- takeScreenshot: 01-ma-vua-quet
+- scrollUntilVisible:
+    element: "Gửi báo cáo tem giả"
+- tapOn: "Gửi báo cáo tem giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: ".*/01/08931234560010/10/.*s=.*"
+    timeout: 3000
+- tapOn: "Mã tem"
+- inputText: "SUA"
+- hideKeyboard
+- assertNotVisible: ".*SUA"
+- assertVisible:
+    text: "Mã tem"
+    enabled: false
+- takeScreenshot: 02-ma-tem-khoa

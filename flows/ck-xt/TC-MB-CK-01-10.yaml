@@ -1,0 +1,21 @@
+# TC-MB-CK-01-10: từ Trang chủ bấm "Đăng ký HTX thí điểm" → form đăng ký, các ô trống, có nút "Gửi đăng ký".
+# "Các ô trống" kiểm bằng mắt trên ảnh 01-form-dang-ky.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Đăng ký HTX thí điểm"
+- tapOn: "Đăng ký HTX thí điểm"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 10000
+- assertVisible: "Đăng ký HTX thí điểm"
+- assertVisible: "Gửi đăng ký"
+- takeScreenshot: 01-form-dang-ky

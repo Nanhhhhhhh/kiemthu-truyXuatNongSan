@@ -1,0 +1,27 @@
+# TC-MB-CK-07-08: để trống "Mã tem", nhập mô tả, bấm gửi → báo bắt nhập mã tem, không gửi, mô tả vẫn giữ.
+# "Không gửi" còn kiểm ngoài flow: bảng fake_report không có dòng mang mô tả này.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Bao bì rách, tem dán lệch"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- scrollUntilVisible:
+    element: "Vui lòng nhập mã tem."
+    direction: UP
+- assertVisible: "Vui lòng nhập mã tem."
+- assertVisible: "Bao bì rách, tem dán lệch"
+- assertNotVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 01-loi-ma-tem-trong

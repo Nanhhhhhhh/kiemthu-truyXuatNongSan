@@ -12,6 +12,18 @@
 
 **Việc tiếp theo:** viết flow cho các ca `tu-dong` còn lại theo khu (subagent viết song song, mỗi agent một thư mục `flows/<khu>/`), rồi **chạy tuần tự** bằng `chay_ca.py --khu <KHU> --lap 2`, phân loại từng Fail theo ảnh lúc hỏng. Sau đó các ca `tay` (adb khi được) và Not Executed kèm lý do.
 
+**Tạm dừng CK-XT (2026-12-08 ~21:40, người dùng ra ngoài):** đã viết flow cả 66 ca, đã chạy 34 ca: 27 Pass, 7 Fail (BUG-01..06 nháp trong `results/bugs.yaml`; TC-MB-CK-10-05 Fail **chưa phân loại**, nghiêng về lỗi flow, flow đã sửa nhưng chưa chạy lại). Còn 32 ca chưa chạy. Môi trường run `20261208-135311` để nguyên (máy ngủ thì `M doctor`; hỏng thì `M down && V down && V up && M up`, nhưng CSDL mới sẽ reset hạn mức và dữ liệu).
+- **Hạn mức đã dùng:** đăng ký thí điểm 4/5 (lượt cuối lúc 21:36, đủ 5 lại sau 22:36); sai mật khẩu admin 1/5; OTP 0; báo tem giả 0. demo-data **chưa nạp**. Quyền camera Expo Go phải bấm ALLOW một lần sau mỗi `M up`.
+- **Thứ tự chạy tiếp** (đợt chạm giới hạn dùng `--khong-chay-lai`):
+  1. `XT-01-22 CK-07-04 CK-07-06 XT-01-12` (OTP 3 lượt, cách 60 s).
+  2. `XT-03-07 XT-03-11 XT-04-07 XT-04-01 XT-03-04 XT-03-02 XT-03-08`; `M text` ngay sau để xem ô nhập lại của XT-03-08; rồi đặt lại mật khẩu kythuat về Admin@123.
+  3. Sau bước 1 ≥ 15 phút: `XT-01-17` rồi `XT-01-20`.
+  4. Nạp demo-data, kiểm phần `VIEC: tem` của `flows/_chung/api.js` (trạng thái đợt tem là suy đoán), rồi CK-01-04, CK-01-07, CK-03-01, CK-04-*, CK-05-*, CK-06-*, CK-07-03, XT-01-08.
+  5. Báo tem giả: đếm `fake_report` theo `ip_hash` trong 1 giờ (demo-data tự gửi vài cái), rồi CK-07-21 (khi ≥ 5) / CK-07-02 (khi < 5).
+  6. CK-10-05: MST 0312345682 đã tồn tại, cần đổi dữ liệu ca hoặc CSDL mới, tốn 1 lượt đăng ký.
+- **Runner cần sửa** (đề xuất của agent, chưa làm): gộp với tệp kết quả trên đĩa trước khi ghi (đang đè phân loại sửa tay lúc runner chạy); cho `assertVisible` đuôi `.*`; truyền `-e API=` từ state.json; cờ `--ghi-chu` để ghi phân loại.
+- **Cần xem lại trước bước 6:** 6 Fail đã phân loại chưa được người kiểm lại theo ảnh; BUG-06 (MST 13 số) cần nhóm chốt có tính là lỗi.
+
 **Bài học từ lát dọc (đọc trước khi viết flow):**
 - **BUG-01 chặn Trang chủ:** ca cần "đang ở Trang chủ" làm tiền điều kiện thì mở `exp://127.0.0.1:${METRO}/--/(cong-khai)` và ghi `ghi_chu` nói rõ. Chỉ ca kiểm chính việc mở app mới đi qua `/--/`.
 - **Maestro so chữ không phân biệt hoa thường** (`assertVisible "ABC"` khớp ô chứa "abc"). Ca kiểm chữ hoa/thường phải kiểm bằng mắt trên ảnh hoặc `uiautomator dump`.

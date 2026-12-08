@@ -1,0 +1,24 @@
+# TC-MB-XT-03-02: sau khi đặt lại mật khẩu kythuat@htx-demo.local thành MatKhauMoi@2026, mật khẩu cũ Admin@123
+# không đăng nhập được. Tiền điều kiện do TC-MB-XT-03-04 dựng (chạy ngay trước); dùng 1/5 lượt sai của kythuat.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "kythuat@htx-demo.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Tài khoản hoặc mật khẩu không đúng."
+    timeout: 15000
+- assertVisible: "Tài khoản hoặc mật khẩu không đúng."
+- assertNotVisible: "Tổng quan"
+- takeScreenshot: 01-mat-khau-cu-bi-tu-choi

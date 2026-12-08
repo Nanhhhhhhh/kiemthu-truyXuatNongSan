@@ -1,0 +1,47 @@
+# TC-MB-XT-01-20: nhập sai OTP 5 lần (AUTH_OTP_MAX_ATTEMPTS = 5) rồi nhập đúng mã → bị tạm dừng xác nhận,
+# mã đúng cũng không vào được. Dùng 1 lượt gửi OTP của 0912345678 và khóa số này 15 phút: chạy sau cùng.
+# Mã đúng đọc trong hộp thư giả lập qua API (flows/_chung/api.js).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/nhan-otp.yaml
+    env:
+      SDT: "0912345678"
+- repeat:
+    times: 5
+    commands:
+      - tapOn:
+          text: "Mã OTP"
+          index: 1
+      - inputText: "000000"
+      - hideKeyboard
+      - tapOn: "Xác nhận"
+      - waitForAnimationToEnd:
+          timeout: 3000
+- takeScreenshot: 01-sau-5-lan-sai
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: otp
+      SDT: "0912345678"
+      TU_GIAY: "120"
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: ${output.otp}
+- hideKeyboard
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau.*"
+    timeout: 15000
+- assertNotVisible: "Trang chính"
+- takeScreenshot: 02-ma-dung-bi-chan

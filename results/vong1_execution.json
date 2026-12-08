@@ -248,6 +248,258 @@
   "sec": 13,
   "status": "Pass"
  },
+ "TC-MB-CK-01-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Quyền camera: Expo Go cấp theo từng dự án, đã bấm \"Cho phép dùng camera\" → ALLOW một lần sau M up (evidence/mobile/ck-xt/cap-quyen-camera.png). Khung camera hiện ảnh camera giả lập của emulator (ảnh 01), đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-01-08",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Quyền camera: Expo Go cấp theo từng dự án, đã bấm \"Cho phép dùng camera\" → ALLOW một lần sau M up (evidence/mobile/ck-xt/cap-quyen-camera.png). Khung camera hiện ảnh camera giả lập của emulator (ảnh 01), đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-01-08",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 11
+   }
+  ],
+  "phan_loai": true,
+  "sec": 11,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Tab \"Cán bộ HTX\" đang chọn kiểm qua trạng thái selected của nút.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-01-09",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Tab \"Cán bộ HTX\" đang chọn kiểm qua trạng thái selected của nút.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-09",
+    "hong": "Element not found: Text matching regex: Đăng nhập",
+    "luc": "2026-12-08T21:09:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-01-09",
+    "hong": "Element not found: Text matching regex: Đăng nhập",
+    "luc": "2026-12-08T21:11:44",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-01-09",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 8
+   }
+  ],
+  "phan_loai": true,
+  "sec": 8,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Các ô trống: kiểm bằng mắt trên ảnh 01-form-dang-ky, đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-10",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Các ô trống: kiểm bằng mắt trên ảnh 01-form-dang-ky, đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-10",
+    "hong": null,
+    "luc": "2026-12-08T21:09:58",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 7
+   }
+  ],
+  "phan_loai": true,
+  "sec": 7,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-11": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-11",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-11",
+    "hong": null,
+    "luc": "2026-12-08T21:09:58",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 5
+   }
+  ],
+  "phan_loai": true,
+  "sec": 5,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô \"Mã tem\" bật (enabled) kiểm bằng flow; trống (chỉ có placeholder màu nhạt) kiểm bằng mắt trên ảnh 01, đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-12",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô \"Mã tem\" bật (enabled) kiểm bằng flow; trống (chỉ có placeholder màu nhạt) kiểm bằng mắt trên ảnh 01, đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-01-12",
+    "hong": null,
+    "luc": "2026-12-08T21:09:58",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 5
+   }
+  ],
+  "phan_loai": true,
+  "sec": 5,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-22": {
+  "bug": "BUG-05",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: false is true Lỗi sản phẩm, tái hiện 3/3 lần: sau khi xác nhận đăng xuất ở mục Tôi, app về Trang chủ công khai chứ không về màn Đăng nhập (ảnh 02). Phần phiên kết thúc đạt: deep link /nong-dan sau đó ra màn Đăng nhập, không vào lại khu nông dân (ảnh 03). Tiền điều kiện đăng nhập bằng đăng nhập nhanh như ca ghi.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-CK-01-22",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 3/3 lần: sau khi xác nhận đăng xuất ở mục Tôi, app về Trang chủ công khai chứ không về màn Đăng nhập (ảnh 02). Phần phiên kết thúc đạt: deep link /nong-dan sau đó ra màn Đăng nhập, không vào lại khu nông dân (ảnh 03). Tiền điều kiện đăng nhập bằng đăng nhập nhanh như ca ghi.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-CK-01-22",
+    "hong": "Assertion is false: \"nongho@htx-demo.local\" is visible",
+    "luc": "2026-12-08T21:22:17",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 33
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212451/2026-12-08_212503/TC-MB-CK-01-22",
+    "hong": "Assertion is false: \"nongho@htx-demo.local\" is visible",
+    "luc": "2026-12-08T21:24:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 34
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212613/2026-12-08_212628/TC-MB-CK-01-22",
+    "hong": "Assertion is false: \"Chọn vai trò của bạn để tiếp tục.\" is visible",
+    "luc": "2026-12-08T21:26:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 40
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212729/2026-12-08_212742/TC-MB-CK-01-22",
+    "hong": "Assertion is false: \"Chọn vai trò của bạn để tiếp tục.\" is visible",
+    "luc": "2026-12-08T21:27:29",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 40
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-CK-01-22",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-08T21:29:14",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Fail"
+ },
+ "TC-MB-CK-02-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Camera tắt kiểm bằng adb shell dumpsys media.camera ngay sau khi chạy: CONNECT 21:16:22 khi mở màn quét, DISCONNECT 21:16:25 khi chuyển sang màn nhập mã, không còn client đang mở (camera-dumpsys.txt trong thư mục bằng chứng). Android 11 không có đèn báo camera nên phần \"đèn báo\" kiểm bằng log thay thế.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211600/2026-12-08_211612/TC-MB-CK-02-08",
+  "ghi_chu": "Camera tắt kiểm bằng adb shell dumpsys media.camera ngay sau khi chạy: CONNECT 21:16:22 khi mở màn quét, DISCONNECT 21:16:25 khi chuyển sang màn nhập mã, không còn client đang mở (camera-dumpsys.txt trong thư mục bằng chứng). Android 11 không có đèn báo camera nên phần \"đèn báo\" kiểm bằng log thay thế.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211518/2026-12-08_211531/TC-MB-CK-02-08",
+    "hong": null,
+    "luc": "2026-12-08T21:15:18",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 7
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211600/2026-12-08_211612/TC-MB-CK-02-08",
+    "hong": null,
+    "luc": "2026-12-08T21:16:00",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 12
+   }
+  ],
+  "phan_loai": true,
+  "sec": 12,
+  "status": "Pass"
+ },
+ "TC-MB-CK-02-09": {
+  "bug": "BUG-02",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Xem ví dụ kết quả tem không hợp lệ\" Lỗi sản phẩm, tái hiện 2/2 lần: cả màn quét (/quet) lẫn màn nhập mã (/tra-cuu) không có nút \"Xem ví dụ kết quả tem không hợp lệ\" (ảnh 01, 02 và ảnh lúc hỏng). Phần \"không ghi lượt quét\" không kiểm được vì không có nút.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-02-09",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: cả màn quét (/quet) lẫn màn nhập mã (/tra-cuu) không có nút \"Xem ví dụ kết quả tem không hợp lệ\" (ảnh 01, 02 và ảnh lúc hỏng). Phần \"không ghi lượt quét\" không kiểm được vì không có nút.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-02-09",
+    "hong": "No visible element found: \"Xem ví dụ kết quả tem không hợp lệ\"",
+    "luc": "2026-12-08T21:09:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-02-09",
+    "hong": "No visible element found: \"Xem ví dụ kết quả tem không hợp lệ\"",
+    "luc": "2026-12-08T21:11:44",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 14
+   }
+  ],
+  "phan_loai": true,
+  "sec": 14,
+  "status": "Fail"
+ },
+ "TC-MB-CK-03-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-03-05",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-03-05",
+    "hong": null,
+    "luc": "2026-12-08T21:09:58",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 10
+   }
+  ],
+  "phan_loai": true,
+  "sec": 10,
+  "status": "Pass"
+ },
  "TC-MB-CK-03-06": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
@@ -331,6 +583,293 @@
   "sec": 13,
   "status": "Pass"
  },
+ "TC-MB-CK-03-15": {
+  "bug": "BUG-03",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Báo tem nghi giả\" Lỗi sản phẩm, tái hiện 2/2 lần: màn nhập mã không có \"Báo tem nghi giả\" ở chân màn (ảnh 01 và ảnh lúc hỏng).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-03-15",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: màn nhập mã không có \"Báo tem nghi giả\" ở chân màn (ảnh 01 và ảnh lúc hỏng).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-CK-03-15",
+    "hong": "No visible element found: \"Báo tem nghi giả\"",
+    "luc": "2026-12-08T21:09:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 13
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-03-15",
+    "hong": "No visible element found: \"Báo tem nghi giả\"",
+    "luc": "2026-12-08T21:11:44",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 13
+   }
+  ],
+  "phan_loai": true,
+  "sec": 13,
+  "status": "Fail"
+ },
+ "TC-MB-CK-07-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: bảng fake_report vẫn 0 dòng sau đợt (V psql).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-08",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: bảng fake_report vẫn 0 dòng sau đợt (V psql).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-08",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 15
+   }
+  ],
+  "phan_loai": true,
+  "sec": 15,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng. Ô \"Mã tem\" giữ mã (chữ đậm, không phải placeholder nhạt) kiểm bằng mắt trên ảnh 01, đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-09",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng. Ô \"Mã tem\" giữ mã (chữ đậm, không phải placeholder nhạt) kiểm bằng mắt trên ảnh 01, đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-09",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   }
+  ],
+  "phan_loai": true,
+  "sec": 20,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-12",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-12",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   }
+  ],
+  "phan_loai": true,
+  "sec": 20,
+  "status": "Pass"
+ },
+ "TC-MB-CK-07-18": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng. Ô số điện thoại viền đỏ (ảnh 01).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-18",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không gửi: fake_report vẫn 0 dòng. Ô số điện thoại viền đỏ (ảnh 01).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-07-18",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 30
+   }
+  ],
+  "phan_loai": true,
+  "sec": 30,
+  "status": "Pass"
+ },
+ "TC-MB-CK-10-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đơn vị MST 0312345679 PENDING, business_reg_file_id trống (Thiếu ĐKKD) ở CSDL; huy hiệu \"Thiếu ĐKKD\" ở danh sách Chờ duyệt (ảnh 03, danh sách xếp mới nhất lên đầu). Bước đăng nhập platform@agri.local dùng đăng nhập nhanh. Chạy 1 lần (giới hạn đăng ký).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-02",
+  "ghi_chu": "Đơn vị MST 0312345679 PENDING, business_reg_file_id trống (Thiếu ĐKKD) ở CSDL; huy hiệu \"Thiếu ĐKKD\" ở danh sách Chờ duyệt (ảnh 03, danh sách xếp mới nhất lên đầu). Bước đăng nhập platform@agri.local dùng đăng nhập nhanh. Chạy 1 lần (giới hạn đăng ký).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-02",
+    "hong": null,
+    "luc": "2026-12-08T21:30:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 67
+   }
+  ],
+  "phan_loai": true,
+  "sec": 67,
+  "status": "Pass"
+ },
+ "TC-MB-CK-10-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đơn vị MST 0312345680 PENDING, has_digital_signature = false ở CSDL; hồ sơ ở khu Nền tảng ghi Chữ ký số \"Thiếu\" (ảnh 03). Bước đăng nhập platform@agri.local dùng đăng nhập nhanh. Chạy 1 lần (giới hạn đăng ký).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-03",
+  "ghi_chu": "Đơn vị MST 0312345680 PENDING, has_digital_signature = false ở CSDL; hồ sơ ở khu Nền tảng ghi Chữ ký số \"Thiếu\" (ảnh 03). Bước đăng nhập platform@agri.local dùng đăng nhập nhanh. Chạy 1 lần (giới hạn đăng ký).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-03",
+    "hong": null,
+    "luc": "2026-12-08T21:30:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 68
+   }
+  ],
+  "phan_loai": true,
+  "sec": 68,
+  "status": "Pass"
+ },
+ "TC-MB-CK-10-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không có đơn vị mới: bảng tenant không có MST 0312345681 (V psql). Lần chạy đầu đỏ do flow (Trang chủ giữ vị trí cuộn, flow đợi khối đầu), đã sửa flow.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-CK-10-04",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Không có đơn vị mới: bảng tenant không có MST 0312345681 (V psql). Lần chạy đầu đỏ do flow (Trang chủ giữ vị trí cuộn, flow đợi khối đầu), đã sửa flow.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-10-04",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T21:16:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 31
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212011/2026-12-08_212024/TC-MB-CK-10-04",
+    "hong": "Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible",
+    "luc": "2026-12-08T21:20:11",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 32
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-CK-10-04",
+    "hong": null,
+    "luc": "2026-12-08T21:22:17",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 26
+   }
+  ],
+  "phan_loai": true,
+  "sec": 26,
+  "status": "Pass"
+ },
+ "TC-MB-CK-10-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Truy xuất nông sản\" is visible CHƯA PHÂN LOẠI, nghiêng về lỗi flow: ảnh lúc hỏng cho thấy app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn (giống lần đầu của TC-MB-CK-10-04). Flow đã sửa (cuộn lên trước khi kiểm), chưa chạy lại. Chạy lại cần MST khác 0312345682 hoặc CSDL mới, vì đơn vị MST 0312345682 đã tạo ở lần chạy này, và tốn 1 lượt đăng ký thí điểm.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-05",
+  "ghi_chu": "CHƯA PHÂN LOẠI, nghiêng về lỗi flow: ảnh lúc hỏng cho thấy app đã về Trang chủ nhưng giữ vị trí cuộn cũ nên khối \"Truy xuất nông sản\" nằm trên mép màn (giống lần đầu của TC-MB-CK-10-04). Flow đã sửa (cuộn lên trước khi kiểm), chưa chạy lại. Chạy lại cần MST khác 0312345682 hoặc CSDL mới, vì đơn vị MST 0312345682 đã tạo ở lần chạy này, và tốn 1 lượt đăng ký thí điểm.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-05",
+    "hong": "Assertion is false: \"Truy xuất nông sản\" is visible",
+    "luc": "2026-12-08T21:30:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 65
+   }
+  ],
+  "phan_loai": false,
+  "sec": 65,
+  "status": "Fail"
+ },
+ "TC-MB-CK-10-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Trường lỗi viền đỏ: kiểm bằng mắt trên ảnh 01–03, đạt (ô đồng ý hiện banner đỏ thay cho viền).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-10-06",
+  "ghi_chu": "Trường lỗi viền đỏ: kiểm bằng mắt trên ảnh 01–03, đạt (ô đồng ý hiện banner đỏ thay cho viền).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-CK-10-06",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
+   }
+  ],
+  "phan_loai": true,
+  "sec": 13,
+  "status": "Pass"
+ },
+ "TC-MB-CK-10-10": {
+  "bug": "BUG-06",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Đã gửi đăng ký\" is not visible Lỗi sản phẩm (lệch SRS), chạy 1 lần, không chạy lại vì ca tạo đơn vị và chạm giới hạn đăng ký 5/giờ: MST 13 chữ số được nhận, hiện \"Đã gửi đăng ký\" (ảnh 02), bảng tenant có đơn vị MST 0312345678001 PENDING (V psql).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10",
+  "ghi_chu": "Lỗi sản phẩm (lệch SRS), chạy 1 lần, không chạy lại vì ca tạo đơn vị và chạm giới hạn đăng ký 5/giờ: MST 13 chữ số được nhận, hiện \"Đã gửi đăng ký\" (ảnh 02), bảng tenant có đơn vị MST 0312345678001 PENDING (V psql).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10",
+    "hong": "Assertion is false: \"Đã gửi đăng ký\" is not visible",
+    "luc": "2026-12-08T21:30:56",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 64
+   }
+  ],
+  "phan_loai": true,
+  "sec": 64,
+  "status": "Fail"
+ },
+ "TC-MB-CK-10-13": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Không tạo đơn vị mới: bảng tenant vẫn đúng một dòng MST 0100000001 (V psql). Ca không tạo đơn vị nên không tốn lượt đăng ký.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-13",
+  "ghi_chu": "Không tạo đơn vị mới: bảng tenant vẫn đúng một dòng MST 0100000001 (V psql). Ca không tạo đơn vị nên không tốn lượt đăng ký.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-13",
+    "hong": null,
+    "luc": "2026-12-08T21:30:56",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 52
+   }
+  ],
+  "phan_loai": true,
+  "sec": 52,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Dùng 1/5 lượt sai mật khẩu của admin@htx-demo.local. Ô Mật khẩu bị xóa, ô Tài khoản giữ email, banner đỏ: kiểm bằng flow và bằng mắt trên ảnh 02, đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-02",
+  "ghi_chu": "Dùng 1/5 lượt sai mật khẩu của admin@htx-demo.local. Ô Mật khẩu bị xóa, ô Tài khoản giữ email, banner đỏ: kiểm bằng flow và bằng mắt trên ảnh 02, đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-02",
+    "hong": null,
+    "luc": "2026-12-08T21:22:17",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 20
+   }
+  ],
+  "phan_loai": true,
+  "sec": 20,
+  "status": "Pass"
+ },
  "TC-MB-XT-01-04": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
@@ -385,6 +924,191 @@
   ],
   "phan_loai": true,
   "sec": 12,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện tạm ngừng HTX B và hậu điều kiện mở lại làm qua API nền tảng (flows/_chung/api.js); sau ca HTX B ACTIVE (V psql). Không có refresh_token của admin@htx-b.local. Hai lần đỏ trước là lỗi flow (đọc sai trường status trong JSON, POST mở lại thiếu thân), đã sửa.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-XT-01-10",
+  "ghi_chu": "Tiền điều kiện tạm ngừng HTX B và hậu điều kiện mở lại làm qua API nền tảng (flows/_chung/api.js); sau ca HTX B ACTIVE (V psql). Không có refresh_token của admin@htx-b.local. Hai lần đỏ trước là lỗi flow (đọc sai trường status trong JSON, POST mở lại thiếu thân), đã sửa.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-10",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-08T21:22:17",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 10
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212451/2026-12-08_212503/TC-MB-XT-01-10",
+    "hong": "Unknown error",
+    "luc": "2026-12-08T21:24:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212613/2026-12-08_212628/TC-MB-XT-01-10",
+    "hong": "Unknown error",
+    "luc": "2026-12-08T21:26:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212729/2026-12-08_212742/TC-MB-XT-01-10",
+    "hong": "Unknown error",
+    "luc": "2026-12-08T21:27:29",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 18
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-XT-01-10",
+    "hong": null,
+    "luc": "2026-12-08T21:29:14",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 28
+   }
+  ],
+  "phan_loai": true,
+  "sec": 28,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-13": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Không gửi OTP: bảng otp_code vẫn 0 dòng sau ca (V psql).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-01-13",
+  "ghi_chu": "Không gửi OTP: bảng otp_code vẫn 0 dòng sau ca (V psql).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-01-13",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 13
+   }
+  ],
+  "phan_loai": true,
+  "sec": 13,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-16": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Không gửi OTP: otp_code 0 dòng, hộp thư giả lập không có tin tới 0999999999 (ảnh 02).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-16",
+  "ghi_chu": "Không gửi OTP: otp_code 0 dòng, hộp thư giả lập không có tin tới 0999999999 (ảnh 02).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-16",
+    "hong": null,
+    "luc": "2026-12-08T21:22:17",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 17
+   }
+  ],
+  "phan_loai": true,
+  "sec": 17,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-23": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Ô Tài khoản và Mật khẩu trống sau khi đổi tab: kiểm bằng flow (không còn email) và bằng mắt trên ảnh 03 (ô Mật khẩu che chữ, trống), đạt.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-01-23",
+  "ghi_chu": "Ô Tài khoản và Mật khẩu trống sau khi đổi tab: kiểm bằng flow (không còn email) và bằng mắt trên ảnh 03 (ô Mật khẩu che chữ, trống), đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-01-23",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 30
+   }
+  ],
+  "phan_loai": true,
+  "sec": 30,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-25": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Khu nền tảng nhận ra qua màn \"Doanh nghiệp\" (Duyệt HTX / doanh nghiệp…), không có tab Tổng quan, Lô & tem. Phiên do app tạo: refresh_token mới của platform@agri.local, user_agent okhttp/4.12.0 (V psql).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-25",
+  "ghi_chu": "Khu nền tảng nhận ra qua màn \"Doanh nghiệp\" (Duyệt HTX / doanh nghiệp…), không có tab Tổng quan, Lô & tem. Phiên do app tạo: refresh_token mới của platform@agri.local, user_agent okhttp/4.12.0 (V psql).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-212217/2026-12-08_212230/TC-MB-XT-01-25",
+    "hong": null,
+    "luc": "2026-12-08T21:22:17",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-29": {
+  "bug": "BUG-04",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: No visible element found: \"Đăng ký thí điểm\" Lỗi sản phẩm, tái hiện 2/2 lần: màn Đăng nhập không có liên kết \"Đăng ký thí điểm\" (ảnh 01 và ảnh lúc hỏng).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-XT-01-29",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: màn Đăng nhập không có liên kết \"Đăng ký thí điểm\" (ảnh 01 và ảnh lúc hỏng).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-210958/2026-12-08_211011/TC-MB-XT-01-29",
+    "hong": "No visible element found: \"Đăng ký thí điểm\"",
+    "luc": "2026-12-08T21:09:58",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 14
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-XT-01-29",
+    "hong": "No visible element found: \"Đăng ký thí điểm\"",
+    "luc": "2026-12-08T21:11:44",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 14
+   }
+  ],
+  "phan_loai": true,
+  "sec": 14,
+  "status": "Fail"
+ },
+ "TC-MB-XT-02-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-02-05",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-211634/2026-12-08_211646/TC-MB-XT-02-05",
+    "hong": null,
+    "luc": "2026-12-08T21:16:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 11
+   }
+  ],
+  "phan_loai": true,
+  "sec": 11,
   "status": "Pass"
  }
 }

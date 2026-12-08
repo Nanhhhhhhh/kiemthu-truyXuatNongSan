@@ -1,0 +1,27 @@
+# TC-MB-CK-05-04: ở trang tem không hợp lệ bấm "Quét lại" → màn "Quét tem" có khung camera.
+# Quyền camera của dự án đã cấp một lần sau M up (xem TC-MB-CK-01-08). Khung camera kiểm bằng mắt trên ảnh.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.suaChuKy}
+- extendedWaitUntil:
+    visible: "Con tem này không xác thực được"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Quét lại"
+- tapOn: "Quét lại"
+- extendedWaitUntil:
+    visible: "Đưa mã QR trên tem vào trong khung"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Đang mở camera…"
+    timeout: 10000
+- assertVisible: "Quét tem"
+- takeScreenshot: 01-man-quet

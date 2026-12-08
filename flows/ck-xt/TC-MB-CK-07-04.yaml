@@ -1,0 +1,33 @@
+# TC-MB-CK-07-04: gửi báo cáo tem nghi giả từ Trang chủ rồi bấm "Về trang chủ" → mở Trang chủ (khối "Truy xuất nông sản").
+# Ca chạm giới hạn 5 báo cáo/giờ mỗi IP: chạy với --khong-chay-lai.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Tem bóc ra không để lại vết"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- extendedWaitUntil:
+    visible: "Về trang chủ"
+    timeout: 20000
+- takeScreenshot: 01-da-gui
+- tapOn: "Về trang chủ"
+- extendedWaitUntil:
+    visible: "Truy xuất nông sản"
+    timeout: 10000
+- assertVisible: "Truy xuất nông sản"
+- takeScreenshot: 02-trang-chu

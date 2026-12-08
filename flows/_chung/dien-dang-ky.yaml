@@ -1,0 +1,35 @@
+# Flow con: điền đủ các ô bắt buộc của form "Đăng ký HTX thí điểm" (đang mở), Loại hình "Hợp tác xã",
+# không chọn tệp ĐKKD, tick ô đồng ý. Tham số: TEN, MST, CHU_KY ("Đã có"/"Chưa có"), HO_TEN, EMAIL, SDT.
+# Màn 320×640: cuộn tới từng ô trước khi chạm, ẩn bàn phím sau mỗi lần gõ.
+appId: host.exp.exponent
+---
+- tapOn: "Tên đơn vị"
+- inputText: ${TEN}
+- hideKeyboard
+- tapOn: "Mã số thuế"
+- inputText: ${MST}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Hợp tác xã"
+- tapOn: "Hợp tác xã"
+- scrollUntilVisible:
+    element: ${CHU_KY}
+- tapOn: ${CHU_KY}
+- scrollUntilVisible:
+    element: "Họ tên người liên hệ"
+- tapOn: "Họ tên người liên hệ"
+- inputText: ${HO_TEN}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Email liên hệ"
+- tapOn: "Email liên hệ"
+- inputText: ${EMAIL}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Điện thoại liên hệ"
+- tapOn: "Điện thoại liên hệ"
+- inputText: ${SDT}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tôi xác nhận thông tin trên là đúng và đồng ý để nền tảng liên hệ xét duyệt."
+- tapOn: "Tôi xác nhận thông tin trên là đúng và đồng ý để nền tảng liên hệ xét duyệt."
