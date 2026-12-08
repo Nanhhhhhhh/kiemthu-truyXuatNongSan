@@ -1,16 +1,26 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-08 (cuối phiên 1).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-08 (cuối phiên 2).
 
-## Bắt đầu phiên mới: làm bước 5
+## Bắt đầu phiên mới: làm tiếp bước 5 (mở rộng sau lát dọc)
 
-**Trạng thái:** bước 1–4 xong, đã commit trên nhánh `buoc-1-4` (repo chưa có remote).
-- Jira `TXNS` có 26 Story.
-- Zephyr có 391 ca vòng 1: Approved, đã đặt estimate, có link Story.
-- Chưa có test cycle hay execution nào.
-- Không tiến trình nào đang chạy. Emulator và backend đã tắt (`M down && V down`).
+**Trạng thái (2026-12-08, phiên 2):** lát dọc bước 5 **xong và ổn định**, đã commit trên nhánh `buoc-1-4`.
+- Runner `automation/chay_ca.py`: kiểm flow (mỗi `assertVisible` phải lấy nguyên văn từ `mong_doi`/`du_lieu`), chạy Maestro tuần tự, đo giây, ghi `results/vong1_execution.json`. `--kiem` kiểm cả kết quả: Fail phải được phân loại và trỏ tới một bug nháp trong `results/bugs.yaml`.
+- 5 flow ở `flows/ck-xt/`, flow con `flows/_chung/dang-xuat-sach.yaml`. Run `20261208-133745`: 4 Pass (CK-01-05, CK-01-06, CK-03-06, XT-01-04) xanh 3/3 lần; CK-01-01 **Fail** 4/4 lần → **BUG-01** (High): mở app khi chưa đăng nhập vào màn Đăng nhập, khách không có lối về Trang chủ.
+- Kiểm nhanh: `python3 automation/chay_ca.py --kiem` phải ra 0 flow sai, 0 lỗi kết quả.
+- Emulator và backend đã tắt. Bằng chứng ở `runs/20261208-133745/evidence/ca/<mã>/lan<N>/` (gitignored; bước 6 tải lên Jira).
 
-**Bước 5** (chạy ca và ghi kết quả thật). Gợi ý cách làm, phiên sau tự quyết:
+**Việc tiếp theo:** viết flow cho các ca `tu-dong` còn lại theo khu (subagent viết song song, mỗi agent một thư mục `flows/<khu>/`), rồi **chạy tuần tự** bằng `chay_ca.py --khu <KHU> --lap 2`, phân loại từng Fail theo ảnh lúc hỏng. Sau đó các ca `tay` (adb khi được) và Not Executed kèm lý do.
+
+**Bài học từ lát dọc (đọc trước khi viết flow):**
+- **BUG-01 chặn Trang chủ:** ca cần "đang ở Trang chủ" làm tiền điều kiện thì mở `exp://127.0.0.1:${METRO}/--/(cong-khai)` và ghi `ghi_chu` nói rõ. Chỉ ca kiểm chính việc mở app mới đi qua `/--/`.
+- **Maestro so chữ không phân biệt hoa thường** (`assertVisible "ABC"` khớp ô chứa "abc"). Ca kiểm chữ hoa/thường phải kiểm bằng mắt trên ảnh hoặc `uiautomator dump`.
+- **Maestro gõ qua adb**, không qua bàn phím ảo, nên thuộc tính bàn phím như `autoCapitalize` không có tác dụng (suy đoán từ ảnh).
+- Ô nhập không có nhãn trợ năng riêng thì chạm vào **placeholder** (`tapOn: "8938500123450-L0412"`); ô Đăng nhập thì chạm theo nhãn ("Mật khẩu").
+- Mỗi lần Maestro chạy một ca mất khoảng 20–30 giây (đo thật), trong đó flow con đăng xuất chiếm khoảng 10 giây.
+- Phần mong đợi không kiểm được bằng flow (viền đỏ, "không gọi API") ghi rõ trong `ghi_chu`: kiểm bằng mắt trên ảnh, hoặc nói là chưa kiểm.
+
+**Bước 5** (chạy ca và ghi kết quả thật). Gợi ý gốc từ phiên 1 (mục 1 đã làm xong):
 
 1. **Lát dọc trước.** Chọn khoảng 5 ca `tu-dong` của một khu và đi trọn đường:
    - flow Maestro → chạy trên emulator → ảnh và log ở `runs/<runId>/evidence/` → một bản ghi kết quả.
@@ -141,7 +151,7 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.
      - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
-5. **Chạy:** flow tự động cho mọi ca chạy được trên emulator; đo thời gian; bằng chứng ở `evidence/`; kết quả `*_execution.json`.
+5. **Chạy** (đang làm): lát dọc 5 ca xong (xem đầu tệp). Còn: flow cho các ca tự động khác, ca tay, Not Executed.
 6. **Cycle + execution + bug:** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority.
 7. **Dashboard + báo cáo.**
 

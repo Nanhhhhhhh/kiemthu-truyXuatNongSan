@@ -1,0 +1,200 @@
+{
+ "TC-MB-CK-01-01": {
+  "bug": "BUG-01",
+  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
+  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan4",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan1",
+    "hong": "Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED",
+    "luc": "2026-12-08T20:39:54",
+    "rc": 1,
+    "runId": "20261208-133745",
+    "sec": 37
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan2",
+    "hong": "Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED",
+    "luc": "2026-12-08T20:43:55",
+    "rc": 1,
+    "runId": "20261208-133745",
+    "sec": 30
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan3",
+    "hong": "Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED",
+    "luc": "2026-12-08T20:44:25",
+    "rc": 1,
+    "runId": "20261208-133745",
+    "sec": 30
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan4",
+    "hong": "Assert that \"Biết rõ nông sản bạn mua đến từ đâu\" is visible... FAILED",
+    "luc": "2026-12-08T20:49:05",
+    "rc": 1,
+    "runId": "20261208-133745",
+    "sec": 30
+   }
+  ],
+  "phan_loai": true,
+  "sec": 30,
+  "status": "Fail"
+ },
+ "TC-MB-CK-01-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
+  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-05/lan3",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-05/lan1",
+    "hong": null,
+    "luc": "2026-12-08T20:41:46",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-05/lan2",
+    "hong": null,
+    "luc": "2026-12-08T20:44:45",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-05/lan3",
+    "hong": null,
+    "luc": "2026-12-08T20:45:03",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 18
+   }
+  ],
+  "phan_loai": true,
+  "sec": 18,
+  "status": "Pass"
+ },
+ "TC-MB-CK-01-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô hiện \"abc\" (chữ thường) chứ không phải \"ABC\": Maestro gõ qua adb, không qua bàn phím ảo; phần viết hoa không kiểm được, phần giữ nguyên mã thì đạt.",
+  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-06/lan3",
+  "ghi_chu": "Tiền điều kiện \"đang ở Trang chủ\" dựng bằng deep link (cong-khai), vì / mở màn Đăng nhập (BUG-01). Ô hiện \"abc\" (chữ thường) chứ không phải \"ABC\": Maestro gõ qua adb, không qua bàn phím ảo; phần viết hoa không kiểm được, phần giữ nguyên mã thì đạt.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-06/lan1",
+    "hong": null,
+    "luc": "2026-12-08T20:42:11",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 25
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-06/lan2",
+    "hong": null,
+    "luc": "2026-12-08T20:45:26",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 23
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-01-06/lan3",
+    "hong": null,
+    "luc": "2026-12-08T20:45:52",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 26
+   }
+  ],
+  "phan_loai": true,
+  "sec": 26,
+  "status": "Pass"
+ },
+ "TC-MB-CK-03-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-03-06/lan3",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-03-06/lan1",
+    "hong": null,
+    "luc": "2026-12-08T20:42:36",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 25
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-03-06/lan2",
+    "hong": null,
+    "luc": "2026-12-08T20:46:14",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 22
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-CK-03-06/lan3",
+    "hong": null,
+    "luc": "2026-12-08T20:46:36",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 21
+   }
+  ],
+  "phan_loai": true,
+  "sec": 21,
+  "status": "Pass"
+ },
+ "TC-MB-XT-01-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-133745, SUT 0f65843 (checkout 5f8e135). Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
+  "evidence": "runs/20261208-133745/evidence/ca/TC-MB-XT-01-04/lan3",
+  "ghi_chu": "Viền đỏ ô Tài khoản và mật khẩu còn (ô hiện dấu chấm) kiểm bằng mắt trên ảnh 01-loi-tai-khoan. Phần \"không gọi đăng nhập\" chưa kiểm trực tiếp: log API không ghi request, audit_log 0 dòng trong giờ chạy.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-XT-01-04/lan1",
+    "hong": null,
+    "luc": "2026-12-08T20:43:00",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 24
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-XT-01-04/lan2",
+    "hong": null,
+    "luc": "2026-12-08T20:46:56",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 21
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-133745/evidence/ca/TC-MB-XT-01-04/lan3",
+    "hong": null,
+    "luc": "2026-12-08T20:47:21",
+    "rc": 0,
+    "runId": "20261208-133745",
+    "sec": 24
+   }
+  ],
+  "phan_loai": true,
+  "sec": 24,
+  "status": "Pass"
+ }
+}

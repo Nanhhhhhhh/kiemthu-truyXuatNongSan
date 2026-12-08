@@ -1,0 +1,21 @@
+# TC-MB-CK-01-05: từ Trang chủ mở màn nhập mã, bấm Tra cứu với ô rỗng → báo bắt nhập, không chuyển trang.
+appId: host.exp.exponent
+---
+- runFlow: ../_chung/dang-xuat-sach.yaml
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai), vì deep link / khi chưa đăng nhập
+# mở màn Đăng nhập (xem TC-MB-CK-01-01).
+- openLink: exp://127.0.0.1:${METRO}/--/(cong-khai)
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 15000
+- tapOn: "Nhập mã in dưới tem"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 10000
+- tapOn: "Tra cứu"
+- assertVisible: "Vui lòng nhập mã truy xuất."
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 3000
+- assertNotVisible: "Hành trình sản phẩm"
+- takeScreenshot: 01-loi-o-rong

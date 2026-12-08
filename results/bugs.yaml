@@ -1,0 +1,28 @@
+# Nháp bug vòng 1 (bước 5). Bước 6 tạo issue Jira từ tệp này, đính kèm bằng chứng, rồi ghi khóa Jira vào `jira`.
+# Severity = Priority (quy ước của skill qa-jira-zephyr). Không sửa code SUT.
+BUG-01:
+  tom_tat: Mở app khi chưa đăng nhập vào màn Đăng nhập thay vì Trang chủ, khách không có lối về Trang chủ
+  priority: High
+  man: [MB-CK-01, MB-XT-01]
+  uc: UC_CK_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Cài và mở app lần đầu, hoặc đăng xuất rồi tắt hẳn app và mở lại (deep link exp://<host>/--/ cũng vậy).
+    - Quan sát màn đầu tiên.
+    - Bấm nút Back của Android.
+  thuc_te: >-
+    Màn đầu là "Đăng nhập" ("Chọn vai trò của bạn để tiếp tục."), không phải Trang chủ. Màn này không có nút
+    quay lại hay liên kết về Trang chủ; bấm Back thì thoát ra launcher. Trang chủ vẫn tồn tại: mở thẳng route
+    (cong-khai) hoặc bấm mũi tên lùi ở màn "Nhập mã tem" (mở bằng deep link /tra-cuu) thì tới Trang chủ.
+  mong_doi: >-
+    Theo đặc tả MB-CK-01 (Trang chủ "Mở từ: Mở app; ... sau đăng xuất") và UC_CK_01 MF01: khách mở app thấy
+    Trang chủ "Biết rõ nông sản bạn mua đến từ đâu", với nút "Quét tem QR", "Nhập mã in dưới tem", không bị yêu cầu đăng nhập.
+  anh_huong: Người tiêu dùng (khách) mở app không tới được quét tem, tra mã, báo tem giả, đăng ký thí điểm.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán, chưa kiểm: (auth)/_layout.tsx đặt unstable_settings.anchor = 'dang-nhap' và nhóm (auth) được
+    Stack.Protected mở khi chưa có phiên, nên route "/" rơi vào màn Đăng nhập thay vì (cong-khai)/index.
+  ca: [TC-MB-CK-01-01]
+  bang_chung:
+    - runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan1   # ảnh lúc hỏng screenshots/step-016-*.png, tái hiện 3/3 lần (lan1..lan3)
+    - runs/20261208-133745/evidence/mobile/actions.log       # dò tay bằng M text/scroll/back: không có lối về Trang chủ, Back ra launcher
+  jira: null

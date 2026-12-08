@@ -1,0 +1,26 @@
+# TC-MB-CK-01-01: khách mở app thấy Trang chủ đủ khối đầu, nút tra cứu, thẻ đăng nhập, mục Bài viết.
+appId: host.exp.exponent
+---
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- openLink: exp://127.0.0.1:${METRO}/--/
+- extendedWaitUntil:
+    visible: "Truy xuất nông sản"
+    timeout: 15000
+- takeScreenshot: 01-dau-trang
+- assertVisible: "Truy xuất nông sản"
+- assertVisible: "Biết rõ nông sản bạn mua đến từ đâu"
+- assertVisible: "Quét tem QR"
+- assertVisible: "Nhập mã in dưới tem"
+- assertVisible: "Báo tem nghi giả"
+- scrollUntilVisible:
+    element: "Dành cho HTX, cán bộ và nông hộ"
+- assertVisible: "Dành cho HTX, cán bộ và nông hộ"
+- assertVisible: "Đăng nhập"
+- assertVisible: "Đăng ký HTX thí điểm"
+- takeScreenshot: 02-the-dang-nhap
+- scrollUntilVisible:
+    element: "Bài viết"
+- assertVisible: "Bài viết"
+- assertVisible: "Báo tem nghi giả"
+- takeScreenshot: 03-cuoi-trang
+- assertNotVisible: "Cán bộ HTX"

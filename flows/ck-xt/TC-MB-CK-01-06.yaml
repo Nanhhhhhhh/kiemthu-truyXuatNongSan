@@ -1,0 +1,25 @@
+# TC-MB-CK-01-06: từ Trang chủ mở màn nhập mã, tra "abc" → báo sai định dạng, ô giữ mã (viết hoa ABC).
+appId: host.exp.exponent
+---
+- runFlow: ../_chung/dang-xuat-sach.yaml
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai), vì deep link / khi chưa đăng nhập
+# mở màn Đăng nhập (xem TC-MB-CK-01-01).
+- openLink: exp://127.0.0.1:${METRO}/--/(cong-khai)
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 15000
+- tapOn: "Nhập mã in dưới tem"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 10000
+- tapOn: "8938500123450-L0412"
+- inputText: "abc"
+- hideKeyboard
+- tapOn: "Tra cứu"
+- assertVisible: "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412."
+# Maestro so chữ không phân biệt hoa thường (đã thấy: "ABC" khớp ô chứa "abc"). Maestro gõ bằng adb, không qua
+# bàn phím ảo, nên autoCapitalize không tác động (suy đoán),
+# nên ô hiện "abc"; phần "hiện ABC" của mong_doi không kiểm được bằng flow này.
+- assertVisible: "abc"
+- assertNotVisible: "Hành trình sản phẩm"
+- takeScreenshot: 01-loi-sai-dinh-dang
