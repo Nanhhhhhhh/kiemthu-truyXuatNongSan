@@ -1,0 +1,29 @@
+# PROTOTYPE: flow con dùng chung. Mở lại dự án, đóng menu dev Expo, đăng xuất nếu còn phiên.
+# Sau flow này app chưa đăng nhập, dù lần chạy trước dừng ở đâu. Ca tự mở màn bắt đầu bằng deep link.
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản.*|Chọn vai trò.*|Tổng quan|Toggle performance monitor"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Toggle performance monitor"
+    commands:
+      - back
+- runFlow:
+    when:
+      visible: "Tổng quan"
+    commands:
+      - tapOn: "Thêm"
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
+- runFlow:
+    when:
+      visible: "Vào khu làm việc"
+    commands:
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
