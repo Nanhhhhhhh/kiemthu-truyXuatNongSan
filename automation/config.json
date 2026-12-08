@@ -1,0 +1,37 @@
+{
+  "_note": "Cấu hình dự án kiểm thử, KHÔNG chứa token. Token đọc từ ~/zephyr_token.txt, ~/jira_token.txt.",
+  "site": "https://nanhyeager.atlassian.net",
+  "cloudId": "6b1a2110-2942-4230-9f77-fb4b86f33caf",
+  "project": {
+    "key": "TXNS",
+    "name": "kiemthu-truyXuatNongSan",
+    "type": "company-managed (classic) software",
+    "created": false
+  },
+  "sut": {
+    "path": "/Users/macos/Downloads/truyXuatNongsan",
+    "commit": "0f65843",
+    "scope": "apps/mobile (toàn bộ)"
+  },
+  "accounts": {
+    "Bá Bách": "712020:425d0a15-977d-4803-9cc6-d32464a437dd",
+    "Đoàn Huy": "712020:c215afdf-77b0-46d6-94dc-d11e0f556c0b",
+    "Hoàng Nam": "712020:227e358d-7f57-4a36-9d40-56978cea3b9c",
+    "Nam Anh": "TODO: accountId của chủ site (atlassianUserInfo)"
+  },
+  "owners_by_area": {
+    "01-cong-khai-va-xac-thuc": "Bá Bách",
+    "02-nong-ho": "Đoàn Huy",
+    "03-quan-ly-san-xuat": "Đoàn Huy",
+    "04-quan-ly-nhat-ky-lo-tem": "Hoàng Nam",
+    "05-quan-tri-va-nen-tang": "Nam Anh"
+  },
+  "previous_dashboard": {
+    "id": "10001",
+    "projects": [
+      "ORAN",
+      "UMED"
+    ],
+    "scripts": "/Users/macos/Projects/kiemthu/automation/jira_dash.py"
+  }
+}

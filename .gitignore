@@ -1,0 +1,8 @@
+runs/
+evidence/
+*.log
+__pycache__/
+.DS_Store
+# token, mật khẩu: không bao giờ vào repo
+*token*.txt
+.env
