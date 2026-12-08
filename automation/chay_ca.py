@@ -16,6 +16,8 @@ Script:
 Chạy: python3 automation/chay_ca.py TC-MB-CK-01-01 TC-MB-CK-01-05   # một vài ca
       python3 automation/chay_ca.py --khu CK-XT [--khong-chay-lai] # mọi flow của khu
       python3 automation/chay_ca.py --kiem                          # chỉ kiểm flow + kết quả, không chạy
+      python3 automation/chay_ca.py --ghi <mã> --ghi-chu "..." [--bug BUG-nn --phan-loai]
+      python3 automation/chay_ca.py --ghi <mã> --trang-thai Blocked --ghi-chu "lý do"
 """
 import argparse
 import datetime
@@ -57,7 +59,7 @@ def flow_cua(ma, khu):
 
 def kiem_flow(path, ca):
     """Trả danh sách lỗi: assertVisible phải lấy nguyên văn từ mong_doi (hoặc du_lieu, khi kiểm ô giữ
-    nguyên giá trị đã nhập); ca phải là tu-dong. Điều hướng (extendedWaitUntil, tapOn) không bị kiểm."""
+    nguyên giá trị đã nhập); `.*` trong chuỗi là phần động, từng khúc còn lại phải có nguyên văn. Ca phải là tu-dong. Điều hướng (extendedWaitUntil, tapOn) không bị kiểm."""
     loi, mong_doi = [], norm(ca["mong_doi"] + " " + str(ca.get("du_lieu") or ""))
     if ca["thuc_thi"] != "tu-dong":
         loi.append(f"ca là '{ca['thuc_thi']}', không phải tu-dong")
@@ -71,7 +73,7 @@ def kiem_flow(path, ca):
             chuoi = b.get("assertVisible") if isinstance(b, dict) else None
             if isinstance(chuoi, dict):
                 chuoi = chuoi.get("text")
-            if isinstance(chuoi, str) and norm(chuoi) not in mong_doi:
+            if isinstance(chuoi, str) and any(k and k not in mong_doi for k in norm(chuoi).split(".*")):
                 loi.append(f"assertVisible {chuoi!r} không có nguyên văn trong mong_doi")
     return loi
 
@@ -91,9 +93,10 @@ def chay_dot(cac_ma, ca, run, st, mb):
     luc = datetime.datetime.now()
     out = run / "evidence/ca" / f"dot-{luc:%H%M%S}"
     out.mkdir(parents=True, exist_ok=True)
-    subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", "-e", f"METRO={mb['metroPort']}",
+    bien = ["-e", f"METRO={mb['metroPort']}", "-e", f"API=http://localhost:{st['ports']['api']}/api"]
+    subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", *bien,
                     str(FLOWS / "_chung/khoi-dong.yaml")], env=ENV, capture_output=True, text=True)
-    p = subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", "-e", f"METRO={mb['metroPort']}",
+    p = subprocess.run([str(MAESTRO), "--device", mb["serial"], "test", *bien,
                         "--format", "JUNIT", "--output", str(out / "junit.xml"), "--test-output-dir", str(out),
                         *[str(flow_cua(ma, ca[ma]["khu"])) for ma in cac_ma]],
                        env=ENV, capture_output=True, text=True)
@@ -159,13 +162,43 @@ def kiem_ket_qua(ket_qua, ca):
     return loi
 
 
+def ghi_tay(a):
+    """Phân loại / ghi chú / Blocked do người viết. Dựng lại `comment` theo cùng khuôn với ghi()."""
+    ket_qua = json.loads(KQ.read_text()) if KQ.exists() else {}
+    r = ket_qua.get(a.ghi)
+    if not a.ghi_chu:
+        return "Thiếu --ghi-chu."
+    if a.trang_thai:
+        ket_qua[a.ghi] = {"status": a.trang_thai, "sec": 0, "evidence": (r or {}).get("evidence"),
+                          "comment": a.ghi_chu, "ghi_chu": a.ghi_chu, "bug": a.bug, "phan_loai": True,
+                          "lan": (r or {}).get("lan", [])}
+    else:
+        if not r or not r.get("lan"):
+            return f"{a.ghi} chưa chạy lần nào."
+        if a.phan_loai and not a.bug:
+            return "--phan-loai cần --bug."
+        lan = r["lan"][-1]
+        r.update(ghi_chu=a.ghi_chu, bug=a.bug or r.get("bug"), phan_loai=r["status"] == "Pass" or a.phan_loai or r.get("phan_loai", False))
+        r["comment"] = (f"Tự động (Maestro), run {lan['runId']}, SUT {GHIM} (checkout {lan['commit']})."
+                        + ("" if r["status"] == "Pass" else f" Hỏng ở: {lan['hong']}") + f" {a.ghi_chu}")
+    KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
+    print(f"{a.ghi}: {ket_qua[a.ghi]['status']}, bug={ket_qua[a.ghi].get('bug')}, phan_loai={ket_qua[a.ghi]['phan_loai']}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ma", nargs="*")
     ap.add_argument("--khu")
     ap.add_argument("--khong-chay-lai", action="store_true", help="không tự chạy lại ca đỏ")
     ap.add_argument("--kiem", action="store_true")
+    ap.add_argument("--ghi", metavar="MA", help="ghi phần người viết cho một ca rồi thoát (cùng --ghi-chu ...)")
+    ap.add_argument("--ghi-chu")
+    ap.add_argument("--bug")
+    ap.add_argument("--phan-loai", action="store_true", help="xác nhận Fail là lỗi sản phẩm (cần --bug)")
+    ap.add_argument("--trang-thai", choices=["Blocked", "Not Executed"], help="ca không chạy được, --ghi-chu là lý do")
     a = ap.parse_args()
+    if a.ghi:
+        sys.exit(ghi_tay(a))
 
     ca = cac_ca()
     co_flow = {p.stem: p for p in FLOWS.glob("*/TC-*.yaml")}
@@ -192,6 +225,7 @@ def main():
 
     def dot(cac_ma, nhan):
         kq = chay_dot(cac_ma, ca, run, st, mb)
+        ket_qua = json.loads(KQ.read_text()) if KQ.exists() else {}  # đọc lại: giữ phần người viết trong lúc chạy
         for ma in cac_ma:
             ghi(ket_qua, ma, kq[ma])
             print(f"{nhan} {ma} {'XANH' if kq[ma]['rc'] == 0 else 'ĐỎ'} {kq[ma]['sec']}s  {kq[ma]['evidence']}"
