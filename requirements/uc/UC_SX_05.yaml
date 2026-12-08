@@ -1,0 +1,313 @@
+ma: UC_SX_05
+ten: Quản lý sản phẩm, chứng nhận, kiểm nghiệm
+nguon: docs/srs/srs.md:2290
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 9
+  Một phần: 2
+  Chưa làm: 1
+man:
+- ma: MB-SX-01
+  ten: Thêm (mục dẫn vào khu Sản xuất)
+- ma: MB-SX-15
+  ten: Sản phẩm & chứng nhận
+- ma: MB-SX-16
+  ten: Chi tiết sản phẩm
+- ma: MB-SX-17
+  ten: Thêm sản phẩm; Sửa sản phẩm
+- ma: MB-SX-18
+  ten: Thêm chứng nhận
+- ma: MB-SX-19
+  ten: Thêm kết quả kiểm nghiệm
+- ma: TP-TEP
+  ten: Tệp đính kèm (`features/san-xuat/tep-dinh-kem.tsx`, `anh-pdf.ts`)
+doi_chieu:
+- khu: SX
+  muc_srs: MF01 Xem sản phẩm
+  ma_muc:
+  - MF01
+  man:
+  - MB-SX-15
+  - MB-SX-16
+  man_goc: MB-SX-15, 16
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:199
+- khu: SX
+  muc_srs: MF02 Thêm / sửa sản phẩm
+  ma_muc:
+  - MF02
+  man:
+  - MB-SX-17
+  man_goc: MB-SX-17
+  trang_thai: Một phần
+  ghi_chu: Không có ảnh xem trước trong form
+  nguon: apps/mobile/docs/doi-chieu-srs.md:200
+- khu: SX
+  muc_srs: MF03 Thêm chứng nhận
+  ma_muc:
+  - MF03
+  man:
+  - MB-SX-18
+  man_goc: MB-SX-18
+  trang_thai: Đủ
+  ghi_chu: Ngày gõ tay; thêm chuyển JPEG→PDF
+  nguon: apps/mobile/docs/doi-chieu-srs.md:201
+- khu: SX
+  muc_srs: MF04 Thêm kiểm nghiệm
+  ma_muc:
+  - MF04
+  man:
+  - MB-SX-19
+  man_goc: MB-SX-19
+  trang_thai: Đủ
+  ghi_chu: Ngày gõ tay; kết quả dạng ô chọn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:202
+- khu: SX
+  muc_srs: AF01 Mở PDF
+  ma_muc:
+  - AF01
+  man:
+  - MB-SX-16
+  man_goc: MB-SX-16
+  trang_thai: Đủ
+  ghi_chu: Mở bằng ứng dụng ngoài
+  nguon: apps/mobile/docs/doi-chieu-srs.md:203
+- khu: SX
+  muc_srs: AF02 Chưa lưu thì chưa thêm chứng nhận
+  ma_muc:
+  - AF02
+  man:
+  - MB-SX-17
+  man_goc: MB-SX-17
+  trang_thai: Đủ
+  ghi_chu: Khối thông báo; nút thêm chỉ có ở chi tiết
+  nguon: apps/mobile/docs/doi-chieu-srs.md:204
+- khu: SX
+  muc_srs: AF03 Hỏi khi hủy
+  ma_muc:
+  - AF03
+  man:
+  - MB-SX-17
+  - MB-SX-18
+  - MB-SX-19
+  man_goc: MB-SX-17, 18, 19
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:205
+- khu: SX
+  muc_srs: EX01, EX03–EX05, EX07
+  ma_muc:
+  - EX01
+  - EX03
+  - EX04
+  - EX05
+  - EX07
+  man:
+  - MB-SX-17
+  - MB-SX-18
+  - MB-SX-19
+  - TP-TEP
+  man_goc: MB-SX-17, 18, 19, TP-TEP
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:206
+- khu: SX
+  muc_srs: EX02, EX06 (backend)
+  ma_muc:
+  - EX02
+  - EX06
+  man:
+  - MB-SX-17
+  - MB-SX-19
+  man_goc: MB-SX-17, 19
+  trang_thai: Đủ
+  ghi_chu: Câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:207
+- khu: SX
+  muc_srs: EX08, EX09
+  ma_muc:
+  - EX08
+  - EX09
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Như trên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:208
+- khu: SX
+  muc_srs: BR07 Nhãn hiệu lực
+  ma_muc:
+  - BR07
+  man:
+  - MB-SX-16
+  man_goc: MB-SX-16
+  trang_thai: Đủ
+  ghi_chu: Backend tính
+  nguon: apps/mobile/docs/doi-chieu-srs.md:209
+- khu: SX
+  muc_srs: Sửa / xóa chứng nhận, kiểm nghiệm (TBD07)
+  ma_muc: []
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: SRS chưa chốt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:210
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem sản phẩm
+  nguon: docs/srs/srs.md:2305
+- ma: MF02
+  ten: Thêm / sửa sản phẩm
+  nguon: docs/srs/srs.md:2312
+- ma: MF03
+  ten: Thêm chứng nhận
+  nguon: docs/srs/srs.md:2321
+- ma: MF04
+  ten: Thêm kết quả kiểm nghiệm
+  nguon: docs/srs/srs.md:2328
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "PDF" ở một chứng nhận hoặc kiểm nghiệm
+  Xử lý hệ thống: Mở tệp PDF ở thẻ mới
+  Điểm tiếp tục: MF01
+  nguon: docs/srs/srs.md:2339
+- ma: AF02
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Đang thêm sản phẩm chưa lưu
+  Xử lý hệ thống: Khối "Chứng nhận", "Kết quả kiểm nghiệm" khóa, ghi "Lưu sản phẩm trước khi thêm chứng nhận, kiểm nghiệm."
+  Điểm tiếp tục: MF02 – bước 2
+  nguon: docs/srs/srs.md:2340
+- ma: AF03
+  Rẽ nhánh từ: MF02 – MF04
+  Điều kiện / Hành động: Bấm "Hủy" hoặc chọn sản phẩm khác khi có thay đổi chưa lưu
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+  Điểm tiếp tục: Bước trước / Kết thúc
+  nguon: docs/srs/srs.md:2341
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – MF04 / BR05, BR06
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc, hoặc hạn sử dụng không phải số nguyên dương
+  Thông báo: 'Trống: "Vui lòng nhập {tên trường}." Hạn sử dụng: "Hạn sử dụng phải là số ngày lớn hơn 0."'
+  Xử lý hệ thống: Đánh dấu ô lỗi; không lưu
+  nguon: docs/srs/srs.md:2432
+  thong_bao_nguyen_van:
+  - Vui lòng nhập {tên trường}.
+  - Hạn sử dụng phải là số ngày lớn hơn 0.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 4 / BR02
+  Điều kiện phát sinh: GTIN đã dùng cho sản phẩm khác của đơn vị
+  Thông báo: '"GTIN đã được dùng cho sản phẩm khác."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2433
+  thong_bao_nguyen_van:
+  - GTIN đã được dùng cho sản phẩm khác.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / BR01
+  Điều kiện phát sinh: Ảnh không phải JPG / PNG hoặc quá dung lượng
+  Thông báo: '"Ảnh phải là JPG hoặc PNG và không vượt dung lượng cho phép."'
+  Xử lý hệ thống: Không nhận tệp
+  nguon: docs/srs/srs.md:2434
+  thong_bao_nguyen_van:
+  - Ảnh phải là JPG hoặc PNG và không vượt dung lượng cho phép.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 3 / BR-C09
+  Điều kiện phát sinh: GTIN sai độ dài hoặc số kiểm tra
+  Thông báo: '"GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1."'
+  Xử lý hệ thống: Không có dấu "✓"; không lưu
+  nguon: docs/srs/srs.md:2435
+  thong_bao_nguyen_van:
+  - 'GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1.'
+- ma: EX05
+  Rẽ nhánh từ: MF03, MF04 – bước 2
+  Điều kiện phát sinh: Tệp chứng từ không phải PDF hoặc quá dung lượng
+  Thông báo: '"Tệp phải là PDF và không vượt dung lượng cho phép."'
+  Xử lý hệ thống: Không nhận tệp
+  nguon: docs/srs/srs.md:2436
+  thong_bao_nguyen_van:
+  - Tệp phải là PDF và không vượt dung lượng cho phép.
+- ma: EX06
+  Rẽ nhánh từ: MF04 – bước 2 / BR08
+  Điều kiện phát sinh: Lô không tồn tại hoặc không thuộc sản phẩm
+  Thông báo: '"Lô không tồn tại hoặc không thuộc sản phẩm này."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2437
+  thong_bao_nguyen_van:
+  - Lô không tồn tại hoặc không thuộc sản phẩm này.
+- ma: EX07
+  Rẽ nhánh từ: MF04 – bước 2 / BR09
+  Điều kiện phát sinh: Ngày kiểm nghiệm sau ngày hôm nay
+  Thông báo: '"Ngày kiểm nghiệm không được sau ngày hôm nay."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2438
+  thong_bao_nguyen_van:
+  - Ngày kiểm nghiệm không được sau ngày hôm nay.
+- ma: EX08
+  Rẽ nhánh từ: MF01 – bước 1 / BR-C14
+  Điều kiện phát sinh: Không tải được dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" thì tải lại
+  nguon: docs/srs/srs.md:2439
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+- ma: EX09
+  Rẽ nhánh từ: MF01 – MF04 / 3.1
+  Điều kiện phát sinh: Vai trò không được phép mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối; không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:2440
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Ảnh sản phẩm
+  Quy tắc / Kết quả xử lý: Không bắt buộc. JPG hoặc PNG; dung lượng tối đa xem TBD03
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:2347
+- ma: BR02
+  Điều kiện / Sự kiện: GTIN
+  Quy tắc / Kết quả xử lý: Bắt buộc; đúng độ dài và số kiểm tra theo BR-C09; không trùng trong đơn vị
+  Ngoại lệ: EX02, EX04
+  nguon: docs/srs/srs.md:2348
+- ma: BR03
+  Điều kiện / Sự kiện: Quy trình áp dụng
+  Quy tắc / Kết quả xử lý: Chọn từ quy trình của đơn vị (UC_SX_04)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2349
+- ma: BR04
+  Điều kiện / Sự kiện: Vùng trồng nguồn
+  Quy tắc / Kết quả xử lý: Chọn nhiều; chỉ vùng loại "Vùng trồng" của đơn vị (UC_SX_01)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2350
+- ma: BR05
+  Điều kiện / Sự kiện: Hạn sử dụng
+  Quy tắc / Kết quả xử lý: Số nguyên ngày, lớn hơn 0; không bắt buộc
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:2351
+- ma: BR06
+  Điều kiện / Sự kiện: Chứng nhận
+  Quy tắc / Kết quả xử lý: 'Bắt buộc: loại, số chứng nhận, tổ chức cấp, ngày hiệu lực đến, tệp PDF'
+  Ngoại lệ: EX01, EX05
+  nguon: docs/srs/srs.md:2352
+- ma: BR07
+  Điều kiện / Sự kiện: Nhãn hiệu lực chứng nhận
+  Quy tắc / Kết quả xử lý: 'Tính theo ngày hôm nay (giờ Việt Nam). Còn hơn N ngày: "Còn hiệu lực" (xanh). Còn từ 0 đến N ngày: "Hết hạn sau {n} ngày" (vàng). Đã qua ngày hiệu lực đến: "Đã hết hạn" (đỏ). N theo TBD-C19. Chứng nhận hết hạn còn hiện trên trang công khai không xem TBD04'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2353
+- ma: BR08
+  Điều kiện / Sự kiện: Kết quả kiểm nghiệm
+  Quy tắc / Kết quả xử lý: Gắn với một lô có thật của đơn vị, thuộc sản phẩm đang chọn. Loại lô (lô thu hoạch hay lô sản phẩm) xem TBD05
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:2354
+- ma: BR09
+  Điều kiện / Sự kiện: Ngày kiểm nghiệm
+  Quy tắc / Kết quả xử lý: Không sau ngày hôm nay
+  Ngoại lệ: EX07
+  nguon: docs/srs/srs.md:2355
+- ma: BR10
+  Điều kiện / Sự kiện: Kết quả "Không đạt"
+  Quy tắc / Kết quả xử lý: Lưu và hiện nhãn đỏ. Ảnh hưởng tới đóng gói, tem, trang công khai xem TBD06
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2356

@@ -1,0 +1,285 @@
+ma: UC_SX_02
+ten: Quản lý nông hộ
+nguon: docs/srs/srs.md:1770
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 2
+  Đủ: 8
+  Chưa làm: 1
+man:
+- ma: MB-SX-07
+  ten: Nông hộ
+- ma: MB-SX-08
+  ten: Chi tiết nông hộ
+- ma: MB-SX-09
+  ten: Thêm nông hộ
+- ma: TP-TEP
+  ten: Tệp đính kèm (`features/san-xuat/tep-dinh-kem.tsx`, `anh-pdf.ts`)
+doi_chieu:
+- khu: SX
+  muc_srs: MF01 Xem danh sách
+  ma_muc:
+  - MF01
+  man:
+  - MB-SX-07
+  - MB-SX-08
+  man_goc: MB-SX-07, 08
+  trang_thai: Một phần
+  ghi_chu: Thẻ thay bảng; nhãn khác ("Tự ghi nhật ký", "Chưa gán thửa"); thiếu câu "{n} nông hộ · CCCD…"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:170
+- khu: SX
+  muc_srs: MF02 Thêm nông hộ
+  ma_muc:
+  - MF02
+  man:
+  - MB-SX-09
+  man_goc: MB-SX-09
+  trang_thai: Đủ
+  ghi_chu: Ảnh chỉ từ thư viện
+  nguon: apps/mobile/docs/doi-chieu-srs.md:171
+- khu: SX
+  muc_srs: MF03 Xem / ẩn CCCD
+  ma_muc:
+  - MF03
+  man:
+  - MB-SX-07
+  - MB-SX-08
+  man_goc: MB-SX-07, 08
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:172
+- khu: SX
+  muc_srs: AF01 Xem hộ khác
+  ma_muc:
+  - AF01
+  man:
+  - MB-SX-07
+  man_goc: MB-SX-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:173
+- khu: SX
+  muc_srs: AF02 Rời màn thì che lại
+  ma_muc:
+  - AF02
+  man:
+  - MB-SX-07
+  - MB-SX-08
+  man_goc: MB-SX-07, 08
+  trang_thai: Đủ
+  ghi_chu: 'Thêm: che khi app ra nền'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:174
+- khu: SX
+  muc_srs: AF03 Cờ HTX nhập hộ
+  ma_muc:
+  - AF03
+  man:
+  - MB-SX-09
+  man_goc: MB-SX-09
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:175
+- khu: SX
+  muc_srs: AF04 Hỏi khi hủy
+  ma_muc:
+  - AF04
+  man:
+  - MB-SX-09
+  man_goc: MB-SX-09
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:176
+- khu: SX
+  muc_srs: EX01, EX04, EX05
+  ma_muc:
+  - EX01
+  - EX04
+  - EX05
+  man:
+  - MB-SX-09
+  - TP-TEP
+  man_goc: MB-SX-09, TP-TEP
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:177
+- khu: SX
+  muc_srs: EX02, EX03, EX08 (backend)
+  ma_muc:
+  - EX02
+  - EX03
+  - EX08
+  man:
+  - MB-SX-07
+  - MB-SX-09
+  man_goc: MB-SX-07, 09
+  trang_thai: Đủ
+  ghi_chu: Câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:178
+- khu: SX
+  muc_srs: EX06 Không quyền / EX07 Lỗi tải
+  ma_muc:
+  - EX06
+  - EX07
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Như UC_SX_01 EX11, EX14
+  nguon: apps/mobile/docs/doi-chieu-srs.md:179
+- khu: SX
+  muc_srs: Sửa / ngừng / xóa nông hộ (TBD06)
+  ma_muc: []
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: SRS chưa chốt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:180
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem danh sách nông hộ
+  nguon: docs/srs/srs.md:1785
+- ma: MF02
+  ten: Thêm nông hộ
+  nguon: docs/srs/srs.md:1792
+- ma: MF03
+  ten: Xem / ẩn CCCD
+  nguon: docs/srs/srs.md:1801
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện / Hành động: Đang hiện CCCD hộ A, bấm "Xem" ở hộ B
+  Xử lý hệ thống: Ghi thêm một dòng audit cho hộ B; dải thông báo đổi sang hộ B
+  Điểm tiếp tục: MF03 – bước 3
+  nguon: docs/srs/srs.md:1813
+- ma: AF02
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện / Hành động: Rời màn hoặc tải lại trang khi CCCD đang hiện
+  Xử lý hệ thống: CCCD trở về dạng che
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1814
+- ma: AF03
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện / Hành động: Tích "Nông hộ không dùng smartphone — HTX sẽ nhập hộ nhật ký"
+  Xử lý hệ thống: Lưu cờ; cột "Cách ghi" hiện "HTX nhập hộ"
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:1815
+- ma: AF04
+  Rẽ nhánh từ: MF02 – bước 1–3
+  Điều kiện / Hành động: Bấm "Hủy" hoặc đóng ngăn kéo khi đã nhập
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"; đồng ý thì đóng, không lưu
+  Điểm tiếp tục: Kết thúc / bước trước
+  nguon: docs/srs/srs.md:1816
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2 / BR02, BR03
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc hoặc sai định dạng
+  Thông báo: 'Trống: "Vui lòng nhập {tên trường}." Sai SĐT: "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0." Sai CCCD: "Số CCCD phải gồm đúng 12 chữ số."'
+  Xử lý hệ thống: Đánh dấu ô lỗi; không lưu
+  nguon: docs/srs/srs.md:1890
+  thong_bao_nguyen_van:
+  - Vui lòng nhập {tên trường}.
+  - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+  - Số CCCD phải gồm đúng 12 chữ số.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 2 / BR02
+  Điều kiện phát sinh: Số điện thoại đã có trong đơn vị
+  Thông báo: '"Số điện thoại đã được dùng cho nông hộ khác."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:1891
+  thong_bao_nguyen_van:
+  - Số điện thoại đã được dùng cho nông hộ khác.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 4 / BR03
+  Điều kiện phát sinh: CCCD đã có trong đơn vị
+  Thông báo: '"Số CCCD đã tồn tại trong đơn vị."'
+  Xử lý hệ thống: Không lưu; không hiện tên hộ trùng
+  nguon: docs/srs/srs.md:1892
+  thong_bao_nguyen_van:
+  - Số CCCD đã tồn tại trong đơn vị.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 4 / BR05
+  Điều kiện phát sinh: Chưa tích xác nhận hoặc chưa tải phiếu
+  Thông báo: '"Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:1893
+  thong_bao_nguyen_van:
+  - Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu.
+- ma: EX05
+  Rẽ nhánh từ: MF02 – bước 3 / BR05
+  Điều kiện phát sinh: Tệp sai định dạng hoặc quá dung lượng
+  Thông báo: '"Tệp phải là PDF, JPG hoặc PNG và không vượt dung lượng cho phép."'
+  Xử lý hệ thống: Không nhận tệp
+  nguon: docs/srs/srs.md:1894
+  thong_bao_nguyen_van:
+  - Tệp phải là PDF, JPG hoặc PNG và không vượt dung lượng cho phép.
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 1, MF03 – bước 1 / 3.1
+  Điều kiện phát sinh: Vai trò không được phép mở màn, thêm hộ hoặc xem CCCD
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối; không trả CCCD; không ghi dòng audit xem CCCD
+  nguon: docs/srs/srs.md:1895
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 1 / BR-C14
+  Điều kiện phát sinh: Không tải được danh sách
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" thì tải lại
+  nguon: docs/srs/srs.md:1896
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+- ma: EX08
+  Rẽ nhánh từ: MF03 – bước 1
+  Điều kiện phát sinh: Không ghi được audit log
+  Thông báo: '"Chưa xem được CCCD. Vui lòng thử lại."'
+  Xử lý hệ thống: Không hiện CCCD; CCCD chỉ hiện khi đã ghi audit
+  nguon: docs/srs/srs.md:1897
+  thong_bao_nguyen_van:
+  - Chưa xem được CCCD. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Hiển thị số điện thoại trong bảng
+  Quy tắc / Kết quả xử lý: 'Che giữa: 4 số đầu, `***`, 3 số cuối (`0905 *** 334`)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1822
+- ma: BR02
+  Điều kiện / Sự kiện: Số điện thoại
+  Quy tắc / Kết quả xử lý: 10 chữ số, bắt đầu bằng 0; không trùng trong đơn vị. Trùng giữa hai đơn vị xem TBD02
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:1823
+- ma: BR03
+  Điều kiện / Sự kiện: Số CCCD
+  Quy tắc / Kết quả xử lý: Đúng 12 chữ số; áp dụng BR-C07 (mã hóa, che, không trùng trong đơn vị)
+  Ngoại lệ: EX01, EX03
+  nguon: docs/srs/srs.md:1824
+- ma: BR04
+  Điều kiện / Sự kiện: Gán thửa
+  Quy tắc / Kết quả xử lý: Chọn được nhiều thửa. Chỉ liệt kê thửa của đơn vị chưa gán nông hộ (UC_SX_01 BR10). Không bắt buộc khi thêm
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1825
+- ma: BR05
+  Điều kiện / Sự kiện: Phiếu đồng ý xử lý dữ liệu cá nhân
+  Quy tắc / Kết quả xử lý: 'Bắt buộc tích xác nhận và tải tệp phiếu đã ký mới lưu được (BR-C07). Tệp: PDF, JPG, PNG. Giới hạn dung lượng xem TBD05'
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:1826
+- ma: BR06
+  Điều kiện / Sự kiện: Cột "Nhật ký đủ"
+  Quy tắc / Kết quả xử lý: Tỷ lệ phần trăm, số nguyên, theo định nghĩa TBD-C05. Hộ chưa có thửa đang trong vụ hiện "—"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1827
+- ma: BR07
+  Điều kiện / Sự kiện: Xem CCCD đầy đủ
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX. Mỗi lần bấm "Xem" ghi một dòng audit, kể cả xem lại cùng hộ (BR-C08). Vai trò khác không thấy nút "Xem"
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:1828
+- ma: BR08
+  Điều kiện / Sự kiện: Cờ "HTX nhập hộ"
+  Quy tắc / Kết quả xử lý: Chỉ dùng để phân loại cách ghi. Không giới hạn việc HTX nhập hộ cho hộ khác (TBD-C14). Hộ có cờ còn đăng nhập OTP được không xem TBD04
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1829
+- ma: BR09
+  Điều kiện / Sự kiện: Cột "Đồng ý xử lý dữ liệu"
+  Quy tắc / Kết quả xử lý: '"Đã ký {dd/mm/yyyy}" (BR-C13) với ngày tải phiếu; "Chưa ký" khi chưa có phiếu (TBD03)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1830

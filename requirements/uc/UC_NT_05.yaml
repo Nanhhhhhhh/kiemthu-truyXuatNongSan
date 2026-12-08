@@ -1,0 +1,255 @@
+ma: UC_NT_05
+ten: Duyệt đơn vị đăng ký
+nguon: docs/srs/srs.md:1062
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 7
+  Bỏ: 1
+  Một phần: 3
+man:
+- ma: MB-NT-01
+  ten: Doanh nghiệp (đơn vị đăng ký)
+- ma: MB-NT-02
+  ten: Chi tiết đơn vị
+- ma: MB-NT-09
+  ten: Tôi (quản trị nền tảng)
+doi_chieu:
+- khu: QT-NT
+  muc_srs: MF01 Duyệt
+  ma_muc:
+  - MF01
+  man:
+  - MB-NT-01
+  - MB-NT-02
+  man_goc: MB-NT-01, MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: Nút duyệt chỉ trong chi tiết; câu xác nhận khác MH03
+  nguon: apps/mobile/docs/doi-chieu-srs.md:310
+- khu: QT-NT
+  muc_srs: MF02 Từ chối
+  ma_muc:
+  - MF02
+  man:
+  - MB-NT-02
+  man_goc: MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:311
+- khu: QT-NT
+  muc_srs: AF01 / AF02 Tab Đang hoạt động / Bị từ chối
+  ma_muc:
+  - AF01
+  - AF02
+  man:
+  - MB-NT-01
+  - MB-NT-02
+  man_goc: MB-NT-01, MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: Thêm tab "Tạm ngừng"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:312
+- khu: QT-NT
+  muc_srs: AF03 Huỷ
+  ma_muc:
+  - AF03
+  man:
+  - MB-NT-02
+  man_goc: MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:313
+- khu: QT-NT
+  muc_srs: AF04 Đồng bộ Cổng TXNG / Cấu hình hệ thống
+  ma_muc:
+  - AF04
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Theo phạm vi đã duyệt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:314
+- khu: QT-NT
+  muc_srs: AF05 Sang danh mục / quy trình chuẩn
+  ma_muc:
+  - AF05
+  man:
+  - MB-NT-09
+  man_goc: Tab "Danh mục", MB-NT-09
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:315
+- khu: QT-NT
+  muc_srs: BR06 Số đếm tab, thanh đầu trang
+  ma_muc:
+  - BR06
+  man:
+  - MB-NT-01
+  man_goc: MB-NT-01
+  trang_thai: Một phần
+  ghi_chu: Có số ở tab; không có dòng tổng ở đầu trang
+  nguon: apps/mobile/docs/doi-chieu-srs.md:316
+- khu: QT-NT
+  muc_srs: BR08 / TBD03 Tạm ngừng, mở lại
+  ma_muc:
+  - BR08
+  man:
+  - MB-NT-02
+  man_goc: MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: Mở lại không hỏi xác nhận
+  nguon: apps/mobile/docs/doi-chieu-srs.md:317
+- khu: QT-NT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man: []
+  man_goc: Khu `nen-tang`
+  trang_thai: Một phần
+  ghi_chu: Chặn bằng nhóm route theo vai trò, không hiện câu EX01
+  nguon: apps/mobile/docs/doi-chieu-srs.md:318
+- khu: QT-NT
+  muc_srs: EX02, EX03, EX05
+  ma_muc:
+  - EX02
+  - EX03
+  - EX05
+  man:
+  - MB-NT-02
+  man_goc: MB-NT-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:319
+- khu: QT-NT
+  muc_srs: EX04
+  ma_muc:
+  - EX04
+  man:
+  - MB-NT-02
+  man_goc: MB-NT-02
+  trang_thai: Một phần
+  ghi_chu: App hiện câu chung thay vì "Không duyệt được đơn vị. Vui lòng thử lại."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:320
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Duyệt đơn vị
+  nguon: docs/srs/srs.md:1079
+- ma: MF02
+  ten: Từ chối đơn vị
+  nguon: docs/srs/srs.md:1090
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Bấm tab "Đang hoạt động"
+  Xử lý hệ thống: Hiện đơn vị đã duyệt; cột thao tác không có "Duyệt", "Từ chối"; bấm tên mở MH02 chỉ xem
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1103
+- ma: AF02
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Bấm tab "Bị từ chối"
+  Xử lý hệ thống: Hiện đơn vị bị từ chối; MH02 hiện thêm lý do, người và thời điểm từ chối; không có thao tác
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1104
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b3; MF02 – b1
+  Điều kiện / Hành động: Bấm "Huỷ" ở hộp xác nhận / hộp lý do
+  Xử lý hệ thống: Không thay đổi
+  Điểm tiếp tục: MF01 – b1
+  nguon: docs/srs/srs.md:1105
+- ma: AF04
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Bấm menu "Đồng bộ Cổng TXNG (GĐ 2)" hoặc "Cấu hình hệ thống"
+  Xử lý hệ thống: Hiện "Chức năng sắp có." (Phần I mục 8; TBD-C18)
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1106
+- ma: AF05
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Bấm menu "Danh mục dùng chung" hoặc "Quy trình mẫu chuẩn"
+  Xử lý hệ thống: Chuyển sang UC_NT_06
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1107
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b1 / BR01
+  Điều kiện phát sinh: Người không phải Quản trị nền tảng mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không thay đổi
+  nguon: docs/srs/srs.md:1204
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – b2 / BR04
+  Điều kiện phát sinh: Lý do trống hoặc dưới 10 ký tự
+  Thông báo: '"Vui lòng nhập lý do từ chối (ít nhất 10 ký tự)."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:1205
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do từ chối (ít nhất 10 ký tự).
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b4; MF02 – b2 / BR05
+  Điều kiện phát sinh: Đơn vị đã được xử lý bởi người khác
+  Thông báo: '"Đơn vị này đã được xử lý. Danh sách đã được cập nhật."'
+  Xử lý hệ thống: Không thay đổi; tải lại danh sách và số đếm
+  nguon: docs/srs/srs.md:1206
+  thong_bao_nguyen_van:
+  - Đơn vị này đã được xử lý. Danh sách đã được cập nhật.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – b5
+  Điều kiện phát sinh: Không tạo được tài khoản hoặc không gửi được thư mời
+  Thông báo: '"Không duyệt được đơn vị. Vui lòng thử lại."'
+  Xử lý hệ thống: Đơn vị giữ "Chờ duyệt"; không tạo tài khoản
+  nguon: docs/srs/srs.md:1207
+  thong_bao_nguyen_van:
+  - Không duyệt được đơn vị. Vui lòng thử lại.
+- ma: EX05
+  Rẽ nhánh từ: MF01, MF02
+  Điều kiện phát sinh: Lỗi khi lưu hoặc mất kết nối
+  Thông báo: '"Không lưu được thay đổi. Vui lòng thử lại."'
+  Xử lý hệ thống: Không thay đổi trạng thái
+  nguon: docs/srs/srs.md:1208
+  thong_bao_nguyen_van:
+  - Không lưu được thay đổi. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Truy cập màn
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị nền tảng
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:1113
+- ma: BR02
+  Điều kiện / Sự kiện: Duyệt hồ sơ thiếu
+  Quy tắc / Kết quả xử lý: 'Hồ sơ "Thiếu ĐKKD" hoặc chữ ký số "Thiếu" vẫn bấm được "Duyệt" (thiết kế hiện nút "Duyệt" ở cả ba dòng); hộp xác nhận nêu phần thiếu. Có chặn duyệt khi thiếu không: TBD01'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1114
+- ma: BR03
+  Điều kiện / Sự kiện: Sau khi duyệt
+  Quy tắc / Kết quả xử lý: Đơn vị đăng nhập được (BR-C11). Tạo một tài khoản Quản trị HTX "Chờ kích hoạt" với email và họ tên người liên hệ (UC_NT_04 BR07), gửi thư mời; kích hoạt theo UC_NT_02 AF01. Hồ sơ đăng ký trở thành hồ sơ đơn vị (UC_NT_03)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1115
+- ma: BR04
+  Điều kiện / Sự kiện: Từ chối
+  Quy tắc / Kết quả xử lý: 'Lý do bắt buộc, 10–500 ký tự. Lưu lý do, người từ chối, thời điểm. Có gửi lý do cho người đăng ký không: TBD02'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1116
+- ma: BR05
+  Điều kiện / Sự kiện: Xử lý đồng thời
+  Quy tắc / Kết quả xử lý: Chỉ đơn vị đang "Chờ duyệt" được duyệt hoặc từ chối. Đơn vị đã được người khác xử lý thì báo lỗi, tải lại danh sách
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:1117
+- ma: BR06
+  Điều kiện / Sự kiện: Số đếm
+  Quy tắc / Kết quả xử lý: Nhãn tab hiện số đơn vị theo trạng thái ("Chờ duyệt · 3"). Thanh đầu trang hiện "[n] doanh nghiệp đang hoạt động · [m] chờ duyệt". Số theo BR-C13
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1118
+- ma: BR07
+  Điều kiện / Sự kiện: Cột Hồ sơ ĐKKD, Chữ ký số
+  Quy tắc / Kết quả xử lý: 'Theo UC_NT_04 BR06: "Đủ" / "Thiếu ĐKKD"; "Có" / "Thiếu". Nhãn "Đủ", "Có" màu xanh; "Thiếu ĐKKD", "Thiếu" màu vàng'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1119
+- ma: BR08
+  Điều kiện / Sự kiện: Tạm ngừng đơn vị đang hoạt động
+  Quy tắc / Kết quả xử lý: 'BR-C11 có trạng thái "tạm ngừng" nhưng thiết kế chưa có thao tác. Người thực hiện, điều kiện, cách mở lại: TBD03'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1120
+- ma: BR09
+  Điều kiện / Sự kiện: Ghi audit log
+  Quy tắc / Kết quả xử lý: 'Duyệt, từ chối đơn vị có ghi audit log không, và ai xem được: TBD04'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1121

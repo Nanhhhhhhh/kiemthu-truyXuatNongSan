@@ -1,0 +1,69 @@
+- ma: PQ
+  noi_dung: 'Phân quyền tổng hợp (SRS mục 5: Phân quyền tổng hợp)'
+  nguon: docs/srs/srs.md:181
+- ma: BR-C01
+  noi_dung: 'Tính ngày được thu hoạch của một thửa trong vụ — Mỗi lần phun có ngày hết cách ly = ngày phun + thời gian cách ly của chính thuốc đó. Ngày được thu hoạch = ngày hết cách ly **muộn nhất** trong mọi lần phun của thửa trong vụ, không phải của lần phun gần nhất. Ví dụ: ngày 1 phun thuốc cách ly 21 ngày, ngày 10 phun thuốc cách ly 3 ngày, thì được thu hoạch từ ngày 22. Lô gộp nhiều thửa lấy ngày muộn nhất. Tính theo ngày lịch, giờ Việt Nam; cách đếm ngày phun xem TBD-C01'
+  nguon: docs/srs/srs.md:210
+- ma: BR-C02
+  noi_dung: Thu hoạch hoặc tạo lô trước ngày được thu hoạch — Từ chối. Chỉ Quản trị HTX được ghi đè, bắt buộc ghi lý do, ghi audit log
+  nguon: docs/srs/srs.md:211
+- ma: BR-C03
+  noi_dung: Lần phun được ghi sau khi đã tạo lô, làm ngày được thu hoạch muộn hơn ngày thu hoạch của lô — Lô bị gắn cảnh báo cách ly; không được đóng gói, không được kích hoạt tem tới khi Quản trị HTX xử lý
+  nguon: docs/srs/srs.md:212
+- ma: BR-C04
+  noi_dung: Lần phun đang chờ duyệt — Vẫn tính vào BR-C01 ngay khi ghi (TBD-C09)
+  nguon: docs/srs/srs.md:213
+- ma: BR-C05
+  noi_dung: Nhật ký và bản ghi sản xuất đã lưu — Không sửa, không xóa. Sửa sai bằng sự kiện điều chỉnh. Mọi bản ghi được nối chuỗi để người mua kiểm chứng dữ liệu chưa bị sửa
+  nguon: docs/srs/srs.md:214
+- ma: BR-C06
+  noi_dung: Dữ liệu của mỗi đơn vị — Chỉ người thuộc đơn vị đó thấy và thao tác. Danh mục dùng chung thì mọi đơn vị xem, chỉ Quản trị nền tảng sửa
+  nguon: docs/srs/srs.md:215
+- ma: BR-C07
+  noi_dung: Số CCCD nông hộ — Lưu mã hóa; hiển thị dạng che `079•••••••523`; chỉ Quản trị HTX xem bản đầy đủ, mỗi lần xem ghi audit log; không trùng trong cùng đơn vị; bắt buộc có phiếu đồng ý xử lý dữ liệu cá nhân (NĐ 13/2023)
+  nguon: docs/srs/srs.md:216
+- ma: BR-C08
+  noi_dung: 'Thao tác nhạy cảm — Bắt buộc ghi audit log: xem CCCD, ghi đè chặn thu hoạch, thu hồi tem, đổi vai trò / khóa tài khoản, sự kiện điều chỉnh, gỡ cảnh báo cách ly của lô. Audit log không sửa, không xóa'
+  nguon: docs/srs/srs.md:217
+- ma: BR-C09
+  noi_dung: Mã GTIN, GLN, SSCC — Đúng độ dài và số kiểm tra GS1. Đơn vị tự đăng ký mã với GS1 Việt Nam; hệ thống chỉ kiểm tra và lưu
+  nguon: docs/srs/srs.md:218
+- ma: BR-C10
+  noi_dung: Thuốc BVTV trạng thái Cấm — Không hiện trong danh sách chọn khi ghi nhật ký. Thuốc "Hạn chế (hữu cơ)" xem TBD-C08
+  nguon: docs/srs/srs.md:219
+- ma: BR-C11
+  noi_dung: Đơn vị chưa được duyệt hoặc bị tạm ngừng — Tài khoản của đơn vị không đăng nhập được
+  nguon: docs/srs/srs.md:220
+- ma: BR-C12
+  noi_dung: Trang công khai — Chỉ hiện nhật ký đã duyệt. Tên nông hộ hiển thị theo TBD-C15
+  nguon: docs/srs/srs.md:221
+- ma: BR-C13
+  noi_dung: Hiển thị dữ liệu — Ngày `dd/mm/yyyy`, giờ `HH:mm` theo giờ Việt Nam; số dùng dấu chấm ngăn nghìn (`1.240`); số thập phân dùng dấu phẩy (`12,4 ha`)
+  nguon: docs/srs/srs.md:222
+- ma: BR-C14
+  noi_dung: Mọi danh sách — Có trạng thái đang tải, rỗng (kèm hướng dẫn thao tác tiếp), lỗi (kèm nút thử lại)
+  nguon: docs/srs/srs.md:223
+- ma: NFR01
+  noi_dung: Màn nông hộ và màn công khai dùng tốt trên điện thoại rộng từ 360px, không cuộn ngang
+  nguon: docs/srs/srs.md:229
+- ma: NFR02
+  noi_dung: Màn quản trị hiển thị đủ ở độ rộng 1280px và 1440px. Bảng từ 6 cột trở lên không đặt form cố định bên cạnh mà mở form dạng ngăn kéo hoặc hộp thoại
+  nguon: docs/srs/srs.md:230
+- ma: NFR03
+  noi_dung: 'Mọi màn quản trị dùng chung một khung: menu trái, thanh đầu trang có tên đơn vị, vai trò, đăng xuất'
+  nguon: docs/srs/srs.md:231
+- ma: NFR04
+  noi_dung: Trang công khai mở không cần cài ứng dụng, không cần đăng nhập
+  nguon: docs/srs/srs.md:232
+- ma: NFR05
+  noi_dung: Dữ liệu lưu trên máy chủ đặt tại Việt Nam
+  nguon: docs/srs/srs.md:233
+- ma: NFR06
+  noi_dung: Quản trị và nông hộ dùng tiếng Việt; trang công khai có tiếng Việt và tiếng Anh (TBD-C02)
+  nguon: docs/srs/srs.md:234
+- ma: NFR07
+  noi_dung: 'Bản demo: OTP, SMS, Zalo, email gửi ở chế độ giả lập; tin hiện ở hộp thư giả lập để người chạy demo xem'
+  nguon: docs/srs/srs.md:235
+- ma: NFR08
+  noi_dung: 'Bản demo: có công cụ đặt "ngày hôm nay" để chạy kịch bản cách ly mà không phải chờ ngày thật'
+  nguon: docs/srs/srs.md:236

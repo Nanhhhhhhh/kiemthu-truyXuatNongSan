@@ -1,0 +1,235 @@
+ma: UC_CK_05
+ten: Xem tổng quan và xuất báo cáo
+nguon: docs/srs/srs.md:4579
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 3
+  Đủ: 4
+  Chưa làm: 2
+man:
+- ma: MB-QL-TQ01
+  ten: Tổng quan
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Xem tổng quan
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Một phần
+  ghi_chu: Bản đồ nhiệt thay bằng thanh ngang
+  nguon: apps/mobile/docs/doi-chieu-srs.md:272
+- khu: QL
+  muc_srs: MF02 Xuất Excel
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Đủ
+  ghi_chu: Chia sẻ tệp thay tải về; câu lỗi khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:273
+- khu: QL
+  muc_srs: AF01 Điều tra
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Đủ
+  ghi_chu: Mở thẳng chi tiết cảnh báo
+  nguon: apps/mobile/docs/doi-chieu-srs.md:274
+- khu: QL
+  muc_srs: AF02 Duyệt / Xem tất cả
+  ma_muc:
+  - AF02
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Một phần
+  ghi_chu: Chạm thẻ; không có "Xem tất cả"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:275
+- khu: QL
+  muc_srs: AF03 Chi tiết cách ly
+  ma_muc:
+  - AF03
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:276
+- khu: QL
+  muc_srs: AF04 Tạo lô
+  ma_muc:
+  - AF04
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:277
+- khu: QL
+  muc_srs: AF05 nhập hộ
+  ma_muc:
+  - AF05
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Chưa làm
+  ghi_chu: Chỉ có câu gợi ý
+  nguon: apps/mobile/docs/doi-chieu-srs.md:278
+- khu: QL
+  muc_srs: EX03, EX05, EX06
+  ma_muc:
+  - EX03
+  - EX05
+  - EX06
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:279
+- khu: QL
+  muc_srs: EX04 Lỗi xuất
+  ma_muc:
+  - EX04
+  man:
+  - MB-QL-TQ01
+  man_goc: TQ01
+  trang_thai: Một phần
+  ghi_chu: Câu khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:280
+muc_srs_chua_doi_chieu:
+- EX01
+- EX02
+luong_chinh:
+- ma: MF01
+  ten: Xem tổng quan
+  nguon: docs/srs/srs.md:4594
+- ma: MF02
+  ten: Xuất Excel
+  nguon: docs/srs/srs.md:4603
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "Điều tra ngay →" (chỉ số cảnh báo) hoặc "Điều tra" (Cần xử lý)
+  Xử lý hệ thống: Mở màn Tem QR, mục cảnh báo tem
+  Điểm tiếp tục: UC_LT_04
+  nguon: docs/srs/srs.md:4615
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "Duyệt" (mục Chờ duyệt) hoặc "Xem tất cả"
+  Xử lý hệ thống: Mở màn Nhật ký canh tác, lọc nhật ký chờ duyệt
+  Điểm tiếp tục: UC_NK_03
+  nguon: docs/srs/srs.md:4616
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "Chi tiết" (mục Đang cách ly)
+  Xử lý hệ thống: Mở màn Lô thu hoạch tại thửa / lô tương ứng
+  Điểm tiếp tục: UC_LT_01
+  nguon: docs/srs/srs.md:4617
+- ma: AF04
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "Tạo lô" (mục Sẵn sàng)
+  Xử lý hệ thống: Mở màn Lô thu hoạch, lọc thửa sẵn sàng
+  Điểm tiếp tục: UC_LT_01
+  nguon: docs/srs/srs.md:4618
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "nhập hộ" ở dòng hộ còn thiếu nhật ký
+  Xử lý hệ thống: Mở màn Nhập hộ
+  Điểm tiếp tục: UC_NK_04, TBD04
+  nguon: docs/srs/srs.md:4619
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Chưa đăng nhập hoặc hết phiên
+  Thông báo: Vui lòng đăng nhập để tiếp tục.
+  Xử lý hệ thống: Chuyển tới Login (UC_NT_01); đăng nhập xong quay lại Tổng quan
+  nguon: docs/srs/srs.md:4681
+  thong_bao_nguyen_van: []
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 1; MF02 – bước 1 / BR01
+  Điều kiện phát sinh: Vai trò không có quyền (Nông hộ, Quản trị nền tảng)
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiện số liệu
+  nguon: docs/srs/srs.md:4682
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – bước 2, 4
+  Điều kiện phát sinh: Vụ chưa có dữ liệu, hoặc đơn vị chưa có vụ nào
+  Thông báo: Vụ này chưa có dữ liệu. Hãy tạo vùng trồng và ghi nhật ký để bắt đầu.
+  Xử lý hệ thống: Thẻ chỉ số hiện 0; biểu đồ, bản đồ hiện trạng thái rỗng; khóa "Xuất Excel" (BR-C14)
+  nguon: docs/srs/srs.md:4683
+  thong_bao_nguyen_van: []
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Tạo tệp lỗi
+  Thông báo: Chưa xuất được tệp Excel. Vui lòng thử lại.
+  Xử lý hệ thống: Mở lại nút "Xuất Excel"
+  nguon: docs/srs/srs.md:4684
+  thong_bao_nguyen_van: []
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 2, 4
+  Điều kiện phát sinh: Mất kết nối hoặc hệ thống lỗi khi tải số liệu
+  Thông báo: Không tải được số liệu. Vui lòng thử lại.
+  Xử lý hệ thống: Khối lỗi hiện nút "Thử lại"; khối tải được vẫn hiện (BR-C14)
+  nguon: docs/srs/srs.md:4685
+  thong_bao_nguyen_van: []
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện phát sinh: Không có việc cần xử lý
+  Thông báo: Không có việc cần xử lý.
+  Xử lý hệ thống: Danh sách "Cần xử lý" hiện trạng thái rỗng
+  nguon: docs/srs/srs.md:4686
+  thong_bao_nguyen_van: []
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Quyền xem và xuất
+  Quy tắc / Kết quả xử lý: Theo mục 3.1. Nút đi tới màn khác (AF01–AF05) chỉ hiện khi vai trò có quyền thao tác ở màn đích. Vai trò Chỉ xem không thấy nút thao tác nào, trừ "Xuất Excel"
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:4625
+- ma: BR02
+  Điều kiện / Sự kiện: Chọn vụ
+  Quy tắc / Kết quả xử lý: Danh sách vụ của đơn vị, mới nhất trước. Mặc định vụ đang diễn ra; không có thì vụ gần nhất. Chỉ số nào lọc theo vụ theo TBD01
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:4626
+- ma: BR03
+  Điều kiện / Sự kiện: 4 chỉ số
+  Quy tắc / Kết quả xử lý: 'Lô đang mở (dòng phụ: số lô sẵn sàng thu hoạch); Tem đã kích hoạt (dòng phụ: "trên N tem đã tạo"); Lượt quét 30 ngày (dòng phụ: "▲/▼ x% so với tháng trước", so với 30 ngày liền trước); Cảnh báo tem nghi giả (số cảnh báo chưa xử lý ở UC_LT_04, dòng phụ "Điều tra ngay →"). Định nghĩa "lô đang mở" theo TBD02; cảnh báo có tính báo cáo của người mua không theo TBD03'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4627
+- ma: BR04
+  Điều kiện / Sự kiện: Biểu đồ "Lượt quét theo tuần"
+  Quy tắc / Kết quả xử lý: 8 tuần gần nhất tính tới tuần hiện tại, nhãn tuần dạng "T<số tuần>". Tuần không có lượt quét hiện cột bằng 0
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4628
+- ma: BR05
+  Điều kiện / Sự kiện: Bản đồ nhiệt lượt quét
+  Quy tắc / Kết quả xử lý: Lượt quét theo tỉnh/thành (UC_CK_02 – BR04). Dòng "Tập trung:" liệt kê tối đa 3 tỉnh nhiều lượt nhất. Khoảng thời gian theo TBD01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4629
+- ma: BR06
+  Điều kiện / Sự kiện: Danh sách "Cần xử lý"
+  Quy tắc / Kết quả xử lý: '4 loại, theo thứ tự: Chờ duyệt (số nhật ký, số nông hộ); Đang cách ly (lô / thửa, ngày được thu hoạch theo BR-C01); Cảnh báo tem (serial, số lượt, số tỉnh, khoảng thời gian); Sẵn sàng (số lô đủ thời gian cách ly, có thể tạo lô thu hoạch; cách hiểu theo TBD02). Loại không có việc thì ẩn'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4630
+- ma: BR07
+  Điều kiện / Sự kiện: Tỷ lệ hộ ghi đủ nhật ký
+  Quy tắc / Kết quả xử lý: 'Tỷ lệ = số hộ ghi đủ / tổng số hộ có thửa trong vụ, làm tròn số nguyên phần trăm. "Ghi đủ" theo TBD-C05. Mục tiêu pilot ≥ 80%: đạt hiện màu xanh, chưa đạt hiện màu vàng. Dòng phụ: "N hộ còn thiếu nhật ký — nhập hộ"'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4631
+- ma: BR08
+  Điều kiện / Sự kiện: Độ mới số liệu
+  Quy tắc / Kết quả xử lý: Hiện "cập nhật <thời gian> trước" theo thời điểm tính số liệu. Tần suất cập nhật theo TBD05
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4632
+- ma: BR09
+  Điều kiện / Sự kiện: Nội dung tệp Excel
+  Quy tắc / Kết quả xử lý: Theo TBD06. Số và ngày trong tệp theo BR-C13
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:4633

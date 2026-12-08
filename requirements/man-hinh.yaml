@@ -1,0 +1,3076 @@
+- ma: MB-CK-01
+  ten: Trang chủ
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:73
+  thuoc_tinh:
+    Route: '`/` (tệp `src/app/(cong-khai)/index.tsx`)'
+    Mở từ: Mở app; nút "Về trang chủ" ở MB-CK-07, MB-CK-10; sau đăng xuất
+    Ai vào được: Mọi người, có hay không có phiên
+    UC SRS: UC_CK_01 (MF01, AF01, AF02, AF03, AF05)
+    API: '`GET /api/public/articles?limit=3`'
+  uc:
+  - UC_CK_01
+  truong_nhap: []
+  hanh_dong:
+  - '"Quét tem QR" → MB-CK-02.'
+  - '"Nhập mã in dưới tem" → MB-CK-03.'
+  - '"Đăng nhập" → MB-XT-01.'
+  - '"Đăng ký HTX thí điểm" → MB-CK-10.'
+  - '"Vào khu làm việc" → `/<khu>` (thay màn).'
+  - '"Đăng xuất" → `POST /api/auth/logout`, xóa cookie, về `/`.'
+  - '"Xem tất cả" → MB-CK-08. Bấm một bài → MB-CK-09.'
+  - '"Báo tem nghi giả" → MB-CK-07 với `nguon=chan-trang`, ô mã tem trống.'
+  khac_srs:
+  - 'Khác SRS: không có ô "Kiểm tra mã" ngay trên trang chủ (UC_CK_01 MF02); thay bằng nút mở MB-CK-03.'
+  - 'Khác SRS: không có menu cuộn tới mục, không có "VI / EN", không có các mục nội dung tĩnh (Giải pháp, Quy trình, Ai dùng?, Thực địa…), không có video/tư vấn viên.'
+  goi_y_kiem_thu:
+  - 'Mở app khi chưa đăng nhập và khi đã đăng nhập từng vai trò: kiểm thẻ đổi đúng, nhãn vai trò đúng.'
+  - 'Dữ liệu có 0, 1–3, nhiều hơn 3 bài đăng: chỉ hiện tối đa 3.'
+  - 'Tắt mạng rồi mở app: mục bài viết hiện gì.'
+  - '"Đăng xuất" khi mất mạng: vẫn về trạng thái khách.'
+  - 'Màn nhỏ 360px: không tràn ngang.'
+- ma: MB-CK-02
+  ten: Quét tem
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:118
+  thuoc_tinh:
+    Route: '`/quet` (tệp `src/app/(cong-khai)/quet.tsx`, khung quét `src/features/cong-khai/QrScanner.tsx`, đọc mã `src/utils/gs1.ts`)'
+    Mở từ: MB-CK-01 "Quét tem QR"; MB-CK-03 "Quét mã QR"; MB-CK-05 "Quét lại"
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_02 (MF01, EX04, EX05, EX06)
+    API: Không gọi trực tiếp; mã hợp lệ thì mở MB-CK-04 (gọi API ở đó)
+  uc:
+  - UC_CK_02
+  truong_nhap: []
+  hanh_dong:
+  - 'Đưa QR vào khung → tự đọc. Mã được nhận nếu: - là URL `http(s)://<host>/…/01/<8–14 chữ số>/<10|21>/<giá trị>[?…]` với host thuộc danh sách tem của hệ thống (mặc định `tsng.hopphu.vn`, `localhost`; đổi bằng `EXPO_PUBLIC_TRACE_HOSTS`), hoặc - là chuỗi không có `http(s)://` nhưng chứa đoạn `01/<gtin>/<10|21>/<giá trị>`.'
+  - Mã hợp lệ → mở `/01/<gtin>/<ai>/<giá trị>?<query gốc>` (MB-CK-04/05/06).
+  - Mã không đúng dạng, hoặc host lạ → hộp thoại "Mã QR này không phải tem truy xuất nguồn gốc của hệ thống." Sau khoảng 1,5 giây camera quét tiếp.
+  - '"Bật đèn"/"Tắt đèn" → bật tắt đèn flash.'
+  - '"Dùng trình quét của iPhone" → mở trình quét hệ thống; đọc được mã thì đóng lại và xử lý như trên.'
+  - '"Nhập mã in dưới tem" → thay bằng MB-CK-03.'
+  - Rời màn thì camera tắt; quay lại thì bật lại.
+  khac_srs:
+  - 'Khác SRS: không có tab "Quét bằng camera / Nhập mã" trên cùng màn; nhập mã là màn riêng MB-CK-03.'
+  - 'Khác SRS EX04: từ chối quyền camera không tự chuyển sang màn nhập mã; người dùng bấm "Nhập mã in dưới tem".'
+  - 'Khác SRS EX05: thiết bị không có camera / camera bận hiện "Không mở được camera: <lỗi>", không phải câu SRS.'
+  - Không có nút mở Cài đặt khi quyền camera bị chặn hẳn.
+  - Không có "Xem ví dụ kết quả tem không hợp lệ" (UC_CK_02 AF04). Chưa làm.
+  goi_y_kiem_thu:
+  - 'Cần thiết bị thật có camera: quét tem thật của hệ thống (tem `?s=…`), tem bị sửa chữ ký, tem thu hồi, tem chưa kích hoạt.'
+  - 'Quét QR lạ (URL website khác, văn bản thường, QR tem của host khác): phải báo EX06 và quét tiếp được.'
+  - 'Quét QR có host `localhost` hoặc chuỗi chỉ có đường dẫn `01/...`: app vẫn nhận (xem Câu hỏi mở).'
+  - 'Từ chối quyền camera lần đầu, rồi chặn hẳn ("Không hỏi lại"): kiểm banner và nút.'
+  - Bật/tắt đèn trong phòng tối.
+  - 'iPhone iOS 16+: thử nút trình quét hệ thống.'
+  - 'Quét liên tiếp nhanh: chỉ mở một màn hành trình.'
+- ma: MB-CK-03
+  ten: Nhập mã tem
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:170
+  thuoc_tinh:
+    Route: '`/tra-cuu` (tệp `src/app/(cong-khai)/tra-cuu.tsx`, kiểm mã `src/features/cong-khai/code.ts`)'
+    Mở từ: MB-CK-01 "Nhập mã in dưới tem"; MB-CK-02; MB-CK-06 "Tra cứu mã khác"; MB-CK-07 (sau gửi) "Tra cứu tem khác"
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_02 (MF02, EX01, EX02)
+    API: Không gọi trực tiếp; mã hợp lệ thì mở MB-CK-04
+  uc:
+  - UC_CK_02
+  truong_nhap:
+  - truong: Mã truy xuất
+    bat_buoc: Có
+    rang_buoc: 'Bỏ khoảng trắng đầu/cuối. Dạng `<GTIN>-<số lô>`: GTIN 8, 12, 13 hoặc 14 chữ số, đúng số kiểm tra GS1; số lô chữ/số/“-”, không bắt đầu bằng “-”, 1–20 ký tự'
+    thong_bao_loi:
+    - Vui lòng nhập mã truy xuất.
+    - Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:188
+  hanh_dong:
+  - '"Tra cứu" hoặc phím "Tìm" → kiểm mã. Hợp lệ: GTIN được thêm 0 đầu cho đủ 14 số, số lô viết hoa, mở `/01/<gtin14>/10/<số lô>` (không có chữ ký `s`).'
+  - Gõ lại sau khi có lỗi → lỗi biến mất.
+  - '"Quét mã QR" → thay bằng MB-CK-02.'
+  khac_srs:
+  - Tra bằng mã gõ tay luôn dùng AI `10` (số lô); không tra được tem theo sê-ri (AI 21) bằng gõ tay.
+  - Không nhận dán URL tem vào ô này (ô chỉ nhận dạng `GTIN-lô`).
+  goi_y_kiem_thu:
+  - Mã đúng `8938500123450-L0412` (cần lô có thật trong dữ liệu demo).
+  - 'Sai số kiểm tra (đổi chữ số cuối GTIN), GTIN 9–11 chữ số, thiếu dấu “-”, số lô 21 ký tự, số lô bắt đầu bằng “-”: báo EX02.'
+  - 'Ô trống / chỉ khoảng trắng: báo EX01.'
+  - Chữ thường `l0412` → phải tra như `L0412`.
+  - GTIN 13 số → URL có GTIN 14 số (thêm 0).
+- ma: MB-CK-04
+  ten: Hành trình sản phẩm (hồ sơ)
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:208
+  thuoc_tinh:
+    Route: '`/01/[gtin]/[ai]/[value]?s=…&v=…` (tệp `src/app/01/[gtin]/[ai]/[value].tsx`, giao diện `src/features/cong-khai/JourneyView.tsx`, `journey.ts`)'
+    Mở từ: MB-CK-02 (quét), MB-CK-03 (gõ mã), deep link `https://tsng.hopphu.vn/01/...`, màn quét tem của khu quản lý
+    Ai vào được: Mọi người, có hay không có phiên
+    UC SRS: UC_CK_03 (MF01, MF02, AF01, AF04, EX01–EX08), UC_CK_02 (MF01 b4–b7, MF02 b3–b5, EX10)
+    API: '`GET /api/public/trace/{gtin}/{ai}/{value}?s=&v=` (mở hồ sơ, ghi lượt quét); `GET /api/public/trace/{gtin}/{ai}/{value}/verify?s=&v=` (tự kiểm chứng); `GET /api/public/trace/{gtin}/{ai}/{value}/documents/{index}?s=&v=` (lấy URL giấy tờ)'
+  uc:
+  - UC_CK_02
+  - UC_CK_03
+  truong_nhap: []
+  hanh_dong:
+  - '"Tự kiểm chứng" → gọi API verify, hiện "Đang kiểm chứng…" rồi ba dòng. Nút đổi thành "Kiểm chứng lại"; bấm thì gọi lại.'
+  - '"Mở" (giấy tờ) → gọi API documents, mở URL trong trình duyệt trong app. Lỗi: hộp thoại "Không mở được tài liệu. Vui lòng thử lại sau."'
+  - '"Báo tem nghi giả" → MB-CK-07, mã tem tự điền là `<API_URL>/01/<gtin>/<ai>/<value>?s=…&v=…`, khóa không sửa, `nguon=hanh-trinh`.'
+  khac_srs:
+  - 'Khác SRS BR01: dòng "Tem chính hãng" hiện ngay khi mở hồ sơ, kể cả khi chưa kiểm và khi mở bằng mã gõ tay (không có chữ ký). Chỉ đổi khi kết quả kiểm có dòng đỏ.'
+  - 'Khác SRS: nút tên "Tự kiểm chứng" / "Kiểm chứng lại", không có "Thu gọn kết quả" (AF02).'
+  - 'Khác SRS EX04: câu lỗi là "Không kiểm chứng được lúc này. Vui lòng thử lại.", không có nút "Thử lại" riêng (bấm "Kiểm chứng lại").'
+  - 'Khác SRS EX05: không hiện "Chưa có sự kiện nào được công bố cho lô này." mà ẩn mục.'
+  - 'Khác SRS EX06: câu "Vùng trồng chưa có ranh giới trên bản đồ." thay cho "Chưa có bản đồ vùng trồng.".'
+  - 'Khác SRS MH01 STT 19: không hiện "Lô này chưa có giấy tờ đi kèm." khi rỗng.'
+  - Không bấm ảnh để xem lớn (MH01 STT 16). Chưa làm.
+  - Không có đường dẫn "Tra cứu / <số lô>", "Quét tem khác", "Đăng nhập" ở đầu màn; dùng nút quay lại.
+  - Dòng "Lịch sử quét" bất thường không có liên kết riêng tới báo tem giả; dùng nút "Báo tem nghi giả" cuối màn.
+  goi_y_kiem_thu:
+  - 'Chuẩn bị: lô có đủ sự kiện đã duyệt, có ảnh, có GPS, có sự kiện HTX ghi hộ, có lần phun còn/đủ cách ly, vùng trồng có và không có ranh giới, có chứng nhận có tệp và không tệp.'
+  - 'Mở bằng quét QR (có `s`) và bằng gõ mã (không `s`): so dòng "Chữ ký tem".'
+  - 'Tem bị quét vượt ngưỡng: dòng "Lịch sử quét" hiện "bất thường".'
+  - 'Bấm "Mở" giấy tờ: cần thiết bị thật, kiểm mở được PDF/ảnh; tắt mạng rồi bấm "Mở".'
+  - 'Bản đồ: cần thiết bị thật có Google Maps / Apple Maps; kiểm polygon đúng chỗ.'
+  - 'Mất mạng khi đang mở: kiểm hiện lỗi hay treo "Đang tải…" (xem Câu hỏi mở).'
+  - 'Mở deep link `https://tsng.hopphu.vn/01/...` từ app Camera / Zalo: app phải mở thẳng màn này.'
+- ma: MB-CK-05
+  ten: Hành trình sản phẩm (tem không hợp lệ)
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:271
+  thuoc_tinh:
+    Route: '`/01/[gtin]/[ai]/[value]` (khi API trả `status = INVALID_SIGNATURE`; giao diện `InvalidStampView` trong `JourneyView.tsx`)'
+    Mở từ: Như MB-CK-04
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_03 (MF03, AF05, AF06, BR07), UC_CK_02 (AF03, EX07)
+    API: '`GET /api/public/trace/{gtin}/{ai}/{value}?s=&v=`'
+  uc:
+  - UC_CK_02
+  - UC_CK_03
+  truong_nhap: []
+  hanh_dong:
+  - '"Quét lại" → thay bằng MB-CK-02.'
+  - '"Gửi báo cáo tem giả" → MB-CK-07, mã tự điền và khóa, `nguon=tem-khong-hop-le`.'
+  khac_srs:
+  - Thiếu nút "Về trang chủ" (UC_CK_03 AF07, MH02 STT 10). Chưa làm.
+  - '"Mã vừa quét" dựng lại từ `API_URL` + đường dẫn + `s`, `v`, không phải chuỗi gốc trong QR (nếu QR có tham số khác thì bị bỏ).'
+  goi_y_kiem_thu:
+  - Chuẩn bị tem có tham số `s` bị sửa một ký tự.
+  - Kiểm không lộ tên, ảnh, lô sản phẩm.
+  - Kiểm thời điểm quét đúng giờ Việt Nam.
+  - 'Bấm "Gửi báo cáo tem giả": mã tem đã điền, không sửa được.'
+- ma: MB-CK-06
+  ten: Hành trình sản phẩm (thông báo trạng thái tem)
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:304
+  thuoc_tinh:
+    Route: '`/01/[gtin]/[ai]/[value]` (giao diện `StampNotice` trong `JourneyView.tsx`)'
+    Mở từ: Như MB-CK-04
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_02 (EX03, EX08, EX09)
+    API: '`GET /api/public/trace/{gtin}/{ai}/{value}?s=&v=`'
+  uc:
+  - UC_CK_02
+  truong_nhap: []
+  hanh_dong:
+  - '"Tra cứu mã khác" → thay bằng MB-CK-03.'
+  - '"Báo tem nghi giả" → MB-CK-07, mã tự điền và khóa.'
+  khac_srs:
+  - Trạng thái `PENDING` (tem kích hoạt nhưng chưa gán lô) là bổ sung, SRS không có câu riêng.
+  goi_y_kiem_thu:
+  - 'Chuẩn bị bốn loại tem: đã thu hồi, chưa kích hoạt, đã kích hoạt chưa gán lô, mã không tồn tại (gõ GTIN hợp lệ + lô không có).'
+  - Kiểm nút báo tem giả có/không đúng bảng.
+  - Kiểm lượt quét có được ghi ở khu quản lý (cảnh báo tem) với từng loại.
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:339
+  thuoc_tinh:
+    Route: '`/bao-tem-gia?ma=&khoa=1&nguon=` (tệp `src/app/(cong-khai)/bao-tem-gia.tsx`, kiểm `src/features/cong-khai/report.ts`)'
+    Mở từ: MB-CK-01 (`nguon=chan-trang`, mã trống); MB-CK-04 (`hanh-trinh`); MB-CK-05 (`tem-khong-hop-le`); MB-CK-06 (`tem-thu-hoi` / `hanh-trinh`)
+    Ai vào được: Mọi người, không cần đăng nhập
+    UC SRS: UC_CK_04 (MF01, AF01, AF02, AF03, BR01–BR04, EX01–EX07)
+    API: '`POST /api/public/fake-reports/with-photos` (multipart)'
+  uc:
+  - UC_CK_04
+  truong_nhap:
+  - truong: Mã tem
+    bat_buoc: Có
+    rang_buoc: Bỏ khoảng trắng; ≤ 300 ký tự; là URL `http(s)://…` bất kỳ hoặc đúng dạng `GTIN-lô` như MB-CK-03
+    thong_bao_loi:
+    - Vui lòng nhập mã tem.
+    - Mã tem không đúng định dạng. Hãy nhập dãy số in dưới mã QR.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:358
+  - truong: Mô tả điều bất thường
+    bat_buoc: Có
+    rang_buoc: 'Sau khi bỏ khoảng trắng: 10–1000 ký tự'
+    thong_bao_loi:
+    - Vui lòng mô tả điều bất thường (ít nhất 10 ký tự).
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:359
+  - truong: Nơi mua
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:360
+  - truong: Ảnh
+    bat_buoc: Không
+    rang_buoc: Tối đa 3 ảnh; mỗi ảnh ≤ 5 MB; kiểu `image/jpeg` hoặc `image/png`
+    thong_bao_loi:
+    - Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:361
+  - truong: Số điện thoại liên hệ
+    bat_buoc: Không
+    rang_buoc: 'Nếu có: `0` + 9 chữ số'
+    thong_bao_loi:
+    - Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:362
+  hanh_dong:
+  - '"Gửi báo cáo" → kiểm toàn form ở máy; có lỗi thì hiện dưới từng ô, không gửi. Hợp lệ thì gửi (nút ở trạng thái đang tải). `source` gửi lên theo `nguon`; thiếu `nguon` và không có `ma` thì `CHAN_TRANG`.'
+  - 'Thành công → màn "Đã gửi": "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất." Nếu máy chủ báo bỏ ảnh: banner "Chưa xác định được đơn vị sở hữu mã tem này nên ảnh chưa được gửi kèm. Báo cáo của bạn vẫn được ghi nhận." Nút "Tra cứu tem khác" (→ MB-CK-03), "Về trang chủ" (→ `/`).'
+  - Máy chủ trả 400 kèm `details` → hiện lỗi dưới từng ô theo tên trường.
+  - Lỗi khác (mạng, 5xx, 409…) → banner "Chưa gửi được báo cáo. Vui lòng thử lại."; giữ dữ liệu.
+  - '"Hủy" → quay lại màn trước, không lưu.'
+  - Nhấn giữ ảnh → bỏ ảnh đó.
+  - Đủ 3 ảnh thì ẩn nút "Chụp ảnh"/"Chọn ảnh".
+  khac_srs:
+  - 'Khác SRS EX06: máy chủ từ chối vì gửi quá nhiều (409, "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.") nhưng app hiện "Chưa gửi được báo cáo. Vui lòng thử lại." (xem Câu hỏi mở).'
+  - Kiểm lỗi khi bấm gửi, không kiểm khi rời ô (SRS MF01 b2).
+  - Mã tem tự điền là URL dựng từ `API_URL` (môi trường dev sẽ là địa chỉ máy dev).
+  goi_y_kiem_thu:
+  - Mở từ cả 4 nguồn; kiểm ô mã bị khóa khi có mã, mở từ trang chủ thì ô trống, nhập tay được.
+  - Mô tả 9 ký tự / 10 ký tự / toàn khoảng trắng.
+  - Số điện thoại 9 số, bắt đầu bằng 1, để trống.
+  - 'Ảnh: cần thiết bị thật; chụp bằng camera, chọn 4 ảnh một lần (chỉ giữ 3), ảnh > 5 MB, ảnh HEIC trên iPhone, ảnh PNG.'
+  - 'Gửi liên tiếp nhiều lần để chạm giới hạn: kiểm thông báo.'
+  - 'Mã tem không thuộc đơn vị nào kèm ảnh: kiểm banner bỏ ảnh.'
+  - Mất mạng rồi bấm gửi.
+- ma: MB-CK-08
+  ten: Bài viết
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:389
+  thuoc_tinh:
+    Route: '`/bai-viet` (tệp `src/app/(cong-khai)/bai-viet/index.tsx`)'
+    Mở từ: MB-CK-01 "Xem tất cả"
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_01 (AF08, theo TBD)
+    API: '`GET /api/public/articles?limit=50`'
+  uc:
+  - UC_CK_01
+  truong_nhap: []
+  hanh_dong:
+  - Bấm bài → MB-CK-09.
+  - Kéo xuống → tải lại.
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Dữ liệu 0 bài, có bài nổi bật, hơn 50 bài.
+  - 'Mất mạng: hiện lỗi và "Thử lại".'
+- ma: MB-CK-09
+  ten: Bài viết (chi tiết)
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:415
+  thuoc_tinh:
+    Route: '`/bai-viet/[slug]` (tệp `src/app/(cong-khai)/bai-viet/[slug].tsx`)'
+    Mở từ: MB-CK-01, MB-CK-08
+    Ai vào được: Mọi người
+    UC SRS: UC_CK_01 (AF08)
+    API: '`GET /api/public/articles/{slug}`; ảnh bìa `GET /api/public/articles/{slug}/cover`'
+  uc:
+  - UC_CK_01
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Bài có/không ảnh bìa; bài nhiều đoạn; bài có ký tự markdown.
+  - Slug sai.
+- ma: MB-CK-10
+  ten: Đăng ký thí điểm
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:437
+  thuoc_tinh:
+    Route: '`/dang-ky-thi-diem` (tệp `src/app/(cong-khai)/dang-ky-thi-diem.tsx`)'
+    Mở từ: MB-CK-01 "Đăng ký HTX thí điểm"
+    Ai vào được: Mọi người
+    UC SRS: UC_NT_04 (MF01, AF01, AF02, AF04, EX01–EX06)
+    API: '`POST /api/public/tenant-registrations` (multipart, có trường bẫy `website` rỗng)'
+  uc:
+  - UC_NT_04
+  truong_nhap:
+  - truong: Tên đơn vị
+    bat_buoc: Có
+    rang_buoc: Không rỗng
+    thong_bao_loi:
+    - Vui lòng nhập Tên đơn vị.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:453
+  - truong: Mã số thuế
+    bat_buoc: Có
+    rang_buoc: 10 hoặc 13 chữ số
+    thong_bao_loi:
+    - Vui lòng nhập Mã số thuế.
+    - Mã số thuế phải gồm 10 hoặc 13 chữ số.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:454
+  - truong: Loại hình *
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn Loại hình.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:455
+  - truong: Số giấy ĐKKD
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:456
+  - truong: Bản scan ĐKKD
+    bat_buoc: Không
+    rang_buoc: Đuôi `.pdf/.jpg/.jpeg/.png`; ≤ 5 MB
+    thong_bao_loi:
+    - Định dạng tệp không được hỗ trợ.
+    - Tệp vượt quá dung lượng cho phép.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:457
+  - truong: Chữ ký số *
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn Chữ ký số.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:458
+  - truong: Họ tên người liên hệ
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Họ tên người liên hệ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:459
+  - truong: Email liên hệ
+    bat_buoc: Có
+    rang_buoc: Dạng `a@b.c`
+    thong_bao_loi:
+    - Vui lòng nhập Email liên hệ.
+    - Email không đúng định dạng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:460
+  - truong: Điện thoại liên hệ
+    bat_buoc: Có
+    rang_buoc: Bỏ khoảng trắng; `0` + 9 chữ số
+    thong_bao_loi:
+    - Vui lòng nhập Điện thoại liên hệ.
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:461
+  - truong: Ô đồng ý
+    bat_buoc: Có
+    rang_buoc: Phải tick
+    thong_bao_loi:
+    - Vui lòng xác nhận đồng ý trước khi gửi.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:462
+  hanh_dong:
+  - '"Gửi đăng ký" → kiểm ở máy, có lỗi thì không gửi. Đang gửi thì nút ở trạng thái tải, bấm lặp không gửi thêm.'
+  - Thành công → "Đã gửi đăng ký", "Nền tảng sẽ xét duyệt và gửi kết quả tới <email>.", nút "Về trang chủ".
+  - Máy chủ trả 4xx có `details.field` → hiện câu máy chủ dưới ô đó (ví dụ MST trùng). 400 có `details` theo ô → hiện từng ô. 4xx khác → banner câu máy chủ (ví dụ giới hạn gửi).
+  - Lỗi mạng / 5xx → banner "Không gửi được đăng ký. Vui lòng thử lại."
+  khac_srs:
+  - 'Khác SRS BR02/EX02: nhận MST 13 chữ số, câu lỗi "Mã số thuế phải gồm 10 hoặc 13 chữ số." (SRS: 10 chữ số, "Mã số thuế phải gồm 10 chữ số.").'
+  - Không có câu phụ đề "Điền thông tin đơn vị. Nền tảng sẽ xét duyệt trước khi cấp tài khoản."; không có liên kết "Quay lại" (dùng nút quay lại của thanh đầu).
+  - Kiểm khi bấm gửi, không kiểm khi rời ô.
+  goi_y_kiem_thu:
+  - Gửi đủ hợp lệ không kèm tệp (AF01) và chọn "Chưa có" chữ ký số (AF02); kiểm khu nền tảng thấy "Thiếu ĐKKD".
+  - 'MST đã có đơn vị Chờ duyệt / Đang hoạt động: kiểm câu EX03 hiện dưới ô MST.'
+  - MST 9, 11, 13 chữ số.
+  - Chọn tệp PDF > 5 MB, tệp .docx (bộ chọn có thể không cho chọn), ảnh từ Files / Google Drive.
+  - Mất mạng rồi gửi.
+- ma: MB-XT-01
+  ten: Đăng nhập
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:484
+  thuoc_tinh:
+    Route: '`/dang-nhap?notice=` (tệp `src/app/(auth)/dang-nhap.tsx`, khung `src/features/auth/AuthFrame.tsx`, lỗi `src/features/auth/errors.ts`)'
+    Mở từ: MB-CK-01 "Đăng nhập"; MB-XT-03 và MB-XT-04 sau khi xong (kèm `notice`)
+    Ai vào được: Chỉ khi chưa đăng nhập
+    UC SRS: UC_NT_01 (MF01, MF02, AF01, AF02, AF03, AF06, EX01–EX10, EX15)
+    API: '`POST /api/auth/login`; `POST /api/auth/otp/request`; `POST /api/auth/otp/verify`; `POST /api/auth/otp/cancel`; sau đó `GET /api/session`'
+  uc:
+  - UC_NT_01
+  truong_nhap:
+  - truong: Tài khoản
+    bat_buoc: Có
+    rang_buoc: Bỏ khoảng trắng
+    thong_bao_loi:
+    - Vui lòng nhập Tài khoản.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:504
+  - truong: Mật khẩu
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Mật khẩu.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:505
+  - truong: Số điện thoại đã đăng ký
+    bat_buoc: Có
+    rang_buoc: 'Bỏ khoảng trắng: `0` + 9 chữ số'
+    thong_bao_loi:
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:511
+  - truong: Mã OTP
+    bat_buoc: Có
+    rang_buoc: Đủ 6 số
+    thong_bao_loi:
+    - Vui lòng nhập mã OTP gồm 6 chữ số.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:512
+  hanh_dong:
+  - '"Vào bảng điều khiển" (hoặc phím Enter ở ô mật khẩu) → kiểm trống; gọi login. Thành công → nạp phiên, vào khu theo vai trò. Lỗi → xóa ô mật khẩu, banner đỏ: - 4xx: đúng câu máy chủ trả (EX02–EX05); - mạng / 5xx: "Không kết nối được hệ thống. Vui lòng thử lại."'
+  - '"Quên mật khẩu?" → MB-XT-02.'
+  - '"Nhận mã OTP" → gọi otp/request. Thành công → chuyển sang bước nhập OTP: "Mã 6 số đã gửi tới <số đã che>". Lỗi → hiện dưới ô số điện thoại (câu máy chủ hoặc EX15).'
+  - '"Xác nhận" (chỉ bật khi đủ 6 số) → gọi otp/verify. Thành công → vào `/nong-dan`. Lỗi → xóa ô OTP, banner đỏ câu máy chủ.'
+  - '"Đổi số điện thoại" → gọi otp/cancel (không chờ kết quả), về bước nhập số, giữ số cũ, xóa mã và lỗi.'
+  - Đổi tab → tab cũ bị xóa dữ liệu; tab "Nông hộ" luôn mở ở bước nhập số.
+  khac_srs:
+  - 'Khác SRS MH01 STT 12: một ô OTP thay cho 6 ô.'
+  - 'Khác SRS EX01 (nông hộ): để trống số điện thoại hiện câu EX06, không phải "Vui lòng nhập …".'
+  - Thiếu liên kết "Đăng ký thí điểm" (AF04) và "Trang chủ" (AF05) trên màn; dùng nút quay lại.
+  - 'AF08: người đã có phiên không mở được màn này (route bị chặn) thay vì tự chuyển vào khu.'
+  - Không có khối chào mừng (SRS cho phép thu gọn trên điện thoại).
+  goi_y_kiem_thu:
+  - Đăng nhập đủ 6 vai trò (mỗi vai trò vào đúng khu); tài khoản Chờ kích hoạt, Đã khoá, đơn vị Chờ duyệt/tạm ngừng (EX03–EX05).
+  - 'Sai mật khẩu: ô mật khẩu bị xóa, ô tài khoản giữ.'
+  - 'Nông hộ: số 9 chữ số, số có khoảng trắng "0912 345 678", số chưa đăng ký (EX07), nhập sai OTP nhiều lần (EX08, EX10), chờ OTP hết hạn (EX09).'
+  - Lấy OTP qua "Hộp thư giả lập" (bản demo); trên máy thật kiểm tự điền OTP (iOS gợi ý trên bàn phím).
+  - '"Đổi số điện thoại" rồi dùng mã cũ: phải bị từ chối.'
+  - 'Đổi tab giữa chừng: dữ liệu bị xóa.'
+  - Tắt mạng rồi bấm nút (xem Câu hỏi mở về trạng thái treo).
+- ma: MB-XT-02
+  ten: Quên mật khẩu
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:544
+  thuoc_tinh:
+    Route: '`/quen-mat-khau` (tệp `src/app/(auth)/quen-mat-khau.tsx`)'
+    Mở từ: MB-XT-01 "Quên mật khẩu?"
+    Ai vào được: Chỉ khi chưa đăng nhập
+    UC SRS: UC_NT_01 (MF04 b1–b3, EX01, EX11, EX15)
+    API: '`POST /api/auth/password/forgot`'
+  uc:
+  - UC_NT_01
+  truong_nhap:
+  - truong: Email
+    bat_buoc: Có
+    rang_buoc: Dạng `a@b.c`
+    thong_bao_loi:
+    - Vui lòng nhập Email.
+    - Email không đúng định dạng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:560
+  hanh_dong:
+  - '"Gửi hướng dẫn" → gọi API. Thành công → banner xanh "Nếu email đã đăng ký, hướng dẫn đặt lại mật khẩu đã được gửi tới hộp thư."; nút thành "Gửi lại sau N giây" (đếm 60 giây, khóa), hết giờ thành "Gửi lại".'
+  - Lỗi 4xx → câu máy chủ dưới ô; mạng/5xx → "Không kết nối được hệ thống. Vui lòng thử lại."
+  khac_srs:
+  - 'Thời gian khóa nút cố định 60 giây (SRS: TBD02).'
+  - Không có liên kết "Quay lại đăng nhập"; dùng nút quay lại.
+  goi_y_kiem_thu:
+  - 'Email có và không có tài khoản: cùng một thông báo.'
+  - '"abc@" (AC16).'
+  - Đếm ngược 60 giây; rời màn rồi vào lại (đếm bị đặt lại).
+  - Kiểm thư trong hộp thư giả lập có liên kết `/dat-lai-mat-khau?token=…`.
+- ma: MB-XT-03
+  ten: Đặt lại mật khẩu
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:578
+  thuoc_tinh:
+    Route: '`/dat-lai-mat-khau?token=` (tệp `src/app/(auth)/dat-lai-mat-khau.tsx`, đọc token `src/features/auth/token.ts`)'
+    Mở từ: Liên kết trong email (deep link); hoặc gõ thẳng route rồi dán liên kết
+    Ai vào được: Chỉ khi chưa đăng nhập
+    UC SRS: UC_NT_01 (MF04 b4–b6, EX12, EX13, EX14, AC04)
+    API: '`POST /api/auth/password/reset/check`; `POST /api/auth/password/reset`'
+  uc:
+  - UC_NT_01
+  truong_nhap:
+  - truong: Mật khẩu mới
+    bat_buoc: Có
+    rang_buoc: Không rỗng; quy tắc độ mạnh do máy chủ kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Mật khẩu mới.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:596
+  - truong: Nhập lại mật khẩu
+    bat_buoc: Có
+    rang_buoc: Trùng ô trên
+    thong_bao_loi:
+    - Mật khẩu nhập lại không khớp.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:597
+  hanh_dong:
+  - '"Đặt lại mật khẩu" → gọi reset. Thành công → về MB-XT-01 kèm banner "Đặt lại mật khẩu thành công. Vui lòng đăng nhập.". Lỗi → banner câu máy chủ (EX13) hoặc EX15.'
+  khac_srs:
+  - 'Khác SRS EX12: không có liên kết "Gửi lại hướng dẫn" về MB-XT-02. Chưa làm.'
+  - 'Khác SRS EX14: không xóa ô "Nhập lại mật khẩu" khi không khớp.'
+  - 'Nút tên "Đặt lại mật khẩu" (SRS: "Đặt mật khẩu").'
+  goi_y_kiem_thu:
+  - 'Cần thiết bị thật: bấm liên kết trong email/hộp thư trên điện thoại có cài app – app phải mở màn này (Android, iOS).'
+  - Dán liên kết vào ô; dán token trơn; dán chuỗi rác.
+  - Mở lại liên kết đã dùng (AC17).
+  - Hai ô khác nhau; mật khẩu yếu (EX13).
+  - 'Sau khi đặt: mật khẩu cũ không dùng được; phiên trên máy khác bị kết thúc.'
+  - Mở liên kết khi app đang đăng nhập (route bị chặn).
+- ma: MB-XT-04
+  ten: Kích hoạt tài khoản
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:621
+  thuoc_tinh:
+    Route: '`/kich-hoat?token=` (tệp `src/app/(auth)/kich-hoat.tsx`)'
+    Mở từ: Liên kết trong thư mời (deep link); hoặc gõ thẳng route rồi dán liên kết
+    Ai vào được: Chỉ khi chưa đăng nhập
+    UC SRS: UC_NT_02 (AF01, BR10)
+    API: '`POST /api/iam/invitations/info`; `POST /api/iam/invitations/accept`; `POST /api/auth/login`; `GET /api/session`'
+  uc:
+  - UC_NT_02
+  truong_nhap:
+  - truong: Mật khẩu
+    bat_buoc: Có
+    rang_buoc: Không rỗng; quy tắc do máy chủ kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Mật khẩu.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:639
+  - truong: Nhập lại mật khẩu
+    bat_buoc: Có
+    rang_buoc: Trùng ô trên
+    thong_bao_loi:
+    - Mật khẩu nhập lại không khớp.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:640
+  hanh_dong:
+  - '"Kích hoạt" → gọi accept. Lỗi → banner câu máy chủ hoặc EX15; dừng.'
+  - Accept thành công → tự đăng nhập bằng email trong thư mời + mật khẩu vừa đặt → hộp thoại "Đã kích hoạt tài khoản." → vào khu theo vai trò.
+  - Accept được nhưng tự đăng nhập lỗi → về MB-XT-01 kèm "Đã kích hoạt tài khoản. Vui lòng đăng nhập."
+  khac_srs:
+  - SRS ghi "vào Dashboard"; mobile vào khu theo vai trò (`/quan-ly` với cán bộ đơn vị).
+  goi_y_kiem_thu:
+  - 'Chuẩn bị: Quản trị HTX mời một email; lấy thư trong hộp thư giả lập.'
+  - Mở liên kết trên điện thoại thật (deep link); thử dán liên kết.
+  - Liên kết đã dùng, thư mời bị gửi lại (thư cũ hết hiệu lực), tài khoản bị khóa khi chưa kích hoạt.
+  - Mật khẩu yếu; hai ô khác nhau.
+  - 'Sau kích hoạt: khu quản lý thấy trạng thái "Hoạt động".'
+- ma: MB-XT-05
+  ten: Đăng nhập nhanh (demo)
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:661
+  thuoc_tinh:
+    Route: '`/dang-nhap-nhanh` (tệp `src/app/(auth)/dang-nhap-nhanh.tsx`)'
+    Mở từ: MB-XT-01 "Đăng nhập nhanh tài khoản demo" (chỉ bản demo/dev)
+    Ai vào được: 'Máy chủ phải bật devtools. Máy chủ dev: mọi người. Máy chủ demo (`tsng.hopphu.vn`): chỉ quản trị nền tảng; người khác thấy "Chỉ quản trị nền tảng xem được"'
+    UC SRS: Không có (công cụ demo)
+    API: '`GET /api/dev/accounts`; `POST /api/dev/login`; `GET /api/session`'
+  uc: []
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Đăng nhập mỗi vai trò, kiểm vào đúng khu.
+  - 'Bản build không bật DEVTOOLS: liên kết không hiện.'
+- ma: MB-XT-06
+  ten: Hộp thư giả lập
+  khu: CK-XT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:685
+  thuoc_tinh:
+    Route: '`/hop-thu` (chưa đăng nhập) và `/nen-tang/hop-thu` (quản trị nền tảng); chung component `src/features/auth/DevInbox.tsx`'
+    Mở từ: MB-XT-01 "Hộp thư giả lập (xem mã OTP)"; tab Tôi của khu nền tảng (chỉ bản demo/dev)
+    Ai vào được: 'Máy chủ phải bật devtools. Máy chủ dev: mọi người. Máy chủ demo (`tsng.hopphu.vn`): chỉ quản trị nền tảng; người khác thấy "Chỉ quản trị nền tảng xem được"'
+    UC SRS: NFR07 (gửi giả lập); hỗ trợ UC_NT_01 AC02
+    API: '`GET /api/dev/inbox?limit=30` (tự tải lại mỗi 5 giây); `DELETE /api/dev/inbox`'
+  uc:
+  - UC_NT_01
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Gửi OTP, quay lại hộp thư trong 5 giây thấy tin mới.
+  - Sao chép liên kết đặt lại mật khẩu / kích hoạt rồi dán vào MB-XT-03 / MB-XT-04.
+  - Đang đăng nhập Quản trị HTX/nông hộ thì không mở được `/hop-thu` (route bị chặn). Quản trị nền tảng mở qua tab Tôi.
+  - 'Máy chủ demo, chưa đăng nhập: màn hiện "Chỉ quản trị nền tảng xem được", không kẹt "Đang tải".'
+- ma: MB-NH-01
+  ten: Trang chính
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:35
+  thuoc_tinh:
+    Route: '`/nong-dan` (tệp `src/app/nong-dan/(tabs)/index.tsx` → `src/features/nong-dan/TrangChinh.tsx`)'
+    Mở từ: Sau đăng nhập bằng tài khoản Nông hộ; tab "Trang chính"; sau khi lưu nhật ký hoặc bấm "Đã hiểu" ở màn chặn thu hoạch (`/nong-dan?vu=<seasonId>`)
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: UC_NK_01 MF01 bước 1–3, AF01, AF02, AF03 (hiển thị chờ gửi), AF05, EX01, EX02, EX09; MH01
+    API: '`GET /api/diary/farmer/plots`; `GET /api/diary/farmer/seasons/{seasonId}`; `GET /api/diary/farmer/seasons/{seasonId}/entries`; tải sẵn `GET /api/diary/farmer/seasons/{seasonId}/steps/{bizStep}/form` cho mọi bước trừ thu hoạch'
+  uc:
+  - UC_NK_01
+  truong_nhap: []
+  hanh_dong:
+  - Đổi "Thửa đang ghi" → tải lại banner, 6 ô, "Việc cần bổ sung", "Đã ghi gần đây" theo vụ mới.
+  - 'Bấm một ô công việc: - Quy trình của vụ không có bước đó → hộp thoại "Chưa có bước": "Quy trình của vụ này không có bước <tên ô viết thường>. Hãy liên hệ HTX." Không mở biểu mẫu. - Có bước → mở MB-NH-02 (`/nong-dan/ghi/<seasonId>/<bizStep>`). Ô "Thu hoạch" mở MB-NH-03 trước. - Mã bước tương ứng: Gieo trồng `planting`, Bón phân `fertilizing`, Phun thuốc `spraying`, Tưới `irrigating`, Thu hoạch `harvesting`, Khác `other`.'
+  - Bấm thẻ nhật ký từ máy chủ → MB-NH-05. Thẻ nhật ký lưu tạm **không** bấm được.
+  - Kéo xuống để làm mới → tải lại danh sách thửa.
+  khac_srs:
+  - Thêm mục "Việc cần bổ sung" (SRS không có).
+  - Không có avatar. Banner ghi ngày đủ năm.
+  - 'SRS MH01 STT 7: dòng "Cần bổ sung" mở thẳng biểu mẫu bổ sung; mobile mở MB-NH-05 (phần bổ sung nằm cuối màn chi tiết).'
+  - 'Lỗi tải: thông điệp là lỗi thật (không phải câu cố định "Không tải được dữ liệu. Vui lòng thử lại.").'
+  goi_y_kiem_thu:
+  - 'Tài khoản nông hộ có 2 thửa/vụ: đổi thửa, kiểm tra danh sách đổi theo; thửa của hộ khác không có trong danh sách.'
+  - 'Tài khoản nông hộ chưa được giao thửa: thấy câu EX01, không có 6 ô.'
+  - 'Quy trình vụ thiếu bước "Tưới": bấm "Tưới" thấy hộp thoại "Chưa có bước".'
+  - 'Mở màn khi có mạng, rồi bật chế độ máy bay, tắt hẳn app, mở lại: vẫn thấy dữ liệu và banner "Đang dùng dữ liệu lưu trên máy…".'
+  - 'Cài app mới, bật chế độ máy bay ngay rồi đăng nhập/mở màn (nếu phiên còn): thấy "Chưa có dữ liệu lưu trên máy…".'
+  - Đổi giờ máy qua 11:00 và 18:00 để thấy đổi lời chào.
+- ma: MB-NH-02
+  ten: Ghi nhật ký
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:90
+  thuoc_tinh:
+    Route: '`/nong-dan/ghi/[seasonId]/[bizStep]` (tệp `src/app/nong-dan/ghi/[seasonId]/[bizStep].tsx` → `src/features/nong-dan/GhiNhatKy.tsx`, `AnhChup.tsx`, `bieu-mau.ts`)'
+    Mở từ: 6 ô công việc ở MB-NH-01 hoặc MB-NH-07
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: UC_NK_01 MF01, AF01, AF03, AF04, BR03–BR09, BR11, EX03–EX07; UC_NK_02 MF03, AF05, EX04; MH02
+    API: '`GET /api/diary/farmer/seasons/{seasonId}/steps/{bizStep}/form`; `POST /api/diary/farmer/seasons/{seasonId}/location-check` (khi chụp, nếu có mạng); `POST /api/files` (tải ảnh); `POST /api/diary/farmer/seasons/{seasonId}/entries` (ghi nhật ký)'
+  uc:
+  - UC_NK_01
+  - UC_NK_02
+  truong_nhap:
+  - truong: Trường kiểu `material` (thuốc/vật tư)
+    bat_buoc: Theo quy trình
+    rang_buoc: Phải là thuốc còn trong danh sách, không Cấm
+    thong_bao_loi:
+    - Vui lòng nhập <nhãn viết thường chữ đầu>.
+    - <nhãn> không còn được phép dùng.
+    - Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:118
+  - truong: Trường kiểu `select`
+    bat_buoc: Theo quy trình
+    rang_buoc: Phải thuộc danh sách
+    thong_bao_loi:
+    - Vui lòng nhập …
+    - '<nhãn>: lựa chọn không hợp lệ.'
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:119
+  - truong: Trường kiểu `number`
+    bat_buoc: Theo quy trình
+    rang_buoc: Chỉ chữ số, cho dấu `.` hoặc `,` thập phân; phải > 0; trong khoảng min/max của quy trình
+    thong_bao_loi:
+    - Vui lòng nhập …
+    - <nhãn> phải là số lớn hơn 0.
+    - <nhãn> tối thiểu <min>.
+    - <nhãn> tối đa <max>.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:120
+  - truong: Trường kiểu `date`
+    bat_buoc: Theo quy trình
+    rang_buoc: Đúng dạng `d/M/yyyy` và là ngày có thật
+    thong_bao_loi:
+    - Vui lòng nhập …
+    - <nhãn> không phải ngày hợp lệ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:121
+  - truong: Trường kiểu `text`
+    bat_buoc: Theo quy trình
+    rang_buoc: Độ dài ≤ max
+    thong_bao_loi:
+    - Vui lòng nhập …
+    - <nhãn> tối đa <max> ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:122
+  - truong: Ảnh
+    bat_buoc: Có, ≥ 1 ảnh
+    rang_buoc: Mỗi ảnh phải có GPS
+    thong_bao_loi:
+    - Vui lòng chụp ít nhất 1 ảnh.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:123
+  hanh_dong:
+  - '**"Chụp ảnh tại ruộng"** (`AnhChup.tsx`), theo thứ tự: 1. Xin quyền camera. Từ chối → hộp thoại "Cần cấp quyền": "Vui lòng cho phép ứng dụng dùng máy ảnh để chụp ảnh tại ruộng." nút "Đã hiểu" / "Mở cài đặt". 2. Xin quyền vị trí. Từ chối → hộp thoại "Cần cấp quyền": "Chưa lấy được vị trí. Hãy bật định vị và cho phép ứng dụng dùng vị trí, rồi chụp lại." nút "Đã hiểu" / "Mở cài đặt". 3. Định vị của máy đang tắt → banner đỏ "Chưa lấy được vị trí. Hãy bật định vị và cho phép ứng dụng dùng vị trí, rồi chụp lại." Không mở camera. 4. Mở camera (chất lượng 0.8). Hủy chụp → không làm gì. 5. Ghi giờ chụp = giờ máy ngay sau khi chụp. Lấy GPS độ chính xác cao, chờ tối đa 20 giây. Hết giờ/lỗi → banner đỏ như bước 3, ảnh không được nhận. 6. Có mạng → gọi kiểm tra vị trí trong thửa. Lỗi hoặc mất mạng → bỏ qua (nhãn "chờ kiểm tra ranh thửa"). 7. Sao chép ảnh vào thư mục tài liệu của app (`nhat-ky-<mã>.<đuôi>`), thêm vào danh sách. 8. Ảnh ngoài thửa → hộp thoại "Ảnh ngoài thửa": "Ảnh được chụp ngoài
+    thửa <mã>. Nhật ký vẫn lưu và ghi chú "ngoài thửa" để HTX kiểm tra." - Trong lúc chụp, nút "Lưu nhật ký" bị khóa; bấm chụp liên tiếp không mở hai camera.'
+  - '**"Xóa ảnh"** → hộp thoại "Xóa ảnh": "Bỏ ảnh này khỏi nhật ký đang ghi?" nút "Hủy" / "Xóa ảnh".'
+  - '**"Lưu nhật ký"**: 1. Kiểm tra các trường như bảng trên. Lỗi → hiện lỗi dưới từng trường (lỗi ảnh hiện banner đỏ dưới khối ảnh), cuộn tới trường lỗi đầu tiên. Không lưu. 2. Bước phun thuốc mà quy trình không có trường chọn thuốc → banner đỏ "Quy trình của vụ chưa có trường chọn thuốc cho bước phun thuốc. Hãy liên hệ HTX." Không lưu. 3. **Luôn** ghi nhật ký vào hàng đợi trên máy trước, rồi thử gửi ngay (chi tiết ở mục Lưu tạm). 4. Kết quả: - Gửi được → hộp thoại "Đã lưu nhật ký": "Đã lưu nhật ký. Chờ HTX duyệt." → về MB-NH-01 của vụ đó. - Chưa gửi được do mất mạng/lỗi tạm thời → hộp thoại "Đã lưu tạm": "Nhật ký được lưu tạm và sẽ tự gửi khi có sóng." → về MB-NH-01. - Máy chủ từ chối (lỗi dữ liệu) → bản ghi bị xóa khỏi hàng đợi, giữ nguyên biểu mẫu, hiện lỗi dưới trường (nếu máy chủ chỉ ra trường), banner đỏ với lý do, và hộp thoại "Chưa lưu được nhật ký": "<lý do>". Ảnh đã tải lên không phải tải lại khi bấm lưu lần sau. - Lưu vào hàng đợi được nhưng bước gửi ném lỗi bất ngờ → hộp thoại
+    "Đã lưu tạm": "Nhật ký đã lưu trên máy. Ứng dụng sẽ tự thử gửi lại." → về MB-NH-01. - Không ghi được vào bộ nhớ máy → banner đỏ "Không lưu tạm được trên máy. <lỗi>". Ở lại biểu mẫu. - Chống bấm hai lần: khóa trong lúc lưu; cùng một biểu mẫu dùng một `clientId` cố định nên hàng đợi và máy chủ chỉ ghi một lần.'
+  - Nút quay lại của thanh tiêu đề → về màn trước, dữ liệu đang nhập bị bỏ (không có nháp).
+  khac_srs:
+  - Thông báo EX04 nói "ứng dụng" thay vì "trình duyệt".
+  - Câu bắt buộc cho trường dạng chọn vẫn là "Vui lòng nhập …" (không phải "chọn").
+  - Ảnh chỉ chụp bằng camera, không chọn từ thư viện (TBD01 chốt theo code). Không lấy được GPS thì không nhận ảnh (TBD06 chốt theo code).
+  - 'SRS: mỗi ảnh hiện "HH:mm · GPS ✓"; mobile hiện ngày giờ đầy đủ và tọa độ.'
+  - Không có ô nhập ghi chú chung cho nhật ký mới (chỉ có các trường của quy trình).
+  - Thông báo "Đã lưu nhật ký" hiện bằng hộp thoại, không phải toast.
+  goi_y_kiem_thu:
+  - 'Bước phun thuốc: chọn thuốc cách ly 7 ngày, xem dòng xem trước; đổi thuốc cách ly ngắn hơn khi thửa đã có cách ly dài hơn (AC02 SRS) → ngày không lùi.'
+  - Bỏ trống trường bắt buộc và không chụp ảnh → lỗi dưới từng trường, màn cuộn lên trường đầu tiên.
+  - Nhập số "0", "-1", "1,5", "1.000" → kiểm tra thông báo.
+  - 'Thiết bị thật: từ chối quyền camera; từ chối quyền vị trí; tắt định vị hệ thống; vào nhà kín để GPS quá 20 giây.'
+  - Chụp ngoài polygon thửa (có mạng) → hộp thoại "Ảnh ngoài thửa" và nhãn vàng; chụp khi chế độ máy bay → nhãn "chờ kiểm tra ranh thửa".
+  - Bấm "Lưu nhật ký" hai lần thật nhanh → chỉ một nhật ký trên máy chủ.
+  - 'Dữ liệu: thuốc vừa bị chuyển sang "Cấm" sau khi đã mở biểu mẫu → máy chủ từ chối, hộp thoại "Chưa lưu được nhật ký".'
+- ma: MB-NH-03
+  ten: Kiểm tra cách ly trước khi ghi thu hoạch
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:176
+  thuoc_tinh:
+    Route: '`/nong-dan/ghi/[seasonId]/harvesting` (cùng tệp với MB-NH-02; cổng `KiemTraThuHoach` trong `src/features/nong-dan/ThuHoach.tsx`)'
+    Mở từ: Ô "Thu hoạch" ở MB-NH-01 hoặc MB-NH-07
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: UC_NK_02 MF01, MF02, MF03 bước 1, AF01, AF02, AF03, EX01–EX04; MH01
+    API: '`GET /api/diary/farmer/seasons/{seasonId}/harvest-check`; `PUT /api/diary/farmer/seasons/{seasonId}/reminder`; `POST /api/diary/farmer/seasons/{seasonId}/check-requests`'
+  uc:
+  - UC_NK_02
+  truong_nhap: []
+  hanh_dong:
+  - 'Bật/tắt công tắc nhắc → gọi API lưu ngay. Lỗi → hộp thoại "Không lưu được lịch nhắc": "<lỗi>"; công tắc giữ trạng thái cũ (trạng thái lấy từ máy chủ).'
+  - '"Ghi sai ngày phun? Báo HTX kiểm tra" → hộp thoại "Báo HTX kiểm tra": "Gửi yêu cầu HTX kiểm tra lần phun <thuốc> ngày <dd/MM/yyyy> của thửa <mã>?" nút "Hủy" / "Gửi". - "Gửi" thành công → hộp thoại "Đã gửi yêu cầu": "Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác." Nút đổi thành "Đã báo HTX kiểm tra". - Lỗi → hộp thoại "Chưa gửi được yêu cầu": "<lỗi>".'
+  - '"Đã hiểu" → về MB-NH-01 của vụ (`/nong-dan?vu=<seasonId>`).'
+  khac_srs:
+  - 'Tiêu đề màn là "Ghi nhật ký" (SRS: "Ghi thu hoạch" + "Thửa [mã]").'
+  - Không có nhãn "Chưa được thu hoạch", không có câu giải thích "Thửa … phun … ngày …"; không hiện thứ trong tuần ở ngày được thu hoạch.
+  - Thông báo lỗi nhắc khác SRS EX02 ("Chưa lưu được cài đặt nhắc. Vui lòng thử lại."). Lỗi tải khác EX01.
+  - 'SRS AF05: lưu tạm thu hoạch khi mất mạng. Mobile: chỉ được khi đã mở biểu mẫu lúc có mạng; không mở được biểu mẫu thu hoạch khi đang mất mạng. Biểu mẫu thu hoạch không được tải sẵn.'
+  - Việc "mặc định bật nhắc khi mở màn chặn lần đầu" (BR05) do máy chủ quyết định; app không tự bật (cần kiểm tra).
+  goi_y_kiem_thu:
+  - 'Thửa vừa ghi phun thuốc cách ly 7 ngày → bấm "Thu hoạch": thấy "<N> ngày nữa", đúng thuốc/ngày phun.'
+  - Thửa hết cách ly → mở thẳng biểu mẫu thu hoạch.
+  - Bật/tắt nhắc khi có mạng, rồi khi chế độ máy bay (thấy hộp thoại lỗi, công tắc không đổi).
+  - Gửi "Báo HTX kiểm tra", mở lại màn → nút "Đã báo HTX kiểm tra" bị khóa.
+  - Chế độ máy bay rồi bấm "Thu hoạch" → thông báo cần mạng.
+  - Mở biểu mẫu thu hoạch khi có mạng, bật chế độ máy bay, lưu (lưu tạm); trong lúc đó HTX nhập hộ một lần phun mới; bật mạng → nhật ký thu hoạch thành "Chưa gửi được" (AC13 SRS).
+- ma: MB-NH-04
+  ten: Nhật ký
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:229
+  thuoc_tinh:
+    Route: '`/nong-dan/nhat-ky` (tệp `src/app/nong-dan/(tabs)/nhat-ky.tsx` → `src/features/nong-dan/NhatKy.tsx`)'
+    Mở từ: Tab "Nhật ký"; nút "Xem nhật ký" ở MB-NH-06; nút "Xem nhật ký của vụ" ở MB-NH-07 (kèm `?vu=<seasonId>`)
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: 'UC_NK_01 AF05 (TBD03: nội dung tab Nhật ký)'
+    API: '`GET /api/diary/farmer/plots`; `GET /api/diary/farmer/seasons/{seasonId}/entries`'
+  uc:
+  - UC_NK_01
+  truong_nhap: []
+  hanh_dong:
+  - Đổi thửa → tải danh sách của vụ mới; bộ lọc trạng thái về "Tất cả".
+  - Bấm thẻ → MB-NH-05.
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - Nhật ký đang lưu tạm trên máy **không** hiện ở tab này (chỉ hiện ở MB-NH-01).
+  goi_y_kiem_thu:
+  - 'Vụ có đủ 3 trạng thái: thử từng bộ lọc.'
+  - Mở từ MB-NH-06 bằng "Xem nhật ký" của thửa thứ hai → kiểm tra ô chọn đúng thửa đó (xem Câu hỏi mở về tham số `vu`).
+  - Chế độ máy bay sau khi đã mở tab một lần → vẫn thấy danh sách.
+- ma: MB-NH-05
+  ten: Chi tiết nhật ký
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:264
+  thuoc_tinh:
+    Route: '`/nong-dan/nhat-ky/[entryId]` (tệp `src/app/nong-dan/nhat-ky/[entryId].tsx` → `src/features/nong-dan/ChiTietNhatKy.tsx`)'
+    Mở từ: Bấm thẻ nhật ký ở MB-NH-01 (cả mục "Việc cần bổ sung") hoặc MB-NH-04
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: UC_NK_01 MF02, BR10; MH01 STT 7 (xem chi tiết chỉ đọc)
+    API: '`GET /api/diary/farmer/entries/{entryId}`; `GET /api/files/{id}/url` (mỗi ảnh); `POST /api/files`; `POST /api/diary/farmer/seasons/{seasonId}/location-check`; `POST /api/diary/farmer/entries/{entryId}/supplements`'
+  uc:
+  - UC_NK_01
+  truong_nhap:
+  - truong: Ghi chú phần bổ sung
+    bat_buoc: Có ghi chú hoặc ảnh
+    rang_buoc: Tối đa 1000 ký tự
+    thong_bao_loi:
+    - Ghi chú tối đa 1000 ký tự.
+    - Vui lòng chụp thêm ảnh hoặc ghi chú phần bổ sung.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:286
+  - truong: Ảnh
+    bat_buoc: Như trên
+    rang_buoc: Có GPS
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:287
+  hanh_dong:
+  - '"Lưu nhật ký" (phần bổ sung): tải lần lượt từng ảnh chưa tải, rồi gửi bổ sung kèm `clientId` cố định của lần mở này. - Thành công → hộp thoại "Đã gửi bổ sung": "Đã gửi bổ sung. Chờ HTX duyệt."; tải lại chi tiết, tổng quan vụ, danh sách nhật ký. Trạng thái về "Chờ HTX duyệt", mục bổ sung biến mất. - Lỗi → banner đỏ "<lỗi>". Bấm lại không tải lại ảnh đã tải.'
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - SRS MF02 mở "biểu mẫu với dữ liệu đã ghi"; mobile chỉ cho thêm ghi chú và ảnh, không sửa trường cũ (TBD04 chốt theo code).
+  - Nút gửi bổ sung vẫn tên "Lưu nhật ký".
+  - Bổ sung cần có mạng (SRS không yêu cầu lưu tạm cho bổ sung).
+  goi_y_kiem_thu:
+  - HTX chuyển một nhật ký sang "Cần bổ sung" với lý do → nông hộ thấy banner lý do; gửi chỉ ghi chú; gửi chỉ ảnh; gửi trống (thấy lỗi).
+  - Gửi bổ sung khi chế độ máy bay → lỗi kết nối; bật mạng, bấm lại → thành công, chỉ một lần bổ sung trên máy chủ.
+  - 'Nhật ký HTX nhập hộ: kiểm tra nhãn "HTX nhập hộ" và chú thích ảnh "Ảnh HTX nhập hộ".'
+  - 'Ảnh ngoài thửa: nhãn "ngoài thửa"; bấm ảnh xem lớn và "Đóng ảnh".'
+- ma: MB-NH-06
+  ten: Thửa của tôi
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:312
+  thuoc_tinh:
+    Route: '`/nong-dan/thua` (tệp `src/app/nong-dan/(tabs)/thua.tsx` → `src/features/nong-dan/Thua.tsx`)'
+    Mở từ: Tab "Thửa"
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: 'UC_NK_01 AF05 (TBD03: nội dung tab Thửa), BR01'
+    API: '`GET /api/diary/farmer/plots`; `GET /api/diary/farmer/seasons/{seasonId}` (mỗi thẻ)'
+  uc:
+  - UC_NK_01
+  truong_nhap: []
+  hanh_dong:
+  - '"Xem vụ và đặt nhắc thu hoạch" → MB-NH-07.'
+  - '"Xem nhật ký" → MB-NH-04 với `?vu=<seasonId>`.'
+  - Kéo xuống để làm mới danh sách thửa.
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Nông hộ có nhiều thửa, một thửa đang cách ly, một thửa không → đúng màu banner.
+  - Chế độ máy bay sau khi đã mở → vẫn thấy thẻ.
+- ma: MB-NH-07
+  ten: Chi tiết vụ
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:341
+  thuoc_tinh:
+    Route: '`/nong-dan/thua/[seasonId]` (tệp `src/app/nong-dan/thua/[seasonId].tsx` → `ChiTietThua` trong `src/features/nong-dan/Thua.tsx`)'
+    Mở từ: Nút "Xem vụ và đặt nhắc thu hoạch" ở MB-NH-06
+    Ai vào được: Nông hộ có quyền `nhat_ky.ghi`
+    UC SRS: UC_NK_02 MF01 bước 2–3, MF02 (dùng chung thẻ cách ly), AF02; UC_NK_01 AF01
+    API: '`GET /api/diary/farmer/seasons/{seasonId}`; `GET /api/diary/farmer/seasons/{seasonId}/harvest-check`; `PUT …/reminder`; `POST …/check-requests`; tải sẵn biểu mẫu các bước (trừ thu hoạch)'
+  uc:
+  - UC_NK_01
+  - UC_NK_02
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Bật nhắc ở đây rồi mở MB-NH-03 → công tắc đồng bộ.
+  - Thửa hết cách ly và chưa từng đặt nhắc → không thấy công tắc.
+  - Ghi nhật ký từ màn này → sau khi lưu về MB-NH-01 đúng vụ vừa ghi (xem Câu hỏi mở).
+- ma: MB-NH-08
+  ten: Tôi
+  khu: NH
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:369
+  thuoc_tinh:
+    Route: '`/nong-dan/toi` (tệp `src/app/nong-dan/(tabs)/toi.tsx` → `src/features/nong-dan/Toi.tsx`)'
+    Mở từ: Tab "Tôi"
+    Ai vào được: Mọi phiên trong khu nông hộ (không kiểm quyền `nhat_ky.ghi`)
+    UC SRS: 'UC_NK_01 AF05 (TBD03: nội dung tab Tôi); UC_NT_01 (đăng xuất)'
+    API: Đăng xuất qua `signOut` của phiên (thuộc khu xác thực)
+  uc:
+  - UC_NK_01
+  - UC_NT_01
+  truong_nhap: []
+  hanh_dong:
+  - '"Đăng xuất" → hộp thoại "Đăng xuất": "Bác có muốn đăng xuất khỏi ứng dụng?" nút "Hủy" / "Đăng xuất". Lỗi → hộp thoại "Chưa đăng xuất được": "<lỗi>".'
+  - Đăng xuất **không** xóa hàng đợi; nhật ký lưu tạm gắn với tài khoản và đơn vị, chỉ gửi tiếp khi đăng nhập lại đúng tài khoản đó.
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Lưu tạm 2 nhật ký khi mất mạng → tab Tôi thấy "Có 2 nhật ký…"; đăng xuất, đăng nhập tài khoản nông hộ khác → không thấy và không gửi nhật ký của người trước; đăng nhập lại tài khoản cũ khi có mạng → tự gửi.
+- ma: MB-SX-01
+  ten: Thêm (mục dẫn vào khu Sản xuất)
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:54
+  thuoc_tinh:
+    Route: '`/quan-ly/them` (tệp `src/app/quan-ly/(tabs)/them.tsx`)'
+    Mở từ: Tab "Thêm" ở thanh tab dưới cùng của khu Quản lý
+    Ai vào được: Mọi vai trò khu quản lý; từng ô chỉ hiện khi có quyền tương ứng
+    UC SRS: Menu của UC_SX_01 – UC_SX_05
+    API: Không gọi API riêng
+  uc:
+  - UC_SX_01
+  - UC_SX_05
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - 'Đăng nhập Quản trị HTX: thấy đủ 4 ô Sản xuất trong phạm vi + "Sản phẩm & chứng nhận".'
+  - 'Cán bộ kỹ thuật: thấy Vùng trồng, Nông hộ, Danh mục vật tư, Quy trình mẫu; không thấy "Sản phẩm & chứng nhận".'
+  - 'Cán bộ đóng gói: không thấy nhóm Sản xuất (trừ khi có quyền khác); thấy "Sản phẩm & chứng nhận".'
+  - 'Chỉ xem (VIEWER): không thấy ô nào thuộc khu này.'
+- ma: MB-SX-02
+  ten: Vùng trồng & cơ sở
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:85
+  thuoc_tinh:
+    Route: '`/quan-ly/vung-trong` (tệp `src/app/quan-ly/vung-trong/index.tsx`, `DanhSachVungTrong` trong `features/san-xuat/vung-trong.tsx`)'
+    Mở từ: MB-SX-01, ô "Vùng trồng"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly` (Quản trị HTX, Cán bộ kỹ thuật)'
+    UC SRS: UC_SX_01 (MF01, AF01)
+    API: '`GET /farmarea/facilities`'
+  uc:
+  - UC_SX_01
+  truong_nhap: []
+  hanh_dong:
+  - Gõ vào ô tìm → lọc ngay trên máy (không gọi API), theo tên hoặc MSVT, chứa chuỗi, không phân biệt hoa thường (so sánh theo tiếng Việt).
+  - Chọn "Loại cơ sở" → lọc ngay trên máy.
+  - Bấm "Thêm vùng / cơ sở" → MB-SX-04 (thêm mới).
+  - Chạm một dòng → MB-SX-03.
+  khac_srs:
+  - 'Khác SRS: web hiện danh sách + bản đồ + thông tin trên cùng một màn. Mobile tách thành danh sách → chi tiết → form.'
+  - 'Khác SRS: đơn vị chưa có vùng nào vẫn hiện "Không tìm thấy vùng / cơ sở phù hợp.", không có câu AC21 "Chưa có vùng trồng hoặc cơ sở nào. Bấm “+ Thêm vùng / cơ sở” để bắt đầu."'
+  - 'Khác SRS: dòng danh sách không có cây trồng và nhãn chứng nhận như MH01 STT 4.'
+  - Có thêm bộ lọc "Loại cơ sở" (SRS không có).
+  goi_y_kiem_thu:
+  - 'Chuẩn bị: một vùng trồng có MSVT "MSVT-01", một cơ sở đóng gói có GLN, một kho không có mã.'
+  - Gõ "msvt-01" (chữ thường) → chỉ còn vùng có MSVT "MSVT-01" (AC05).
+  - Lọc "Kho" → dòng phụ "Kho · Chưa có mã".
+  - Kết hợp tìm + lọc loại không khớp → câu rỗng.
+  - Tắt mạng rồi kéo tải lại → câu lỗi mạng và nút "Thử lại".
+- ma: MB-SX-03
+  ten: Chi tiết vùng / cơ sở
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:129
+  thuoc_tinh:
+    Route: '`/quan-ly/vung-trong/[id]` (tệp `src/app/quan-ly/vung-trong/[id]/index.tsx`, `ChiTietVungTrong`)'
+    Mở từ: MB-SX-02, chạm một dòng
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`'
+    UC SRS: UC_SX_01 (MF01 bước 3, MH01 STT 20)
+    API: '`GET /farmarea/facilities/{id}`; với vùng trồng thêm `GET /farmarea/facilities/{id}/plots`'
+  uc:
+  - UC_SX_01
+  truong_nhap: []
+  hanh_dong:
+  - '"Sửa thông tin / ranh giới" → MB-SX-04 (sửa).'
+  - '"Thêm thửa" → MB-SX-06 (thêm).'
+  - Chạm một thửa → MB-SX-05.
+  - Kéo xuống → tải lại thông tin vùng.
+  khac_srs:
+  - Bảng thửa thành danh sách; không có link "Sửa ranh" trên từng dòng (vào chi tiết thửa rồi sửa).
+  - 'Khác SRS: nút "Thêm thửa" hiện cả khi vùng chưa có ranh (SRS MH01 STT 6: chỉ hiện khi đã có ranh). Thực tế vùng trồng bắt buộc có ranh khi lưu nên ít gặp.'
+  - Không có thao tác chạm thửa trên bản đồ để chọn dòng (SRS MH01 STT 9). Thửa trên bản đồ không có nhãn mã thửa.
+  - 'Danh sách thửa theo thứ tự backend trả (SRS: sắp theo mã thửa, cần kiểm tra).'
+  - 'Xóa vùng / thửa: Chưa làm (SRS cũng chưa chốt, TBD07).'
+  goi_y_kiem_thu:
+  - Vùng trồng có 3 thửa, một thửa chưa gán nông hộ, một thửa chưa có vụ → kiểm ba câu "Chưa gán…".
+  - Mở một kho → không có mục thửa, chỉ có "Bản đồ".
+  - Bản đồ cần máy thật có mạng (nền bản đồ Google/Apple). Kiểm bản đồ tự thu vào vừa ranh khi mở.
+  - Thêm thửa ở MB-SX-06 rồi quay lại → số thửa trên MB-SX-02 và danh sách thửa cập nhật.
+- ma: MB-SX-04
+  ten: Thêm vùng / cơ sở; Sửa vùng / cơ sở
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:176
+  thuoc_tinh:
+    Route: 'Thêm: `/quan-ly/vung-trong/them` (tệp `src/app/quan-ly/vung-trong/them.tsx`). Sửa: `/quan-ly/vung-trong/[id]/sua` (tệp `.../[id]/sua.tsx`). Cả hai dùng `SuaVungTrong` / `FormCoSo`'
+    Mở từ: MB-SX-02 nút "Thêm vùng / cơ sở"; MB-SX-03 nút "Sửa thông tin / ranh giới"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`'
+    UC SRS: UC_SX_01 (MF02, MF04, AF02, AF03, AF04; EX01–EX05, EX07, EX09, EX10, EX12, EX13)
+    API: 'Sửa: `GET /farmarea/facilities/{id}`, `GET /farmarea/facilities/{id}/plots` (khi là vùng trồng). Danh mục: `GET /catalog/items?kind=CROP`, `GET /catalog/items?kind=CERT_TYPE`. Lưu: `POST /farmarea/facilities` (thêm), `PUT /farmarea/facilities/{id}` (sửa)'
+  uc:
+  - UC_SX_01
+  truong_nhap:
+  - truong: Loại cơ sở
+    bat_buoc: Có
+    rang_buoc: Đổi được cả khi sửa
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:192
+  - truong: Tên vùng / cơ sở
+    bat_buoc: Có
+    rang_buoc: Bỏ khoảng trắng đầu cuối khi kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Tên vùng / cơ sở.
+    - Tên vùng / cơ sở tối đa 100 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:193
+  - truong: Mã số vùng trồng (MSVT)
+    bat_buoc: Có khi loại = Vùng trồng
+    rang_buoc: Chỉ hiện khi loại = Vùng trồng. Không giới hạn độ dài ở app. Trùng trong đơn vị do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Mã số vùng trồng (MSVT).
+    - Mã số vùng trồng đã tồn tại trong đơn vị.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:194
+  - truong: Cây trồng
+    bat_buoc: Có khi loại = Vùng trồng
+    rang_buoc: Chỉ hiện khi loại = Vùng trồng. Giá trị lưu là **tên** cây
+    thong_bao_loi:
+    - Vui lòng nhập Cây trồng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:195
+  - truong: GLN
+    bat_buoc: Không
+    rang_buoc: Có nhập thì phải đủ 13 số và đúng số kiểm tra GS1. Hợp lệ thì hiện "✓ Số kiểm tra hợp lệ" dưới ô. Trùng do backend kiểm
+    thong_bao_loi:
+    - 'GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1.'
+    - GLN đã được dùng cho vùng hoặc cơ sở khác.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:196
+  - truong: Địa chỉ
+    bat_buoc: Không
+    rang_buoc: 'Không giới hạn độ dài ở app (SRS: 255)'
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:197
+  - truong: Chứng nhận
+    bat_buoc: Không
+    rang_buoc: Lưu mã loại
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:198
+  - truong: Ranh giới
+    bat_buoc: Có khi loại = Vùng trồng
+    rang_buoc: '≥ 3 đỉnh, tọa độ hợp lệ, cạnh không cắt nhau, diện tích > 0. Sửa vùng trồng: mọi thửa có ranh phải nằm trong ranh mới'
+    thong_bao_loi:
+    - Vui lòng vẽ ranh giới vùng trồng trước khi lưu.
+    - Ranh giới cần ít nhất 3 điểm.
+    - Tọa độ ranh giới không hợp lệ.
+    - 'Ranh giới không hợp lệ: các cạnh không được cắt nhau.'
+    - 'Không thể lưu ranh vùng: thửa {mã} nằm ngoài ranh mới.'
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:199
+  hanh_dong:
+  - '"Lưu" (chỉ hiện khi có quyền; đang lưu thì nút quay): 1. Kiểm toàn bộ trường. 2. Nếu đang sửa một vùng trồng: cần danh sách thửa đã tải. Chưa tải được thì hộp thoại "Chưa tải được danh sách thửa" / "Vui lòng thử lại trước khi sửa ranh vùng." và không lưu. Có thửa nằm ngoài ranh mới thì báo lỗi dưới bản đồ "Không thể lưu ranh vùng: thửa {mã} nằm ngoài ranh mới." và không lưu. 3. Gọi `POST` (thêm) hoặc `PUT` (sửa). Thành công: hộp thoại "Đã lưu vùng / cơ sở." rồi quay về màn trước; danh sách và chi tiết tự tải lại.'
+  - '"Tải lại danh sách thửa trước khi lưu ranh" (nút phụ, chỉ hiện khi sửa vùng trồng và tải thửa bị lỗi) → tải lại thửa.'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã sửa).'
+  - 'Các nút của bản đồ: xem TP-BĐ.'
+  khac_srs:
+  - 'Khác SRS: không có nút "Vẽ polygon"; bản đồ ở form luôn ở chế độ vẽ (chạm để thêm đỉnh, kéo đỉnh để sửa).'
+  - 'Khác SRS: diện tích ghi "Diện tích xem trước: {x} ha" (SRS: "Diện tích tự tính: {x} ha"). Số chính thức do backend (PostGIS) tính sau khi lưu.'
+  - 'Khác SRS: nút "Lưu" luôn bấm được, không chỉ sáng khi có thay đổi.'
+  - 'Thêm so với SRS: nút "Lấy vị trí hiện tại", "Hoàn tác", "Xóa ranh".'
+  - Không có nút "+"/"−" phóng to (AF05); dùng thao tác chụm hai ngón của bản đồ.
+  goi_y_kiem_thu:
+  - 'AC01: thêm vùng trồng đủ tên, MSVT, cây trồng, vẽ 4 đỉnh → "Đã lưu vùng / cơ sở.", danh sách có "0 thửa".'
+  - 'AC04: chọn "Cơ sở đóng gói" → ẩn MSVT, cây trồng; lưu được khi không vẽ ranh.'
+  - 'AC06/AC12: vùng trồng bỏ trống MSVT, chưa vẽ ranh → hai thông báo dưới ô và dưới bản đồ.'
+  - 'AC18: GLN 13 số sai số kiểm tra → lỗi, không có "✓". GLN 12 số → cùng câu lỗi.'
+  - 'AC19: vùng có thửa ở góc, kéo đỉnh vùng làm thửa nằm ngoài → câu EX13 với mã thửa.'
+  - 'AC09: vẽ hình số 8 → "Ranh giới không hợp lệ: các cạnh không được cắt nhau." (hiện khi bấm Lưu hoặc rời ô).'
+  - Sửa một vùng rồi bấm quay lại / vuốt cạnh màn (iOS) → hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?".
+  - Đổi loại một vùng trồng đang có thửa sang "Kho" rồi lưu → xem backend phản ứng thế nào (cần kiểm tra).
+- ma: MB-SX-05
+  ten: Chi tiết thửa
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:237
+  thuoc_tinh:
+    Route: '`/quan-ly/vung-trong/[id]/thua/[thuaId]` (tệp `.../thua/[thuaId]/index.tsx`, `ChiTietThua`)'
+    Mở từ: MB-SX-03, chạm một thửa
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`'
+    UC SRS: UC_SX_01 (MH01 STT 20)
+    API: '`GET /farmarea/facilities/{id}/plots` (lấy cả danh sách rồi tìm thửa theo `thuaId`), `GET /farmarea/facilities/{id}`'
+  uc:
+  - UC_SX_01
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Mở thửa chưa gán nông hộ / vụ → hiện "—".
+  - 'Kiểm bản đồ: thửa nằm trong ranh vùng, ranh vùng hiện mờ phía sau.'
+  - Mở đường dẫn với `thuaId` sai → "Không tìm thấy thửa.".
+- ma: MB-SX-06
+  ten: Thêm thửa; Sửa thửa
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:263
+  thuoc_tinh:
+    Route: 'Thêm: `/quan-ly/vung-trong/[id]/thua/them`. Sửa: `/quan-ly/vung-trong/[id]/thua/[thuaId]/sua`. Cả hai dùng `SuaThua` / `FormThua`'
+    Mở từ: MB-SX-03 nút "Thêm thửa"; MB-SX-05 nút "Sửa thửa / ranh giới"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`'
+    UC SRS: UC_SX_01 (MF03, MF04, AF04; BR07–BR10; EX01, EX04–EX06, EX08)
+    API: '`GET /farmarea/facilities/{id}`, `GET /farmarea/facilities/{id}/plots` (khi sửa), `GET /farmer/farmers/options`, `GET /catalog/procedure-templates`. Lưu: `POST /farmarea/facilities/{id}/plots` (thêm), `PUT /farmarea/plots/{thuaId}` (sửa)'
+  uc:
+  - UC_SX_01
+  truong_nhap:
+  - truong: Mã thửa
+    bat_buoc: Có
+    rang_buoc: Trùng trong đơn vị do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Mã thửa.
+    - Mã thửa tối đa 20 ký tự.
+    - Mã thửa đã tồn tại trong đơn vị.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:279
+  - truong: Ranh thửa
+    bat_buoc: Có
+    rang_buoc: 'Như ranh vùng; thêm: phải nằm trọn trong ranh vùng (mọi đỉnh và trung điểm mọi cạnh nằm trong, không cắt cạnh vùng)'
+    thong_bao_loi:
+    - Vui lòng nhập Ranh thửa.
+    - Ranh giới cần ít nhất 3 điểm.
+    - Tọa độ ranh giới không hợp lệ.
+    - 'Ranh giới không hợp lệ: các cạnh không được cắt nhau.'
+    - Thửa phải nằm trọn trong ranh giới vùng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:280
+  - truong: Nông hộ
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:281
+  - truong: Vụ hiện tại
+    bat_buoc: Không; **bắt buộc khi đang sửa thửa đã có vụ**
+    rang_buoc: 'Không giới hạn độ dài ở app (SRS: 50)'
+    thong_bao_loi:
+    - Vui lòng nhập Vụ hiện tại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:282
+  - truong: Quy trình áp dụng
+    bat_buoc: Có khi đã nhập vụ
+    rang_buoc: Không nhập vụ thì quy trình không được gửi lên
+    thong_bao_loi:
+    - Vui lòng nhập Quy trình áp dụng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:283
+  hanh_dong:
+  - '"Lưu thửa" (khi có quyền) → kiểm; gọi API; thành công: "Đã lưu thửa." rồi quay lại. Tự tải lại: danh sách thửa, danh sách vùng, chi tiết vùng, danh sách thửa chưa gán (dùng ở MB-SX-09), danh sách nông hộ.'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã sửa).'
+  khac_srs:
+  - 'Khác SRS: thông báo thiếu quy trình là "Vui lòng nhập Quy trình áp dụng." (theo mẫu EX01, dù là ô chọn).'
+  - Ô "Nông hộ" chỉ có ô "Tìm…" khi danh sách có trên 8 nông hộ (quy tắc chung của thành phần `Select`).
+  - Không xóa được vụ của thửa đã có vụ (bắt buộc nhập lại tên vụ).
+  - Không có diện tích riêng dạng chỉ đọc; chỉ có "Diện tích xem trước" dưới bản đồ.
+  goi_y_kiem_thu:
+  - 'AC02: thêm thửa trong vùng, gán nông hộ, vụ "Vụ Thu 2026", quy trình → danh sách thửa có dòng mới; số thửa ở MB-SX-02 tăng 1.'
+  - 'AC11: vẽ thửa lấn ra ngoài vùng → "Thửa phải nằm trọn trong ranh giới vùng.".'
+  - 'AC13: mã "A-01" đã có → hộp thoại lỗi "Mã thửa đã tồn tại trong đơn vị.".'
+  - Nhập vụ nhưng để quy trình "Chưa gán" → lỗi dưới ô quy trình.
+  - Sửa thửa đã có vụ, xóa trắng ô vụ → "Vui lòng nhập Vụ hiện tại.".
+  - Kiểm ô quy trình không có quy trình "Dùng chung" (so với MB-SX-13 lọc "Dùng chung").
+  - Đi bộ quanh ruộng bằng nút "Lấy vị trí hiện tại" ở 4 góc (máy thật, bật GPS).
+- ma: MB-SX-07
+  ten: Nông hộ
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:311
+  thuoc_tinh:
+    Route: '`/quan-ly/nong-ho` (tệp `src/app/quan-ly/nong-ho/index.tsx`, `DanhSachNongHo` trong `features/san-xuat/nong-ho.tsx`)'
+    Mở từ: MB-SX-01, ô "Nông hộ"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`. Nút "Xem CCCD" cần thêm `nong_ho.xem_cccd` (Quản trị HTX)'
+    UC SRS: UC_SX_02 (MF01, MF03, AF01, AF02)
+    API: '`GET /farmer/farmers`; xem CCCD: `POST /farmer/farmers/{id}/cccd-views`'
+  uc:
+  - UC_SX_02
+  truong_nhap: []
+  hanh_dong:
+  - 'Tìm / lọc: lọc trên máy theo họ tên hoặc mã thửa, và theo cách ghi.'
+  - '"Thêm nông hộ" → MB-SX-09.'
+  - '"Chi tiết nông hộ" → MB-SX-08.'
+  - '"Xem CCCD": - gọi `POST .../cccd-views` (mỗi lần bấm là một lượt, backend ghi audit log); - trong lúc gọi, mọi nút "Xem CCCD" bị khóa; - thành công: dải cảnh báo (màu vàng) ở đầu màn, gồm dòng "CCCD của {Họ tên}" với số CCCD đầy đủ, dòng "Lượt xem này đã được ghi vào audit log." và nút "Ẩn"; - lỗi: hộp thoại "Không thực hiện được" + câu backend (ví dụ "Chưa xem được CCCD. Vui lòng thử lại.").'
+  - '"Ẩn" → ẩn dải.'
+  - 'CCCD tự ẩn khi: rời màn (mất tiêu điểm), app chuyển nền / khóa máy, kéo xuống tải lại, hoặc bấm "Xem CCCD" hộ khác (dải đổi sang hộ mới).'
+  khac_srs:
+  - 'Bảng 7 cột thành thẻ; cách ghi "Tự ghi nhật ký" (SRS: "Tự nhập"); thửa chưa gán "Chưa gán thửa" (SRS: "—").'
+  - 'Khác SRS: không có câu "{n} nông hộ · CCCD được mã hoá khi lưu và che khi hiển thị."; chỉ có "Tổng số nông hộ".'
+  - 'Khác SRS: rỗng hiện "Chưa có dữ liệu", không phải "Chưa có nông hộ nào. Bấm “+ Thêm nông hộ” để thêm."'
+  - 'Khác SRS: dải CCCD hiện số CCCD nguyên dạng backend trả, không tự nhóm 3 số.'
+  - 'Thêm so với SRS: ô tìm và bộ lọc cách ghi (SRS TBD06 chưa có).'
+  - 'Sửa / ngừng / xóa nông hộ: Chưa làm (SRS TBD06).'
+  goi_y_kiem_thu:
+  - 'AC03/AC04: Quản trị HTX bấm "Xem CCCD" hộ C, rồi "Ẩn"; bấm lại → audit log có 2 dòng (kiểm ở màn Audit log).'
+  - 'AC11: Cán bộ kỹ thuật → không thấy nút "Xem CCCD".'
+  - Đang hiện CCCD thì bấm nút Home / khóa màn hình, mở lại app → dải đã ẩn (máy thật).
+  - Đang hiện CCCD thì mở "Chi tiết nông hộ" rồi quay lại → dải đã ẩn.
+  - Lọc "HTX nhập hộ" + tìm theo mã thửa "A-03".
+  - Bấm "Xem CCCD" khi mất mạng → hộp thoại lỗi mạng, không hiện CCCD.
+- ma: MB-SX-08
+  ten: Chi tiết nông hộ
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:371
+  thuoc_tinh:
+    Route: '`/quan-ly/nong-ho/[id]` (tệp `src/app/quan-ly/nong-ho/[id].tsx`, `ChiTietNongHo`)'
+    Mở từ: MB-SX-07, nút "Chi tiết nông hộ"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`; "Xem CCCD" cần `nong_ho.xem_cccd`'
+    UC SRS: UC_SX_02 (MF01, MF03)
+    API: '`GET /farmer/farmers` (tải cả danh sách rồi tìm theo `id`); `POST /farmer/farmers/{id}/cccd-views`'
+  uc:
+  - UC_SX_02
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Mở chi tiết, "Xem CCCD", chuyển app ra nền rồi vào lại → CCCD đã ẩn.
+  - Mở đường dẫn với `id` sai → "Không tìm thấy nông hộ.".
+- ma: MB-SX-09
+  ten: Thêm nông hộ
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:395
+  thuoc_tinh:
+    Route: '`/quan-ly/nong-ho/them` (tệp `src/app/quan-ly/nong-ho/them.tsx`, `ThemNongHo`)'
+    Mở từ: MB-SX-07, nút "Thêm nông hộ"
+    Ai vào được: '`nong_ho_vung_trong.quan_ly`'
+    UC SRS: UC_SX_02 (MF02, AF03, AF04; EX01–EX05)
+    API: '`GET /farmer/plot-options` (thửa chưa gán), `POST /files` (tải phiếu), `POST /farmer/farmers`'
+  uc:
+  - UC_SX_02
+  truong_nhap:
+  - truong: Họ và tên
+    bat_buoc: Có
+    rang_buoc: Bỏ khoảng trắng đầu cuối khi kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Họ và tên.
+    - Họ và tên tối đa 100 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:409
+  - truong: Số điện thoại
+    bat_buoc: Có
+    rang_buoc: 10 chữ số, bắt đầu bằng 0. Trùng do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Số điện thoại.
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    - Số điện thoại đã được dùng cho nông hộ khác.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:410
+  - truong: Số CCCD
+    bat_buoc: Có
+    rang_buoc: Đúng 12 chữ số. Trùng do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Số CCCD.
+    - Số CCCD phải gồm đúng 12 chữ số.
+    - Số CCCD đã tồn tại trong đơn vị.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:411
+  - truong: Thửa chưa gán nông hộ
+    bat_buoc: Không
+    rang_buoc: 'Nhãn hiện "Thửa chưa gán nông hộ · {n} đã chọn". Không có thửa: "Chưa có lựa chọn."'
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:412
+  - truong: '"Nông hộ không dùng smartphone — HTX sẽ nhập hộ nhật ký"'
+    bat_buoc: Không
+    rang_buoc: Mặc định không tích
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:413
+  - truong: '"Đã có phiếu đồng ý xử lý dữ liệu cá nhân đã ký"'
+    bat_buoc: Có
+    rang_buoc: Phải tích
+    thong_bao_loi:
+    - Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:414
+  - truong: Phiếu đồng ý đã ký
+    bat_buoc: Có
+    rang_buoc: Ảnh JPG/PNG hoặc PDF, tối đa 10 MB
+    thong_bao_loi:
+    - Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:415
+  hanh_dong:
+  - '"Lưu nông hộ" (khi có quyền; khóa trong lúc đang tải tệp) → kiểm; `POST /farmer/farmers`; thành công: "Đã lưu nông hộ.", xóa form, quay lại. Tự tải lại danh sách nông hộ, danh sách chọn nông hộ, thửa chưa gán và mọi danh sách thửa của các vùng.'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã nhập).'
+  - Sau khi gửi (thành công hay lỗi), app xóa dữ liệu CCCD khỏi bộ nhớ đệm của lệnh gửi.
+  khac_srs:
+  - 'Khác SRS: nhãn ô tích thiếu "(NĐ 13/2023)"; nút tải là "Chọn ảnh"/"Chọn tệp PDF" (SRS: "Tải phiếu đồng ý đã ký"); nhãn thửa "Thửa chưa gán nông hộ" (SRS: "Gán thửa").'
+  - Không có placeholder và ghi chú "Mã hoá khi lưu · chỉ người có quyền mới xem được".
+  - Chọn ảnh chỉ từ thư viện ảnh; không chụp trực tiếp bằng camera.
+  - 'Lỗi thiếu phiếu: hai lỗi riêng (dưới ô tích và dưới khối tệp), cùng câu.'
+  goi_y_kiem_thu:
+  - 'AC01: đủ thông tin, chọn thửa A-03, tích phiếu, tải PDF → "Đã lưu nông hộ."; MB-SX-07 có thẻ mới "Đã ký {hôm nay}".'
+  - 'AC02: tích ô không dùng smartphone → thẻ hiện "HTX nhập hộ".'
+  - 'AC06: họ tên trống, SĐT 9 số, CCCD 11 số → ba lỗi.'
+  - 'AC07/AC08: SĐT / CCCD trùng → hộp thoại lỗi đúng câu backend, không lộ tên hộ trùng.'
+  - 'AC09: không tải phiếu → câu EX04.'
+  - 'AC10: chọn tệp `.docx` → không chọn được trong trình chọn tệp (bộ lọc PDF) hoặc báo lỗi TP-TEP; thử thêm ảnh > 10 MB.'
+  - Thửa đã gán cho hộ mới không còn trong danh sách khi mở lại form thêm.
+- ma: MB-SX-10
+  ten: Danh mục vật tư
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:439
+  thuoc_tinh:
+    Route: '`/quan-ly/vat-tu` (tệp `src/app/quan-ly/vat-tu/index.tsx`, `DanhSachVatTu` trong `features/san-xuat/vat-tu.tsx`)'
+    Mở từ: MB-SX-01, ô "Danh mục vật tư"
+    Ai vào được: '`danh_muc.quan_ly` (Quản trị HTX, Cán bộ kỹ thuật)'
+    UC SRS: UC_SX_03 (MF01, AF02)
+    API: '`GET /catalog/materials?type=&q=&page=&pageSize=20`, `GET /catalog/materials/counts`'
+  uc:
+  - UC_SX_03
+  truong_nhap: []
+  hanh_dong:
+  - Gõ tìm → gửi lên backend (tham số `q`) và về trang 1.
+  - Đổi nhóm → về trang 1.
+  - '"Thêm vật tư" → MB-SX-12 với nhóm đang chọn điền sẵn.'
+  - Chạm thẻ → MB-SX-11 (cả mục dùng chung).
+  - '"Trang trước" khóa ở trang 1; "Trang sau" khóa khi đã hết mục. Cả hai khóa trong lúc đang tải.'
+  - Kéo xuống → tải lại danh sách và số đếm.
+  khac_srs:
+  - 'Bỏ: "Nhập từ Excel" (MF03, MH03) – đã duyệt bỏ trên mobile.'
+  - Tab thành ô chọn; bảng 6 cột thành thẻ; cột "Nguồn" gộp vào nhãn trên tên.
+  - 'Khác SRS: rỗng không phải câu "Nhóm này chưa có vật tư. Bấm “+ Thêm vật tư” hoặc “Nhập từ Excel” để thêm."'
+  - 'Khác SRS: nhãn "Được phép sử dụng" (SRS bảng: "Được phép").'
+  - 'Thêm so với SRS: tìm kiếm và phân trang.'
+  goi_y_kiem_thu:
+  - 'AC04: đọc khối ghi chú ở Thuốc BVTV; đổi sang Phân bón → khối ghi chú mất.'
+  - Nhóm có > 20 mục → bấm "Trang sau", "Trang trước".
+  - Gõ nhanh nhiều ký tự → kiểm danh sách cuối cùng khớp từ khóa cuối (mỗi ký tự là một lần gọi API).
+  - Thêm vật tư ở MB-SX-12 → số trong ngoặc của nhóm tăng 1 (AC01).
+  - 'AC13: nhóm Giống chưa có mục → "Chưa có dữ liệu".'
+- ma: MB-SX-11
+  ten: Chi tiết vật tư
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:488
+  thuoc_tinh:
+    Route: '`/quan-ly/vat-tu/[id]` (tệp `src/app/quan-ly/vat-tu/[id]/index.tsx`, `ChiTietVatTu`)'
+    Mở từ: MB-SX-10, chạm thẻ
+    Ai vào được: '`danh_muc.quan_ly`'
+    UC SRS: UC_SX_03 (AF02, BR06)
+    API: '`GET /catalog/materials/{id}`, `DELETE /catalog/materials/{id}`'
+  uc:
+  - UC_SX_03
+  truong_nhap: []
+  hanh_dong:
+  - '"Sửa vật tư" → MB-SX-12 (sửa).'
+  - '"Xóa vật tư" → hộp thoại "Xóa vật tư?" với tên vật tư, nút "Hủy" / "Xóa". Bấm "Xóa": gọi `DELETE`, thành công: "Đã xóa vật tư." rồi quay lại danh sách (danh sách, số đếm, danh sách chọn vật tư của nông hộ được tải lại). Lỗi: hộp thoại "Không thực hiện được" + câu backend.'
+  khac_srs:
+  - 'Thêm so với SRS: sửa và xóa vật tư riêng (SRS TBD04 chưa chốt). Backend có hỗ trợ; hành vi khi vật tư đã dùng trong nhật ký do backend quyết định (cần kiểm tra).'
+  goi_y_kiem_thu:
+  - 'AC05: mở mục "Dùng chung" → không có nút sửa / xóa.'
+  - Xóa một vật tư riêng chưa dùng → biến mất khỏi danh sách, số đếm giảm.
+  - Xóa vật tư đã có trong nhật ký → xem câu lỗi backend (cần kiểm tra).
+- ma: MB-SX-12
+  ten: Thêm vật tư; Sửa vật tư
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:514
+  thuoc_tinh:
+    Route: 'Thêm: `/quan-ly/vat-tu/them?loai={PESTICIDE\'
+    Mở từ: MB-SX-10 "Thêm vật tư"; MB-SX-11 "Sửa vật tư"
+    Ai vào được: '`danh_muc.quan_ly`'
+    UC SRS: UC_SX_03 (MF02, AF01, AF03; EX01–EX03)
+    API: '`GET /catalog/materials/{id}` (sửa), `GET /catalog/items?kind=UNIT`, `POST /catalog/materials`, `PUT /catalog/materials/{id}`'
+  uc:
+  - UC_SX_03
+  truong_nhap:
+  - truong: Loại vật tư
+    bat_buoc: Có
+    rang_buoc: Mặc định theo `loai` trên đường dẫn (sai thì Thuốc BVTV). Khóa khi sửa
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:530
+  - truong: Tên thương mại
+    bat_buoc: Có
+    rang_buoc: Trùng (cùng nhóm, tên, hoạt chất) do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Tên thương mại.
+    - Tên thương mại tối đa 150 ký tự.
+    - Vật tư này đã có trong danh mục.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:531
+  - truong: Hoạt chất
+    bat_buoc: Có với Thuốc BVTV
+    rang_buoc: Chỉ hiện với Thuốc BVTV
+    thong_bao_loi:
+    - Vui lòng nhập Hoạt chất.
+    - Hoạt chất tối đa 200 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:532
+  - truong: Nhóm
+    bat_buoc: Không
+    rang_buoc: Mặc định "Chưa chọn"
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:533
+  - truong: Trạng thái
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:534
+  - truong: Thời gian cách ly (ngày)
+    bat_buoc: Có với Thuốc BVTV khi trạng thái khác Cấm
+    rang_buoc: Chỉ hiện khi Thuốc BVTV và không Cấm. Số nguyên ≥ 0, chỉ chữ số
+    thong_bao_loi:
+    - Vui lòng nhập Thời gian cách ly (ngày).
+    - Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:535
+  - truong: Đơn vị tính
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:536
+  hanh_dong:
+  - '"Lưu" (khi có quyền) → kiểm; `POST`/`PUT`; thành công: "Đã lưu vật tư." rồi quay lại. Thời gian cách ly chỉ gửi khi Thuốc BVTV và không Cấm.'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã sửa).'
+  khac_srs:
+  - 'Khác SRS: tiêu đề chung "Thêm vật tư" (SRS: "Thêm {nhóm}", ví dụ "Thêm thuốc BVTV").'
+  - 'Khác SRS: "Nhóm" mặc định "Chưa chọn" (SRS: "Trừ sâu").'
+  - Không có ghi chú "Thuốc trong danh mục dùng chung do nền tảng cập nhật; HTX chỉ thêm được thuốc riêng."
+  - 'Thêm so với SRS: trường "Đơn vị tính"; sửa vật tư riêng.'
+  - Ô cách ly không giới hạn 3 ký tự như SRS.
+  goi_y_kiem_thu:
+  - 'AC01: Thuốc BVTV, Trừ sâu, cách ly 5, Được phép → thẻ mới "5 ngày", "HTX thêm".'
+  - 'AC02: chọn "Cấm sử dụng" → ô cách ly biến mất; lưu được; thẻ hiện "—".'
+  - 'AC06: bỏ trống tên và cách ly → hai lỗi.'
+  - 'AC08: cách ly "-3", "2,5", "2.5" → "Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên." (bàn phím số iOS không có dấu trừ; dán từ bộ nhớ tạm để thử).'
+  - 'AC07: trùng tên + hoạt chất với mục dùng chung → "Vật tư này đã có trong danh mục.".'
+  - Thêm Thuốc BVTV, chọn Nhóm "Trừ sâu", rồi đổi Loại sang "Phân bón" → xem ô Nhóm và giá trị được lưu (xem Câu hỏi mở).
+- ma: MB-SX-13
+  ten: Quy trình mẫu
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:559
+  thuoc_tinh:
+    Route: '`/quan-ly/quy-trinh` (tệp `src/app/quan-ly/quy-trinh/index.tsx`, `DanhSachQuyTrinh` trong `features/san-xuat/quy-trinh.tsx`)'
+    Mở từ: MB-SX-01, ô "Quy trình mẫu"
+    Ai vào được: '`danh_muc.quan_ly`'
+    UC SRS: UC_SX_04 (MF01) – mobile chỉ xem
+    API: '`GET /catalog/procedures`'
+  uc:
+  - UC_SX_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - 'Chỉ xem (đã duyệt): không có "+ Quy trình mới" (MF02), "Nhân bản" (MF03), soạn bước / trường, kéo thả, lưu (MF04).'
+  - Danh sách dạng dòng thay cho nút chip; có hiện số phiên bản và nguồn (SRS TBD02, TBD04 chưa chốt).
+  goi_y_kiem_thu:
+  - Lọc "Dùng chung" → chỉ quy trình chuẩn của nền tảng.
+  - Tìm "hữu cơ" → khớp quy trình tiêu chuẩn Hữu cơ (tìm theo tên hiển thị của tiêu chuẩn).
+  - Đơn vị và nền tảng chưa có quy trình → "Chưa có quy trình phù hợp.".
+- ma: MB-SX-14
+  ten: Chi tiết quy trình
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:590
+  thuoc_tinh:
+    Route: '`/quan-ly/quy-trinh/[id]` (tệp `src/app/quan-ly/quy-trinh/[id].tsx`, `ChiTietQuyTrinh`)'
+    Mở từ: MB-SX-13, chạm dòng
+    Ai vào được: '`danh_muc.quan_ly`'
+    UC SRS: UC_SX_04 (MF01 bước 2) – chỉ xem
+    API: '`GET /catalog/procedures/{id}`'
+  uc:
+  - UC_SX_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - 'Chỉ xem: không kéo thả, không thêm bước / trường, không bật tắt cờ, không lưu, không nhân bản.'
+  - Danh sách bước là ô chọn, không phải danh sách có dòng phụ "{n} trường · kích hoạt chặn cách ly".
+  - 'Loại trường "Ngày" (SRS: "Ngày giờ").'
+  goi_y_kiem_thu:
+  - Quy trình có bước "Phun thuốc BVTV" bật chặn cách ly → đổi sang bước đó thấy khối cảnh báo vàng.
+  - Bước có trường Lựa chọn → thấy đủ giá trị; trường Số có đơn vị.
+  - Quy trình đang gán cho vụ → thấy câu "Các vụ đang chạy…".
+- ma: MB-SX-15
+  ten: Sản phẩm & chứng nhận
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:625
+  thuoc_tinh:
+    Route: '`/quan-ly/san-pham` (tệp `src/app/quan-ly/san-pham/index.tsx`, `DanhSachSanPham` trong `features/san-xuat/san-pham.tsx`)'
+    Mở từ: MB-SX-01, ô "Sản phẩm & chứng nhận"
+    Ai vào được: '`san_pham.quan_ly` (Quản trị HTX, Cán bộ đóng gói)'
+    UC SRS: UC_SX_05 (MF01)
+    API: '`GET /product/products`; ảnh: URL ký sẵn, hoặc đường dẫn API tương đối (gửi kèm cookie phiên)'
+  uc:
+  - UC_SX_05
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: rỗng không phải "Chưa có sản phẩm. Bấm “+ Thêm sản phẩm” để bắt đầu."'
+  - 'Thêm so với SRS: tìm và lọc theo có / chưa có chứng nhận.'
+  goi_y_kiem_thu:
+  - Sản phẩm có ảnh và không có ảnh; ảnh lớn hiển thị vừa khung.
+  - Lọc "Chưa có chứng nhận" sau khi thêm chứng nhận cho một sản phẩm → sản phẩm đó biến mất khỏi bộ lọc.
+  - Tìm theo một phần GTIN.
+- ma: MB-SX-16
+  ten: Chi tiết sản phẩm
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:656
+  thuoc_tinh:
+    Route: '`/quan-ly/san-pham/[id]` (tệp `src/app/quan-ly/san-pham/[id]/index.tsx`, `ChiTietSanPham`)'
+    Mở từ: MB-SX-15, chạm thẻ
+    Ai vào được: '`san_pham.quan_ly`'
+    UC SRS: UC_SX_05 (MF01, AF01, BR07)
+    API: '`GET /product/products/{id}`, `GET /product/form-options`, mở tệp: `GET /files/{fileId}/url`'
+  uc:
+  - UC_SX_05
+  truong_nhap: []
+  hanh_dong:
+  - '"Sửa sản phẩm" → MB-SX-17 (sửa).'
+  - '"Thêm chứng nhận" → MB-SX-18. "Thêm kết quả kiểm nghiệm" → MB-SX-19.'
+  - '"Mở tệp đính kèm" → gọi lấy URL tạm, mở bằng trình duyệt / ứng dụng xem PDF của máy (`Linking.openURL`). Nút quay trong lúc lấy URL. Lỗi: hộp thoại "Không thực hiện được".'
+  - Kéo xuống → tải lại sản phẩm và form-options.
+  khac_srs:
+  - 'Nút mở tệp là "Mở tệp đính kèm" (SRS: link "PDF"); mở bằng ứng dụng ngoài, không phải "thẻ mới".'
+  - Nhãn hiệu lực do backend tính (theo ngày giờ Việt Nam, ngày demo nếu có).
+  - 'Thứ tự kiểm nghiệm theo backend trả (SRS: mới nhất lên đầu, cần kiểm tra).'
+  - 'Sửa / xóa chứng nhận, kiểm nghiệm: Chưa làm (SRS TBD07).'
+  goi_y_kiem_thu:
+  - 'AC03/AC04: đặt ngày demo trên backend để chứng nhận còn 28 ngày / đã quá hạn → nhãn vàng "Hết hạn sau 28 ngày" / đỏ "Đã hết hạn".'
+  - 'AC02: bấm "Mở tệp đính kèm" trên máy thật → mở được PDF (kiểm cả iOS và Android, máy không cài trình đọc PDF).'
+  - Bấm "Mở tệp đính kèm" khi mất mạng → hộp thoại lỗi.
+  - Sản phẩm có vùng nguồn đã đổi loại sang kho → kiểm "Vùng trồng nguồn" (chỉ hiện vùng còn trong danh sách vùng trồng).
+- ma: MB-SX-17
+  ten: Thêm sản phẩm; Sửa sản phẩm
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:691
+  thuoc_tinh:
+    Route: 'Thêm: `/quan-ly/san-pham/them` (tệp `san-pham/them.tsx`). Sửa: `/quan-ly/san-pham/[id]/sua`. Cả hai dùng `SuaSanPham` / `FormSanPham`'
+    Mở từ: MB-SX-15 "Thêm sản phẩm"; MB-SX-16 "Sửa sản phẩm"
+    Ai vào được: '`san_pham.quan_ly`'
+    UC SRS: UC_SX_05 (MF02, AF02, AF03; EX01–EX04)
+    API: '`GET /product/products/{id}` (sửa), `GET /product/form-options`, `POST /files` (ảnh), `POST /product/products`, `PUT /product/products/{id}`'
+  uc:
+  - UC_SX_05
+  truong_nhap:
+  - truong: Tên sản phẩm
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Tên sản phẩm.
+    - Tên sản phẩm tối đa 150 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:707
+  - truong: GTIN
+    bat_buoc: Có
+    rang_buoc: Dài 8, 12, 13 hoặc 14 số và đúng số kiểm tra GS1. Hợp lệ thì hiện khối xanh "✓ Số kiểm tra hợp lệ". Trùng do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập GTIN.
+    - 'GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1.'
+    - GTIN đã được dùng cho sản phẩm khác.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:708
+  - truong: Quy cách
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi:
+    - Quy cách tối đa 50 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:709
+  - truong: Hạn sử dụng (ngày)
+    bat_buoc: Không
+    rang_buoc: Số nguyên 1–9999
+    thong_bao_loi:
+    - Hạn sử dụng phải là số ngày lớn hơn 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:710
+  - truong: Quy trình áp dụng
+    bat_buoc: Không
+    rang_buoc: —
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:711
+  - truong: Vùng trồng nguồn
+    bat_buoc: Không
+    rang_buoc: Chỉ vùng loại Vùng trồng (form-options trả)
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:712
+  - truong: Ảnh sản phẩm
+    bat_buoc: Không
+    rang_buoc: JPG/PNG, tối đa 10 MB
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:713
+  hanh_dong:
+  - '"Lưu sản phẩm" (khi có quyền; khóa trong lúc đang tải ảnh) → kiểm; `POST`/`PUT`; thành công: "Đã lưu sản phẩm." rồi quay lại màn trước (thêm mới thì về danh sách, không mở chi tiết sản phẩm vừa tạo).'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã sửa).'
+  khac_srs:
+  - 'Khác SRS: không có ảnh xem trước trong form; chỉ hiện "Ảnh sản phẩm · {tên tệp}" sau khi tải, hoặc "Ảnh sản phẩm · Đã đính kèm" khi sửa sản phẩm đã có ảnh.'
+  - 'Nút "Chọn ảnh" (SRS: "Tải ảnh"); chỉ chọn từ thư viện, không chụp bằng camera.'
+  - 'Khác SRS: chỉ báo "✓ Số kiểm tra hợp lệ", không có chữ "· đã đăng ký GS1" (TBD02).'
+  goi_y_kiem_thu:
+  - 'AC01: GTIN 8938500123450, "Hộp 1 kg", HSD 30, hai vùng, có ảnh → "Đã lưu sản phẩm.", thẻ "0 chứng nhận".'
+  - 'AC07: tên trống + HSD "0" → hai lỗi.'
+  - 'AC08: GTIN đã có → "GTIN đã được dùng cho sản phẩm khác.".'
+  - 'AC10: 8938500123458 → lỗi, không có "✓".'
+  - 'AC09: chọn ảnh GIF / HEIC từ thư viện (iPhone) → xem có bị chặn hay được chuyển sang JPEG (cần kiểm tra trên máy thật).'
+  - Ảnh > 10 MB → câu lỗi TP-TEP.
+- ma: MB-SX-18
+  ten: Thêm chứng nhận
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:736
+  thuoc_tinh:
+    Route: '`/quan-ly/san-pham/[id]/chung-nhan` (tệp `src/app/quan-ly/san-pham/[id]/chung-nhan.tsx`, `ThemChungNhan`)'
+    Mở từ: MB-SX-16, nút "Thêm chứng nhận"
+    Ai vào được: '`san_pham.quan_ly`'
+    UC SRS: UC_SX_05 (MF03; EX01, EX05)
+    API: '`GET /product/form-options` (loại chứng nhận), `POST /files`, `POST /product/products/{id}/certificates`'
+  uc:
+  - UC_SX_05
+  truong_nhap:
+  - truong: Loại chứng nhận
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Loại chứng nhận.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:750
+  - truong: Số chứng nhận
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Số chứng nhận.
+    - Số chứng nhận tối đa 50 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:751
+  - truong: Tổ chức / cơ quan cấp
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Tổ chức / cơ quan cấp.
+    - Tổ chức / cơ quan cấp tối đa 200 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:752
+  - truong: Hiệu lực đến (dd/MM/yyyy)
+    bat_buoc: Có
+    rang_buoc: Đúng dạng ngày/tháng/năm và là ngày có thật. Không chặn ngày quá khứ
+    thong_bao_loi:
+    - Vui lòng nhập Hiệu lực đến.
+    - Ngày không hợp lệ. Vui lòng nhập dd/MM/yyyy.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:753
+  - truong: Tệp chứng nhận
+    bat_buoc: Có
+    rang_buoc: Kết quả phải là PDF ≤ 10 MB
+    thong_bao_loi:
+    - Vui lòng nhập Tệp PDF.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:754
+  hanh_dong:
+  - '"Lưu chứng nhận" (khóa khi đang tải tệp) → kiểm; `POST`; thành công: "Đã lưu chứng nhận." rồi quay lại MB-SX-16 (tải lại).'
+  - '"Hủy" → quay lại (hỏi xác nhận nếu đã sửa).'
+  khac_srs:
+  - 'Khác SRS: "Hiệu lực đến" là ô gõ tay, không phải bộ chọn ngày.'
+  - 'Thêm so với SRS: chụp / chọn ảnh JPEG trong thư viện rồi tự chuyển thành PDF một trang.'
+  - Câu thiếu tệp là "Vui lòng nhập Tệp PDF.".
+  goi_y_kiem_thu:
+  - 'AC02: VietGAP, hiệu lực sau 1 năm, có PDF → nhãn "Còn hiệu lực"; số chứng nhận ở MB-SX-15 tăng.'
+  - Ngày "31/02/2026", "2026-12-31", "1/1/2027" → hai cái đầu lỗi, cái cuối hợp lệ.
+  - 'AC11: chọn ảnh JPEG → tệp được chuyển PDF; mở lại bằng "Mở tệp đính kèm" kiểm ảnh không méo, không xoay sai (chụp dọc / ngang bằng camera máy thật rồi chọn).'
+  - Chọn ảnh PNG ở nút "Chọn ảnh JPEG" → "Ảnh này chưa hỗ trợ chuyển PDF. Vui lòng chọn ảnh JPEG hoặc tệp PDF.".
+  - Ảnh đen trắng (grayscale) JPEG → kiểm PDF hiển thị đúng (xem Câu hỏi mở).
+- ma: MB-SX-19
+  ten: Thêm kết quả kiểm nghiệm
+  khu: SX
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:774
+  thuoc_tinh:
+    Route: '`/quan-ly/san-pham/[id]/kiem-nghiem` (tệp `src/app/quan-ly/san-pham/[id]/kiem-nghiem.tsx`, `ThemKiemNghiem`)'
+    Mở từ: MB-SX-16, nút "Thêm kết quả kiểm nghiệm"
+    Ai vào được: '`san_pham.quan_ly`'
+    UC SRS: UC_SX_05 (MF04; EX01, EX05–EX07)
+    API: '`GET /product/products/{id}/lot-options`, `POST /files`, `POST /product/products/{id}/lab-tests`'
+  uc:
+  - UC_SX_05
+  truong_nhap:
+  - truong: Lô
+    bat_buoc: Có
+    rang_buoc: Lô thuộc sản phẩm do backend kiểm
+    thong_bao_loi:
+    - Vui lòng nhập Lô.
+    - Lô không tồn tại hoặc không thuộc sản phẩm này.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:788
+  - truong: Chỉ tiêu
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Chỉ tiêu.
+    - Chỉ tiêu tối đa 200 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:789
+  - truong: Phòng thử nghiệm
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Phòng thử nghiệm.
+    - Phòng thử nghiệm tối đa 200 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:790
+  - truong: Ngày (dd/MM/yyyy)
+    bat_buoc: Có
+    rang_buoc: Ngày có thật, không sau hôm nay (giờ máy)
+    thong_bao_loi:
+    - Vui lòng nhập Ngày.
+    - Ngày không hợp lệ. Vui lòng nhập dd/MM/yyyy.
+    - Ngày kiểm nghiệm không được sau ngày hôm nay.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:791
+  - truong: Kết quả
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập Kết quả.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:792
+  - truong: Phiếu kiểm nghiệm
+    bat_buoc: Có
+    rang_buoc: PDF ≤ 10 MB
+    thong_bao_loi:
+    - Vui lòng nhập Tệp PDF.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:793
+  hanh_dong:
+  - '"Lưu kết quả kiểm nghiệm" (khóa khi đang tải tệp hoặc sản phẩm chưa có lô) → kiểm; `POST`; thành công: "Đã lưu kết quả kiểm nghiệm." rồi quay lại MB-SX-16.'
+  - '"Hủy" → quay lại.'
+  khac_srs:
+  - 'Khác SRS: "Ngày" là ô gõ tay; "Kết quả" là ô chọn (SRS: radio); "Lô" chỉ có ô "Tìm…" khi có trên 8 lô.'
+  - Ngày "hôm nay" ở app lấy theo đồng hồ máy; backend kiểm lại theo ngày của máy chủ (có thể là ngày demo).
+  goi_y_kiem_thu:
+  - 'AC05: lô L-…, "Dư lượng thuốc BVTV", ngày quá khứ, "Đạt", PDF → thẻ mới trên MB-SX-16 có nút mở tệp.'
+  - 'AC13: ngày mai → "Ngày kiểm nghiệm không được sau ngày hôm nay.".'
+  - Đặt ngày demo backend lùi về trước, nhập ngày hôm nay thật → app cho qua, backend có thể từ chối (kiểm câu lỗi).
+  - Sản phẩm chưa có lô → khối thông báo, nút lưu xám.
+- ma: TP-BĐ
+  ten: Bản đồ vẽ ranh (`features/san-xuat/ban-do.tsx`, `hinh-hoc.ts`)
+  khu: SX
+  loai: thành phần dùng chung
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:817
+  uc: []
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Từ chối quyền vị trí, rồi bấm lại "Lấy vị trí hiện tại" (iOS chỉ hỏi một lần; phải vào Cài đặt).
+  - Tắt GPS / ở trong nhà → xem thời gian chờ và câu lỗi.
+  - Gửi tệp `.kml` / `.geojson` qua Zalo, email, Files rồi nhập; tệp `.txt` (AC14); GeoJSON chỉ có Point (AC15); KML có 2 polygon; GeoJSON Polygon có lỗ.
+  - Tệp `.kml` xuất từ Google Earth (có namespace, có độ cao) → nhập được.
+  - 'Kéo ghim trên Android và iOS: kiểm việc kéo không tạo thêm đỉnh mới.'
+- ma: TP-TEP
+  ten: Tệp đính kèm (`features/san-xuat/tep-dinh-kem.tsx`, `anh-pdf.ts`)
+  khu: SX
+  loai: thành phần dùng chung
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:857
+  uc: []
+  truong_nhap: []
+  hanh_dong:
+  - 'Chọn ảnh: mở thư viện ảnh (không mở camera), nén chất lượng 0,85. Kiểm ≤ 10 MB và là JPEG/PNG, sai thì "Ảnh phải là JPG hoặc PNG và không vượt dung lượng cho phép."'
+  - 'Chế độ PDF: ảnh không phải JPEG → "Ảnh này chưa hỗ trợ chuyển PDF. Vui lòng chọn ảnh JPEG hoặc tệp PDF." Ảnh JPEG được gói thành PDF (trang 595×842, ảnh co vừa, lề 20) lưu tạm trong bộ nhớ đệm, tải lên rồi xóa tệp tạm.'
+  - 'Chọn tệp: trình chọn tệp lọc theo loại; sau đó kiểm ≤ 10 MB và đúng loại. Sai: "Tệp phải là PDF, JPG hoặc PNG và không vượt dung lượng cho phép." (mặc định) hoặc "Tệp phải là PDF và không vượt dung lượng cho phép." (chế độ PDF).'
+  - 'Tải lên `POST /files` (multipart). Trong lúc tải: nút chọn ảnh quay, nút khác khóa, nút Lưu của form khóa.'
+  - '"Bỏ tệp đính kèm" (khi đã có tệp) → xóa liên kết tệp khỏi form (không xóa tệp trên máy chủ).'
+  - Bấm hủy trong trình chọn → không đổi gì.
+  - 'Lỗi tải lên: hộp thoại "Không thực hiện được" + câu backend / lỗi mạng.'
+  khac_srs: []
+  goi_y_kiem_thu:
+  - Ảnh chụp bằng iPhone (HEIC) trong thư viện → xem được nhận dạng JPEG hay bị từ chối.
+  - Ảnh > 10 MB (ảnh panorama, ảnh 48 MP).
+  - Ảnh chụp dọc → PDF có bị xoay / méo không.
+  - PDF từ Google Drive / iCloud (tệp chưa tải về máy).
+  - Mất mạng giữa lúc tải lên.
+- ma: MB-QL-TQ01
+  ten: Tổng quan
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:49
+  thuoc_tinh:
+    Route: '`/quan-ly` (tệp `src/app/quan-ly/(tabs)/index.tsx`)'
+    Mở từ: Tab "Tổng quan"; màn đầu tiên sau khi đăng nhập vào khu Quản lý
+    Ai vào được: '`dashboard.xem` (mọi vai trò khu Quản lý)'
+    UC SRS: UC_CK_05 (MF01, MF02, AF01, AF02, AF04, BR02–BR08, EX03–EX06)
+    API: '`GET /api/report/overview?vu=<tên vụ>` (tự tải lại mỗi 5 phút); `GET /api/report/overview/export?vu=` (tải tệp Excel)'
+  uc:
+  - UC_CK_05
+  truong_nhap: []
+  hanh_dong:
+  - Đổi vụ → gọi lại `GET /report/overview?vu=` (cả màn hiện vòng tải).
+  - '"Xuất Excel" → tải tệp `tong-quan.xlsx` (tên lấy từ header nếu có) rồi mở bảng chia sẻ của hệ thống. Lỗi: hộp thoại "Không xuất được báo cáo" + câu lỗi. Nút khóa khi vụ không có dữ liệu.'
+  - '"Điều tra" (dòng cảnh báo) → MB-QL-CB02.'
+  - Chạm thẻ "Nhật ký chờ duyệt" (chỉ khi có `nhat_ky.duyet`) → tab Nhật ký (MB-QL-NK01).
+  - Chạm thẻ "Sẵn sàng" (chỉ khi có `lo.quan_ly`) → MB-QL-LT02.
+  - Kéo xuống để tải lại.
+  khac_srs:
+  - 'Khác SRS: "Bản đồ nhiệt" thay bằng danh sách thanh ngang theo tỉnh (tối đa 10 tỉnh).'
+  - 'Khác SRS: thẻ "Lô đang mở" không có dòng phụ số lô sẵn sàng; thẻ cảnh báo không có liên kết "Điều tra ngay →".'
+  - 'Khác SRS: mục "Đang cách ly" không có nút "Chi tiết" (AF03); mục "Sẵn sàng" đếm theo thửa, chạm cả thẻ thay cho nút "Tạo lô"; không có liên kết "Xem tất cả" và "N hộ còn thiếu nhật ký — nhập hộ" (AF05) – chỉ có câu gợi ý.'
+  - 'Khác SRS: thông báo lỗi xuất là "Không xuất được báo cáo" + lỗi backend, SRS ghi "Chưa xuất được tệp Excel. Vui lòng thử lại."'
+  - Đang tải hiện vòng tải toàn màn, không có khung xương từng khối.
+  goi_y_kiem_thu:
+  - So số trên 4 thẻ với màn Nhật ký, Lô & tem, Cảnh báo tem cùng vụ.
+  - 'Đăng nhập lần lượt Quản trị HTX, Cán bộ kỹ thuật, Cán bộ đóng gói, Chỉ xem: kiểm nút "Điều tra" chỉ có ở Quản trị HTX; thẻ "Nhật ký chờ duyệt" chỉ chạm được khi có quyền duyệt; thẻ "Sẵn sàng" chạm được với kỹ thuật/đóng gói/quản trị.'
+  - 'Chọn vụ mới chưa có dữ liệu: banner EX03, nút Xuất Excel khóa.'
+  - 'Xuất Excel trên máy thật: bảng chia sẻ mở, lưu/gửi Zalo được, mở tệp xem tên tiếng Việt.'
+  - 'Tắt mạng rồi kéo tải lại: câu "Không kết nối được máy chủ…".'
+  - 'Lượt quét tháng trước = 0: không hiện phần trăm.'
+- ma: MB-QL-NK01
+  ten: Nhật ký canh tác
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:106
+  thuoc_tinh:
+    Route: '`/quan-ly/nhat-ky` (tệp `src/app/quan-ly/(tabs)/nhat-ky.tsx`)'
+    Mở từ: Tab "Nhật ký"; thẻ "Nhật ký chờ duyệt" ở Tổng quan
+    Ai vào được: '`nhat_ky.duyet` hoặc `nhat_ky.nhap_ho` (Quản trị HTX, Cán bộ kỹ thuật)'
+    UC SRS: UC_NK_03 (MF01 bước 1–3, AF01, AF05, BR01–BR04)
+    API: '`GET /api/diary/review/entries?tab=&bizStep=&page=1&pageSize=`'
+  uc:
+  - UC_NK_03
+  truong_nhap: []
+  hanh_dong:
+  - Đổi mục → tải lại, về trang đầu (20 dòng).
+  - Đổi loại sự kiện → tải lại (kết hợp với mục).
+  - Cuộn tới cuối → tăng thêm 20 dòng (gọi lại với `pageSize` lớn hơn).
+  - Chạm dòng → MB-QL-NK02.
+  - '"Nhập hộ" → MB-QL-NK03.'
+  - Kéo xuống để tải lại.
+  khac_srs:
+  - 'Khác SRS: câu rỗng là "Không có nhật ký" (SRS: "Không có nhật ký nào trong mục này.").'
+  - 'Khác SRS: số đếm dạng "Chờ duyệt (12)" thay "Chờ duyệt · 12"; tab bar không có badge số chờ duyệt.'
+  - Danh sách và chi tiết là hai màn riêng (không có khung chi tiết bên cạnh).
+  goi_y_kiem_thu:
+  - Chuẩn bị nhật ký ở cả 3 trạng thái, có nhật ký HTX nhập hộ, có nhật ký đã điều chỉnh, nhật ký ảnh ngoài thửa, nhật ký không ảnh.
+  - 'Mục "HTX nhập hộ" + lọc "Phun thuốc": chỉ nhật ký phun do HTX nhập, mọi trạng thái (AC04).'
+  - 'Duyệt một nhật ký rồi quay lại: số "Chờ duyệt" giảm 1.'
+  - 'Hơn 20 nhật ký: cuộn xuống tải thêm, không trùng dòng.'
+  - 'Cán bộ đóng gói / Chỉ xem mở tab: thấy câu thiếu quyền.'
+- ma: MB-QL-NK02
+  ten: Chi tiết nhật ký
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:152
+  thuoc_tinh:
+    Route: '`/quan-ly/nhat-ky/[entryId]` (tệp `src/app/quan-ly/nhat-ky/[entryId].tsx`; hộp thoại ở `src/features/nhat-ky/components.tsx`, `AdjustDialog.tsx`)'
+    Mở từ: Chạm dòng ở MB-QL-NK01
+    Ai vào được: 'Xem: `nhat_ky.duyet` hoặc `nhat_ky.nhap_ho`. Nút xử lý: chỉ `nhat_ky.duyet`'
+    UC SRS: UC_NK_03 (MF01 bước 3–5, MF02, MF03, MF04, AF02, AF03, AF04, EX02–EX05)
+    API: '`GET /api/diary/review/entries/{entryId}`; `POST .../{entryId}/approve`; `POST .../{entryId}/request-info` `{reason}`; `POST .../{entryId}/adjustments` `{field, value, reason}`; `POST /api/diary/review/check-requests/{requestId}/close` `{reason}`; ảnh: `GET /api/files/{id}/url`'
+  uc:
+  - UC_NK_03
+  truong_nhap:
+  - truong: Lý do yêu cầu bổ sung
+    bat_buoc: Có
+    rang_buoc: 'Sau khi bỏ khoảng trắng: 5–500 ký tự; ô chặn nhập quá 500'
+    thong_bao_loi:
+    - Vui lòng nhập lý do (tối thiểu 5 ký tự).
+    - Lý do tối đa 500 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:178
+  - truong: Kết quả kiểm tra
+    bat_buoc: Có
+    rang_buoc: 5–500 ký tự
+    thong_bao_loi:
+    - Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự).
+    - Lý do tối đa 500 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:184
+  - truong: Trường cần điều chỉnh
+    bat_buoc: Có
+    rang_buoc: 'Danh sách do backend trả; mặc định trường đầu. Bên dưới hiện "Giá trị hiện tại: <giá trị>"'
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:190
+  - truong: Giá trị mới
+    bat_buoc: Có
+    rang_buoc: Không trống; số phải > 0 (nhận dấu phẩy); khác giá trị hiện tại (so chuỗi)
+    thong_bao_loi:
+    - Giá trị mới không hợp lệ.
+    - Giá trị mới trùng giá trị hiện tại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:191
+  - truong: Lý do điều chỉnh
+    bat_buoc: Có
+    rang_buoc: 5–500 ký tự
+    thong_bao_loi:
+    - Vui lòng nhập lý do điều chỉnh (tối thiểu 5 ký tự).
+    - Lý do tối đa 500 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:192
+  hanh_dong:
+  - '"Duyệt" → hộp xác nhận "Duyệt nhật ký" / "Xác nhận duyệt nhật ký này?" ("Hủy", "Duyệt") → `POST approve` → "Đã duyệt nhật ký."; lỗi: "Không duyệt được" + câu lỗi backend (ví dụ nhật ký đã được người khác xử lý).'
+  - '"Yêu cầu bổ sung" → hộp nhập lý do, nút "Hủy" / "Gửi yêu cầu" → `POST request-info` → "Đã gửi yêu cầu bổ sung cho nông hộ."; lỗi backend hiện dưới ô lý do, hộp giữ mở.'
+  - '"Đóng yêu cầu kiểm tra" → hộp "Kết quả kiểm tra", nút "Hủy" / "Đóng yêu cầu" → `POST close` → "Đã đóng yêu cầu kiểm tra."'
+  - '"Điều chỉnh" → hộp "Điều chỉnh nhật ký", nút "Hủy" / "Lưu điều chỉnh" → `POST adjustments` → "Đã lưu điều chỉnh."; nếu có lô bị cảnh báo: banner vàng "Lô <mã> bị đánh dấu cảnh báo cách ly."; lỗi backend hiện banner đỏ trong hộp.'
+  - 'Sau mỗi thao tác thành công: chi tiết cập nhật ngay, danh sách và số đếm được làm mới.'
+  - Chạm ảnh → xem lớn, "Chạm để đóng". Chạm toạ độ → mở Google Maps.
+  - Chạm nền mờ ngoài hộp thoại → đóng hộp.
+  khac_srs:
+  - 'Chưa làm: xem trước ngày được thu hoạch mới khi điều chỉnh ngày phun/thuốc (MH03 mục 5).'
+  - 'Khác SRS: câu thành công "Đã lưu điều chỉnh." (SRS: "Đã lưu sự kiện điều chỉnh.").'
+  - 'Khác SRS: lỗi trống kết quả kiểm tra là "Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự)." (SRS EX03 dùng chung câu lý do).'
+  - 'Khác SRS: nhãn yêu cầu kiểm tra là banner "Nông hộ báo HTX kiểm tra lúc …" (SRS: nhãn "Nông hộ báo sai ngày phun"); nút "Đóng yêu cầu kiểm tra" (SRS: "Đóng yêu cầu").'
+  - Không có dòng "ngày được thu hoạch" dạng cảnh báo cho nhật ký phun (MH01 mục 24); chỉ có trường "Ngày được thu hoạch" nếu backend trả.
+  - Ô giá trị ngày trong hộp điều chỉnh nhập dạng "yyyy-mm-dd", khác dạng "dd/mm/yyyy" ở các màn khác.
+  goi_y_kiem_thu:
+  - 'AC10: hai máy cùng mở một nhật ký Chờ duyệt, máy 1 duyệt, máy 2 bấm "Duyệt" → phải nhận câu lỗi backend, trạng thái không đổi.'
+  - 'AC05/AC07: điều chỉnh ngày phun lùi làm lô đã tạo bị cảnh báo → banner "Lô … bị đánh dấu cảnh báo cách ly."'
+  - 'Hộp điều chỉnh: nhập trùng giá trị hiện tại; lý do 4 ký tự; số "0" hoặc "-1"; số có dấu phẩy "1,5".'
+  - 'Bấm "Hủy" hộp điều chỉnh rồi mở lại: kiểm giá trị cũ còn hay đã xoá (xem Câu hỏi mở).'
+  - 'Ảnh: cần máy thật có mạng để tải URL ảnh; chạm toạ độ mở bản đồ.'
+  - 'Đăng nhập tài khoản chỉ có quyền nhập hộ (vai trò tuỳ chỉnh): không thấy nút xử lý.'
+- ma: MB-QL-NK03
+  ten: Nhập hộ nhật ký
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:228
+  thuoc_tinh:
+    Route: '`/quan-ly/nhap-ho` (tệp `src/app/quan-ly/nhap-ho/index.tsx`)'
+    Mở từ: Nút "Nhập hộ" ở MB-QL-NK01; ô "Nhập hộ nhật ký" ở tab Thêm
+    Ai vào được: '`nhat_ky.nhap_ho` (Quản trị HTX, Cán bộ kỹ thuật)'
+    UC SRS: UC_NK_04 (MF01 bước 1–3, BR01, EX01, EX09)
+    API: '`GET /api/diary/proxy/farmers`; `GET /api/diary/proxy/farmers/{farmerId}/plots`'
+  uc:
+  - UC_NK_04
+  truong_nhap:
+  - truong: Nông hộ
+    bat_buoc: Có
+    rang_buoc: Đổi nông hộ thì xoá thửa đã chọn
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:248
+  - truong: Thửa – vụ
+    bat_buoc: Có
+    rang_buoc: Chỉ hiện sau khi chọn nông hộ
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:249
+  hanh_dong:
+  - Chạm thẻ công việc → MB-QL-NK04 của nông hộ, vụ, bước đó.
+  khac_srs:
+  - 'Khác SRS: chọn nông hộ/thửa/công việc ở màn riêng, biểu mẫu ở màn sau (web là một màn).'
+  - 'Khác SRS: câu rỗng "Nông hộ chưa có thửa đang canh tác." (SRS EX01: "Nông hộ này chưa có thửa đang canh tác.").'
+  - 'Thửa hiện "<mã> · <tên vụ>" (SRS: "<mã thửa> · <tên vùng>").'
+  - 'Ô chọn nông hộ có tìm kiếm hay không: (cần kiểm tra) – phụ thuộc component `Select`.'
+  goi_y_kiem_thu:
+  - Nông hộ không có thửa đang canh tác → câu rỗng.
+  - Đổi nông hộ sau khi đã chọn thửa → thửa và khối công việc biến mất.
+  - Quy trình vụ không có bước Tưới → không có thẻ Tưới.
+  - Nông hộ đơn vị khác không xuất hiện.
+- ma: MB-QL-NK04
+  ten: Nhập hộ · <công việc>
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:272
+  thuoc_tinh:
+    Route: '`/quan-ly/nhap-ho/[farmerId]/[seasonId]/[bizStep]` (tệp `src/app/quan-ly/nhap-ho/[farmerId]/[seasonId]/[bizStep].tsx`)'
+    Mở từ: Chạm thẻ công việc ở MB-QL-NK03
+    Ai vào được: '`nhat_ky.nhap_ho`'
+    UC SRS: UC_NK_04 (MF01 bước 4–8, AF01, AF02, AF03, AF04, BR03–BR12, EX02–EX08)
+    API: '`GET /api/diary/proxy/farmers/{farmerId}/seasons/{seasonId}/steps/{bizStep}/form`; `POST /api/files` (tải ảnh, gọi ngay khi chọn ảnh); `POST /api/diary/proxy/farmers/{farmerId}/seasons/{seasonId}/entries`'
+  uc:
+  - UC_NK_04
+  truong_nhap:
+  - truong: Trường văn bản của biểu mẫu
+    bat_buoc: Theo biểu mẫu
+    rang_buoc: Chặn nhập quá độ dài tối đa
+    thong_bao_loi:
+    - Vui lòng nhập <tên trường>.
+    - <Tên trường> tối đa N ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:295
+  - truong: Trường số
+    bat_buoc: Theo biểu mẫu
+    rang_buoc: Số > 0, nhận dấu phẩy
+    thong_bao_loi:
+    - <Tên trường (đơn vị)> phải là số lớn hơn 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:296
+  - truong: Trường ngày của biểu mẫu
+    bat_buoc: Theo biểu mẫu
+    rang_buoc: Chỉ kiểm không trống (cần kiểm tra định dạng ở backend)
+    thong_bao_loi:
+    - Vui lòng nhập …
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:297
+  - truong: Trường chọn
+    bat_buoc: Theo biểu mẫu
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập …
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:298
+  - truong: Thuốc / vật tư
+    bat_buoc: Theo biểu mẫu
+    rang_buoc: Chọn vật tư hạn chế hữu cơ thì hiện "Vật tư hạn chế với sản xuất hữu cơ."
+    thong_bao_loi:
+    - Vui lòng nhập …
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:299
+  - truong: Ngày thực hiện
+    bat_buoc: Có
+    rang_buoc: Phải là ngày có thật
+    thong_bao_loi:
+    - Vui lòng nhập ngày giờ thực hiện.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:300
+  - truong: Giờ
+    bat_buoc: Có
+    rang_buoc: 00:00–23:59; ngày giờ không sau hiện tại (theo đồng hồ máy chủ)
+    thong_bao_loi:
+    - Vui lòng nhập ngày giờ thực hiện.
+    - Ngày giờ thực hiện không được sau thời điểm hiện tại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:301
+  - truong: Lý do nhập hộ
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng nhập lý do nhập hộ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:302
+  - truong: Ghi chú
+    bat_buoc: Không
+    rang_buoc: Tối đa 500 ký tự
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:303
+  - truong: Ảnh
+    bat_buoc: Không
+    rang_buoc: Tối đa 5 ảnh; JPG/PNG; ≤ 10 MB
+    thong_bao_loi:
+    - Ảnh phải là JPG hoặc PNG, tối đa 10 MB, không quá 5 ảnh.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:304
+  - truong: Cam kết
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng xác nhận cam kết trước khi lưu.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:305
+  hanh_dong:
+  - '"Chụp ảnh" / "Chọn ảnh" → xin quyền; từ chối: hộp "Chưa có quyền" / "Hãy cho phép dùng camera trong Cài đặt để chụp ảnh." hoặc "Hãy cho phép truy cập ảnh trong Cài đặt." Ảnh hợp lệ được tải lên ngay (`POST /files`); lỗi tải: "Không tải được ảnh" + câu lỗi.'
+  - Nhấn giữ ảnh → bỏ ảnh.
+  - '"Lưu" → kiểm tra, gửi (kèm `clientId` chống gửi trùng) → hộp "Đã lưu nhật ký nhập hộ. Chờ duyệt." (có lô bị cảnh báo thì thêm "Lô <mã> bị đánh dấu cảnh báo cách ly. Quản trị HTX cần xử lý trước khi đóng gói.") → quay về MB-QL-NK03.'
+  - '"Lưu và nhập tiếp" → lưu như trên, ở lại màn; giữ lý do nhập hộ; xoá trường biểu mẫu, ảnh, ghi chú, cam kết; ngày giờ đặt lại hiện tại; banner lô cảnh báo (nếu có) giữ trên màn.'
+  - Lỗi backend (ví dụ thu hoạch khi còn cách ly, EX08) → banner đỏ cuối màn với câu backend.
+  - Nút khoá trong lúc đang lưu hoặc đang tải ảnh.
+  khac_srs:
+  - 'Khác SRS: nút "Lưu" (SRS "Lưu nhật ký"), "Lưu và nhập tiếp" (SRS "Lưu & nhập tiếp").'
+  - 'Khác SRS: lưu xong quay về màn chọn nhập hộ, không về Nhật ký tab "HTX nhập hộ" (MF01 bước 8).'
+  - 'Khác SRS: ngày sai định dạng báo "Vui lòng nhập ngày giờ thực hiện." (SRS EX04: "Ngày giờ thực hiện không hợp lệ.").'
+  - 'Chưa làm: khung "Sự kiện sẽ được ghi" không có "Người nhập", "Nhập thay cho" (MH01 mục 19, 20); không có câu "Đã ghi thì không sửa…".'
+  - Không đưa con trỏ tới trường lỗi đầu tiên (EX05).
+  - Không có giới hạn lùi ngày (TBD01 chưa chốt).
+  goi_y_kiem_thu:
+  - 'AC02/AC03: phun thuốc cách ly 7 ngày → dòng "Sau khi lưu: thửa … bị chặn thu hoạch đến …"; thửa đã có lần phun dài hơn → ngày muộn nhất.'
+  - 'AC04: có lô thu hoạch đã tạo, nhập hộ lần phun lùi ngày → thông báo kèm câu lô bị cảnh báo.'
+  - Ngày giờ tương lai, ngày 31/02/2026, giờ 24:00 → lỗi.
+  - 'Ảnh: chụp bằng camera thật, chọn ảnh HEIC (iPhone) hoặc ảnh > 10 MB → lỗi EX06; thêm ảnh thứ 6 → lỗi.'
+  - Bấm "Lưu" hai lần nhanh / mạng chậm → chỉ một nhật ký (AC18).
+  - '"Lưu và nhập tiếp" → kiểm trường được giữ / xoá (AC05).'
+  - Đổi giờ điện thoại lệch so với thực tế → mặc định và giới hạn vẫn theo giờ máy chủ.
+- ma: MB-QL-LT01
+  ten: Lô & tem
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:338
+  thuoc_tinh:
+    Route: '`/quan-ly/lo` (tệp `src/app/quan-ly/(tabs)/lo.tsx`); tham số `?muc=lots\'
+    Mở từ: Tab "Lô & tem"; ô "Tem QR" ở tab Thêm (`?muc=batches`)
+    Ai vào được: 'Một trong `lo.quan_ly`, `tem.tao_in`, `canh_bao_tem.xu_ly`. Mục hiện theo quyền: "Lô thu hoạch" và "Lô sản phẩm" (`lo.quan_ly`), "Đợt tem" (`tem.tao_in`), "Cảnh báo" (`canh_bao_tem.xu_ly`)'
+    UC SRS: UC_LT_01 MH01, UC_LT_02 MH01 (danh sách lô sản phẩm), UC_LT_03 MH01, UC_LT_04 MH01
+    API: '`GET /api/lot/lots?page=1&pageSize=&q=`; `GET /api/lot/lots/packed?page=1&pageSize=&q=`; `GET /api/label/batches?page=1&pageSize=&q=`; `GET /api/label/lifecycle`; `GET /api/label/alerts`'
+  uc:
+  - UC_LT_01
+  - UC_LT_02
+  - UC_LT_03
+  - UC_LT_04
+  truong_nhap:
+  - truong: Ô tìm (3 mục)
+    bat_buoc: Không
+    rang_buoc: Tìm khi bấm phím tìm trên bàn phím; tối đa 100 ký tự ở backend
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:359
+  hanh_dong:
+  - Đổi mục → hiện danh sách tương ứng.
+  - '"Tạo lô" → MB-QL-LT02. "Tách / đóng gói" → MB-QL-LT04. "Gộp và đóng gói" → MB-QL-LT06. "Tạo đợt tem" → MB-QL-LT08. "Bản đồ lượt quét" → MB-QL-CB03. "Báo tem giả" → MB-QL-CB04.'
+  - Chạm lô thu hoạch → MB-QL-LT03; lô sản phẩm → MB-QL-LT07; đợt tem → MB-QL-LT09; cảnh báo → MB-QL-CB02.
+  - Cuộn cuối (3 mục đầu) → tải thêm 20 dòng. Kéo xuống để tải lại.
+  - Mở lại tab với `?muc=` khác khi tab đang mở → chuyển sang mục đó (nếu có quyền).
+  khac_srs:
+  - 'Khác SRS: không có thẻ thửa "Đang cách ly / Sẵn sàng" trên danh sách lô (thẻ thửa nằm ở MB-QL-LT02); không có "Tạo lô →" trên thẻ thửa.'
+  - 'Khác SRS: thao tác "Gỡ cảnh báo", "Hủy lô" ở màn chi tiết lô, không trên dòng.'
+  - 'Khác SRS: thao tác Kích hoạt / Gán lô / Thu hồi đợt tem ở màn chi tiết đợt; xem trước tem không hiện ngay trên danh sách.'
+  - Mục "Cảnh báo" không phân trang.
+  - 'Câu rỗng ngắn hơn SRS (SRS: "Chưa có lô thu hoạch. Chọn thửa \"Sẵn sàng\" để tạo lô.", "Chưa có đợt tem. Bấm \"+ Tạo đợt tem\" để phát hành tem.", "Không có cảnh báo cần xử lý.").'
+  goi_y_kiem_thu:
+  - 'Đăng nhập Cán bộ kỹ thuật: chỉ thấy 2 mục lô; Cán bộ đóng gói: lô + đợt tem; Quản trị HTX: đủ 4 mục; Chỉ xem: câu thiếu quyền.'
+  - 'Ô tìm: nhập mã lô / mã đợt có thật rồi bấm tìm → kiểm danh sách có lọc thật không (xem Câu hỏi mở – backend có thể bỏ qua `q`).'
+  - Tab Thêm → "Tem QR" khi đang ở mục khác → mở đúng mục "Đợt tem".
+  - Lô bị cảnh báo cách ly hiện nhãn đỏ.
+  - 'Hơn 20 lô: cuộn tải thêm.'
+- ma: MB-QL-LT02
+  ten: Tạo lô thu hoạch
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:388
+  thuoc_tinh:
+    Route: '`/quan-ly/lo/tao` (tệp `src/app/quan-ly/lo/tao.tsx`)'
+    Mở từ: Nút "Tạo lô" ở MB-QL-LT01; thẻ "Sẵn sàng" ở Tổng quan
+    Ai vào được: '`lo.quan_ly`. Khối ghi đè chỉ khi có `thu_hoach.ghi_de_chan` (Quản trị HTX)'
+    UC SRS: UC_LT_01 (MF01, AF01, AF02, BR01–BR04, EX01–EX03, EX07)
+    API: '`GET /api/lot/plots`; `POST /api/lot/lots` `{seasonId, harvestedOn, quantityKg, override?, overrideReason?}`'
+  uc:
+  - UC_LT_01
+  truong_nhap:
+  - truong: Thửa
+    bat_buoc: Có
+    rang_buoc: Đổi thửa thì bỏ tích ghi đè, xoá lỗi
+    thong_bao_loi:
+    - Vui lòng chọn thửa.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:408
+  - truong: Ngày thu hoạch
+    bat_buoc: Có
+    rang_buoc: Ngày có thật, không sau hôm nay (máy chủ)
+    thong_bao_loi:
+    - Ngày thu hoạch không hợp lệ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:409
+  - truong: Sản lượng (kg)
+    bat_buoc: Có
+    rang_buoc: '> 0; ≤ 1.000.000; tối đa 2 chữ số thập phân; nhận dấu phẩy'
+    thong_bao_loi:
+    - Sản lượng phải lớn hơn 0.
+    - Sản lượng tối đa 1.000.000 kg, tối đa 2 chữ số thập phân.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:410
+  - truong: Ghi đè chặn thu hoạch
+    bat_buoc: Khi bị chặn
+    rang_buoc: Chỉ Quản trị HTX
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:411
+  - truong: Lý do ghi đè
+    bat_buoc: Khi tích ghi đè
+    rang_buoc: Không trống (bỏ khoảng trắng); không giới hạn độ dài ở app
+    thong_bao_loi:
+    - Vui lòng nhập lý do ghi đè.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:412
+  hanh_dong:
+  - '"Tạo lô" → kiểm tra → `POST /lot/lots` → hộp "Đã tạo lô thu hoạch" + mã lô → quay lại màn trước; danh sách lô làm mới.'
+  - Lỗi backend → banner đỏ cuối màn với câu backend.
+  khac_srs:
+  - 'Khác SRS: nút "Tạo lô" không bị khoá khi bị chặn / thiếu trường; kiểm khi bấm.'
+  - 'Khác SRS: ghi đè bằng ô tích + nút "Tạo lô" chung (SRS: khối ghi đè có nút "Ghi đè và tạo lô"); không có câu "Hành động sẽ được ghi vào audit log kèm tên người thực hiện."'
+  - 'Khác SRS: thông báo thành công là hộp "Đã tạo lô thu hoạch" + mã (SRS: "Đã tạo lô [mã lô].").'
+  - 'Khác SRS: không có tiêu đề EX01 "Không thể tạo lô — đang trong thời gian cách ly"; câu rỗng khác MH01 mục 12.'
+  - Không có nút "Huỷ" (dùng nút quay lại của hệ thống).
+  - Thẻ thửa hiện ở cả trạng thái "Sẵn sàng" và "Đang cách ly"; chọn được cả hai.
+  goi_y_kiem_thu:
+  - 'AC03: thửa phun ngày 1 thuốc 21 ngày, ngày 10 thuốc 3 ngày → tạo lô ngày 15 bị chặn, banner ghi "được thu hoạch từ" ngày 22.'
+  - 'AC04: lần phun chờ duyệt vẫn chặn.'
+  - 'AC05: Cán bộ đóng gói / kỹ thuật chọn thửa còn cách ly → "Chỉ Quản trị HTX được ghi đè…", bấm "Tạo lô" không có gì xảy ra.'
+  - 'AC06/AC07: Quản trị HTX tích ghi đè, để trống lý do → lỗi; nhập lý do → tạo được; kiểm audit log.'
+  - Sản lượng "0", "1,555", "1000001", "abc"; ngày "31/02/2026", ngày mai.
+  - Ngày demo (đồng hồ máy chủ) khác ngày điện thoại → ngày mặc định theo máy chủ.
+- ma: MB-QL-LT03
+  ten: Chi tiết lô thu hoạch
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:441
+  thuoc_tinh:
+    Route: '`/quan-ly/lo/[id]?code=<mã lô>` (tệp `src/app/quan-ly/lo/[id].tsx`)'
+    Mở từ: Chạm dòng ở mục "Lô thu hoạch" (MB-QL-LT01)
+    Ai vào được: '`lo.quan_ly`. Nút "Gỡ cảnh báo", "Hủy lô" chỉ khi có `thu_hoach.ghi_de_chan` (Quản trị HTX) và backend cho phép (`canRelease`, `canCancel`)'
+    UC SRS: UC_LT_01 (MF02, BR06–BR08, EX05, EX06)
+    API: '`GET /api/lot/lots?page=1&pageSize=50&q=<mã lô>` (không có API lấy một lô, tìm theo id trong kết quả); `GET /api/lot/lots/{id}/hold` (khi lô bị cảnh báo); `POST /api/lot/lots/{id}/release` `{reason}`; `POST /api/lot/lots/{id}/cancel`'
+  uc:
+  - UC_LT_01
+  truong_nhap:
+  - truong: Lý do gỡ cảnh báo
+    bat_buoc: Có
+    rang_buoc: Không trống; tối đa 500 ký tự
+    thong_bao_loi:
+    - Vui lòng nhập lý do gỡ cảnh báo.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:460
+  hanh_dong:
+  - '"Gỡ cảnh báo" → hộp, nút "Hủy" / "Gỡ cảnh báo" → `POST release` → "Đã gỡ cảnh báo cách ly."; lỗi backend hiện dưới ô.'
+  - '"Hủy lô" → hộp xác nhận "Hủy lô" / "Hủy lô <mã>? Lô đã hủy không dùng để tách, gộp, đóng gói." ("Không", "Hủy lô") → `POST cancel` → "Đã hủy lô." và quay lại; lỗi: "Không hủy được lô" + câu backend.'
+  khac_srs:
+  - 'Khác SRS: câu xác nhận hủy "…không dùng để tách, gộp, đóng gói." (SRS: "…không dùng được để đóng gói, phát hành tem.").'
+  - Không có câu "Hành động sẽ được ghi vào audit log kèm tên người thực hiện." trong hộp gỡ cảnh báo.
+  - Không có sơ đồ lô nguồn → lô kết quả trên lô thu hoạch.
+  goi_y_kiem_thu:
+  - 'AC08: Quản trị HTX gỡ cảnh báo có lý do → nhãn mất ở danh sách; lý do trống → lỗi EX05 (AC17).'
+  - 'AC09/AC14: hủy lô chưa đóng gói → "Đã hủy"; lô đã tách/đóng gói không có nút hủy.'
+  - 'Cán bộ kỹ thuật mở lô bị cảnh báo: không thấy nút.'
+  - Mở lô từ danh sách khi có > 50 lô cùng mã tìm (hoặc backend không lọc `q`) → có thể "Không tìm thấy lô." (xem Câu hỏi mở).
+- ma: MB-QL-LT04
+  ten: Tách, gộp, đóng gói
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:482
+  thuoc_tinh:
+    Route: '`/quan-ly/dong-goi` (tệp `src/app/quan-ly/dong-goi/index.tsx`)'
+    Mở từ: Nút "Tách / đóng gói" ở mục Lô thu hoạch; ô "Đóng gói & đồ thị lô" ở tab Thêm
+    Ai vào được: '`lo.quan_ly`'
+    UC SRS: UC_LT_02 (MH01 mục 1–3, 11; BR04, BR05), UC_LT_01 AF04
+    API: '`GET /api/lot/sources`'
+  uc:
+  - UC_LT_01
+  - UC_LT_02
+  truong_nhap: []
+  hanh_dong:
+  - '"Gộp và đóng gói" → MB-QL-LT06. "Tách" → MB-QL-LT05 với lô đó chọn sẵn. Kéo để tải lại.'
+  khac_srs:
+  - 'Khác SRS: không có đồ thị lô trên màn này; đồ thị mở từ mục "Lô sản phẩm" (MB-QL-LT07).'
+  - Không có nút "Gộp lô" riêng (gộp luôn đi kèm đóng gói, TBD01).
+  goi_y_kiem_thu:
+  - Chuẩn bị lô đủ cách ly, lô còn cách ly, lô bị cảnh báo → kiểm 3 nhãn.
+  - Lô đã tách / đã đóng gói không xuất hiện.
+- ma: MB-QL-LT05
+  ten: Tách lô
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:512
+  thuoc_tinh:
+    Route: '`/quan-ly/dong-goi/tach?lotId=` (tệp `src/app/quan-ly/dong-goi/tach.tsx`)'
+    Mở từ: Nút "Tách" ở MB-QL-LT04
+    Ai vào được: '`lo.quan_ly`'
+    UC SRS: UC_LT_02 (MF01, BR01–BR03, EX01, EX02, EX06)
+    API: '`GET /api/lot/sources`; `POST /api/lot/split` `{lotId, kg1, kg2}`'
+  uc:
+  - UC_LT_02
+  truong_nhap:
+  - truong: Lô thu hoạch
+    bat_buoc: Có
+    rang_buoc: Đổi lô thì xoá lỗi
+    thong_bao_loi:
+    - Vui lòng chọn lô cần tách.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:530
+  - truong: Lô con 1 (kg)
+    bat_buoc: Có
+    rang_buoc: '> 0, nhận dấu phẩy'
+    thong_bao_loi:
+    - Khối lượng lô con phải lớn hơn 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:531
+  - truong: Lô con 2 (kg)
+    bat_buoc: Có
+    rang_buoc: '> 0; tổng (làm tròn 3 số lẻ) = khối lượng lô cha'
+    thong_bao_loi:
+    - Khối lượng lô con phải lớn hơn 0.
+    - Tổng khối lượng các lô con (<tổng> kg) phải bằng khối lượng lô cha (<kg> kg).
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:532
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: thông báo thành công dạng hộp "Đã tách lô" + "cha → con" (SRS: "Đã tách lô [cha] thành [con 1], [con 2].").'
+  - Không có câu ghi chú "Lô con giữ toàn bộ lịch sử và chuỗi dữ liệu của lô cha."
+  goi_y_kiem_thu:
+  - 'AC01/AC02: lô 510 kg tách 300 + 210 (thành công), 300 + 200 (lỗi EX01).'
+  - Số thập phân "255,5" + "254,5".
+  - 'AC11: hai máy cùng tách một lô → máy thứ hai nhận lỗi backend.'
+  - Lô con "0" → lỗi EX02.
+- ma: MB-QL-LT06
+  ten: Gộp và đóng gói
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:550
+  thuoc_tinh:
+    Route: '`/quan-ly/dong-goi/goi` (tệp `src/app/quan-ly/dong-goi/goi.tsx`)'
+    Mở từ: Nút "Gộp và đóng gói" ở MB-QL-LT04 hoặc mục "Lô sản phẩm"
+    Ai vào được: '`lo.quan_ly`'
+    UC SRS: UC_LT_02 (MF02, AF01, BR04–BR08, EX03–EX05)
+    API: '`GET /api/lot/sources`; `GET /api/lot/products`; `GET /api/lot/facilities`; `POST /api/lot/pack` `{lotIds, productId, facilityId, boxes, unitsPerBox}`'
+  uc:
+  - UC_LT_02
+  truong_nhap:
+  - truong: Lô nguồn
+    bat_buoc: Có
+    rang_buoc: Chỉ lô `packable`
+    thong_bao_loi:
+    - Vui lòng chọn ít nhất một lô thu hoạch nguồn.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:569
+  - truong: Sản phẩm
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn sản phẩm.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:570
+  - truong: Cơ sở đóng gói
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn cơ sở đóng gói.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:571
+  - truong: Số thùng
+    bat_buoc: Có
+    rang_buoc: Nguyên > 0
+    thong_bao_loi:
+    - Số thùng phải là số nguyên lớn hơn 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:572
+  - truong: Số đơn vị / thùng
+    bat_buoc: Có
+    rang_buoc: Nguyên > 0
+    thong_bao_loi:
+    - Số đơn vị / thùng phải là số nguyên lớn hơn 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:573
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: nút "Đóng gói" (SRS "Đóng gói & sinh mã SSCC"), không khoá khi chưa chọn lô.'
+  - 'Khác SRS: thông báo "Đã đóng gói" + "Lô sản phẩm <mã>" (SRS: "Đã đóng gói lô [mã], sinh [N] mã SSCC.").'
+  - Khi backend báo lô không còn đủ điều kiện (EX03), app không tự bỏ tích lô vi phạm; cần kéo tải lại (cần kiểm tra – màn không có kéo tải lại).
+  goi_y_kiem_thu:
+  - 'AC03: 2 lô đủ cách ly, 8 thùng × 100 → lô sản phẩm, đồ thị 8 thùng.'
+  - 'AC04/AC05: lô còn cách ly / bị cảnh báo không tích được.'
+  - 'AC06: gộp lô của 2 thửa, một thửa chưa hết cách ly theo ngày máy chủ → lỗi backend.'
+  - 'AC10: đơn vị chưa có mã doanh nghiệp GS1 → lỗi EX05.'
+  - Số thùng "0", "1.5", "abc".
+- ma: MB-QL-LT07
+  ten: Đồ thị lô
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:593
+  thuoc_tinh:
+    Route: '`/quan-ly/dong-goi/[id]` (tệp `src/app/quan-ly/dong-goi/[id].tsx`)'
+    Mở từ: Chạm dòng ở mục "Lô sản phẩm"; tự mở sau khi đóng gói (MB-QL-LT06)
+    Ai vào được: '`lo.quan_ly`'
+    UC SRS: UC_LT_02 (MF03, AF02, BR09)
+    API: '`GET /api/lot/packed/{id}/graph`'
+  uc:
+  - UC_LT_02
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: hiện mọi thùng (không gọn "2 thùng + N thùng khác", AF02).'
+  - 'Khác SRS: không có nút "Tem sản phẩm" trong cây; thông tin tem ở thẻ đầu. Không có chú giải màu.'
+  goi_y_kiem_thu:
+  - 'Lô 12 thùng: cuộn xem đủ 12 SSCC, mã rút gọn đúng dạng.'
+  - 'Lô chưa phát hành tem: "Chưa phát hành tem".'
+  - So số tem với màn chi tiết đợt tem đã gán lô.
+- ma: MB-QL-LT08
+  ten: Tạo đợt tem
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:620
+  thuoc_tinh:
+    Route: '`/quan-ly/tem/tao` (tệp `src/app/quan-ly/tem/tao.tsx`)'
+    Mở từ: Nút "Tạo đợt tem" ở mục "Đợt tem"
+    Ai vào được: '`tem.tao_in` (Quản trị HTX, Cán bộ đóng gói)'
+    UC SRS: UC_LT_03 (MF01, AF01, AF02, BR01, BR02, EX01, EX02)
+    API: '`GET /api/label/products`; `GET /api/label/lots`; `POST /api/label/batches` `{kind, productId?, lotId?, quantity?}`'
+  uc:
+  - UC_LT_03
+  truong_nhap:
+  - truong: Loại mã
+    bat_buoc: Có
+    rang_buoc: Đổi loại thì bỏ lô đã chọn
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:639
+  - truong: Sản phẩm (GTIN)
+    bat_buoc: Có với SERIAL, LOT
+    rang_buoc: Đổi sản phẩm thì bỏ lô
+    thong_bao_loi:
+    - Vui lòng chọn sản phẩm.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:640
+  - truong: Lô sản phẩm
+    bat_buoc: Có với LOT, SSCC
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn lô sản phẩm.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:641
+  - truong: Số lượng
+    bat_buoc: Có với SERIAL, LOT
+    rang_buoc: 'Nguyên > 0, ≤ 5.000. Gợi ý: "Tối đa 5.000 tem mỗi đợt." / "Số bản in; mọi tem của lô cùng một mã. Tối đa 5.000." / "Tự lấy bằng số thùng của lô."'
+    thong_bao_loi:
+    - Số lượng phải là số nguyên lớn hơn 0.
+    - Số lượng tối đa 5.000 tem mỗi đợt.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:642
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: nút "Tạo đợt tem" (SRS "Tạo đợt"); không có nút "Huỷ".'
+  - Giới hạn 5.000 tem mỗi đợt kiểm cả ở app (TBD04).
+  goi_y_kiem_thu:
+  - 'AC01: SERIAL 2.000 tem → thẻ "Đã tạo" tăng 2.000.'
+  - 'AC02: SSCC chọn lô 12 thùng → số lượng tự điền 12, không sửa được.'
+  - 'AC10: thiếu sản phẩm / lô / số lượng "0", "5001", "1.5".'
+  - Lô bị cảnh báo cách ly không có trong danh sách.
+  - Mất mạng khi bấm tạo → "Không lưu được. Vui lòng thử lại."
+- ma: MB-QL-LT09
+  ten: Chi tiết đợt tem
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:659
+  thuoc_tinh:
+    Route: '`/quan-ly/tem/[id]?code=<mã đợt>` (tệp `src/app/quan-ly/tem/[id].tsx`)'
+    Mở từ: Chạm dòng ở mục "Đợt tem"; sau khi tạo đợt; dòng đợt ở MB-QL-LT10
+    Ai vào được: '`tem.tao_in`. Nút "Thu hồi đợt tem" cần thêm `tem.thu_hoi` (Quản trị HTX)'
+    UC SRS: UC_LT_03 (MF02, MF03, MF04, BR05–BR10, EX03–EX06, EX08)
+    API: '`GET /api/label/batches?page=1&pageSize=50&q=<mã>` (không có API lấy một đợt); `GET /api/label/batches/{id}/preview`; `GET /api/label/batches/{id}/pdf` (hỏi lại mỗi 2 giây khi đang tạo); `POST .../{id}/pdf`; `POST .../{id}/activate`; `POST .../{id}/assign` `{lotId}`; `POST .../{id}/revoke` `{reason}`; `GET /api/label/lots`; tải PDF từ `downloadUrl` backend trả'
+  uc:
+  - UC_LT_03
+  truong_nhap:
+  - truong: Gán lô sản phẩm
+    bat_buoc: Có
+    rang_buoc: —
+    thong_bao_loi:
+    - Vui lòng chọn lô sản phẩm.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:679
+  - truong: Lý do thu hồi
+    bat_buoc: Có
+    rang_buoc: Không trống; tối đa 500
+    thong_bao_loi:
+    - Vui lòng nhập lý do thu hồi.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:680
+  hanh_dong:
+  - '"Kích hoạt tem" → xác nhận "Kích hoạt tem" / "Kích hoạt <N> tem của đợt <mã>?" ("Hủy", "Kích hoạt") → "Đã kích hoạt tem."; lỗi "Không kích hoạt được" + câu backend (ví dụ lô bị cảnh báo).'
+  - '"Gán lô" → "Đã gán lô cho đợt tem."; lỗi "Không gán được lô" + câu backend.'
+  - '"Thu hồi đợt tem" → hộp lý do, nút "Hủy" / "Thu hồi" (đỏ) → "Đã thu hồi tem của đợt."'
+  - '"Tạo file PDF in tem" → `POST pdf`, tiến trình tự cập nhật; lỗi "Không tạo được file PDF" + câu backend (ví dụ đợt không còn tem để in).'
+  - '"Tải / chia sẻ file PDF" → tải tệp `tem-<mã>.pdf` vào bộ nhớ tạm, mở bảng chia sẻ; lỗi "Không tải được file PDF" + câu lỗi.'
+  - Kéo để tải lại.
+  khac_srs:
+  - 'Khác SRS: thông báo thu hồi "Đã thu hồi tem của đợt." (SRS: "Đã thu hồi [N] tem."); hộp thu hồi thiếu câu cảnh báo "Tem đã thu hồi không thể khôi phục…".'
+  - 'Khác SRS: gán lô không có bước xác nhận.'
+  - 'Chưa làm: câu giải thích tham số `s` dưới URL (MH01 mục 15).'
+  - 'In: app không in trực tiếp; chia sẻ PDF sang ứng dụng khác để in.'
+  goi_y_kiem_thu:
+  - 'AC03, AC04: kích hoạt rồi gán lô cùng GTIN → nhãn và thẻ vòng đời đổi.'
+  - 'AC05: lô bị cảnh báo → kích hoạt báo lỗi backend.'
+  - 'AC06, AC13: Quản trị HTX thu hồi có lý do; Cán bộ đóng gói không thấy nút.'
+  - 'AC07: đợt 2.000 tem → tiến trình chạy, tải PDF, mở trên máy, quét QR trong PDF bằng máy khác ra đúng URL ở khối xem trước.'
+  - 'AC09: đợt đã thu hồi không có nút kích hoạt/gán.'
+  - 'Có hơn 50 đợt: mở đợt cũ → kiểm có "Không tìm thấy đợt tem." không (xem Câu hỏi mở).'
+- ma: MB-QL-LT10
+  ten: Quét tem / Kết quả quét
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:708
+  thuoc_tinh:
+    Route: '`/quan-ly/quet` (tệp `src/app/quan-ly/(tabs)/quet.tsx` → `src/features/lo-tem/QuetTem.tsx`, khung quét `src/features/cong-khai/QrScanner.tsx`, đọc mã `src/utils/gs1.ts`)'
+    Mở từ: Tab "Quét" ở giữa thanh dưới
+    Ai vào được: Mọi vai trò khu Quản lý. Thẻ quản lý (đợt tem, vòng đời) chỉ khi có `tem.tao_in`
+    UC SRS: UC_LT_03 (phụ trợ; SRS không có màn quét tem phía HTX)
+    API: 'Khi quét (có `tem.tao_in`): `GET /api/label/products` (sản phẩm có GTIN của đơn vị, lưu đệm 5 phút) để biết tem có phải của đơn vị. Thẻ quản lý: `GET /api/label/batches?page=1&pageSize=50`; `GET /api/label/lifecycle`'
+  uc:
+  - UC_LT_03
+  truong_nhap:
+  - truong: Mã nhập tay
+    bat_buoc: —
+    rang_buoc: Nhận URL `…/01/<GTIN 8–14 số>/(10\
+    thong_bao_loi:
+    - <GTIN>-<số lô>
+    - '-'
+    - /
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:730
+  hanh_dong:
+  - 'Quét được mã đúng dạng: - Có `tem.tao_in` và GTIN thuộc sản phẩm của đơn vị → màn "Kết quả quét" (không tự mở trang công khai để khỏi tính lượt quét). - Còn lại (tem đơn vị khác, hoặc không có `tem.tao_in`) → mở thẳng hồ sơ hành trình như người mua (tính một lượt quét).'
+  - Chạm dòng đợt tem → MB-QL-LT09.
+  - '"Mở hồ sơ hành trình (tính một lượt quét)" → trang công khai `/01/<gtin>/<ai>/<giá trị>?<tham số>` (thuộc tài liệu khu công khai).'
+  - '"Quét tem khác" → về khung quét.'
+  - Rời màn → camera tắt; quay lại → bật lại.
+  khac_srs:
+  - 'Màn bổ sung riêng mobile, SRS không có. Gộp màn quét quản lý với quét công khai: một tab quét cho mọi tem.'
+  - 'Không đọc được tem thùng SSCC (AI 00): báo sai dạng.'
+  - '"Chữ ký" chỉ kiểm có tham số `s=`, không kiểm chữ ký thật.'
+  goi_y_kiem_thu:
+  - Quét tem serial, tem lô in từ PDF đợt tem; quét QR có tên miền khác; quét tem thùng SSCC.
+  - Từ chối quyền camera, rồi cấp lại trong Cài đặt.
+  - Bật đèn trong chỗ tối; thử "Dùng trình quét của iPhone".
+  - Nhập tay "8938500123450-L2026" và một mã sai.
+  - 'So khối "Đợt tem khớp mã" với đợt thật chứa tem (xem Câu hỏi mở: có thể chỉ là 10 đợt mới nhất).'
+  - 'Đăng nhập Cán bộ kỹ thuật: kết quả không có khối đợt tem.'
+- ma: MB-QL-CB01
+  ten: Cảnh báo tem
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:760
+  thuoc_tinh:
+    Route: '`/quan-ly/canh-bao` (tệp `src/app/quan-ly/canh-bao/index.tsx`); cùng nội dung với mục "Cảnh báo" ở MB-QL-LT01'
+    Mở từ: Ô "Cảnh báo tem" ở tab Thêm; mục "Cảnh báo" ở tab Lô & tem
+    Ai vào được: '`canh_bao_tem.xu_ly` (Quản trị HTX)'
+    UC SRS: UC_LT_04 (MH01, MF02 bước 1, AF02, BR03)
+    API: '`GET /api/label/alerts`'
+  uc:
+  - UC_LT_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - 'Khác SRS: không có nút "Bỏ qua", "Thu hồi tem", "Điều tra" trên dòng (AF01); xử lý ở màn chi tiết.'
+  - 'Khác SRS: câu rỗng "Không có cảnh báo tem" (SRS "Không có cảnh báo cần xử lý."); serial rút gọn 5 ký tự (Tổng quan rút gọn 6).'
+  goi_y_kiem_thu:
+  - Tạo cảnh báo bằng cách quét một tem > 20 lần trong 48 giờ hoặc ở 3 tỉnh; sửa tham số `s` của URL rồi quét để có cảnh báo chữ ký.
+  - So số "cảnh báo đang mở" với thẻ ở Tổng quan.
+  - 'Cán bộ đóng gói / kỹ thuật mở đường dẫn: câu thiếu quyền.'
+- ma: MB-QL-CB02
+  ten: Chi tiết cảnh báo tem
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:789
+  thuoc_tinh:
+    Route: '`/quan-ly/canh-bao/[id]` (tệp `src/app/quan-ly/canh-bao/[id].tsx`)'
+    Mở từ: MB-QL-CB01; nút "Điều tra" ở Tổng quan; chú giải bản đồ; "Xem cảnh báo liên quan" ở MB-QL-CB05
+    Ai vào được: '`canh_bao_tem.xu_ly`. "Thu hồi tem" cần thêm `tem.thu_hoi`'
+    UC SRS: UC_LT_04 (MF02 bước 2–4, MF03 bước 2, AF03, BR04–BR07, EX01–EX04)
+    API: '`GET /api/label/alerts/{id}`; `POST .../{id}/investigate`; `POST .../{id}/dismiss` `{reason}`; `POST .../{id}/revoke` `{reason}`'
+  uc:
+  - UC_LT_04
+  truong_nhap:
+  - truong: Lý do bỏ qua
+    bat_buoc: Có
+    rang_buoc: Không trống; tối đa 500
+    thong_bao_loi:
+    - Vui lòng nhập lý do bỏ qua.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:810
+  - truong: Lý do thu hồi
+    bat_buoc: Có
+    rang_buoc: Không trống; tối đa 500
+    thong_bao_loi:
+    - Vui lòng nhập lý do thu hồi.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:811
+  hanh_dong:
+  - '"Điều tra" → `POST investigate` → trạng thái "Đang điều tra" (không có hộp báo); lỗi "Không cập nhật được" + câu backend.'
+  - '"Bỏ qua" → hộp, nút "Hủy" / "Bỏ qua" → "Đã bỏ qua cảnh báo."'
+  - '"Thu hồi tem" → hộp, nút "Hủy" / "Thu hồi" (đỏ) → "Đã thu hồi tem."'
+  - Lỗi backend (đã được người khác xử lý, EX04) hiện dưới ô lý do.
+  - Chạm báo cáo → MB-QL-CB05. Kéo để tải lại.
+  khac_srs:
+  - 'Khác SRS: mở chi tiết không tự chuyển "Đang điều tra"; phải bấm "Điều tra" (BR04).'
+  - 'Chưa làm: bản đồ lượt quét trong chi tiết (MH03 mục 5) – chỉ có bản đồ chung MB-QL-CB03.'
+  - 'Khác SRS: lý do thu hồi không điền sẵn theo gợi ý (BR06); gợi ý chỉ hiện ở banner.'
+  - 'Khác SRS: không có câu rỗng "Chưa có báo cáo từ người mua cho mã này." (khối ẩn khi rỗng).'
+  - 'Khác SRS: thông báo thu hồi "Đã thu hồi tem." (SRS "Đã thu hồi tem [serial].").'
+  goi_y_kiem_thu:
+  - 'AC02: cảnh báo Mới → bấm "Điều tra" → "Đang điều tra".'
+  - 'AC03/AC04: bỏ qua / thu hồi có lý do → cảnh báo rời danh sách; quét lại tem → trang công khai báo đã thu hồi.'
+  - 'AC06/AC14: lý do trống → lỗi.'
+  - 'AC07: hai máy cùng mở; máy 1 thu hồi, máy 2 bỏ qua → câu backend.'
+  - 'Cảnh báo chữ ký sai không gắn tem: không có nút "Thu hồi tem".'
+  - 'AC08: mở id cảnh báo đơn vị khác → lỗi.'
+- ma: MB-QL-CB03
+  ten: Bản đồ lượt quét
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:839
+  thuoc_tinh:
+    Route: '`/quan-ly/canh-bao/ban-do` (tệp `src/app/quan-ly/canh-bao/ban-do.tsx`)'
+    Mở từ: Nút "Bản đồ lượt quét" ở MB-QL-CB01 / mục Cảnh báo
+    Ai vào được: '`canh_bao_tem.xu_ly`'
+    UC SRS: UC_LT_04 (AF02, MH04, BR08)
+    API: '`GET /api/label/alerts/map`'
+  uc:
+  - UC_LT_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - Chỉ liệt kê 3 cảnh báo dưới bản đồ (SRS chú giải đủ). Không có nút "Đóng" (dùng quay lại).
+  - Màu ghim trên Android có thể khác màu chấm (cần kiểm tra).
+  goi_y_kiem_thu:
+  - 'Nhiều cảnh báo có lượt quét ở nhiều tỉnh: kiểm màu, lọc từng cảnh báo.'
+  - Lượt quét không có vị trí → dòng đếm.
+  - Kiểm bản đồ hiển thị trên Android và iOS (Google Maps / Apple Maps).
+- ma: MB-QL-CB04
+  ten: Báo tem nghi giả
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:870
+  thuoc_tinh:
+    Route: '`/quan-ly/bao-tem-gia` (tệp `src/app/quan-ly/bao-tem-gia/index.tsx`)'
+    Mở từ: Nút "Báo tem giả" ở MB-QL-CB01 / mục Cảnh báo; ô "Báo tem giả" ở tab Thêm
+    Ai vào được: '`canh_bao_tem.xu_ly`'
+    UC SRS: UC_LT_04 (MF03 bước 1, MH05, BR07); UC_CK_04 (phía HTX nhận báo cáo, BR05, BR06)
+    API: '`GET /api/label/fake-reports?page=1&pageSize=&q=`'
+  uc:
+  - UC_CK_04
+  - UC_LT_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - Danh sách không có cột "Liên hệ" và "Cảnh báo liên quan"; xem ở chi tiết.
+  - 'Câu rỗng "Chưa có báo cáo tem nghi giả" (SRS: "Chưa có báo cáo tem nghi giả từ người mua.").'
+  goi_y_kiem_thu:
+  - Gửi báo cáo từ trang công khai (có ảnh, có/không số điện thoại) → hiện đầu danh sách (AC09 UC_LT_04, AC01 UC_CK_04).
+  - Báo cáo của HTX khác không hiện (AC14 UC_CK_04).
+  - Tìm theo mã tem (xem Câu hỏi mở về `q`).
+- ma: MB-QL-CB05
+  ten: Báo tem nghi giả (chi tiết)
+  khu: QL
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:899
+  thuoc_tinh:
+    Route: '`/quan-ly/bao-tem-gia/[id]` (tệp `src/app/quan-ly/bao-tem-gia/[id].tsx`)'
+    Mở từ: MB-QL-CB04; khối báo cáo trong MB-QL-CB02
+    Ai vào được: '`canh_bao_tem.xu_ly`'
+    UC SRS: UC_LT_04 (MF03 bước 2, BR07); UC_CK_04 (BR06)
+    API: '`GET /api/label/fake-reports/{id}`; ảnh mở bằng URL backend trả'
+  uc:
+  - UC_CK_04
+  - UC_LT_04
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - Báo cáo chỉ đọc như SRS BR07; không có thao tác đánh dấu "Đã xử lý" trên mobile (nhãn chỉ hiển thị).
+  goi_y_kiem_thu:
+  - Bấm "Gọi" trên điện thoại có SIM.
+  - Ảnh hết hạn URL (để màn mở lâu) → chạm ảnh có mở được không.
+  - Báo cáo không có số / không có cảnh báo liên quan → nút ẩn.
+- ma: MB-QT-01
+  ten: Thêm
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:119
+  thuoc_tinh:
+    Route: '`/quan-ly/them` (tệp `src/app/quan-ly/(tabs)/them.tsx`)'
+    Mở từ: Tab "Thêm" ở thanh tab dưới cùng của khu `quan-ly`
+    Ai vào được: Mọi vai trò khu `quan-ly` (QT HTX, CB kỹ thuật, CB đóng gói, Chỉ xem, vai trò riêng). Không cần quyền
+    UC SRS: Không có UC riêng. Thay cho menu trái của web (NFR03), mục BR01 của UC_NT_02/03/07 (ẩn mục menu)
+    API: Không gọi API riêng. Dùng phiên đã nạp (`GET /api/platform/session` lúc mở app, cần kiểm tra đường dẫn)
+  uc:
+  - UC_NT_02
+  truong_nhap: []
+  hanh_dong:
+  - Chạm một ô → mở route tương ứng.
+  - '"Đăng xuất" → gọi `POST /api/auth/logout` (cần kiểm tra đường dẫn), xoá cookie, về `/`. Đăng xuất ngay, **không hỏi xác nhận**. Mất mạng vẫn đăng xuất ở máy.'
+  khac_srs:
+  - Không có menu trái và thanh đầu trang như NFR03. Menu được thay bằng tab và lưới ô.
+  - Khu nền tảng hỏi xác nhận trước khi đăng xuất (MB-NT-09), khu này thì không. Hai khu không nhất quán.
+  goi_y_kiem_thu:
+  - Đăng nhập lần lượt QT HTX, CB kỹ thuật, CB đóng gói, Chỉ xem. Đối chiếu số ô hiện ra với bảng ma trận.
+  - Tạo vai trò riêng trên web (ví dụ chỉ có "Xem audit log"), gán cho một tài khoản. Kiểm tra thẻ đầu hiện tên vai trò riêng và chỉ có ô "Audit log".
+  - Đổi vai trò của một người đang mở app. Kiểm tra menu đổi theo khi nào. Phiên chỉ nạp lại lúc mở app hoặc đăng nhập (cần kiểm tra).
+  - 'Tắt mạng rồi bấm "Đăng xuất": vẫn về màn đăng nhập.'
+- ma: MB-QT-02
+  ten: Hồ sơ đơn vị
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:153
+  thuoc_tinh:
+    Route: '`/quan-ly/ho-so` (tệp `src/app/quan-ly/ho-so/index.tsx`, logic `src/features/quan-tri/profileForm.ts`)'
+    Mở từ: MB-QT-01, ô "Hồ sơ đơn vị"
+    Ai vào được: Có quyền `don_vi.sua_ho_so` (P.DON_VI_SUA_HO_SO), mặc định chỉ QT HTX. Cả xem và sửa đều cần quyền này
+    UC SRS: UC_NT_03 (MF01, MF02, MF03, MF04, AF02, AF03)
+    API: '`GET /api/tenant/profile`, `PUT /api/tenant/profile`, `POST /api/files` (tải logo, bản scan)'
+  uc:
+  - UC_NT_03
+  truong_nhap:
+  - truong: Tên đơn vị
+    bat_buoc: Có
+    rang_buoc: Tối đa 255 ký tự (chặn gõ); không rỗng sau khi cắt khoảng trắng; kiểm khi rời ô
+    thong_bao_loi:
+    - Vui lòng nhập Tên đơn vị.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:191
+  - truong: Loại hình
+    bat_buoc: Có
+    rang_buoc: Không rỗng
+    thong_bao_loi:
+    - Vui lòng nhập Loại hình.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:192
+  - truong: Mã số thuế (MST)
+    bat_buoc: Có
+    rang_buoc: Tối đa 13 ký tự; đúng 10 **hoặc** 13 chữ số; kiểm khi rời ô. Hợp lệ thì hiện gợi ý "✓ Đúng định dạng 10 số" (hoặc "13 số")
+    thong_bao_loi:
+    - Vui lòng nhập Mã số thuế.
+    - Mã số thuế phải gồm 10 hoặc 13 chữ số.
+    - Mã số thuế đã được đơn vị khác sử dụng trên nền tảng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:193
+  - truong: Số giấy ĐKKD
+    bat_buoc: Có
+    rang_buoc: Tối đa 50; kiểm khi rời ô
+    thong_bao_loi:
+    - Vui lòng nhập Số giấy ĐKKD.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:194
+  - truong: Ngày cấp ĐKKD
+    bat_buoc: Không
+    rang_buoc: Đúng dạng ngày có thật, không sau hôm nay; kiểm khi rời ô
+    thong_bao_loi:
+    - Ngày cấp ĐKKD không hợp lệ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:195
+  - truong: Người đại diện
+    bat_buoc: Không
+    rang_buoc: Tối đa 100; không kiểm khi rời ô
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:196
+  - truong: Điện thoại
+    bat_buoc: Không
+    rang_buoc: 'Bỏ khoảng trắng rồi kiểm: 10 chữ số, bắt đầu bằng 0; kiểm khi rời ô'
+    thong_bao_loi:
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:197
+  - truong: Email
+    bat_buoc: Không
+    rang_buoc: Tối đa 254; dạng `a@b.c`; kiểm khi rời ô
+    thong_bao_loi:
+    - Email không đúng định dạng.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:198
+  - truong: Địa chỉ trụ sở
+    bat_buoc: Không
+    rang_buoc: Tối đa 255
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:199
+  - truong: Logo
+    bat_buoc: Không
+    rang_buoc: Tên tệp phải kết thúc `.png`; ≤ 2 MB (chỉ kiểm khi biết dung lượng)
+    thong_bao_loi:
+    - Logo phải là tệp PNG.
+    - Logo tối đa 2 MB.
+    - Không tải được tệp. Vui lòng thử lại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:200
+  - truong: Bản scan giấy ĐKKD
+    bat_buoc: Không
+    rang_buoc: Đuôi `.pdf/.jpg/.jpeg/.png`; ≤ 5 MB
+    thong_bao_loi:
+    - Định dạng tệp không được hỗ trợ.
+    - Tệp vượt quá dung lượng cho phép.
+    - Không tải được tệp. Vui lòng thử lại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:201
+  - truong: Mã doanh nghiệp GS1
+    bat_buoc: Không
+    rang_buoc: Tối đa 12; 6–12 chữ số; kiểm khi rời ô
+    thong_bao_loi:
+    - Mã doanh nghiệp GS1 phải gồm 6–12 chữ số.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:202
+  - truong: GLN trụ sở
+    bat_buoc: Không
+    rang_buoc: Tối đa 13; đúng 13 chữ số và đúng số kiểm tra GS1 (mod 10); kiểm khi rời ô
+    thong_bao_loi:
+    - 'GLN không hợp lệ: cần 13 chữ số và đúng số kiểm tra GS1.'
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:203
+  hanh_dong:
+  - '"Tải logo lên": mở thư viện ảnh và kiểm tệp. Tệp đạt thì **tải ngay** lên `POST /api/files`, rồi hiện ảnh xem trước bằng ảnh trên máy. Logo chỉ được gắn vào hồ sơ khi bấm Lưu. Tệp sai thì hiện lỗi dưới ô logo và giữ logo cũ.'
+  - '"Thay tệp" / "Tải tệp lên": như logo nhưng dành cho bản scan. Thành công thì hiện tên tệp mới và nhãn "chưa lưu".'
+  - '"Xem tệp": mở URL tệp, là URL ký sẵn của kho lưu trữ, bằng trình duyệt hoặc ứng dụng ngoài.'
+  - '"Cập nhật chứng thư số": hiện hộp thông báo "Chức năng cập nhật chứng thư số sẽ có ở bản chính thức.". Không đổi dữ liệu.'
+  - '"Lưu thay đổi": - **Tắt** khi form chưa đổi gì so với bản đã lưu, hoặc khi đang tải tệp lên. Đang lưu thì nút hiện vòng quay. - Bấm Lưu thì kiểm toàn bộ form trước. Có lỗi thì hiện dưới từng ô và không gọi API. - Hợp lệ thì gọi `PUT /api/tenant/profile`. Thành công: hộp "Đã lưu hồ sơ đơn vị.", form nạp lại theo kết quả server, nút Lưu tắt lại. - Server trả 4xx có `details` dạng {trường: câu lỗi} thì gắn lỗi vào từng ô. `logoFileId` gắn vào ô logo, `businessRegFileId` gắn vào ô bản scan. - Server trả 4xx khác thì hiện câu của server ở banner. - 5xx hoặc mất mạng thì hiện banner "Không lưu được thay đổi. Vui lòng thử lại.". Dữ liệu đã nhập vẫn giữ.'
+  khac_srs:
+  - 'Khác SRS: logo chỉ nhận PNG. SRS cho PNG/SVG. Câu lỗi là "Logo phải là tệp PNG." thay vì "Logo phải là tệp PNG hoặc SVG.".'
+  - 'Khác SRS: MST nhận 10 hoặc 13 số, câu lỗi "Mã số thuế phải gồm 10 hoặc 13 chữ số.". SRS là 10 số (TBD01).'
+  - 'Khác SRS: GLN hợp lệ không hiện "✓ Số kiểm tra hợp lệ".'
+  - 'Khác SRS: không có ghi chú lưu trữ "Dữ liệu của đơn vị được lưu trên máy chủ tại Việt Nam…" (MH01 dòng 26).'
+  - 'Khác SRS: Ngày cấp ĐKKD là ô gõ tay, không có bộ chọn ngày.'
+  - 'Chưa làm: AF01, tức hỏi "Bạn có thay đổi chưa lưu. Rời trang?" khi rời màn. Hiện bấm quay lại là mất thay đổi chưa lưu.'
+  - 'Khác SRS: thiếu quyền hiện "Bạn không có quyền truy cập trang này.". SRS EX01 là "Bạn không có quyền thực hiện thao tác này.".'
+  - Đang tải chỉ hiện vòng quay, không có khung chờ.
+  goi_y_kiem_thu:
+  - 'Logo: - chụp màn hình (PNG) dưới 2 MB rồi tải lên và lưu; - ảnh chụp bằng camera thường là JPG/HEIC, phải báo "Logo phải là tệp PNG."; - PNG trên 2 MB phải báo "Logo tối đa 2 MB.". - Trên iOS, kiểm tên tệp trả về có đuôi `.png` hay không (cần thiết bị thật).'
+  - 'Bản scan: chọn PDF từ ứng dụng Tệp/Drive, rồi chọn một tệp `.docx` (bộ chọn có thể không cho chọn) và một tệp trên 5 MB. Sau khi lưu, bấm "Xem tệp": URL ký sẵn phải mở được từ điện thoại. Nếu URL trỏ `localhost` hoặc `minio` thì không mở được (cần kiểm tra môi trường).'
+  - 'MST: - gõ "01234567": không có dấu ✓, rời ô báo lỗi; - gõ MST đã thuộc đơn vị khác (xem dữ liệu seed) rồi lưu: báo lỗi trùng ở ô MST.'
+  - 'GLN: thử 13 số sai số kiểm tra, và một GLN đúng (ví dụ `8934567000005`, cần tự tính lại).'
+  - 'Ngày cấp: thử `31/02/2024`, ngày mai, `1/1/2020` (hợp lệ).'
+  - 'Không sửa gì: nút Lưu phải tắt. Sửa rồi xoá về giá trị cũ: nút tắt lại.'
+  - 'Tắt mạng rồi bấm Lưu: hiện banner EX09, dữ liệu còn nguyên.'
+  - 'Đăng nhập CB kỹ thuật, gõ deep link `/quan-ly/ho-so`: hiện câu thiếu quyền.'
+- ma: MB-QT-03
+  ten: Tài khoản & phân quyền
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:252
+  thuoc_tinh:
+    Route: '`/quan-ly/tai-khoan` (tệp `src/app/quan-ly/tai-khoan/index.tsx`)'
+    Mở từ: MB-QT-01, ô "Tài khoản & phân quyền"; quay về từ MB-QT-04/05
+    Ai vào được: Có quyền `tai_khoan.quan_ly` (P.TAI_KHOAN_QUAN_LY), mặc định chỉ QT HTX
+    UC SRS: UC_NT_02 (MF01 b1, MH01)
+    API: '`GET /api/iam/users`, `GET /api/iam/roles`'
+  uc:
+  - UC_NT_02
+  truong_nhap: []
+  hanh_dong:
+  - Chạm một dòng tài khoản → mở MB-QT-05 `/quan-ly/tai-khoan/[id]`.
+  - '"+ Mời người dùng" → mở MB-QT-04.'
+  - 'Kéo xuống để làm mới: tải lại cả hai danh sách.'
+  khac_srs:
+  - 'Chưa làm trên mobile, chỉ có trên web: MF04, tức "+ Thêm vai trò" (MH04).'
+  - 'Khác SRS: ma trận hiện thành thẻ theo vai trò, liệt kê quyền đang có. SRS là bảng cột vai trò × dòng quyền, có "✓"/"—".'
+  - 'Khác SRS: câu rỗng không có phần "Bấm “+ Mời người dùng” để thêm.". Câu lỗi không cố định "Không tải được dữ liệu.".'
+  - Không có phân trang hay tìm kiếm. App không tự sắp xếp. SRS yêu cầu sắp theo Họ tên A→Z, cần kiểm tra server có sắp không.
+  goi_y_kiem_thu:
+  - 'Chuẩn bị đơn vị có ít nhất một tài khoản ở mỗi trạng thái: Hoạt động, Chờ kích hoạt, Đã khoá. Kiểm màu nhãn và câu "Đăng nhập gần nhất".'
+  - 'Có một người đăng nhập hôm nay và một người đăng nhập hôm qua: kiểm "Hôm nay HH:mm" và "Hôm qua".'
+  - 'Tạo vai trò riêng trên web: ma trận có thẻ mới mang nhãn "Vai trò riêng".'
+  - 'So danh sách với đơn vị khác: chỉ thấy tài khoản của đơn vị mình (AC15).'
+  - 'Đổi sang mục "Ma trận phân quyền": nút "+ Mời người dùng" phải ẩn.'
+  - 'Tắt mạng rồi kéo làm mới: hiện lỗi và nút "Thử lại".'
+- ma: MB-QT-04
+  ten: Mời người dùng
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:303
+  thuoc_tinh:
+    Route: '`/quan-ly/tai-khoan/moi` (tệp `src/app/quan-ly/tai-khoan/moi.tsx`)'
+    Mở từ: MB-QT-03, nút "+ Mời người dùng"
+    Ai vào được: P.TAI_KHOAN_QUAN_LY
+    UC SRS: UC_NT_02 MF01 (b2–b5), MH02, EX02–EX04, EX08
+    API: '`GET /api/iam/roles`, `POST /api/iam/users`'
+  uc:
+  - UC_NT_02
+  truong_nhap:
+  - truong: Họ tên
+    bat_buoc: Có (đánh dấu)
+    rang_buoc: 'Server: không rỗng, ≤ 100'
+    thong_bao_loi:
+    - Vui lòng nhập Họ tên.
+    - Họ tên tối đa 100 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:317
+  - truong: Email
+    bat_buoc: Có
+    rang_buoc: 'Server: không rỗng, ≤ 254, dạng `a@b.c`, lưu chữ thường, không trùng'
+    thong_bao_loi:
+    - Vui lòng nhập Email.
+    - Email tối đa 254 ký tự.
+    - Email không đúng định dạng.
+    - Email này đã có tài khoản.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:318
+  - truong: Vai trò
+    bat_buoc: Có
+    rang_buoc: Không có giá trị mặc định
+    thong_bao_loi:
+    - Vui lòng chọn Vai trò.
+    - Vai trò không hợp lệ.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:319
+  hanh_dong:
+  - '"Gửi lời mời" → `POST /api/iam/users` với `{fullName, email, roleKey}`. - Thành công: làm mới danh sách tài khoản và vai trò; hiện hộp "Đã gửi lời mời tới [email]."; quay về MB-QT-03. - Lỗi 4xx có `details.field`: câu lỗi hiện dưới ô tương ứng. Lỗi 4xx không có field: banner đỏ. - 5xx hoặc mất mạng: banner "Không lưu được thay đổi. Vui lòng thử lại.". Dữ liệu đã nhập vẫn giữ.'
+  - 'Huỷ: bấm nút quay lại ở đầu màn. Không có nút "Huỷ" riêng.'
+  khac_srs:
+  - MH02 là màn riêng, không phải hộp thoại.
+  - Câu lỗi ở dưới ô sẽ giữ nguyên sau khi người dùng sửa ô, cho tới lần gửi sau.
+  goi_y_kiem_thu:
+  - 'Để trống Họ tên rồi gửi: hiện "Vui lòng nhập Họ tên." dưới ô (AC07).'
+  - 'Email "ketoan@htx": hiện "Email không đúng định dạng." (AC08).'
+  - 'Mời lại email đã có, kể cả khi đổi chữ hoa thường: hiện "Email này đã có tài khoản." (AC09).'
+  - 'Không chọn vai trò: hiện "Vui lòng chọn Vai trò.".'
+  - 'Mời thành công: hộp thư giả lập có thư mời. Dòng mới ở MB-QT-03 có nhãn "Chờ kích hoạt" và "Đăng nhập gần nhất: —".'
+  - 'Tắt mạng rồi gửi: banner EX08, form giữ dữ liệu.'
+- ma: MB-QT-05
+  ten: Sửa tài khoản
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:345
+  thuoc_tinh:
+    Route: '`/quan-ly/tai-khoan/[id]` (tệp `src/app/quan-ly/tai-khoan/[id].tsx`)'
+    Mở từ: MB-QT-03, chạm một dòng tài khoản
+    Ai vào được: P.TAI_KHOAN_QUAN_LY
+    UC SRS: UC_NT_02 MF02, MF03, AF02, AF04, MH03, MH05, EX06, EX08
+    API: '`GET /api/iam/users` (lấy cả danh sách rồi tìm theo id), `GET /api/iam/roles`, `PUT /api/iam/users/{id}`, `POST /api/iam/users/{id}/resend-invitation`, `POST /api/iam/users/{id}/lock`, `POST /api/iam/users/{id}/unlock`'
+  uc:
+  - UC_NT_02
+  truong_nhap:
+  - truong: Họ tên
+    bat_buoc: Có
+    rang_buoc: 'Server: không rỗng, ≤ 100'
+    thong_bao_loi:
+    - Vui lòng nhập Họ tên.
+    - Họ tên tối đa 100 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:370
+  - truong: Email
+    bat_buoc: —
+    rang_buoc: Không sửa được
+    thong_bao_loi: []
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:371
+  - truong: Vai trò
+    bat_buoc: Có
+    rang_buoc: Khoá với tài khoản của mình; server kiểm BR05
+    thong_bao_loi:
+    - Vai trò không hợp lệ.
+    - Bạn không thể khoá hoặc đổi vai trò của chính mình.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:372
+  hanh_dong:
+  - '"Lưu" → `PUT /api/iam/users/{id}` với `{fullName, roleKey}`. Nút luôn bấm được, kể cả khi chưa đổi gì. - Thành công: hộp "Đã lưu thay đổi.", quay về danh sách. - Lỗi: hiện theo `toFormErrors` (dưới ô, hoặc banner, hoặc "Không lưu được thay đổi. Vui lòng thử lại.").'
+  - '"Gửi lại lời mời" → `POST .../resend-invitation`. - Thành công: hộp "Đã gửi lời mời tới [email]." và ở lại màn. - Lỗi: hiện theo `toFormErrors`. Xem Câu hỏi mở về lỗi có `field: status`.'
+  - '"Khoá tài khoản" mở hộp xác nhận hệ thống có hai nút "Huỷ" và "Xác nhận" (kiểu nguy hiểm): - tiêu đề "Khoá tài khoản"; - nội dung "Khoá tài khoản [email]? Người này sẽ bị đăng xuất ngay và không đăng nhập được."; - "Xác nhận" → `POST .../lock`. Thành công: hộp "Đã khoá tài khoản.", quay về danh sách.'
+  - '"Mở khoá" mở hộp xác nhận: - tiêu đề "Mở khoá tài khoản", nội dung "Mở khoá tài khoản [email]?"; - "Xác nhận" → `POST .../unlock`. Thành công: hộp "Đã mở khoá tài khoản.", quay về danh sách.'
+  - '"Huỷ" ở hộp xác nhận: không làm gì (AF04).'
+  khac_srs:
+  - MH03 là màn riêng, không phải hộp thoại. Không có nút "Huỷ" riêng; quay lại bằng nút đầu màn.
+  - Màn lấy dữ liệu bằng cách tải toàn bộ danh sách tài khoản, không có API lấy một tài khoản.
+  goi_y_kiem_thu:
+  - 'QT HTX mở dòng của chính mình: ô Vai trò khoá, không có nút Khoá (AC11). Dùng công cụ gọi thẳng API đổi vai trò của mình: server trả EX06.'
+  - 'Đổi vai trò CB kỹ thuật → CB đóng gói. Kiểm tra: - Audit log (MB-QT-06), tab "Phân quyền", có dòng mới; - người kia mất tab "Nhật ký" ở thao tác kế tiếp (AC02). Menu "Thêm" của họ có thể chưa đổi cho tới khi mở lại app.'
+  - 'Khoá một tài khoản đang đăng nhập trên máy thứ hai: máy đó phải bị đăng xuất ở request kế tiếp (cần hai thiết bị). Mở khoá rồi đăng nhập lại được.'
+  - 'Tài khoản Chờ kích hoạt: "Gửi lại lời mời" tạo thư mới trong hộp thư giả lập.'
+  - 'Khoá một tài khoản Chờ kích hoạt rồi mở khoá: kiểm trạng thái sau khi mở (SRS: về "Chờ kích hoạt").'
+  - 'Tắt mạng rồi bấm Lưu: banner "Không lưu được thay đổi. Vui lòng thử lại.".'
+  - 'Tắt mạng rồi mở màn từ danh sách đã lưu cache: thường vẫn hiện, vì dữ liệu cache còn mới trong 30 giây (cần kiểm tra).'
+- ma: MB-QT-06
+  ten: Audit log
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:411
+  thuoc_tinh:
+    Route: '`/quan-ly/audit-log` (tệp `src/app/quan-ly/audit-log/index.tsx`, nhãn `src/features/quan-tri/labels.ts`)'
+    Mở từ: MB-QT-01, ô "Audit log"
+    Ai vào được: Có quyền `audit_log.xem` (P.AUDIT_LOG_XEM), mặc định QT HTX. Thiếu quyền hiện "Bạn không có quyền thực hiện chức năng này."
+    UC SRS: UC_NT_07 MF01, AF01, AF03, EX01, EX02, EX05 (phần tải)
+    API: '`GET /api/auditlog/entries?tab=&from=&to=&page=&pageSize=20`'
+  uc:
+  - UC_NT_07
+  truong_nhap:
+  - truong: Từ ngày
+    bat_buoc: Có
+    rang_buoc: Ngày có thật; ≤ Đến ngày
+    thong_bao_loi:
+    - Khoảng ngày không hợp lệ. Vui lòng chọn lại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:444
+  - truong: Đến ngày
+    bat_buoc: Có
+    rang_buoc: Ngày có thật; không sau hôm nay
+    thong_bao_loi:
+    - Khoảng ngày không hợp lệ. Vui lòng chọn lại.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:445
+  hanh_dong:
+  - 'Chạm một tab: lọc theo nhóm và về trang 1.'
+  - '"Áp dụng": kiểm khoảng ngày. Sai thì hiện banner và giữ bộ lọc cũ. Đúng thì lọc lại và về trang 1. Gõ vào ô ngày mà chưa bấm "Áp dụng" thì danh sách không đổi.'
+  - '"‹ Trước" / "Sau ›": đổi trang. Dữ liệu trang cũ vẫn hiện trong lúc tải trang mới.'
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - 'Bỏ, theo phạm vi đã duyệt: MF02 "Xuất Excel" (EX03, EX04).'
+  - 'Khác SRS: không có nút khoảng ngày dạng "dd/mm – dd/mm/yyyy ▾" và bộ chọn ngày. Dùng hai ô gõ tay và nút "Áp dụng". Không có "Huỷ" (AF01).'
+  - 'Khác SRS: hiển thị thẻ thay cho bảng 6 cột.'
+  - 'Khác SRS: thiếu quyền hiện "Bạn không có quyền thực hiện chức năng này.". SRS là "…thao tác này.".'
+  - Không có ghi chú cuối màn (MH01 dòng 12). Đối tượng không bấm được (AF02 / TBD03).
+  goi_y_kiem_thu:
+  - 'Chuẩn bị trong tháng hiện tại đủ các loại thao tác: xem CCCD, ghi đè chặn, thu hồi tem, đổi vai trò, khoá/mở khoá, sự kiện điều chỉnh, gỡ cảnh báo cách ly. Bấm từng tab và đối chiếu (AC01).'
+  - 'Xem CCCD một nông hộ trên app hoặc web rồi mở màn: dòng mới nằm đầu danh sách (AC03).'
+  - 'Khoảng ngày: - `20/11/2026` → `10/11/2026`; - Đến ngày là ngày mai; - `32/01/2026`; - để trống một ô. - Mỗi trường hợp trên phải hiện EX02 và danh sách không đổi.'
+  - 'Hơn 20 dòng: kiểm phân trang. Đổi tab thì về trang 1.'
+  - 'Thao tác sửa hồ sơ đơn vị (`tenant.cap_nhat_ho_so`): xem nhãn có hiện nguyên mã hay không.'
+  - 'Đăng nhập CB kỹ thuật, gõ deep link: hiện câu thiếu quyền.'
+  - 'Tắt mạng rồi kéo làm mới: hiện "Không tải được audit log." và "Thử lại".'
+- ma: MB-NT-01
+  ten: Doanh nghiệp (đơn vị đăng ký)
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:485
+  thuoc_tinh:
+    Route: '`/nen-tang` (tệp `src/app/nen-tang/(tabs)/index.tsx`, nhãn `src/features/nen-tang/tenantLabels.ts`)'
+    Mở từ: Màn đầu tiên sau khi Quản trị nền tảng đăng nhập; tab "Doanh nghiệp"
+    Ai vào được: PLATFORM_ADMIN (khu `nen-tang`)
+    UC SRS: UC_NT_05 MF01 b1–b2, AF01, AF02, MH01
+    API: '`GET /api/nen-tang/tenants/counts`, `GET /api/nen-tang/tenants?status=&page=&pageSize=20`'
+  uc:
+  - UC_NT_05
+  truong_nhap: []
+  hanh_dong:
+  - 'Chạm tab: đổi trạng thái lọc và về trang 1.'
+  - Chạm dòng → MB-NT-02.
+  - 'Kéo xuống để làm mới: tải lại danh sách và số đếm.'
+  khac_srs:
+  - 'Khác SRS: có thêm tab "Tạm ngừng". SRS chỉ có 3 tab; tạm ngừng còn là TBD03.'
+  - Nhãn tab dạng "Chờ duyệt (3)". SRS là "Chờ duyệt · 3".
+  - 'Khác SRS: không có nút "Duyệt"/"Từ chối" trên dòng. Phải mở chi tiết mới thao tác được.'
+  - 'Khác SRS: nhãn hồ sơ là "ĐKKD đủ" / "Thiếu ĐKKD" và "Có chữ ký số" / "Thiếu chữ ký số". SRS là "Đủ" / "Thiếu ĐKKD" và "Có" / "Thiếu".'
+  - Không có dòng "[n] doanh nghiệp đang hoạt động · [m] chờ duyệt" ở đầu trang (BR06). Không có menu "Đồng bộ Cổng TXNG", "Cấu hình hệ thống" (Bỏ, AF04).
+  - Câu lỗi không cố định "Không tải được dữ liệu.".
+  goi_y_kiem_thu:
+  - Chuẩn bị đơn vị ở cả 4 trạng thái. Có một đơn vị thiếu ĐKKD và một đơn vị thiếu chữ ký số.
+  - Kiểm số đếm ở 4 tab khớp số dòng thực tế.
+  - 'Duyệt một đơn vị ở MB-NT-02 rồi quay lại: số đếm "Chờ duyệt" giảm 1, "Đang hoạt động" tăng 1.'
+  - 'Trên 20 đơn vị: kiểm phân trang. Đổi tab thì về trang 1.'
+  - 'Kiểm thứ tự: mới đăng ký nằm trước (do server sắp).'
+- ma: MB-NT-02
+  ten: Chi tiết đơn vị
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:532
+  thuoc_tinh:
+    Route: '`/nen-tang/don-vi/[id]` (tệp `src/app/nen-tang/don-vi/[id].tsx`, hộp lý do `src/features/quan-tri/TextPrompt.tsx`)'
+    Mở từ: MB-NT-01, chạm một dòng
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_05 MF01 b2–b6, MF02, AF01–AF03, MH02–MH04, EX02–EX05; tạm ngừng/mở lại (BR08, TBD03)
+    API: '`GET /api/nen-tang/tenants/{id}`, `GET /api/nen-tang/tenants/{id}/registration-file`, `POST /api/nen-tang/tenants/{id}/approve`, `POST .../reject` (body `{reason}`), `POST .../suspend` (body `{reason}`), `POST .../reopen`'
+  uc:
+  - UC_NT_05
+  truong_nhap:
+  - truong: '"Lý do từ chối" / "Lý do tạm ngừng"'
+    bat_buoc: Có
+    rang_buoc: 10–500 ký tự sau khi cắt. Ô cho gõ tối đa 550 ký tự
+    thong_bao_loi:
+    - Vui lòng nhập lý do từ chối (ít nhất 10 ký tự).
+    - Vui lòng nhập lý do tạm ngừng (ít nhất 10 ký tự).
+    - Lý do tối đa 500 ký tự.
+    nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:561
+  hanh_dong:
+  - '"Xem tệp" → gọi `GET .../registration-file` để lấy URL, rồi mở URL bằng ứng dụng ngoài. Lỗi thì hiện banner theo `actionError`.'
+  - '"Duyệt" mở hộp xác nhận hệ thống: - tiêu đề "Duyệt [tên]?"; - nội dung "Hệ thống tạo tài khoản Quản trị HTX và gửi thư mời kích hoạt tới email liên hệ.". Hồ sơ thiếu thì thêm " Hồ sơ còn thiếu: ĐKKD, chữ ký số." (chỉ liệt kê phần thiếu); - nút "Huỷ" / "Xác nhận duyệt". - "Xác nhận duyệt" → `POST .../approve`. Thành công: hộp "Đã duyệt [tên]. Thư mời đã gửi tới [adminEmail]." Lỗi: hộp thông báo theo `actionError`. Thành công hay lỗi đều tải lại chi tiết, danh sách và số đếm. Màn vẫn mở.'
+  - '"Từ chối" mở hộp lý do: - tiêu đề "Từ chối [tên]"; - nút "Huỷ" và "Xác nhận từ chối" (đỏ).'
+  - '"Tạm ngừng" mở hộp lý do: - tiêu đề "Tạm ngừng [tên]"; - nút "Huỷ" và "Xác nhận tạm ngừng" (màu chính).'
+  - 'Bấm xác nhận trong hộp lý do: - Kiểm lý do trước. Sai thì banner đỏ trong hộp và giữ hộp mở. - Đúng thì gọi API. Thành công: đóng hộp, hiện hộp "Đã từ chối [tên]." hoặc "Đã tạm ngừng [tên].", rồi tải lại. - Lỗi 409 (đơn vị đã được người khác xử lý): đóng hộp, hiện câu của server ("Đơn vị này đã được xử lý. Danh sách đã được cập nhật."), rồi tải lại. - Lỗi khác: banner trong hộp theo `actionError` và giữ hộp mở.'
+  - '"Huỷ" hoặc chạm nền mờ: đóng hộp, không đổi gì. Mở lại hộp thì nội dung cũ bị xoá.'
+  - '"Mở lại" → `POST .../reopen` ngay, **không hỏi xác nhận**. Thành công: hộp "Đã mở lại [tên].". Lỗi: hộp theo `actionError`. Sau đó tải lại.'
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - 'Khác SRS: nội dung hộp duyệt là "Hệ thống tạo tài khoản Quản trị HTX và gửi thư mời kích hoạt tới email liên hệ.". SRS MH03 là "Duyệt [tên đơn vị]? Hệ thống sẽ tạo tài khoản quản trị và gửi thư mời tới [email liên hệ]." (có email cụ thể).'
+  - 'Khác SRS: lỗi EX04 (không tạo được tài khoản hoặc không gửi được thư mời) server trả 5xx với câu "Không duyệt được đơn vị. Vui lòng thử lại.". App dùng `actionError` nên hiện "Không lưu được thay đổi. Vui lòng thử lại." thay cho câu này.'
+  - Chi tiết là một màn riêng, không phải ngăn kéo (MH02).
+  - Có thêm "Tạm ngừng" và "Mở lại". SRS chưa chốt (TBD03).
+  - Nút "Tạm ngừng" mở hộp lý do nhưng nút xác nhận không tô đỏ.
+  goi_y_kiem_thu:
+  - 'Duyệt đơn vị đủ hồ sơ. Kiểm tra: - hộp thư giả lập có thư mời; - người liên hệ kích hoạt và đăng nhập được (AC01); - màn hiện "Ngày duyệt", "Người duyệt".'
+  - 'Duyệt đơn vị thiếu ĐKKD: hộp có "Hồ sơ còn thiếu: ĐKKD." (AC03).'
+  - 'Từ chối với lý do 5 ký tự: hiện EX02 (AC06). Đúng 10 ký tự, và 500 / 501 ký tự (dán văn bản dài) để kiểm biên. Khoảng trắng hai đầu không được tính.'
+  - 'Hai thiết bị cùng mở một đơn vị Chờ duyệt. Máy 1 duyệt, máy 2 bấm Từ chối và nhập lý do: máy 2 hiện câu 409, hộp đóng, trạng thái cập nhật (AC07).'
+  - Tạm ngừng một đơn vị đang hoạt động. Tài khoản của đơn vị đó đang đăng nhập trên máy khác phải mất phiên và không đăng nhập lại được. Mở lại thì đăng nhập được.
+  - '"Xem tệp": URL ký sẵn phải mở được trên điện thoại thật; kiểm host của URL.'
+  - 'Tắt mạng rồi xác nhận từ chối: banner "Không lưu được thay đổi. Vui lòng thử lại." trong hộp (AC09).'
+- ma: MB-NT-03
+  ten: Danh mục dùng chung
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:610
+  thuoc_tinh:
+    Route: '`/nen-tang/danh-muc` (tệp `src/app/nen-tang/(tabs)/danh-muc.tsx`, `src/features/nen-tang/catalogLabels.ts`)'
+    Mở từ: Tab "Danh mục"
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_06 MF01 b1–b2, MH01, BR09
+    API: '`GET /api/nen-tang/catalog/summary`'
+  uc:
+  - UC_NT_06
+  truong_nhap: []
+  hanh_dong:
+  - Chạm thẻ 1–5 → MB-NT-04 (`/nen-tang/danh-muc/thuoc-bvtv`, `phan-bon`, `cay-trong`, `loai-chung-nhan`, `don-vi-tinh`).
+  - Chạm thẻ 6 → MB-NT-05.
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - Nhãn liên kết là "Xem →". SRS là "Quản lý →".
+  goi_y_kiem_thu:
+  - 'Danh mục có trên 1.000 mục: kiểm định dạng "1.284 mục".'
+  - 'Ngừng dùng một mục ở MB-NT-04 rồi quay lại: số trên thẻ có đổi không. Đếm mục đang dùng hay tất cả do server quyết định (cần kiểm tra).'
+  - Ngày "Cập nhật" theo `dd/mm/yyyy`.
+- ma: MB-NT-04
+  ten: Danh sách một danh mục dùng chung
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:649
+  thuoc_tinh:
+    Route: '`/nen-tang/danh-muc/[loai]` (tệp `src/app/nen-tang/danh-muc/[loai].tsx`, nút bật/tắt `src/features/nen-tang/ActiveToggle.tsx`)'
+    Mở từ: MB-NT-03, thẻ 1–5
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_06 MF02, AF03, MH02, mục 3.2
+    API: 'Thuốc BVTV / Phân bón: `GET /api/nen-tang/catalog/materials?type=PESTICIDE\'
+  uc:
+  - UC_NT_06
+  truong_nhap: []
+  hanh_dong:
+  - 'Gõ tìm kiếm: về trang 1 và lọc phía server.'
+  - '"Ngừng dùng" mở hộp xác nhận: - tiêu đề "Ngừng dùng “[tên]”?"; - nội dung "Mục không còn trong danh sách chọn của các đơn vị. Dữ liệu đã ghi vẫn giữ tên mục."; - nút "Huỷ" / "Ngừng dùng" (kiểu nguy hiểm).'
+  - '"Dùng lại" mở hộp xác nhận: - tiêu đề "Dùng lại “[tên]”?"; - nội dung "Mục hiện lại trong danh sách chọn của các đơn vị."; - nút "Huỷ" / "Dùng lại".'
+  - 'Xác nhận → gọi `PUT .../active`. - Thành công: hộp "Đã lưu.", tải lại danh sách và thẻ tổng hợp. - Lỗi: hộp thông báo theo `actionError`.'
+  khac_srs:
+  - 'Chỉ xem và bật/tắt. Chưa làm trên mobile: MF01 thêm/sửa mục (MH03, EX02, EX03). Bỏ theo phạm vi: AF02 nhập Excel.'
+  - 'Khác SRS: thông báo sau khi ngừng dùng là "Đã lưu.". SRS MF02 b3 là "Đã ngừng dùng [tên mục].".'
+  - Nút bật/tắt nằm ngay trên thẻ. SRS đặt trong form sửa.
+  - Câu rỗng không có hướng dẫn "+ Thêm".
+  goi_y_kiem_thu:
+  - Ngừng dùng một thuốc đang có nhật ký dùng. Trên app nông hộ, thuốc không còn trong danh sách chọn. Nhật ký cũ vẫn hiện tên thuốc (AC02).
+  - 'Dùng lại: thuốc hiện lại ở danh sách chọn của HTX.'
+  - 'Tìm "abc" không có kết quả: hiện "Chưa có mục nào.". Gõ nhanh nhiều ký tự: chỉ một lần gọi API sau khi dừng gõ.'
+  - 'Gõ thẳng deep link `/nen-tang/danh-muc/xyz`: hiện "Không tìm thấy danh mục.".'
+  - 'Thuốc "Cấm sử dụng" không có thời gian cách ly: dòng phụ không có "Cách ly".'
+  - 'Tắt mạng rồi bấm "Ngừng dùng" → xác nhận: hộp "Không lưu được thay đổi. Vui lòng thử lại.", trạng thái không đổi.'
+- ma: MB-NT-05
+  ten: Quy trình mẫu chuẩn
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:706
+  thuoc_tinh:
+    Route: '`/nen-tang/quy-trinh` (tệp `src/app/nen-tang/quy-trinh/index.tsx`)'
+    Mở từ: MB-NT-03, thẻ "Quy trình mẫu chuẩn"; MB-NT-09, mục "Quy trình mẫu chuẩn"
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_06 MF03 (chỉ xem), MF02 áp cho quy trình
+    API: '`GET /api/nen-tang/catalog/procedures?q=&page=&pageSize=20`, `PUT /api/nen-tang/catalog/procedures/{id}/active`'
+  uc:
+  - UC_NT_06
+  truong_nhap: []
+  hanh_dong:
+  - Chạm thẻ → MB-NT-06.
+  - 'Nút bật/tắt: hộp xác nhận và thông báo giống MB-NT-04.'
+  khac_srs:
+  - 'Chỉ xem, theo phạm vi đã duyệt. Bỏ: "+ Quy trình mới", soạn bước kéo thả, "Nhân bản", "Lưu quy trình" (MF03 b2–b5, MH04).'
+  - Thêm thao tác Ngừng dùng/Dùng lại quy trình. SRS chỉ nêu cho mục danh mục.
+  goi_y_kiem_thu:
+  - Ngừng dùng một quy trình. Phía HTX (web hoặc app), quy trình không còn trong danh sách nhân bản (cần kiểm tra).
+  - 'Bấm nút "Ngừng dùng" trên thẻ: chỉ mở hộp xác nhận, không mở luôn màn chi tiết (nút nằm trong thẻ bấm được).'
+  - 'Gõ tìm nhanh: quan sát có giật hoặc nháy danh sách không.'
+- ma: MB-NT-06
+  ten: Chi tiết quy trình mẫu chuẩn
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:741
+  thuoc_tinh:
+    Route: '`/nen-tang/quy-trinh/[id]` (tệp `src/app/nen-tang/quy-trinh/[id].tsx`)'
+    Mở từ: MB-NT-05, chạm thẻ
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_06 MH04 (chỉ xem)
+    API: '`GET /api/nen-tang/catalog/procedures/{id}`'
+  uc:
+  - UC_NT_06
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs:
+  - Chỉ xem, không sửa.
+  - '`workType` có thể hiện mã tiếng Anh (cần kiểm tra).'
+  goi_y_kiem_thu:
+  - 'Mở quy trình có bước phun thuốc: thấy nhãn "Chặn thu hoạch" hoặc "Kiểm cách ly" đúng với cấu hình trên web.'
+  - 'Trường kiểu lựa chọn: các lựa chọn hiện cách nhau bằng dấu phẩy.'
+  - 'Quy trình dài (trên 10 bước): cuộn mượt, không tràn chữ trên màn 360px.'
+- ma: MB-NT-07
+  ten: Bài viết
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:774
+  thuoc_tinh:
+    Route: '`/nen-tang/bai-viet` (tệp `src/app/nen-tang/(tabs)/bai-viet.tsx`)'
+    Mở từ: Tab "Bài viết"
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: Không có UC riêng. Liên quan UC_CK_01 (mục "Bài viết", TBD02). Chỉ xem theo phạm vi đã duyệt
+    API: '`GET /api/nen-tang/articles`'
+  uc:
+  - UC_CK_01
+  truong_nhap: []
+  hanh_dong:
+  - Chạm dòng → MB-NT-08.
+  - Kéo xuống để làm mới.
+  khac_srs:
+  - 'Bỏ theo phạm vi: soạn, sửa, đăng bài.'
+  - 'Không phân trang: tải toàn bộ danh sách một lần.'
+  goi_y_kiem_thu:
+  - 'Có cả bài nháp và bài đã đăng, có bài nổi bật: kiểm nhãn và ngày.'
+  - 'Tạo hoặc sửa bài trên web rồi kéo làm mới trên app: bài mới xuất hiện.'
+- ma: MB-NT-08
+  ten: Chi tiết bài viết
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:809
+  thuoc_tinh:
+    Route: '`/nen-tang/bai-viet/[id]` (tệp `src/app/nen-tang/bai-viet/[id].tsx`)'
+    Mở từ: MB-NT-07
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: Như MB-NT-07 (chỉ xem)
+    API: '`GET /api/nen-tang/articles/{id}`, ảnh bìa `GET /api/nen-tang/articles/{id}/cover?v=[updatedAt]` (kèm cookie)'
+  uc: []
+  truong_nhap: []
+  hanh_dong: []
+  khac_srs: []
+  goi_y_kiem_thu:
+  - 'Bài có ảnh bìa: ảnh tải được, vì có gửi cookie. Thay ảnh trên web: ảnh trên app đổi theo nhờ tham số `v`.'
+  - 'Thân bài có markdown hoặc HTML: kiểm hiển thị thô (ký tự `#`, `**` hiện nguyên).'
+  - 'Bài không có tóm tắt: không có dòng trống thừa.'
+- ma: MB-NT-09
+  ten: Tôi (quản trị nền tảng)
+  khu: QT-NT
+  loai: màn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:840
+  thuoc_tinh:
+    Route: '`/nen-tang/toi` (tệp `src/app/nen-tang/(tabs)/toi.tsx`)'
+    Mở từ: Tab "Tôi"
+    Ai vào được: PLATFORM_ADMIN
+    UC SRS: UC_NT_01 (đăng xuất); UC_NT_05 AF05 (lối tắt quy trình chuẩn)
+    API: '`POST /api/auth/logout` khi đăng xuất (cần kiểm tra đường dẫn)'
+  uc:
+  - UC_NT_01
+  - UC_NT_05
+  truong_nhap: []
+  hanh_dong:
+  - Chạm "Quy trình mẫu chuẩn" → MB-NT-05.
+  - '"Đăng xuất" mở hộp xác nhận: - tiêu đề "Đăng xuất", nội dung "Bạn muốn đăng xuất khỏi ứng dụng?"; - nút "Huỷ" / "Đăng xuất"; - xác nhận thì đăng xuất và về `/`.'
+  khac_srs:
+  - Không có dòng "[n] doanh nghiệp đang hoạt động · [m] chờ duyệt" (UC_NT_05 BR06).
+  goi_y_kiem_thu:
+  - 'Bấm "Huỷ" ở hộp xác nhận: vẫn ở màn.'
+  - 'Đăng xuất rồi bấm nút quay lại của Android: không quay lại được khu nền tảng.'

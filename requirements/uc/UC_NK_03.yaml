@@ -1,0 +1,305 @@
+ma: UC_NK_03
+ten: Duyệt và điều chỉnh nhật ký
+nguon: docs/srs/srs.md:2846
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 8
+  Một phần: 5
+man:
+- ma: MB-QL-NK01
+  ten: Nhật ký canh tác
+- ma: MB-QL-NK02
+  ten: Chi tiết nhật ký
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Duyệt nhật ký
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-NK01
+  - MB-QL-NK02
+  man_goc: NK01, NK02
+  trang_thai: Đủ
+  ghi_chu: Có xác nhận trước khi duyệt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:218
+- khu: QL
+  muc_srs: MF02 Yêu cầu bổ sung
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:219
+- khu: QL
+  muc_srs: MF03 Sự kiện điều chỉnh
+  ma_muc:
+  - MF03
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Một phần
+  ghi_chu: Thiếu xem trước ngày được thu hoạch; câu thành công khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:220
+- khu: QL
+  muc_srs: MF04 Báo HTX kiểm tra
+  ma_muc:
+  - MF04
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Một phần
+  ghi_chu: Có đóng yêu cầu; nhãn khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:221
+- khu: QL
+  muc_srs: AF01 Nhập hộ từ màn nhật ký
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-NK01
+  man_goc: NK01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:222
+- khu: QL
+  muc_srs: AF02 Ẩn duyệt khi đã xử lý
+  ma_muc:
+  - AF02
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:223
+- khu: QL
+  muc_srs: AF03 Hủy hộp thoại
+  ma_muc:
+  - AF03
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:224
+- khu: QL
+  muc_srs: AF04 Lô bị cảnh báo sau điều chỉnh
+  ma_muc:
+  - AF04
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: Banner vàng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:225
+- khu: QL
+  muc_srs: AF05 Trạng thái rỗng
+  ma_muc:
+  - AF05
+  man:
+  - MB-QL-NK01
+  man_goc: NK01
+  trang_thai: Một phần
+  ghi_chu: Câu rỗng khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:226
+- khu: QL
+  muc_srs: EX01 Lỗi tải
+  ma_muc:
+  - EX01
+  man:
+  - MB-QL-NK01
+  - MB-QL-NK02
+  man_goc: NK01, NK02
+  trang_thai: Một phần
+  ghi_chu: Câu lỗi lấy từ backend/mạng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:227
+- khu: QL
+  muc_srs: EX02 Đã được người khác xử lý
+  ma_muc:
+  - EX02
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: Câu do backend trả (cần kiểm tra)
+  nguon: apps/mobile/docs/doi-chieu-srs.md:228
+- khu: QL
+  muc_srs: EX03, EX04, EX05
+  ma_muc:
+  - EX03
+  - EX04
+  - EX05
+  man:
+  - MB-QL-NK02
+  man_goc: NK02
+  trang_thai: Đủ
+  ghi_chu: EX03 cho đóng yêu cầu dùng câu riêng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:229
+- khu: QL
+  muc_srs: EX06 Không có quyền
+  ma_muc:
+  - EX06
+  man:
+  - MB-QL-NK01
+  - MB-QL-NK02
+  man_goc: NK01, NK02
+  trang_thai: Một phần
+  ghi_chu: Câu "Bạn không có quyền truy cập trang này."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:230
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Duyệt nhật ký
+  nguon: docs/srs/srs.md:2863
+- ma: MF02
+  ten: Yêu cầu bổ sung
+  nguon: docs/srs/srs.md:2873
+- ma: MF03
+  ten: Tạo sự kiện điều chỉnh
+  nguon: docs/srs/srs.md:2881
+- ma: MF04
+  ten: Xử lý yêu cầu "Báo HTX kiểm tra"
+  nguon: docs/srs/srs.md:2890
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Cán bộ bấm "Nhập hộ nhật ký"
+  Xử lý hệ thống: Mở màn nhập hộ
+  Điểm tiếp tục: UC_NK_04
+  nguon: docs/srs/srs.md:2903
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Nhật ký ở trạng thái Đã duyệt hoặc Cần bổ sung
+  Xử lý hệ thống: Ẩn "Duyệt", "Yêu cầu bổ sung"; vẫn cho tạo sự kiện điều chỉnh
+  Điểm tiếp tục: MF03
+  nguon: docs/srs/srs.md:2904
+- ma: AF03
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Cán bộ bấm "Hủy"
+  Xử lý hệ thống: Đóng hộp thoại; không đổi trạng thái
+  Điểm tiếp tục: MF01 – bước 3
+  nguon: docs/srs/srs.md:2905
+- ma: AF04
+  Rẽ nhánh từ: MF03 – bước 3
+  Điều kiện / Hành động: Điều chỉnh làm ngày được thu hoạch muộn hơn ngày thu hoạch của lô đã tạo từ thửa
+  Xử lý hệ thống: Lô bị đánh dấu cảnh báo cách ly (BR-C03); báo thêm "Lô [mã] bị đánh dấu cảnh báo cách ly."
+  Điểm tiếp tục: MF03 – bước 4
+  nguon: docs/srs/srs.md:2906
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Tab hoặc bộ lọc không có nhật ký
+  Xử lý hệ thống: Hiện trạng thái rỗng (BR-C14)
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:2907
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Không tải được danh sách hoặc chi tiết
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ bộ lọc đang chọn
+  nguon: docs/srs/srs.md:3015
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 4 / MF02 – bước 2
+  Điều kiện phát sinh: Nhật ký đã được người khác duyệt hoặc yêu cầu bổ sung
+  Thông báo: '"Nhật ký này đã được xử lý bởi [người] lúc HH:mm dd/mm/yyyy."'
+  Xử lý hệ thống: Không đổi trạng thái; tải lại chi tiết
+  nguon: docs/srs/srs.md:3016
+  thong_bao_nguyen_van:
+  - Nhật ký này đã được xử lý bởi [người] lúc HH:mm dd/mm/yyyy.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / MF04 – bước 3b
+  Điều kiện phát sinh: Lý do / kết quả bỏ trống hoặc ngắn hơn 5 ký tự
+  Thông báo: '"Vui lòng nhập lý do (tối thiểu 5 ký tự)."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3017
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do (tối thiểu 5 ký tự).
+- ma: EX04
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện phát sinh: Lý do điều chỉnh bỏ trống hoặc ngắn hơn 5 ký tự
+  Thông báo: '"Vui lòng nhập lý do điều chỉnh (tối thiểu 5 ký tự)."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3018
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do điều chỉnh (tối thiểu 5 ký tự).
+- ma: EX05
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện phát sinh: Giá trị mới không hợp lệ hoặc trùng giá trị hiện tại
+  Thông báo: '"Giá trị mới không hợp lệ." / "Giá trị mới trùng giá trị hiện tại."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3019
+  thong_bao_nguyen_van:
+  - Giá trị mới không hợp lệ.
+  - Giá trị mới trùng giá trị hiện tại.
+- ma: EX06
+  Rẽ nhánh từ: '3.1'
+  Điều kiện phát sinh: Vai trò không được phép mở màn hoặc thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không thực hiện thao tác
+  nguon: docs/srs/srs.md:3020
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Tab
+  Quy tắc / Kết quả xử lý: 'Chờ duyệt, Đã duyệt, Cần bổ sung: lọc theo trạng thái. HTX nhập hộ: lọc theo nguồn "HTX nhập hộ", mọi trạng thái. Mặc định tab Chờ duyệt'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2913
+- ma: BR02
+  Điều kiện / Sự kiện: Số đếm
+  Quy tắc / Kết quả xử lý: Tab Chờ duyệt và Cần bổ sung hiện số nhật ký đang ở trạng thái đó; số = 0 thì ẩn số. Số trên menu "Nhật ký canh tác" bằng số Chờ duyệt. Số cập nhật ngay sau mỗi thao tác
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2914
+- ma: BR03
+  Điều kiện / Sự kiện: Lọc loại sự kiện
+  Quy tắc / Kết quả xử lý: Tất cả, Gieo trồng, Bón phân, Phun thuốc, Tưới, Thu hoạch, Khác. Kết hợp AND với tab. Bảng sắp xếp thời gian thực hiện mới nhất trước
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2915
+- ma: BR04
+  Điều kiện / Sự kiện: Vị trí của ảnh
+  Quy tắc / Kết quả xử lý: 'So vị trí ảnh với ranh thửa: "Trong polygon thửa [mã] ✓" hoặc "Ngoài thửa [mã]" (TBD-C13). Không có ảnh hoặc ảnh không có vị trí: "Không có"'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2916
+- ma: BR05
+  Điều kiện / Sự kiện: Dòng ngày được thu hoạch trong khung chi tiết
+  Quy tắc / Kết quả xử lý: Chỉ với nhật ký phun thuốc. Tính theo BR-C01; lần phun chờ duyệt đã được tính (BR-C04). Câu chữ trên thiết kế xem TBD02
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2917
+- ma: BR06
+  Điều kiện / Sự kiện: Duyệt
+  Quy tắc / Kết quả xử lý: 'Chỉ nhật ký Chờ duyệt. Duyệt không sửa dữ liệu nhật ký (BR-C05). Người nhập hộ có được tự duyệt không: TBD03'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:2918
+- ma: BR07
+  Điều kiện / Sự kiện: Yêu cầu bổ sung
+  Quy tắc / Kết quả xử lý: Chỉ nhật ký Chờ duyệt. Lý do bắt buộc, 5–500 ký tự. Nông hộ thấy nguyên văn lý do
+  Ngoại lệ: EX02, EX03
+  nguon: docs/srs/srs.md:2919
+- ma: BR08
+  Điều kiện / Sự kiện: Sự kiện điều chỉnh
+  Quy tắc / Kết quả xử lý: Được tạo cho nhật ký ở mọi trạng thái. Sửa được các trường của biểu mẫu gốc và thời gian thực hiện; không đổi nông hộ, thửa, loại công việc. Lý do bắt buộc, 5–500 ký tự. Có hiệu lực ngay khi lưu. Không xóa, không sửa được sự kiện điều chỉnh; sai thì tạo điều chỉnh mới (BR-C05)
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:2920
+- ma: BR09
+  Điều kiện / Sự kiện: Điều chỉnh ngày phun hoặc thuốc
+  Quy tắc / Kết quả xử lý: Tính lại ngày được thu hoạch của thửa theo BR-C01 bằng giá trị sau điều chỉnh. Áp dụng BR-C03 nếu lô đã tạo
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2921
+- ma: BR10
+  Điều kiện / Sự kiện: Ghi audit log
+  Quy tắc / Kết quả xử lý: 'Mỗi sự kiện điều chỉnh ghi audit log: người thực hiện, thời gian, nhật ký, giá trị cũ → mới, lý do (BR-C08)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2922
+- ma: BR11
+  Điều kiện / Sự kiện: Yêu cầu "Báo HTX kiểm tra"
+  Quy tắc / Kết quả xử lý: Mỗi yêu cầu gắn với một lần phun. Đóng khi có sự kiện điều chỉnh ngày phun của lần phun đó, hoặc khi cán bộ đóng kèm kết quả 5–500 ký tự
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:2923
+- ma: BR12
+  Điều kiện / Sự kiện: Trang công khai
+  Quy tắc / Kết quả xử lý: Chỉ hiện nhật ký Đã duyệt (BR-C12), với giá trị sau điều chỉnh
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2924

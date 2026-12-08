@@ -1,0 +1,256 @@
+ma: UC_SX_04
+ten: Quản lý quy trình mẫu và biểu mẫu
+nguon: docs/srs/srs.md:2108
+phien_ban_sut: 0f65843
+tom_tat:
+  Chỉ xem: 2
+  Bỏ: 4
+  Một phần: 1
+man:
+- ma: MB-SX-13
+  ten: Quy trình mẫu
+- ma: MB-SX-14
+  ten: Chi tiết quy trình
+doi_chieu:
+- khu: SX
+  muc_srs: MF01 Xem quy trình
+  ma_muc:
+  - MF01
+  man:
+  - MB-SX-13
+  - MB-SX-14
+  man_goc: MB-SX-13, 14
+  trang_thai: Chỉ xem
+  ghi_chu: Có hiện phiên bản, nguồn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:192
+- khu: SX
+  muc_srs: MF02 Tạo quy trình mới
+  ma_muc:
+  - MF02
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Chỉ xem trên mobile
+  nguon: apps/mobile/docs/doi-chieu-srs.md:193
+- khu: SX
+  muc_srs: MF03 Nhân bản
+  ma_muc:
+  - MF03
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:194
+- khu: SX
+  muc_srs: MF04 Soạn bước, biểu mẫu, lưu
+  ma_muc:
+  - MF04
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:195
+- khu: SX
+  muc_srs: AF01 Quy trình chuẩn chỉ xem
+  ma_muc:
+  - AF01
+  man:
+  - MB-SX-14
+  man_goc: MB-SX-14
+  trang_thai: Chỉ xem
+  ghi_chu: Mọi quy trình đều chỉ xem
+  nguon: apps/mobile/docs/doi-chieu-srs.md:196
+- khu: SX
+  muc_srs: AF02–AF04, EX01–EX07
+  ma_muc:
+  - AF02
+  - AF03
+  - AF04
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Thuộc phần soạn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:197
+- khu: SX
+  muc_srs: EX08, EX09
+  ma_muc:
+  - EX08
+  - EX09
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Như trên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:198
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem quy trình
+  nguon: docs/srs/srs.md:2123
+- ma: MF02
+  ten: Tạo quy trình mới
+  nguon: docs/srs/srs.md:2130
+- ma: MF03
+  ten: Nhân bản quy trình
+  nguon: docs/srs/srs.md:2138
+- ma: MF04
+  ten: Soạn bước, biểu mẫu và lưu
+  nguon: docs/srs/srs.md:2145
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Quy trình đang chọn là quy trình chuẩn của nền tảng
+  Xử lý hệ thống: 'Chỉ xem: khóa kéo thả, "+ Thêm bước", "Thêm trường", cờ, "Lưu quy trình"; "Nhân bản" vẫn dùng được'
+  Điểm tiếp tục: MF03
+  nguon: docs/srs/srs.md:2160
+- ma: AF02
+  Rẽ nhánh từ: MF04 – bước 3
+  Điều kiện / Hành động: Bấm vào một trường có sẵn
+  Xử lý hệ thống: Mở MH02 với cấu hình hiện tại để sửa
+  Điểm tiếp tục: MF04 – bước 4
+  nguon: docs/srs/srs.md:2161
+- ma: AF03
+  Rẽ nhánh từ: MF04 – bước 6
+  Điều kiện / Hành động: Quy trình đang được ít nhất một vụ áp dụng
+  Xử lý hệ thống: Lưu thành phiên bản mới; vụ đang chạy giữ phiên bản cũ (TBD-C10); báo "Đã lưu phiên bản mới. Các vụ đang chạy vẫn dùng phiên bản cũ."
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:2162
+- ma: AF04
+  Rẽ nhánh từ: MF04
+  Điều kiện / Hành động: Chọn quy trình khác hoặc rời màn khi có thay đổi chưa lưu
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+  Điểm tiếp tục: Bước trước / Kết thúc
+  nguon: docs/srs/srs.md:2163
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2 / BR01
+  Điều kiện phát sinh: Chưa chọn tiêu chuẩn hoặc cây trồng
+  Thông báo: '"Vui lòng chọn {tên trường}."'
+  Xử lý hệ thống: Không tạo
+  nguon: docs/srs/srs.md:2244
+  thong_bao_nguyen_van:
+  - Vui lòng chọn {tên trường}.
+- ma: EX02
+  Rẽ nhánh từ: MF02, MF03 – bước 2 / BR01
+  Điều kiện phát sinh: Đơn vị đã có quy trình cùng tiêu chuẩn và cây trồng
+  Thông báo: '"Đơn vị đã có quy trình {Tiêu chuẩn} · {Cây trồng}."'
+  Xử lý hệ thống: Không tạo (chờ TBD01)
+  nguon: docs/srs/srs.md:2245
+  thong_bao_nguyen_van:
+  - Đơn vị đã có quy trình {Tiêu chuẩn} · {Cây trồng}.
+- ma: EX03
+  Rẽ nhánh từ: MF04 – bước 1 / BR03
+  Điều kiện phát sinh: Tên bước trống hoặc trùng
+  Thông báo: 'Trống: "Vui lòng nhập tên bước." Trùng: "Tên bước đã có trong quy trình."'
+  Xử lý hệ thống: Không thêm bước
+  nguon: docs/srs/srs.md:2246
+  thong_bao_nguyen_van:
+  - Vui lòng nhập tên bước.
+  - Tên bước đã có trong quy trình.
+- ma: EX04
+  Rẽ nhánh từ: MF04 – bước 3 / BR06
+  Điều kiện phát sinh: Tên trường trống hoặc trùng trong bước
+  Thông báo: 'Trống: "Vui lòng nhập tên trường." Trùng: "Tên trường đã có trong bước này."'
+  Xử lý hệ thống: Không lưu trường
+  nguon: docs/srs/srs.md:2247
+  thong_bao_nguyen_van:
+  - Vui lòng nhập tên trường.
+  - Tên trường đã có trong bước này.
+- ma: EX05
+  Rẽ nhánh từ: MF04 – bước 3 / BR06
+  Điều kiện phát sinh: Trường Lựa chọn có dưới 2 giá trị
+  Thông báo: '"Trường lựa chọn cần ít nhất 2 giá trị."'
+  Xử lý hệ thống: Không lưu trường
+  nguon: docs/srs/srs.md:2248
+  thong_bao_nguyen_van:
+  - Trường lựa chọn cần ít nhất 2 giá trị.
+- ma: EX06
+  Rẽ nhánh từ: MF04 – bước 6 / BR09
+  Điều kiện phát sinh: Quy trình không có bước, hoặc có bước không có trường
+  Thông báo: '"Quy trình cần ít nhất 1 bước và mỗi bước cần ít nhất 1 trường. Bước chưa có trường: {tên bước}."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2249
+  thong_bao_nguyen_van:
+  - 'Quy trình cần ít nhất 1 bước và mỗi bước cần ít nhất 1 trường. Bước chưa có trường: {tên bước}.'
+- ma: EX07
+  Rẽ nhánh từ: MF04 – bước 6 / BR07
+  Điều kiện phát sinh: Bước có cờ chặn cách ly nhưng thiếu trường Thuốc BVTV bắt buộc
+  Thông báo: '"Bước {tên bước} kích hoạt chặn cách ly nên cần một trường “Danh mục vật tư” nhóm Thuốc BVTV, bắt buộc."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2250
+  thong_bao_nguyen_van:
+  - Bước {tên bước} kích hoạt chặn cách ly nên cần một trường “Danh mục vật tư
+- ma: EX08
+  Rẽ nhánh từ: MF01 – MF04 / 3.1, BR02
+  Điều kiện phát sinh: Vai trò không được phép, hoặc gửi thao tác sửa quy trình chuẩn
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối; không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:2251
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX09
+  Rẽ nhánh từ: MF01 – bước 1 / BR-C14
+  Điều kiện phát sinh: Không tải được dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" thì tải lại
+  nguon: docs/srs/srs.md:2252
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Quy trình mới
+  Quy tắc / Kết quả xử lý: 'Tên hiển thị "{Tiêu chuẩn} · {Cây trồng}". Tiêu chuẩn: VietGAP, Hữu cơ. Cùng tiêu chuẩn và cây trồng có được nhiều quy trình không xem TBD01'
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:2169
+- ma: BR02
+  Điều kiện / Sự kiện: Quy trình chuẩn của nền tảng
+  Quy tắc / Kết quả xử lý: Đơn vị chỉ xem và nhân bản, không sửa (BR-C06)
+  Ngoại lệ: EX08
+  nguon: docs/srs/srs.md:2170
+- ma: BR03
+  Điều kiện / Sự kiện: Tên bước
+  Quy tắc / Kết quả xử lý: Bắt buộc, tối đa 100 ký tự, không trùng trong cùng quy trình
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:2171
+- ma: BR04
+  Điều kiện / Sự kiện: Thứ tự
+  Quy tắc / Kết quả xử lý: Bước và trường sắp theo thứ tự kéo thả. Thứ tự bước là thứ tự nông hộ thấy ở UC_NK_01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2172
+- ma: BR05
+  Điều kiện / Sự kiện: Loại trường
+  Quy tắc / Kết quả xử lý: '7 loại: Văn bản, Số, Ngày giờ, Lựa chọn, Ảnh, Danh mục vật tư, GPS. Ảnh luôn kèm GPS và thời gian chụp. GPS lấy tự động'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2173
+- ma: BR06
+  Điều kiện / Sự kiện: Cấu hình trường
+  Quy tắc / Kết quả xử lý: 'Tên trường bắt buộc, không trùng trong cùng bước. Lựa chọn: ít nhất 2 giá trị. Danh mục vật tư: bắt buộc chọn nhóm vật tư. Số: đơn vị không bắt buộc. Mặc định "Bắt buộc"'
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:2174
+- ma: BR07
+  Điều kiện / Sự kiện: Cờ "Kích hoạt chặn thu hoạch theo thời gian cách ly"
+  Quy tắc / Kết quả xử lý: Nhật ký của bước này được tính vào BR-C01. Bước phải có ít nhất một trường "Danh mục vật tư" nhóm Thuốc BVTV, đặt bắt buộc
+  Ngoại lệ: EX07
+  nguon: docs/srs/srs.md:2175
+- ma: BR08
+  Điều kiện / Sự kiện: Cờ "Kiểm tra cách ly"
+  Quy tắc / Kết quả xử lý: Khi nông hộ hoặc HTX ghi bước này, hệ thống kiểm BR-C01, BR-C02 (UC_NK_02, UC_NK_04).
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2176
+- ma: BR09
+  Điều kiện / Sự kiện: Lưu quy trình
+  Quy tắc / Kết quả xử lý: Phải có ít nhất 1 bước; mỗi bước có ít nhất 1 trường
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:2177
+- ma: BR10
+  Điều kiện / Sự kiện: Phiên bản
+  Quy tắc / Kết quả xử lý: Mỗi lần lưu tạo phiên bản mới. Vụ đã gán giữ phiên bản lúc gán; vụ gán sau dùng phiên bản mới nhất (TBD-C10)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2178

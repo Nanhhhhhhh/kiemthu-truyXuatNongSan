@@ -1,0 +1,241 @@
+ma: UC_LT_04
+ten: Xử lý cảnh báo tem
+nguon: docs/srs/srs.md:3769
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 5
+  Một phần: 1
+  Chưa làm: 2
+man:
+- ma: MB-QL-CB01
+  ten: Cảnh báo tem
+- ma: MB-QL-CB02
+  ten: Chi tiết cảnh báo tem
+- ma: MB-QL-CB03
+  ten: Bản đồ lượt quét
+- ma: MB-QL-CB04
+  ten: Báo tem nghi giả
+- ma: MB-QL-CB05
+  ten: Báo tem nghi giả (chi tiết)
+- ma: MB-QL-LT01
+  ten: Lô & tem
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Hệ thống tạo cảnh báo
+  ma_muc:
+  - MF01
+  man: []
+  man_goc: —
+  trang_thai: Đủ
+  ghi_chu: Phía backend; mobile chỉ hiển thị
+  nguon: apps/mobile/docs/doi-chieu-srs.md:262
+- khu: QL
+  muc_srs: MF02 Điều tra, bỏ qua, thu hồi
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-CB01
+  - MB-QL-CB02
+  man_goc: CB01, CB02
+  trang_thai: Một phần
+  ghi_chu: Không tự chuyển "Đang điều tra" khi mở; lý do không điền sẵn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:263
+- khu: QL
+  muc_srs: MF03 Báo cáo tem nghi giả
+  ma_muc:
+  - MF03
+  man:
+  - MB-QL-CB04
+  - MB-QL-CB05
+  man_goc: CB04, CB05
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:264
+- khu: QL
+  muc_srs: AF01 Xử lý ngay trên dòng
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-CB01
+  man_goc: CB01
+  trang_thai: Chưa làm
+  ghi_chu: Phải vào chi tiết
+  nguon: apps/mobile/docs/doi-chieu-srs.md:265
+- khu: QL
+  muc_srs: AF02 Bản đồ
+  ma_muc:
+  - AF02
+  man:
+  - MB-QL-CB03
+  man_goc: CB03
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:266
+- khu: QL
+  muc_srs: AF03 Cảnh báo chữ ký
+  ma_muc:
+  - AF03
+  man:
+  - MB-QL-CB02
+  man_goc: CB02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:267
+- khu: QL
+  muc_srs: MH03 bản đồ trong chi tiết
+  ma_muc:
+  - MH03
+  man:
+  - MB-QL-CB02
+  man_goc: CB02
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:268
+- khu: QL
+  muc_srs: EX01–EX06
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  man:
+  - MB-QL-CB02
+  man_goc: CB02
+  trang_thai: Đủ
+  ghi_chu: Câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:269
+muc_srs_chua_doi_chieu:
+- AF04
+luong_chinh:
+- ma: MF01
+  ten: Hệ thống tạo cảnh báo
+  nguon: docs/srs/srs.md:3784
+- ma: MF02
+  ten: Điều tra và kết thúc cảnh báo
+  nguon: docs/srs/srs.md:3793
+- ma: MF03
+  ten: Xem báo cáo tem nghi giả
+  nguon: docs/srs/srs.md:3803
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Bấm "Bỏ qua" hoặc "Thu hồi tem" ngay trên dòng cảnh báo "Mới"
+  Xử lý hệ thống: Xử lý như MF02 bước 3a / 3b, không qua "Đang điều tra"
+  Điểm tiếp tục: MF02 – bước 4
+  nguon: docs/srs/srs.md:3814
+- ma: AF02
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Bấm "Xem bản đồ"
+  Xử lý hệ thống: Mở bản đồ vị trí lượt quét của các cảnh báo đang mở
+  Điểm tiếp tục: MH04
+  nguon: docs/srs/srs.md:3815
+- ma: AF03
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện / Hành động: Cảnh báo "Chữ ký không hợp lệ"
+  Xử lý hệ thống: Chi tiết hiện URL đã quét, lý do sai chữ ký. "Thu hồi tem" chỉ hiện khi mã trong URL trùng một tem của đơn vị (TBD03)
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:3816
+- ma: AF04
+  Rẽ nhánh từ: MF02 – bước 3
+  Điều kiện / Hành động: Bấm "Huỷ" trên hộp thoại
+  Xử lý hệ thống: Đóng, không đổi trạng thái
+  Điểm tiếp tục: MF02 – bước 2
+  nguon: docs/srs/srs.md:3817
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Cảnh báo không tồn tại hoặc thuộc đơn vị khác
+  Thông báo: '"Không tìm thấy cảnh báo."'
+  Xử lý hệ thống: Quay về MH01
+  nguon: docs/srs/srs.md:3926
+  thong_bao_nguyen_van:
+  - Không tìm thấy cảnh báo.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 3a
+  Điều kiện phát sinh: Bỏ qua thiếu lý do (nếu TBD01 chốt bắt buộc)
+  Thông báo: '"Vui lòng nhập lý do bỏ qua."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:3927
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do bỏ qua.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 3b
+  Điều kiện phát sinh: Thu hồi thiếu lý do
+  Thông báo: '"Vui lòng nhập lý do thu hồi."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:3928
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do thu hồi.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 3
+  Điều kiện phát sinh: Cảnh báo đã được người khác xử lý; tem đã thu hồi
+  Thông báo: '"Cảnh báo đã được xử lý. Vui lòng tải lại."'
+  Xử lý hệ thống: Từ chối, tải lại khối
+  nguon: docs/srs/srs.md:3929
+  thong_bao_nguyen_van:
+  - Cảnh báo đã được xử lý. Vui lòng tải lại.
+- ma: EX05
+  Rẽ nhánh từ: MF02
+  Điều kiện phát sinh: Người không có quyền gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối
+  nguon: docs/srs/srs.md:3930
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX06
+  Rẽ nhánh từ: MF02, MF03
+  Điều kiện phát sinh: Lỗi tải hoặc lưu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." / "Không lưu được. Vui lòng thử lại."'
+  Xử lý hệ thống: Nút "Thử lại"; trạng thái cảnh báo không đổi
+  nguon: docs/srs/srs.md:3931
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Không lưu được. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Cảnh báo quét bất thường
+  Quy tắc / Kết quả xử lý: 'Tạo khi một mã tem vượt ngưỡng theo TBD-C04 (demo: > 20 lượt trong 48 giờ hoặc ở ≥ 3 tỉnh trong 48 giờ). Một mã chỉ có một cảnh báo đang mở; lượt quét mới cộng vào cảnh báo đó'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3823
+- ma: BR02
+  Điều kiện / Sự kiện: Cảnh báo chữ ký không hợp lệ
+  Quy tắc / Kết quả xử lý: 'Tạo khi có lượt quét mã của đơn vị mà chữ ký không khớp (UC_CK_03). Ngưỡng tạo, cách gom lượt: TBD02'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3824
+- ma: BR03
+  Điều kiện / Sự kiện: Số cảnh báo
+  Quy tắc / Kết quả xử lý: 'Số trên khối Tem QR và thẻ Dashboard = số cảnh báo "Mới" + "Đang điều tra" của đơn vị. Báo cáo người mua có tính vào số này không: TBD04'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3825
+- ma: BR04
+  Điều kiện / Sự kiện: Mở "Điều tra"
+  Quy tắc / Kết quả xử lý: Cảnh báo "Mới" chuyển "Đang điều tra". Cảnh báo đã ở "Đang điều tra" giữ nguyên
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3826
+- ma: BR05
+  Điều kiện / Sự kiện: Bỏ qua
+  Quy tắc / Kết quả xử lý: 'Chỉ Quản trị HTX. Lý do bắt buộc hay không: TBD01'
+  Ngoại lệ: EX02, EX05
+  nguon: docs/srs/srs.md:3827
+- ma: BR06
+  Điều kiện / Sự kiện: Thu hồi tem từ cảnh báo
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX. Lý do bắt buộc, gợi ý sẵn theo nội dung cảnh báo (ví dụ "Quét bất thường 46 lần / 3 tỉnh"). Ghi audit log "Thu hồi tem", đối tượng là serial (BR-C08)
+  Ngoại lệ: EX03, EX05
+  nguon: docs/srs/srs.md:3828
+- ma: BR07
+  Điều kiện / Sự kiện: Báo cáo tem nghi giả
+  Quy tắc / Kết quả xử lý: Chỉ đọc. Trường hiển thị theo form của UC_CK_04; số điện thoại theo TBD-C12. Báo cáo cùng mã tem với cảnh báo đang mở thì hiện trong chi tiết cảnh báo
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3829
+- ma: BR08
+  Điều kiện / Sự kiện: Vị trí lượt quét
+  Quy tắc / Kết quả xử lý: Hiển thị mức tỉnh / thành phố, vị trí gần đúng
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3830
+- ma: BR09
+  Điều kiện / Sự kiện: Hiển thị
+  Quy tắc / Kết quả xử lý: Ngày giờ, số theo BR-C13
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3831

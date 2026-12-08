@@ -1,0 +1,236 @@
+ma: UC_LT_02
+ten: Tách, gộp, đóng gói lô
+nguon: docs/srs/srs.md:3407
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 4
+  Một phần: 1
+man:
+- ma: MB-QL-LT01
+  ten: Lô & tem
+- ma: MB-QL-LT04
+  ten: Tách, gộp, đóng gói
+- ma: MB-QL-LT05
+  ten: Tách lô
+- ma: MB-QL-LT06
+  ten: Gộp và đóng gói
+- ma: MB-QL-LT07
+  ten: Đồ thị lô
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Tách lô
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-LT04
+  - MB-QL-LT05
+  man_goc: LT04, LT05
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:249
+- khu: QL
+  muc_srs: MF02 Gộp và đóng gói
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-LT06
+  man_goc: LT06
+  trang_thai: Đủ
+  ghi_chu: Không tự bỏ tích lô vi phạm (EX03)
+  nguon: apps/mobile/docs/doi-chieu-srs.md:250
+- khu: QL
+  muc_srs: MF03 Đồ thị
+  ma_muc:
+  - MF03
+  man:
+  - MB-QL-LT07
+  man_goc: LT07
+  trang_thai: Một phần
+  ghi_chu: Không gọn thùng (AF02), không nút tem
+  nguon: apps/mobile/docs/doi-chieu-srs.md:251
+- khu: QL
+  muc_srs: AF01 Một lô nguồn
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-LT06
+  man_goc: LT06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:252
+- khu: QL
+  muc_srs: EX01–EX08
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  - EX08
+  man:
+  - MB-QL-LT05
+  - MB-QL-LT06
+  man_goc: LT05, LT06
+  trang_thai: Đủ
+  ghi_chu: EX05, EX06 câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:253
+muc_srs_chua_doi_chieu:
+- AF02
+luong_chinh:
+- ma: MF01
+  ten: Tách lô
+  nguon: docs/srs/srs.md:3422
+- ma: MF02
+  ten: Gộp và đóng gói lô
+  nguon: docs/srs/srs.md:3432
+- ma: MF03
+  ten: Xem đồ thị nguồn gốc lô
+  nguon: docs/srs/srs.md:3442
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện / Hành động: Chọn đúng một lô nguồn
+  Xử lý hệ thống: Đóng gói lô đó, không gộp
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:3453
+- ma: AF02
+  Rẽ nhánh từ: MF03 – bước 1
+  Điều kiện / Hành động: Lô sản phẩm có trên 2 thùng
+  Xử lý hệ thống: Hiện 2 thùng đầu, kèm "+ N thùng khác"
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:3454
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 3 / BR02
+  Điều kiện phát sinh: Tổng lô con khác khối lượng lô cha
+  Thông báo: '"Tổng khối lượng các lô con ([tổng] kg) phải bằng khối lượng lô cha ([khối lượng] kg)."'
+  Xử lý hệ thống: Không tách, giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:3528
+  thong_bao_nguyen_van:
+  - Tổng khối lượng các lô con ([tổng] kg) phải bằng khối lượng lô cha ([khối lượng] kg).
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 2, 3
+  Điều kiện phát sinh: Chưa chọn lô cần tách; lô con trống hoặc ≤ 0
+  Thông báo: '"Vui lòng chọn lô cần tách." / "Khối lượng lô con phải lớn hơn 0."'
+  Xử lý hệ thống: Báo dưới trường lỗi
+  nguon: docs/srs/srs.md:3529
+  thong_bao_nguyen_van:
+  - Vui lòng chọn lô cần tách.
+  - Khối lượng lô con phải lớn hơn 0.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2, 4 / BR04, BR05
+  Điều kiện phát sinh: Không chọn lô nguồn; hoặc lô nguồn không còn đủ điều kiện lúc lưu
+  Thông báo: '"Vui lòng chọn ít nhất một lô thu hoạch nguồn." / "Lô [mã lô] chưa đủ thời gian cách ly hoặc đang bị cảnh báo cách ly, không thể đóng gói."'
+  Xử lý hệ thống: Không đóng gói; bỏ tích lô vi phạm, cập nhật nhãn
+  nguon: docs/srs/srs.md:3530
+  thong_bao_nguyen_van:
+  - Vui lòng chọn ít nhất một lô thu hoạch nguồn.
+  - Lô [mã lô] chưa đủ thời gian cách ly hoặc đang bị cảnh báo cách ly, không thể đóng gói.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 3 / BR06, BR07
+  Điều kiện phát sinh: Thiếu sản phẩm, cơ sở; số thùng, số đơn vị không hợp lệ; GTIN/GLN sai
+  Thông báo: '"Vui lòng chọn sản phẩm." / "Vui lòng chọn cơ sở đóng gói." / "Số thùng phải là số nguyên lớn hơn 0." / "Số đơn vị / thùng phải là số nguyên lớn hơn 0." / "Mã GTIN/GLN không hợp lệ, kiểm tra lại ở danh mục."'
+  Xử lý hệ thống: Báo dưới trường lỗi
+  nguon: docs/srs/srs.md:3531
+  thong_bao_nguyen_van:
+  - Vui lòng chọn sản phẩm.
+  - Vui lòng chọn cơ sở đóng gói.
+  - Số thùng phải là số nguyên lớn hơn 0.
+  - Số đơn vị / thùng phải là số nguyên lớn hơn 0.
+  - Mã GTIN/GLN không hợp lệ, kiểm tra lại ở danh mục.
+- ma: EX05
+  Rẽ nhánh từ: MF02 – bước 5 / BR08
+  Điều kiện phát sinh: Đơn vị chưa khai báo mã doanh nghiệp GS1
+  Thông báo: '"Đơn vị chưa khai báo mã doanh nghiệp GS1. Cập nhật ở Hồ sơ đơn vị trước khi đóng gói."'
+  Xử lý hệ thống: Không đóng gói
+  nguon: docs/srs/srs.md:3532
+  thong_bao_nguyen_van:
+  - Đơn vị chưa khai báo mã doanh nghiệp GS1. Cập nhật ở Hồ sơ đơn vị trước khi đóng gói.
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 4 / BR01
+  Điều kiện phát sinh: Lô cha đã tách, đóng gói, hủy (do người khác thao tác cùng lúc)
+  Thông báo: '"Lô [mã lô] đã được xử lý, không thể tách. Vui lòng tải lại."'
+  Xử lý hệ thống: Không tách, tải lại danh sách
+  nguon: docs/srs/srs.md:3533
+  thong_bao_nguyen_van:
+  - Lô [mã lô] đã được xử lý, không thể tách. Vui lòng tải lại.
+- ma: EX07
+  Rẽ nhánh từ: MF01, MF02
+  Điều kiện phát sinh: Người không có quyền gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối
+  nguon: docs/srs/srs.md:3534
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX08
+  Rẽ nhánh từ: MF01–MF03
+  Điều kiện phát sinh: Lỗi tải hoặc lưu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." / "Không lưu được. Vui lòng thử lại."'
+  Xử lý hệ thống: Nút "Thử lại"; không sinh dữ liệu dở dang (không có lô con, SSCC lẻ)
+  nguon: docs/srs/srs.md:3535
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Không lưu được. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Chọn lô cần tách
+  Quy tắc / Kết quả xử lý: 'Chỉ lô thu hoạch của đơn vị, chưa tách, chưa đóng gói, chưa hủy. Lô có cờ cảnh báo cách ly: TBD02'
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:3460
+- ma: BR02
+  Điều kiện / Sự kiện: Khối lượng tách
+  Quy tắc / Kết quả xử lý: Mỗi lô con > 0. Lô con 1 + lô con 2 = khối lượng lô cha
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:3461
+- ma: BR03
+  Điều kiện / Sự kiện: Tách thành công
+  Quy tắc / Kết quả xử lý: Lô con giữ toàn bộ lịch sử và chuỗi dữ liệu của lô cha (BR-C05). Lô cha không còn chọn được để tách, gộp, đóng gói
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3462
+- ma: BR04
+  Điều kiện / Sự kiện: Chọn lô nguồn để đóng gói
+  Quy tắc / Kết quả xử lý: Chỉ lô đủ cách ly theo BR-C01 tại ngày hiện tại (NFR08), kể cả lô tạo bằng ghi đè. Lô còn cách ly hiện "Còn cách ly N ngày" và không tích được
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:3463
+- ma: BR05
+  Điều kiện / Sự kiện: Lô có cờ cảnh báo cách ly
+  Quy tắc / Kết quả xử lý: Không được đóng gói (BR-C03)
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:3464
+- ma: BR06
+  Điều kiện / Sự kiện: Sản phẩm, cơ sở đóng gói
+  Quy tắc / Kết quả xử lý: Sản phẩm thuộc đơn vị, có GTIN hợp lệ. Cơ sở đóng gói thuộc đơn vị, có GLN hợp lệ (BR-C09)
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:3465
+- ma: BR07
+  Điều kiện / Sự kiện: Số thùng, số đơn vị / thùng
+  Quy tắc / Kết quả xử lý: 'Số nguyên > 0. Bắt buộc hay không, cách tính tổng số đơn vị khi có thùng lẻ: TBD03'
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:3466
+- ma: BR08
+  Điều kiện / Sự kiện: Sinh SSCC
+  Quy tắc / Kết quả xử lý: Mỗi thùng một SSCC, đúng độ dài, số kiểm tra (BR-C09), không trùng. Dùng mã doanh nghiệp GS1 của đơn vị
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:3467
+- ma: BR09
+  Điều kiện / Sự kiện: Đồ thị nguồn gốc
+  Quy tắc / Kết quả xử lý: Hiện mọi lô thu hoạch nguồn (mã, thửa, khối lượng), lô sản phẩm (mã, sản phẩm, số đơn vị, ngày đóng gói, GLN cơ sở, "Đủ cách ly cả N lô nguồn"), thùng SSCC (mã, số đơn vị), tem sản phẩm (số tem, loại mã). Mã SSCC dài được rút gọn bằng "…"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3468
+- ma: BR10
+  Điều kiện / Sự kiện: Hiển thị đồ thị ở 1280px
+  Quy tắc / Kết quả xử lý: Không tràn khỏi thẻ, không cắt viền thẻ cuối. Các nút tự xuống hàng, hoặc cuộn ngang trong thẻ kèm chỉ dẫn cuộn rõ ràng (NFR02)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3469
+- ma: BR11
+  Điều kiện / Sự kiện: Nhãn trường bắt buộc
+  Quy tắc / Kết quả xử lý: Dấu `*` nằm cùng dòng với nhãn ở mọi độ rộng
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3470
+- ma: BR12
+  Điều kiện / Sự kiện: Hiển thị số liệu
+  Quy tắc / Kết quả xử lý: Theo BR-C13
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3471

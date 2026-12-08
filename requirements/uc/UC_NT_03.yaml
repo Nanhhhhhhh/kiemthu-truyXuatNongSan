@@ -1,0 +1,283 @@
+ma: UC_NT_03
+ten: Cập nhật hồ sơ đơn vị
+nguon: docs/srs/srs.md:744
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 5
+  Một phần: 3
+  Chưa làm: 2
+man:
+- ma: MB-QT-02
+  ten: Hồ sơ đơn vị
+doi_chieu:
+- khu: QT-NT
+  muc_srs: MF01 Cập nhật thông tin, mã GS1
+  ma_muc:
+  - MF01
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Đủ
+  ghi_chu: MST nhận cả 13 số; không có "✓" cho GLN
+  nguon: apps/mobile/docs/doi-chieu-srs.md:300
+- khu: QT-NT
+  muc_srs: MF02 Tải logo
+  ma_muc:
+  - MF02
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Một phần
+  ghi_chu: 'Chỉ PNG (SRS: PNG/SVG)'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:301
+- khu: QT-NT
+  muc_srs: MF03 Thay bản scan ĐKKD
+  ma_muc:
+  - MF03
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Đủ
+  ghi_chu: PDF/JPG/PNG ≤ 5 MB
+  nguon: apps/mobile/docs/doi-chieu-srs.md:302
+- khu: QT-NT
+  muc_srs: MF04 Cập nhật chứng thư số
+  ma_muc:
+  - MF04
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Đủ
+  ghi_chu: Hiện thông báo "sẽ có ở bản chính thức"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:303
+- khu: QT-NT
+  muc_srs: AF01 Cảnh báo rời màn khi chưa lưu
+  ma_muc:
+  - AF01
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:304
+- khu: QT-NT
+  muc_srs: AF02 Chưa có logo / AF03 Chưa có tệp
+  ma_muc:
+  - AF02
+  - AF03
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:305
+- khu: QT-NT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Một phần
+  ghi_chu: Câu khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:306
+- khu: QT-NT
+  muc_srs: EX02–EX06, EX09
+  ma_muc:
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX09
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Đủ
+  ghi_chu: EX03 câu khác ("10 hoặc 13 chữ số")
+  nguon: apps/mobile/docs/doi-chieu-srs.md:307
+- khu: QT-NT
+  muc_srs: EX07, EX08
+  ma_muc:
+  - EX07
+  - EX08
+  man:
+  - MB-QT-02
+  man_goc: MB-QT-02
+  trang_thai: Một phần
+  ghi_chu: 'Logo: "Logo phải là tệp PNG."'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:308
+- khu: QT-NT
+  muc_srs: MH01 dòng 26 ghi chú lưu trữ
+  ma_muc:
+  - MH01
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:309
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Cập nhật thông tin pháp lý và mã GS1
+  nguon: docs/srs/srs.md:761
+- ma: MF02
+  ten: Tải logo
+  nguon: docs/srs/srs.md:770
+- ma: MF03
+  ten: Thay bản scan giấy ĐKKD
+  nguon: docs/srs/srs.md:778
+- ma: MF04
+  ten: Cập nhật chứng thư số
+  nguon: docs/srs/srs.md:786
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: Rời màn khi có thay đổi chưa lưu
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Rời trang?" với "Rời trang" / "Ở lại"
+  Điểm tiếp tục: 'Rời: kết thúc, không lưu. Ở lại: MF01 – b2'
+  nguon: docs/srs/srs.md:797
+- ma: AF02
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Đơn vị chưa có logo
+  Xử lý hệ thống: Ô logo hiện chữ "Logo đơn vị"; trang tra cứu hiện tên đơn vị thay logo
+  Điểm tiếp tục: MF02
+  nguon: docs/srs/srs.md:798
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b1
+  Điều kiện / Hành động: Đơn vị chưa tải bản scan ĐKKD khi đăng ký
+  Xử lý hệ thống: Khối bản scan hiện "Chưa có tệp" và nút "Tải tệp lên" thay "Thay tệp"
+  Điểm tiếp tục: MF03
+  nguon: docs/srs/srs.md:799
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b1 / BR01
+  Điều kiện phát sinh: Người không có quyền mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không lưu
+  nguon: docs/srs/srs.md:874
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b3 / BR02
+  Điều kiện phát sinh: Trường bắt buộc để trống
+  Thông báo: '"Vui lòng nhập [tên trường]."'
+  Xử lý hệ thống: Viền đỏ trường lỗi; không lưu
+  nguon: docs/srs/srs.md:875
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b2, b3 / BR03
+  Điều kiện phát sinh: MST không đủ 10 chữ số
+  Thông báo: '"Mã số thuế phải gồm 10 chữ số."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:876
+  thong_bao_nguyen_van:
+  - Mã số thuế phải gồm 10 chữ số.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – b3 / BR03
+  Điều kiện phát sinh: MST đã thuộc đơn vị khác
+  Thông báo: '"Mã số thuế đã được đơn vị khác sử dụng trên nền tảng."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:877
+  thong_bao_nguyen_van:
+  - Mã số thuế đã được đơn vị khác sử dụng trên nền tảng.
+- ma: EX05
+  Rẽ nhánh từ: MF01 – b2, b3 / BR04
+  Điều kiện phát sinh: GLN sai độ dài hoặc sai số kiểm tra
+  Thông báo: '"GLN không hợp lệ: cần 13 chữ số và đúng số kiểm tra GS1."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:878
+  thong_bao_nguyen_van:
+  - 'GLN không hợp lệ: cần 13 chữ số và đúng số kiểm tra GS1.'
+- ma: EX06
+  Rẽ nhánh từ: MF01 – b3 / BR10, BR11
+  Điều kiện phát sinh: Ngày cấp sai định dạng hoặc sau hôm nay; điện thoại, email sai định dạng
+  Thông báo: '"Ngày cấp ĐKKD không hợp lệ." / "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0." / "Email không đúng định dạng."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:879
+  thong_bao_nguyen_van:
+  - Ngày cấp ĐKKD không hợp lệ.
+  - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+  - Email không đúng định dạng.
+- ma: EX07
+  Rẽ nhánh từ: MF02 – b1; MF03 – b1 / BR05, BR06
+  Điều kiện phát sinh: Tệp sai định dạng
+  Thông báo: 'Logo: "Logo phải là tệp PNG hoặc SVG." · Bản scan: "Định dạng tệp không được hỗ trợ."'
+  Xử lý hệ thống: Bỏ tệp vừa chọn; giữ tệp cũ
+  nguon: docs/srs/srs.md:880
+  thong_bao_nguyen_van:
+  - Logo phải là tệp PNG hoặc SVG.
+  - Định dạng tệp không được hỗ trợ.
+- ma: EX08
+  Rẽ nhánh từ: MF02 – b1; MF03 – b1 / BR05, BR06
+  Điều kiện phát sinh: Tệp quá dung lượng
+  Thông báo: 'Logo: "Logo tối đa 2 MB." · Bản scan: "Tệp vượt quá dung lượng cho phép."'
+  Xử lý hệ thống: Bỏ tệp vừa chọn; giữ tệp cũ
+  nguon: docs/srs/srs.md:881
+  thong_bao_nguyen_van:
+  - Logo tối đa 2 MB.
+  - Tệp vượt quá dung lượng cho phép.
+- ma: EX09
+  Rẽ nhánh từ: MF01 – b3
+  Điều kiện phát sinh: Lỗi khi lưu hoặc mất kết nối
+  Thông báo: '"Không lưu được thay đổi. Vui lòng thử lại."'
+  Xử lý hệ thống: Giữ dữ liệu đã nhập trên màn; dữ liệu đã lưu không đổi
+  nguon: docs/srs/srs.md:882
+  thong_bao_nguyen_van:
+  - Không lưu được thay đổi. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Truy cập, sửa hồ sơ
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX của đơn vị (TBD-C07). Vai trò khác không thấy mục menu "Hồ sơ đơn vị"
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:805
+- ma: BR02
+  Điều kiện / Sự kiện: Trường bắt buộc
+  Quy tắc / Kết quả xử lý: Tên đơn vị, Loại hình, Mã số thuế, Số giấy ĐKKD
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:806
+- ma: BR03
+  Điều kiện / Sự kiện: Mã số thuế
+  Quy tắc / Kết quả xử lý: 'Đúng 10 chữ số (theo chữ trên màn "Đúng định dạng 10 số"). Không trùng MST của đơn vị khác trên nền tảng. MST 13 số của chi nhánh: TBD01'
+  Ngoại lệ: EX03, EX04
+  nguon: docs/srs/srs.md:807
+- ma: BR04
+  Điều kiện / Sự kiện: GLN trụ sở, mã doanh nghiệp GS1
+  Quy tắc / Kết quả xử lý: 'GLN đủ 13 số và đúng số kiểm tra theo BR-C09. Mã doanh nghiệp GS1 do đơn vị tự đăng ký; quy tắc độ dài: TBD02. GLN phải bắt đầu bằng mã doanh nghiệp GS1 của đơn vị: TBD02'
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:808
+- ma: BR05
+  Điều kiện / Sự kiện: Logo
+  Quy tắc / Kết quả xử lý: PNG hoặc SVG, tối đa 2 MB. Hiện trên trang tra cứu công khai
+  Ngoại lệ: EX07, EX08
+  nguon: docs/srs/srs.md:809
+- ma: BR06
+  Điều kiện / Sự kiện: Bản scan giấy ĐKKD
+  Quy tắc / Kết quả xử lý: 'Định dạng và dung lượng cho phép: TBD03'
+  Ngoại lệ: EX07, EX08
+  nguon: docs/srs/srs.md:810
+- ma: BR07
+  Điều kiện / Sự kiện: Sửa thông tin sau khi đã duyệt
+  Quy tắc / Kết quả xử lý: 'Lưu ngay, không cần nền tảng duyệt lại. Sửa Tên, MST, Số ĐKKD có phải duyệt lại không: TBD04. Thay đổi không làm đổi mã đã in trên tem và dữ liệu đã ghi trước đó'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:811
+- ma: BR08
+  Điều kiện / Sự kiện: Chứng thư số
+  Quy tắc / Kết quả xử lý: Hiển thị Nhà cung cấp, Số serial, Hiệu lực đến, trạng thái. Vai trò của chứng thư số trong việc ký tem theo TBD-C03; bản demo chỉ hiển thị. Đổi chứng thư không làm mất hiệu lực tem đã in (chữ trên màn)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:812
+- ma: BR09
+  Điều kiện / Sự kiện: Nhãn trạng thái duyệt
+  Quy tắc / Kết quả xử lý: Hiện "Đã được nền tảng duyệt" khi đơn vị ở trạng thái Đang hoạt động (UC_NT_05)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:813
+- ma: BR10
+  Điều kiện / Sự kiện: Ngày cấp ĐKKD
+  Quy tắc / Kết quả xử lý: Định dạng `dd/mm/yyyy` (BR-C13); không sau ngày hiện tại
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:814
+- ma: BR11
+  Điều kiện / Sự kiện: Điện thoại, Email
+  Quy tắc / Kết quả xử lý: Không bắt buộc. Điện thoại 10 chữ số bắt đầu bằng 0. Email đúng định dạng
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:815

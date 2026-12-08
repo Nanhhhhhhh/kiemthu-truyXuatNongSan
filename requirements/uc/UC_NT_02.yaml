@@ -1,0 +1,315 @@
+ma: UC_NT_02
+ten: Quản lý tài khoản và phân quyền
+nguon: docs/srs/srs.md:522
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 8
+  Chưa làm: 2
+  Một phần: 3
+man:
+- ma: MB-QT-01
+  ten: Thêm
+- ma: MB-QT-03
+  ten: Tài khoản & phân quyền
+- ma: MB-QT-04
+  ten: Mời người dùng
+- ma: MB-QT-05
+  ten: Sửa tài khoản
+- ma: MB-XT-04
+  ten: Kích hoạt tài khoản
+doi_chieu:
+- khu: CK-XT
+  muc_srs: AF01 Kích hoạt qua thư mời
+  ma_muc:
+  - AF01
+  man:
+  - MB-XT-04
+  man_goc: MB-XT-04
+  trang_thai: Đủ
+  ghi_chu: Tự đăng nhập sau kích hoạt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:99
+- khu: QT-NT
+  muc_srs: MF01 Mời người dùng
+  ma_muc:
+  - MF01
+  man:
+  - MB-QT-03
+  - MB-QT-04
+  man_goc: MB-QT-03, MB-QT-04
+  trang_thai: Đủ
+  ghi_chu: Màn riêng thay hộp thoại; kiểm lỗi hoàn toàn ở server
+  nguon: apps/mobile/docs/doi-chieu-srs.md:288
+- khu: QT-NT
+  muc_srs: MF02 Sửa, đổi vai trò
+  ma_muc:
+  - MF02
+  man:
+  - MB-QT-05
+  man_goc: MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: Ô vai trò khoá với chính mình
+  nguon: apps/mobile/docs/doi-chieu-srs.md:289
+- khu: QT-NT
+  muc_srs: MF03 Khoá / mở khoá
+  ma_muc:
+  - MF03
+  man:
+  - MB-QT-05
+  man_goc: MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: Câu xác nhận khớp MH05
+  nguon: apps/mobile/docs/doi-chieu-srs.md:290
+- khu: QT-NT
+  muc_srs: MF04 Thêm vai trò riêng
+  ma_muc:
+  - MF04
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: Chỉ có trên web; mobile chỉ xem vai trò riêng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:291
+- khu: QT-NT
+  muc_srs: AF01 Kích hoạt qua thư mời
+  ma_muc:
+  - AF01
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: Ngoài phạm vi màn này (luồng web/đăng nhập, cần kiểm tra)
+  nguon: apps/mobile/docs/doi-chieu-srs.md:292
+- khu: QT-NT
+  muc_srs: AF02 Gửi lại lời mời
+  ma_muc:
+  - AF02
+  man:
+  - MB-QT-05
+  man_goc: MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: 'Lỗi có `field: status` không hiện (xem Câu hỏi mở)'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:293
+- khu: QT-NT
+  muc_srs: AF03 / AF04 Huỷ
+  ma_muc:
+  - AF03
+  - AF04
+  man:
+  - MB-QT-04
+  - MB-QT-05
+  man_goc: MB-QT-04, MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: Huỷ form bằng nút quay lại
+  nguon: apps/mobile/docs/doi-chieu-srs.md:294
+- khu: QT-NT
+  muc_srs: MH01 Ma trận RBAC
+  ma_muc:
+  - MH01
+  man:
+  - MB-QT-03
+  man_goc: MB-QT-03
+  trang_thai: Một phần
+  ghi_chu: Chỉ xem, dạng thẻ theo vai trò, không phải lưới
+  nguon: apps/mobile/docs/doi-chieu-srs.md:295
+- khu: QT-NT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man:
+  - MB-QT-03
+  - MB-QT-04
+  - MB-QT-05
+  man_goc: MB-QT-03/04/05
+  trang_thai: Một phần
+  ghi_chu: 'Câu khác: "Bạn không có quyền truy cập trang này."'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:296
+- khu: QT-NT
+  muc_srs: EX02–EX04, EX06
+  ma_muc:
+  - EX02
+  - EX03
+  - EX04
+  - EX06
+  man:
+  - MB-QT-04
+  - MB-QT-05
+  man_goc: MB-QT-04, MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: Câu do server trả
+  nguon: apps/mobile/docs/doi-chieu-srs.md:297
+- khu: QT-NT
+  muc_srs: EX08
+  ma_muc:
+  - EX08
+  man:
+  - MB-QT-04
+  - MB-QT-05
+  man_goc: MB-QT-04, MB-QT-05
+  trang_thai: Đủ
+  ghi_chu: '"Không lưu được thay đổi. Vui lòng thử lại."'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:298
+- khu: QT-NT
+  muc_srs: BR-C14 (rỗng/lỗi)
+  ma_muc: []
+  man:
+  - MB-QT-03
+  man_goc: MB-QT-03
+  trang_thai: Một phần
+  ghi_chu: Câu rỗng thiếu hướng dẫn; câu lỗi không cố định
+  nguon: apps/mobile/docs/doi-chieu-srs.md:299
+muc_srs_chua_doi_chieu:
+- EX05
+- EX07
+luong_chinh:
+- ma: MF01
+  ten: Mời người dùng
+  nguon: docs/srs/srs.md:539
+- ma: MF02
+  ten: Sửa tài khoản, đổi vai trò
+  nguon: docs/srs/srs.md:549
+- ma: MF03
+  ten: Khóa, mở khóa tài khoản
+  nguon: docs/srs/srs.md:558
+- ma: MF04
+  ten: Thêm vai trò riêng
+  nguon: docs/srs/srs.md:567
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b5
+  Điều kiện / Hành động: Người được mời mở thư mời, đặt mật khẩu
+  Xử lý hệ thống: Tài khoản chuyển "Hoạt động"; người dùng vào Dashboard. Đặt mật khẩu theo quy tắc của UC_NT_01 (TBD01 của UC_NT_01)
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:580
+- ma: AF02
+  Rẽ nhánh từ: MF02 – b1
+  Điều kiện / Hành động: Tài khoản đang "Chờ kích hoạt"
+  Xử lý hệ thống: Hộp thoại có thêm nút "Gửi lại lời mời"; bấm thì gửi thư mời mới, thư cũ hết hiệu lực
+  Điểm tiếp tục: MF02 – b4
+  nguon: docs/srs/srs.md:581
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b3, MF02 – b2, MF04 – b2
+  Điều kiện / Hành động: Bấm "Huỷ" hoặc đóng hộp thoại
+  Xử lý hệ thống: Không lưu thay đổi
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:582
+- ma: AF04
+  Rẽ nhánh từ: MF03 – b2
+  Điều kiện / Hành động: Bấm "Huỷ" ở hộp xác nhận
+  Xử lý hệ thống: Giữ nguyên trạng thái
+  Điểm tiếp tục: MF02 – b1
+  nguon: docs/srs/srs.md:583
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b1 / BR01
+  Điều kiện phát sinh: Người không có quyền mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:698
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b3; MF02 – b2; MF04 – b2
+  Điều kiện phát sinh: Trường bắt buộc để trống hoặc quá độ dài
+  Thông báo: '"Vui lòng nhập [tên trường]." / "[Tên trường] tối đa [n] ký tự."'
+  Xử lý hệ thống: Giữ hộp thoại và dữ liệu
+  nguon: docs/srs/srs.md:699
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+  - '[Tên trường] tối đa [n] ký tự.'
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b3 / BR02
+  Điều kiện phát sinh: Email sai định dạng
+  Thông báo: '"Email không đúng định dạng."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:700
+  thong_bao_nguyen_van:
+  - Email không đúng định dạng.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – b3 / BR03
+  Điều kiện phát sinh: Email đã có tài khoản
+  Thông báo: '"Email này đã có tài khoản."'
+  Xử lý hệ thống: Không tạo tài khoản
+  nguon: docs/srs/srs.md:701
+  thong_bao_nguyen_van:
+  - Email này đã có tài khoản.
+- ma: EX05
+  Rẽ nhánh từ: MF04 – b2 / BR07
+  Điều kiện phát sinh: Tên vai trò trùng
+  Thông báo: '"Tên vai trò đã tồn tại."'
+  Xử lý hệ thống: Không tạo vai trò
+  nguon: docs/srs/srs.md:702
+  thong_bao_nguyen_van:
+  - Tên vai trò đã tồn tại.
+- ma: EX06
+  Rẽ nhánh từ: MF02 – b2; MF03 – b2 / BR05
+  Điều kiện phát sinh: Tự khóa hoặc tự đổi vai trò của mình
+  Thông báo: '"Bạn không thể khoá hoặc đổi vai trò của chính mình."'
+  Xử lý hệ thống: Không thay đổi
+  nguon: docs/srs/srs.md:703
+  thong_bao_nguyen_van:
+  - Bạn không thể khoá hoặc đổi vai trò của chính mình.
+- ma: EX07
+  Rẽ nhánh từ: MF04 – b2 / BR07
+  Điều kiện phát sinh: Không chọn quyền nào
+  Thông báo: '"Vui lòng chọn ít nhất một quyền."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:704
+  thong_bao_nguyen_van:
+  - Vui lòng chọn ít nhất một quyền.
+- ma: EX08
+  Rẽ nhánh từ: MF01–MF04
+  Điều kiện phát sinh: Lỗi khi lưu hoặc mất kết nối
+  Thông báo: '"Không lưu được thay đổi. Vui lòng thử lại."'
+  Xử lý hệ thống: Không thay đổi dữ liệu; giữ hộp thoại và dữ liệu đã nhập
+  nguon: docs/srs/srs.md:705
+  thong_bao_nguyen_van:
+  - Không lưu được thay đổi. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Truy cập màn
+  Quy tắc / Kết quả xử lý: Chỉ vai trò có quyền "Quản lý tài khoản". Mục menu "Tài khoản & phân quyền" ẩn với vai trò khác
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:589
+- ma: BR02
+  Điều kiện / Sự kiện: Dữ liệu tài khoản
+  Quy tắc / Kết quả xử lý: Họ tên bắt buộc, tối đa 100 ký tự. Email bắt buộc, đúng định dạng, tối đa 254 ký tự, không phân biệt hoa thường. Vai trò bắt buộc, chọn từ vai trò mặc định và vai trò riêng của đơn vị. Email không được sửa sau khi mời
+  Ngoại lệ: EX02, EX03
+  nguon: docs/srs/srs.md:590
+- ma: BR03
+  Điều kiện / Sự kiện: Email trùng
+  Quy tắc / Kết quả xử lý: 'Email không được trùng với tài khoản khác. Phạm vi kiểm trùng (trong đơn vị hay toàn nền tảng): TBD01'
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:591
+- ma: BR04
+  Điều kiện / Sự kiện: Đổi vai trò
+  Quy tắc / Kết quả xử lý: Ghi audit log theo BR-C08. Quyền mới có hiệu lực ngay ở thao tác kế tiếp của người được đổi, không cần đăng nhập lại
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:592
+- ma: BR05
+  Điều kiện / Sự kiện: Thao tác trên tài khoản của chính mình
+  Quy tắc / Kết quả xử lý: 'Quản trị HTX không tự khóa và không tự đổi vai trò của mình. Ràng buộc "đơn vị luôn còn ít nhất một Quản trị HTX hoạt động": TBD02'
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:593
+- ma: BR06
+  Điều kiện / Sự kiện: Khóa tài khoản
+  Quy tắc / Kết quả xử lý: Người bị khóa mất phiên ngay và không đăng nhập được (UC_NT_01 EX04). Dữ liệu người đó đã ghi được giữ nguyên. Mở khóa đưa tài khoản về "Hoạt động"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:594
+- ma: BR07
+  Điều kiện / Sự kiện: Vai trò riêng
+  Quy tắc / Kết quả xử lý: Tên bắt buộc, tối đa 50 ký tự, không trùng tên vai trò khác trong đơn vị. Chọn ít nhất một quyền trong danh sách quyền của ma trận. Vai trò riêng chỉ dùng trong đơn vị tạo ra nó
+  Ngoại lệ: EX05, EX07
+  nguon: docs/srs/srs.md:595
+- ma: BR08
+  Điều kiện / Sự kiện: Vai trò mặc định
+  Quy tắc / Kết quả xử lý: 'Bốn vai trò mặc định: Quản trị HTX, Cán bộ kỹ thuật, Cán bộ đóng gói, Chỉ xem, với quyền như ma trận MH01. Quản trị HTX có sửa được quyền của vai trò mặc định không: TBD03'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:596
+- ma: BR09
+  Điều kiện / Sự kiện: Danh sách tài khoản
+  Quy tắc / Kết quả xử lý: Chỉ hiện tài khoản cán bộ của đơn vị đang đăng nhập (BR-C06). Không hiện nông hộ. Không có thao tác xóa tài khoản; ngừng dùng bằng cách khóa
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:597
+- ma: BR10
+  Điều kiện / Sự kiện: Thư mời
+  Quy tắc / Kết quả xử lý: 'Gửi qua email, bản demo giả lập (NFR07). Thời hạn hiệu lực thư mời: TBD04'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:598

@@ -1,0 +1,237 @@
+ma: UC_CK_04
+ten: Báo tem nghi giả
+nguon: docs/srs/srs.md:4443
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 8
+  Một phần: 1
+  Bỏ: 1
+man:
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+- ma: MB-QL-CB04
+  ten: Báo tem nghi giả
+- ma: MB-QL-CB05
+  ten: Báo tem nghi giả (chi tiết)
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 Gửi báo cáo
+  ma_muc:
+  - MF01
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:72
+- khu: CK-XT
+  muc_srs: AF01 Hủy
+  ma_muc:
+  - AF01
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:73
+- khu: CK-XT
+  muc_srs: AF02 Mở không có mã
+  ma_muc:
+  - AF02
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:74
+- khu: CK-XT
+  muc_srs: AF03 Về trang chủ / Tra cứu tem khác
+  ma_muc:
+  - AF03
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:75
+- khu: CK-XT
+  muc_srs: AF04 Mã không thuộc đơn vị
+  ma_muc:
+  - AF04
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: Banner bỏ ảnh
+  nguon: apps/mobile/docs/doi-chieu-srs.md:76
+- khu: CK-XT
+  muc_srs: EX01–EX05
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: Kiểm khi bấm gửi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:77
+- khu: CK-XT
+  muc_srs: EX06 Vượt giới hạn
+  ma_muc:
+  - EX06
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Một phần
+  ghi_chu: Hiện câu EX07 thay cho câu máy chủ
+  nguon: apps/mobile/docs/doi-chieu-srs.md:78
+- khu: CK-XT
+  muc_srs: EX07 Mất kết nối
+  ma_muc:
+  - EX07
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: Cần kiểm offline
+  nguon: apps/mobile/docs/doi-chieu-srs.md:79
+- khu: QL
+  muc_srs: Phía HTX nhận báo cáo (BR05, BR06)
+  ma_muc:
+  - BR05
+  - BR06
+  man:
+  - MB-QL-CB04
+  - MB-QL-CB05
+  man_goc: CB04, CB05
+  trang_thai: Đủ
+  ghi_chu: Số điện thoại hiện đầy đủ cho Quản trị HTX
+  nguon: apps/mobile/docs/doi-chieu-srs.md:270
+- khu: QL
+  muc_srs: MF01 Gửi báo cáo (người mua)
+  ma_muc:
+  - MF01
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Thuộc khu công khai
+  nguon: apps/mobile/docs/doi-chieu-srs.md:271
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Gửi báo cáo tem nghi giả
+  nguon: docs/srs/srs.md:4458
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Bấm "Hủy" hoặc đóng form
+  Xử lý hệ thống: Đóng form, không lưu, quay lại trang trước
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:4472
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Mở từ footer TraCuu, TrangChu (không có mã tem)
+  Xử lý hệ thống: Ô mã tem để trống, người mua tự nhập
+  Điểm tiếp tục: MF01 – bước 2
+  nguon: docs/srs/srs.md:4473
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 5
+  Điều kiện / Hành động: Bấm "Về trang chủ" hoặc "Tra cứu tem khác" ở MH02
+  Xử lý hệ thống: Mở trang tương ứng
+  Điểm tiếp tục: UC_CK_01 / UC_CK_02
+  nguon: docs/srs/srs.md:4474
+- ma: AF04
+  Rẽ nhánh từ: MF01 – bước 4
+  Điều kiện / Hành động: Mã tem không thuộc sản phẩm nào trên nền tảng
+  Xử lý hệ thống: Vẫn lưu báo cáo; nơi nhận theo TBD02
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:4475
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 2, 3 / BR02
+  Điều kiện phát sinh: Mã tem rỗng
+  Thông báo: Vui lòng nhập mã tem.
+  Xử lý hệ thống: Không gửi; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:4534
+  thong_bao_nguyen_van: []
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 2, 3 / BR02
+  Điều kiện phát sinh: Mô tả rỗng hoặc ít hơn 10 ký tự
+  Thông báo: Vui lòng mô tả điều bất thường (ít nhất 10 ký tự).
+  Xử lý hệ thống: Không gửi; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:4535
+  thong_bao_nguyen_van: []
+- ma: EX03
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Mã tem nhập tay sai định dạng
+  Thông báo: Mã tem không đúng định dạng. Hãy nhập dãy số in dưới mã QR.
+  Xử lý hệ thống: Không gửi
+  nguon: docs/srs/srs.md:4536
+  thong_bao_nguyen_van: []
+- ma: EX04
+  Rẽ nhánh từ: MF01 – bước 2 / BR04
+  Điều kiện phát sinh: Ảnh sai định dạng, quá 5 MB hoặc quá 3 ảnh
+  Thông báo: Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB.
+  Xử lý hệ thống: Bỏ ảnh không hợp lệ; giữ các ảnh hợp lệ
+  nguon: docs/srs/srs.md:4537
+  thong_bao_nguyen_van: []
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Số điện thoại sai định dạng
+  Thông báo: Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng 0.
+  Xử lý hệ thống: Không gửi; có thể xóa trống ô để gửi không kèm số
+  nguon: docs/srs/srs.md:4538
+  thong_bao_nguyen_van: []
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 3 / BR03
+  Điều kiện phát sinh: Vượt giới hạn gửi
+  Thông báo: Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau.
+  Xử lý hệ thống: Không lưu báo cáo; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:4539
+  thong_bao_nguyen_van: []
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 3, 4
+  Điều kiện phát sinh: Mất kết nối hoặc hệ thống lỗi
+  Thông báo: Chưa gửi được báo cáo. Vui lòng thử lại.
+  Xử lý hệ thống: Không lưu; giữ dữ liệu đã nhập; mở lại nút "Gửi báo cáo" (BR-C14)
+  nguon: docs/srs/srs.md:4540
+  thong_bao_nguyen_van: []
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Tự điền mã tem
+  Quy tắc / Kết quả xử lý: 'Từ HanhTrinh: mã tem (hoặc mã lô nếu tra bằng mã gõ tay) đang xem. Từ TemKhongHopLe: "Mã vừa quét". Từ thông báo tem đã thu hồi: mã tem vừa quét. Mã tự điền không sửa được; mở từ footer thì nhập tay'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4481
+- ma: BR02
+  Điều kiện / Sự kiện: Trường bắt buộc
+  Quy tắc / Kết quả xử lý: 'Mã tem và mô tả bắt buộc. Ảnh, nơi mua, số điện thoại không bắt buộc. Số điện thoại theo TBD-C12 (demo: không bắt buộc)'
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:4482
+- ma: BR03
+  Điều kiện / Sự kiện: Chống gửi lặp
+  Quy tắc / Kết quả xử lý: (a) Nút "Gửi báo cáo" khóa từ lúc bấm tới khi có kết quả, bấm nhiều lần chỉ tạo một báo cáo. (b) Cùng thiết bị gửi quá số báo cáo cho phép trong một khoảng thời gian thì từ chối. Ngưỡng theo TBD01
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:4483
+- ma: BR04
+  Điều kiện / Sự kiện: Ảnh đính kèm
+  Quy tắc / Kết quả xử lý: Định dạng JPG, PNG. Tối đa 3 ảnh, mỗi ảnh tối đa 5 MB (đề xuất, TBD03)
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:4484
+- ma: BR05
+  Điều kiện / Sự kiện: Nơi nhận báo cáo
+  Quy tắc / Kết quả xử lý: 'Đơn vị sở hữu sản phẩm, xác định theo mã sản phẩm trong mã tem. Chỉ người của đơn vị đó thấy báo cáo (BR-C06). Không xác định được đơn vị: AF04'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4485
+- ma: BR06
+  Điều kiện / Sự kiện: Bảo vệ dữ liệu người báo
+  Quy tắc / Kết quả xử lý: Số điện thoại chỉ hiện cho Quản trị HTX của đơn vị nhận ở UC_LT_04, không hiện trên trang công khai. Thời hạn lưu theo TBD04
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4486
+- ma: BR07
+  Điều kiện / Sự kiện: Hiển thị trên điện thoại (NFR01)
+  Quy tắc / Kết quả xử lý: Form một cột, rộng đủ màn hình từ 360px, nút "Gửi báo cáo" luôn nhìn thấy khi bàn phím mở
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4487

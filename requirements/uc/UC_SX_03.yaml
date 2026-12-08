@@ -1,0 +1,258 @@
+ma: UC_SX_03
+ten: Quản lý danh mục vật tư
+nguon: docs/srs/srs.md:1937
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 7
+  Bỏ: 3
+  Một phần: 1
+man:
+- ma: MB-SX-10
+  ten: Danh mục vật tư
+- ma: MB-SX-11
+  ten: Chi tiết vật tư
+- ma: MB-SX-12
+  ten: Thêm vật tư; Sửa vật tư
+doi_chieu:
+- khu: SX
+  muc_srs: MF01 Xem theo nhóm
+  ma_muc:
+  - MF01
+  man:
+  - MB-SX-10
+  - MB-SX-11
+  man_goc: MB-SX-10, 11
+  trang_thai: Đủ
+  ghi_chu: Ô chọn thay tab; có phân trang, tìm
+  nguon: apps/mobile/docs/doi-chieu-srs.md:181
+- khu: SX
+  muc_srs: MF02 Thêm vật tư riêng
+  ma_muc:
+  - MF02
+  man:
+  - MB-SX-12
+  man_goc: MB-SX-12
+  trang_thai: Đủ
+  ghi_chu: Tiêu đề chung "Thêm vật tư"; nhóm mặc định "Chưa chọn"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:182
+- khu: SX
+  muc_srs: MF03 Nhập Excel
+  ma_muc:
+  - MF03
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Đã duyệt bỏ trên mobile
+  nguon: apps/mobile/docs/doi-chieu-srs.md:183
+- khu: SX
+  muc_srs: AF01 Cấm thì không cần cách ly
+  ma_muc:
+  - AF01
+  man:
+  - MB-SX-12
+  man_goc: MB-SX-12
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:184
+- khu: SX
+  muc_srs: AF02 Mục dùng chung chỉ xem
+  ma_muc:
+  - AF02
+  man:
+  - MB-SX-11
+  - MB-SX-12
+  man_goc: MB-SX-11, 12
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:185
+- khu: SX
+  muc_srs: AF03 Hỏi khi hủy
+  ma_muc:
+  - AF03
+  man:
+  - MB-SX-12
+  man_goc: MB-SX-12
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:186
+- khu: SX
+  muc_srs: AF04 Excel toàn dòng lỗi
+  ma_muc:
+  - AF04
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:187
+- khu: SX
+  muc_srs: EX01–EX03
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  man:
+  - MB-SX-12
+  man_goc: MB-SX-12
+  trang_thai: Đủ
+  ghi_chu: EX02 do backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:188
+- khu: SX
+  muc_srs: EX04, EX05 (Excel)
+  ma_muc:
+  - EX04
+  - EX05
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:189
+- khu: SX
+  muc_srs: EX06, EX07
+  ma_muc:
+  - EX06
+  - EX07
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Như trên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:190
+- khu: SX
+  muc_srs: Sửa / xóa vật tư riêng (TBD04)
+  ma_muc: []
+  man:
+  - MB-SX-11
+  - MB-SX-12
+  man_goc: MB-SX-11, 12
+  trang_thai: Đủ
+  ghi_chu: Có làm dù SRS chưa chốt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:191
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem danh mục theo nhóm
+  nguon: docs/srs/srs.md:1952
+- ma: MF02
+  ten: Thêm vật tư riêng
+  nguon: docs/srs/srs.md:1959
+- ma: MF03
+  ten: Nhập vật tư từ Excel
+  nguon: docs/srs/srs.md:1967
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện / Hành động: Chọn trạng thái "Cấm sử dụng"
+  Xử lý hệ thống: Thời gian cách ly không bắt buộc; bảng hiện "—"
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:1979
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm vào dòng có nguồn "Dùng chung"
+  Xử lý hệ thống: Không mở form sửa; không có thao tác sửa / xóa
+  Điểm tiếp tục: MF01
+  nguon: docs/srs/srs.md:1980
+- ma: AF03
+  Rẽ nhánh từ: MF02, MF03
+  Điều kiện / Hành động: Bấm "Hủy" hoặc đóng khi đã nhập
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+  Điểm tiếp tục: Kết thúc / bước trước
+  nguon: docs/srs/srs.md:1981
+- ma: AF04
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện / Hành động: Mọi dòng đều lỗi
+  Xử lý hệ thống: Nút "Nhập" bị khóa; chỉ hiện danh sách lỗi
+  Điểm tiếp tục: MF03 – bước 2
+  nguon: docs/srs/srs.md:1982
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2 / BR04
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc
+  Thông báo: '"Vui lòng nhập {tên trường}."'
+  Xử lý hệ thống: Đánh dấu ô lỗi; không lưu
+  nguon: docs/srs/srs.md:2067
+  thong_bao_nguyen_van:
+  - Vui lòng nhập {tên trường}.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 3 / BR03
+  Điều kiện phát sinh: Vật tư trùng
+  Thông báo: '"Vật tư này đã có trong danh mục."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:2068
+  thong_bao_nguyen_van:
+  - Vật tư này đã có trong danh mục.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / BR04
+  Điều kiện phát sinh: Thời gian cách ly âm, thập phân hoặc không phải số
+  Thông báo: '"Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2069
+  thong_bao_nguyen_van:
+  - Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên.
+- ma: EX04
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện phát sinh: Tệp không phải `.xlsx`, không đọc được hoặc sai cột so với tệp mẫu
+  Thông báo: '"Tệp không đúng mẫu. Vui lòng dùng tệp mẫu."'
+  Xử lý hệ thống: Không đọc dữ liệu
+  nguon: docs/srs/srs.md:2070
+  thong_bao_nguyen_van:
+  - Tệp không đúng mẫu. Vui lòng dùng tệp mẫu.
+- ma: EX05
+  Rẽ nhánh từ: MF03 – bước 2 / BR07
+  Điều kiện phát sinh: Dòng dữ liệu không hợp lệ
+  Thông báo: '"Dòng {số dòng}: {lý do}." Lý do dùng câu của EX01–EX03'
+  Xử lý hệ thống: Bỏ qua dòng lỗi khi nhập
+  nguon: docs/srs/srs.md:2071
+  thong_bao_nguyen_van:
+  - 'Dòng {số dòng}: {lý do}.'
+- ma: EX06
+  Rẽ nhánh từ: MF01 – MF03 / 3.1
+  Điều kiện phát sinh: Vai trò không được phép mở màn, thêm, nhập, hoặc gửi thao tác sửa / xóa mục dùng chung
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối; không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:2072
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 1 / BR-C14
+  Điều kiện phát sinh: Không tải được dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" thì tải lại
+  nguon: docs/srs/srs.md:2073
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Nội dung mỗi tab
+  Quy tắc / Kết quả xử lý: Gồm mục dùng chung và mục riêng của đơn vị, kể cả mục Cấm. Số trên tab là tổng số mục của nhóm
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1988
+- ma: BR02
+  Điều kiện / Sự kiện: Ghi chú cách ly trên màn
+  Quy tắc / Kết quả xử lý: Không dùng câu của thiết kế ("ngày phun gần nhất + thời gian cách ly"), vì sai với BR-C01. Dùng câu ở MH01 STT 6
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1989
+- ma: BR03
+  Điều kiện / Sự kiện: Trùng vật tư
+  Quy tắc / Kết quả xử lý: Cùng nhóm, cùng tên thương mại và hoạt chất (không phân biệt hoa thường) với mục dùng chung hoặc mục riêng đã có thì không lưu
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1990
+- ma: BR04
+  Điều kiện / Sự kiện: Thời gian cách ly
+  Quy tắc / Kết quả xử lý: Số nguyên ngày, từ 0 trở lên. Bắt buộc với thuốc BVTV có trạng thái Được phép hoặc Hạn chế (hữu cơ)
+  Ngoại lệ: EX01, EX03
+  nguon: docs/srs/srs.md:1991
+- ma: BR05
+  Điều kiện / Sự kiện: Trạng thái
+  Quy tắc / Kết quả xử lý: 'Được phép sử dụng (mặc định) / Cấm sử dụng / Hạn chế (hữu cơ). Cấm: áp dụng BR-C10. Hạn chế: phạm vi dùng theo TBD-C08'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1992
+- ma: BR06
+  Điều kiện / Sự kiện: Mục dùng chung
+  Quy tắc / Kết quả xử lý: Đơn vị chỉ xem, không sửa, không xóa (BR-C06). Mục riêng chỉ đơn vị tạo ra thấy
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1993
+- ma: BR07
+  Điều kiện / Sự kiện: Nhập Excel
+  Quy tắc / Kết quả xử lý: Kiểm từng dòng theo BR03, BR04, BR05 và trường bắt buộc; trùng trong cùng tệp cũng là lỗi. Chỉ dòng hợp lệ được nhập. Nhập một phần hay hủy cả tệp khi có lỗi xem TBD03
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:1994
