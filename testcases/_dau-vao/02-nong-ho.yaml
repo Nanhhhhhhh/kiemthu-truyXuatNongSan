@@ -1,0 +1,458 @@
+khu: NH
+ten_khu: Nông hộ
+owner: Đoàn Huy
+tep_test_case: testcases/02-nong-ho.yaml
+phien_ban_sut: 0f65843
+uc:
+- ma: UC_NK_01
+  ten: Nông hộ ghi nhật ký canh tác
+  tep_yeu_cau: requirements/uc/UC_NK_01.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Ghi nhật ký phun thuốc
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    - Đủ
+    - Đủ
+    - Đủ
+    - Đủ
+    man:
+    - MB-NH-01
+    - MB-NH-02
+    ghi_chu:
+    - Thêm mục "Việc cần bổ sung"; không có avatar
+    - Thuốc "hạn chế (hữu cơ)" vẫn chọn được
+    - Chỉ camera; GPS chờ tối đa 20 giây
+    - Offline dùng ngày máy
+    - Thông báo bằng hộp thoại
+    nguon: docs/srs/srs.md:2503
+  - ma: MF02
+    mo_ta: Bổ sung nhật ký bị yêu cầu bổ sung
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-05
+    ghi_chu:
+    - Chỉ thêm ghi chú/ảnh; không sửa trường; cần mạng
+    nguon: docs/srs/srs.md:2516
+  - ma: AF01
+    mo_ta: Nông hộ chọn ô Gieo trồng, Bón phân, Tưới hoặc Khác
+    xu_ly_srs: Mở biểu mẫu của bước tương ứng trong quy trình. Không có dòng ngày được thu hoạch
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-01
+    - MB-NH-02
+    - MB-NH-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2529
+  - ma: AF02
+    mo_ta: Nông hộ chọn ô "Thu hoạch"
+    xu_ly_srs: Chuyển sang UC_NK_02
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-03
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2530
+  - ma: AF03
+    mo_ta: Thiết bị mất mạng khi bấm "Lưu nhật ký"
+    xu_ly_srs: Lưu tạm nhật ký trên máy, hiện trong "Đã ghi gần đây" với nhãn chờ gửi (TBD02). Tự gửi khi có sóng
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - Cần mở màn khi có mạng trước để có biểu mẫu lưu sẵn
+    nguon: docs/srs/srs.md:2531
+  - ma: AF04
+    mo_ta: Thiết bị có mạng trở lại
+    xu_ly_srs: Tự gửi từng nhật ký lưu tạm theo thứ tự ghi; giữ giờ ghi và giờ chụp gốc. Gửi thành công thì đổi sang Chờ duyệt
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man: []
+    ghi_chu:
+    - Thứ tự theo giờ mở biểu mẫu
+    nguon: docs/srs/srs.md:2532
+  - ma: AF05
+    mo_ta: Nông hộ bấm mục trên thanh điều hướng dưới
+    xu_ly_srs: Chuyển tới màn tương ứng (TBD03)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-04
+    - MB-NH-06
+    - MB-NH-08
+    ghi_chu:
+    - TBD03 chốt theo code
+    nguon: docs/srs/srs.md:2533
+  - ma: EX01
+    mo_ta: Nông hộ chưa được giao thửa có vụ đang canh tác
+    xu_ly_srs: Ẩn 6 ô công việc
+    thong_bao:
+    - Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-01
+    - MB-NH-04
+    - MB-NH-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2616
+  - ma: EX02
+    mo_ta: Quy trình của vụ không có bước tương ứng với ô đã chọn
+    xu_ly_srs: Không mở biểu mẫu
+    thong_bao:
+    - Quy trình của vụ này không có bước [tên công việc]. Hãy liên hệ HTX.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-01
+    - MB-NH-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2617
+  - ma: EX03
+    mo_ta: Danh mục không có thuốc được phép nào
+    xu_ly_srs: Không lưu được nhật ký phun thuốc
+    thong_bao:
+    - Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - Banner + lỗi trường
+    nguon: docs/srs/srs.md:2618
+  - ma: EX04
+    mo_ta: Không lấy được vị trí (từ chối quyền hoặc tắt định vị)
+    xu_ly_srs: Không nhận ảnh; giữ dữ liệu đã nhập
+    thong_bao:
+    - Chưa lấy được vị trí. Hãy bật định vị và cho phép trình duyệt dùng vị trí, rồi chụp lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - Chữ "ứng dụng" thay "trình duyệt"
+    nguon: docs/srs/srs.md:2619
+  - ma: EX05
+    mo_ta: Vị trí ảnh nằm ngoài thửa
+    xu_ly_srs: Nhận ảnh, gắn nhãn; cho lưu tiếp
+    thong_bao:
+    - Ảnh được chụp ngoài thửa [mã]. Nhật ký vẫn lưu và ghi chú \
+    - ' để HTX kiểm tra.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - 'Offline: kiểm lúc gửi, không báo ngay'
+    nguon: docs/srs/srs.md:2620
+  - ma: EX06
+    mo_ta: Bỏ trống trường bắt buộc hoặc chưa có ảnh
+    xu_ly_srs: Không lưu; đưa con trỏ tới trường lỗi đầu tiên
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    - Vui lòng chụp ít nhất 1 ảnh.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - Cuộn tới trường lỗi đầu tiên
+    nguon: docs/srs/srs.md:2621
+  - ma: EX07
+    mo_ta: Liều hoặc nước không phải số dương
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - '[Tên trường] phải là số lớn hơn 0.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    ghi_chu:
+    - Cuộn tới trường lỗi đầu tiên
+    nguon: docs/srs/srs.md:2622
+  - ma: EX08
+    mo_ta: Gửi nhật ký lưu tạm bị từ chối (ví dụ thuốc đã chuyển sang Cấm, thửa không còn được giao)
+    xu_ly_srs: Giữ nhật ký trên máy với nhãn lỗi; không tính vào ngày được thu hoạch
+    thong_bao:
+    - 'Nhật ký [công việc] ngày dd/mm chưa gửi được: [lý do]. Hãy liên hệ HTX.'
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-01
+    ghi_chu:
+    - Không có cách xóa/sửa bản bị từ chối
+    nguon: docs/srs/srs.md:2623
+  - ma: EX09
+    mo_ta: Không tải được dữ liệu màn chính
+    xu_ly_srs: Giữ màn; bấm "Thử lại" tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-01
+    ghi_chu:
+    - Thông điệp là lỗi thật, có "Thử lại"; không có khung xương
+    nguon: docs/srs/srs.md:2624
+  - ma: EX10
+    mo_ta: Tài khoản không phải Nông hộ mở màn nông hộ
+    xu_ly_srs: Không hiển thị dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Đủ
+    man: []
+    ghi_chu:
+    - Không vào được nhóm route nếu sai vai trò
+    nguon: docs/srs/srs.md:2625
+- ma: UC_NK_02
+  ten: Nông hộ ghi thu hoạch khi còn cách ly
+  tep_yeu_cau: requirements/uc/UC_NK_02.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Thu hoạch bị chặn vì còn cách ly
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    - Đủ
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu:
+    - Thiếu nhãn "Chưa được thu hoạch", câu giải thích, thứ trong tuần
+    nguon: docs/srs/srs.md:2685
+  - ma: MF02
+    mo_ta: Báo HTX kiểm tra ngày phun
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2694
+  - ma: MF03
+    mo_ta: Ghi thu hoạch khi đã hết cách ly
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    - MB-NH-03
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2702
+  - ma: MF04
+    mo_ta: Hệ thống gửi nhắc hết cách ly
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Phía máy chủ, không có màn mobile
+    nguon: docs/srs/srs.md:2711
+  - ma: AF01
+    mo_ta: Hôm nay bằng hoặc sau ngày được thu hoạch
+    xu_ly_srs: Không mở màn chặn
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2723
+  - ma: AF02
+    mo_ta: Đã có lịch nhắc cho thửa
+    xu_ly_srs: Công tắc hiện trạng thái bật sẵn
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu:
+    - Trạng thái lấy từ máy chủ
+    nguon: docs/srs/srs.md:2724
+  - ma: AF03
+    mo_ta: Nông hộ bấm "Hủy"
+    xu_ly_srs: Đóng hộp xác nhận; không gửi
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2725
+  - ma: AF04
+    mo_ta: Có lần phun mới làm ngày được thu hoạch muộn hơn
+    xu_ly_srs: Dời lịch nhắc sang ngày mới; không gửi tin hôm nay
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2726
+  - ma: AF05
+    mo_ta: Thiết bị mất mạng
+    xu_ly_srs: Lưu tạm, tự gửi khi có sóng như UC_NK_01 AF03–AF04; khi gửi vẫn kiểm tra BR08
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-03
+    ghi_chu:
+    - Phải mở biểu mẫu khi có mạng
+    nguon: docs/srs/srs.md:2727
+  - ma: EX01
+    mo_ta: Không tải được dữ liệu cách ly của thửa
+    xu_ly_srs: Không mở biểu mẫu thu hoạch
+    thong_bao:
+    - Không tải được thông tin cách ly. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-03
+    ghi_chu:
+    - Thông điệp khác SRS
+    nguon: docs/srs/srs.md:2803
+  - ma: EX02
+    mo_ta: Lưu bật / tắt nhắc không thành công
+    xu_ly_srs: Công tắc trở về trạng thái trước
+    thong_bao:
+    - Chưa lưu được cài đặt nhắc. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu:
+    - Thông điệp khác SRS
+    nguon: docs/srs/srs.md:2804
+  - ma: EX03
+    mo_ta: Lần phun đã có yêu cầu đang chờ HTX xử lý
+    xu_ly_srs: Không tạo yêu cầu mới
+    thong_bao:
+    - Bác đã báo HTX kiểm tra lần phun này. HTX đang xử lý.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-03
+    - MB-NH-07
+    ghi_chu:
+    - Nút khóa "Đã báo HTX kiểm tra"
+    nguon: docs/srs/srs.md:2805
+  - ma: EX04
+    mo_ta: Thửa còn cách ly tại thời điểm lưu hoặc gửi
+    xu_ly_srs: Không ghi nhật ký; mở màn chặn MH01
+    thong_bao:
+    - Thửa [mã] chưa được thu hoạch đến dd/mm. Nhật ký thu hoạch chưa được ghi.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NH-02
+    - MB-NH-03
+    ghi_chu:
+    - Câu thông báo do máy chủ trả
+    nguon: docs/srs/srs.md:2806
+  - ma: EX05
+    mo_ta: Gửi tin nhắc lỗi
+    xu_ly_srs: Lịch nhắc chuyển "Gửi lỗi"
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2807
+  - ma: EX06
+    mo_ta: Tài khoản không phải Nông hộ mở màn
+    xu_ly_srs: Không hiển thị dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Đủ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2808
+man_can_phu:
+- ma: MB-NH-01
+  ten: Trang chính
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:35
+- ma: MB-NH-02
+  ten: Ghi nhật ký
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:90
+- ma: MB-NH-03
+  ten: Kiểm tra cách ly trước khi ghi thu hoạch
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:176
+- ma: MB-NH-04
+  ten: Nhật ký
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:229
+- ma: MB-NH-05
+  ten: Chi tiết nhật ký
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:264
+- ma: MB-NH-06
+  ten: Thửa của tôi
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:312
+- ma: MB-NH-07
+  ten: Chi tiết vụ
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:341
+- ma: MB-NH-08
+  ten: Tôi
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:369
+cau_hoi_mo_can_phu:
+- ma: CH-NH-01
+  tieu_de: Bản "Chưa gửi được" nằm mãi trên máy
+  man:
+  - MB-NH-08
+- ma: CH-NH-02
+  tieu_de: Kẹt đầu hàng
+  man: []
+- ma: CH-NH-03
+  tieu_de: Tệp ảnh không bao giờ bị xóa
+  man:
+  - MB-NH-02
+- ma: CH-NH-04
+  tieu_de: Thứ tự gửi theo giờ mở biểu mẫu
+  man:
+  - MB-NH-02
+- ma: CH-NH-05
+  tieu_de: Tham số `vu` bị lựa chọn cũ đè
+  man:
+  - MB-NH-01
+  - MB-NH-04
+  - MB-NH-07
+- ma: CH-NH-06
+  tieu_de: Ghi thu hoạch khi mất mạng gần như không làm được
+  man:
+  - MB-NH-01
+  - MB-NH-03
+- ma: CH-NH-07
+  tieu_de: Giờ hiển thị khác giờ lưu
+  man:
+  - MB-NH-02
+- ma: CH-NH-08
+  tieu_de: 'Lỗi trường bắt buộc cho ô chọn vẫn là "Vui lòng nhập …" (`bieu-mau.ts:20`); lỗi '
+  man:
+  - MB-NH-05
+- ma: CH-NH-09
+  tieu_de: Thẻ "Chờ gửi" luôn ghi " · GPS" (`chung.tsx:76`), không xét ảnh có tọa độ hay kh
+  man: []
+- ma: CH-NH-10
+  tieu_de: '`isInternetReachable` có thể là `null` lúc đầu; app coi là có mạng (`hooks.ts:74'
+  man: []

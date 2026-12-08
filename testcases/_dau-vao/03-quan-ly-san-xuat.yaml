@@ -1,0 +1,1135 @@
+khu: SX
+ten_khu: Quản lý – sản xuất
+owner: Đoàn Huy
+tep_test_case: testcases/03-quan-ly-san-xuat.yaml
+phien_ban_sut: 0f65843
+uc:
+- ma: UC_SX_01
+  ten: Quản lý vùng trồng, cơ sở và thửa
+  tep_yeu_cau: requirements/uc/UC_SX_01.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem và tìm vùng / cơ sở
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-SX-02
+    - MB-SX-03
+    ghi_chu:
+    - Tách danh sách / chi tiết; câu rỗng chung một câu; thiếu nhãn chứng nhận, cây trồng trên dòng
+    nguon: docs/srs/srs.md:1588
+  - ma: MF02
+    mo_ta: Thêm / sửa vùng hoặc cơ sở
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    ghi_chu:
+    - Không có nút "Vẽ polygon"; nút Lưu luôn sáng
+    nguon: docs/srs/srs.md:1596
+  - ma: MF03
+    mo_ta: Thêm / sửa thửa và gán nông hộ, vụ
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-06
+    ghi_chu:
+    - Sửa từ chi tiết thửa, không có link "Sửa ranh" ở dòng
+    nguon: docs/srs/srs.md:1605
+  - ma: MF04
+    mo_ta: Nhập ranh giới từ tệp KML / GeoJSON
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Cũng dùng được cho ranh thửa
+    nguon: docs/srs/srs.md:1613
+  - ma: AF01
+    mo_ta: Không có mục khớp từ khóa
+    xu_ly_srs: Hiện "Không tìm thấy vùng / cơ sở phù hợp."
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1625
+  - ma: AF02
+    mo_ta: Loại cơ sở là "Cơ sở đóng gói" hoặc "Kho"
+    xu_ly_srs: Ẩn MSVT, cây trồng; ẩn nút "+ Thêm thửa" và bảng thửa
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-03
+    - MB-SX-04
+    - MB-SX-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1626
+  - ma: AF03
+    mo_ta: Vùng đã có ranh, bấm "Vẽ polygon"
+    xu_ly_srs: Cho kéo đỉnh để sửa ranh hiện có
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - TP-BĐ
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1627
+  - ma: AF04
+    mo_ta: Bấm "Hủy" hoặc chọn mục khác khi có thay đổi chưa lưu
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"; đồng ý thì bỏ, không thì ở lại
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1628
+  - ma: AF05
+    mo_ta: Bấm "+" / "−" trên bản đồ
+    xu_ly_srs: Phóng to / thu nhỏ bản đồ
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man:
+    - TP-BĐ
+    ghi_chu:
+    - Dùng cử chỉ chụm ngón
+    nguon: docs/srs/srs.md:1629
+  - ma: EX01
+    mo_ta: Bỏ trống trường bắt buộc
+    xu_ly_srs: Đánh dấu ô lỗi; không lưu
+    thong_bao:
+    - Vui lòng nhập {tên trường}.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1711
+  - ma: EX02
+    mo_ta: MSVT đã có trong đơn vị
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - Mã số vùng trồng đã tồn tại trong đơn vị.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    ghi_chu:
+    - Hộp thoại lỗi với câu backend
+    nguon: docs/srs/srs.md:1712
+  - ma: EX03
+    mo_ta: GLN đã dùng cho vùng / cơ sở khác của đơn vị
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - GLN đã được dùng cho vùng hoặc cơ sở khác.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    ghi_chu:
+    - Hộp thoại lỗi với câu backend
+    nguon: docs/srs/srs.md:1713
+  - ma: EX04
+    mo_ta: Cạnh ranh giới cắt nhau
+    xu_ly_srs: Không nhận ranh; giữ ranh cũ
+    thong_bao:
+    - 'Ranh giới không hợp lệ: các cạnh không được cắt nhau.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1714
+  - ma: EX05
+    mo_ta: Khép vòng khi chưa đủ 3 đỉnh
+    xu_ly_srs: Tiếp tục chế độ vẽ
+    thong_bao:
+    - Ranh giới cần ít nhất 3 điểm.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1715
+  - ma: EX06
+    mo_ta: Ranh thửa vượt ra ngoài ranh vùng
+    xu_ly_srs: Không lưu thửa
+    thong_bao:
+    - Thửa phải nằm trọn trong ranh giới vùng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1716
+  - ma: EX07
+    mo_ta: Lưu vùng trồng chưa có ranh
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Vui lòng vẽ ranh giới vùng trồng trước khi lưu.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1717
+  - ma: EX08
+    mo_ta: Mã thửa đã có trong đơn vị
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - Mã thửa đã tồn tại trong đơn vị.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    ghi_chu:
+    - Hộp thoại lỗi với câu backend
+    nguon: docs/srs/srs.md:1718
+  - ma: EX09
+    mo_ta: Tệp sai đuôi hoặc không đọc được
+    xu_ly_srs: Không thay đổi bản đồ
+    thong_bao:
+    - Tệp không đúng định dạng KML hoặc GeoJSON.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1719
+  - ma: EX10
+    mo_ta: Tệp không có polygon
+    xu_ly_srs: Không thay đổi bản đồ
+    thong_bao:
+    - Tệp không có ranh giới (polygon) nào để nhập.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1720
+  - ma: EX11
+    mo_ta: Vai trò không được phép mở màn hoặc gửi thao tác
+    xu_ly_srs: Từ chối; không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Câu "Bạn không có quyền truy cập trang này."
+    nguon: docs/srs/srs.md:1721
+  - ma: EX12
+    mo_ta: GLN sai độ dài hoặc số kiểm tra
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - 'GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1722
+  - ma: EX13
+    mo_ta: Ranh vùng mới làm thửa nằm ngoài vùng
+    xu_ly_srs: Không lưu; giữ ranh cũ
+    thong_bao:
+    - 'Không thể lưu ranh vùng: thửa {mã thửa} nằm ngoài ranh mới.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-04
+    - MB-SX-06
+    - TP-BĐ
+    ghi_chu:
+    - Đúng câu SRS
+    nguon: docs/srs/srs.md:1723
+  - ma: EX14
+    mo_ta: Không tải được dữ liệu
+    xu_ly_srs: Giữ màn; bấm "Thử lại" thì tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Câu theo loại lỗi, không phải "Không tải được dữ liệu. Vui lòng thử lại."
+    nguon: docs/srs/srs.md:1724
+- ma: UC_SX_02
+  ten: Quản lý nông hộ
+  tep_yeu_cau: requirements/uc/UC_SX_02.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem danh sách nông hộ
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-SX-07
+    - MB-SX-08
+    ghi_chu:
+    - Thẻ thay bảng; nhãn khác ("Tự ghi nhật ký", "Chưa gán thửa"); thiếu câu "{n} nông hộ · CCCD…"
+    nguon: docs/srs/srs.md:1785
+  - ma: MF02
+    mo_ta: Thêm nông hộ
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    ghi_chu:
+    - Ảnh chỉ từ thư viện
+    nguon: docs/srs/srs.md:1792
+  - ma: MF03
+    mo_ta: Xem / ẩn CCCD
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    - MB-SX-08
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1801
+  - ma: AF01
+    mo_ta: Đang hiện CCCD hộ A, bấm "Xem" ở hộ B
+    xu_ly_srs: Ghi thêm một dòng audit cho hộ B; dải thông báo đổi sang hộ B
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1813
+  - ma: AF02
+    mo_ta: Rời màn hoặc tải lại trang khi CCCD đang hiện
+    xu_ly_srs: CCCD trở về dạng che
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    - MB-SX-08
+    ghi_chu:
+    - 'Thêm: che khi app ra nền'
+    nguon: docs/srs/srs.md:1814
+  - ma: AF03
+    mo_ta: Tích "Nông hộ không dùng smartphone — HTX sẽ nhập hộ nhật ký"
+    xu_ly_srs: Lưu cờ; cột "Cách ghi" hiện "HTX nhập hộ"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1815
+  - ma: AF04
+    mo_ta: Bấm "Hủy" hoặc đóng ngăn kéo khi đã nhập
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"; đồng ý thì đóng, không lưu
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1816
+  - ma: EX01
+    mo_ta: Bỏ trống trường bắt buộc hoặc sai định dạng
+    xu_ly_srs: Đánh dấu ô lỗi; không lưu
+    thong_bao:
+    - Vui lòng nhập {tên trường}.
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    - Số CCCD phải gồm đúng 12 chữ số.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1890
+  - ma: EX02
+    mo_ta: Số điện thoại đã có trong đơn vị
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - Số điện thoại đã được dùng cho nông hộ khác.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    - MB-SX-09
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:1891
+  - ma: EX03
+    mo_ta: CCCD đã có trong đơn vị
+    xu_ly_srs: Không lưu; không hiện tên hộ trùng
+    thong_bao:
+    - Số CCCD đã tồn tại trong đơn vị.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    - MB-SX-09
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:1892
+  - ma: EX04
+    mo_ta: Chưa tích xác nhận hoặc chưa tải phiếu
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1893
+  - ma: EX05
+    mo_ta: Tệp sai định dạng hoặc quá dung lượng
+    xu_ly_srs: Không nhận tệp
+    thong_bao:
+    - Tệp phải là PDF, JPG hoặc PNG và không vượt dung lượng cho phép.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-09
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1894
+  - ma: EX06
+    mo_ta: Vai trò không được phép mở màn, thêm hộ hoặc xem CCCD
+    xu_ly_srs: Từ chối; không trả CCCD; không ghi dòng audit xem CCCD
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như UC_SX_01 EX11, EX14
+    nguon: docs/srs/srs.md:1895
+  - ma: EX07
+    mo_ta: Không tải được danh sách
+    xu_ly_srs: Giữ màn; bấm "Thử lại" thì tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như UC_SX_01 EX11, EX14
+    nguon: docs/srs/srs.md:1896
+  - ma: EX08
+    mo_ta: Không ghi được audit log
+    xu_ly_srs: Không hiện CCCD; CCCD chỉ hiện khi đã ghi audit
+    thong_bao:
+    - Chưa xem được CCCD. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-07
+    - MB-SX-09
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:1897
+- ma: UC_SX_03
+  ten: Quản lý danh mục vật tư
+  tep_yeu_cau: requirements/uc/UC_SX_03.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem danh mục theo nhóm
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-10
+    - MB-SX-11
+    ghi_chu:
+    - Ô chọn thay tab; có phân trang, tìm
+    nguon: docs/srs/srs.md:1952
+  - ma: MF02
+    mo_ta: Thêm vật tư riêng
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu:
+    - Tiêu đề chung "Thêm vật tư"; nhóm mặc định "Chưa chọn"
+    nguon: docs/srs/srs.md:1959
+  - ma: MF03
+    mo_ta: Nhập vật tư từ Excel
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Đã duyệt bỏ trên mobile
+    nguon: docs/srs/srs.md:1967
+  - ma: AF01
+    mo_ta: Chọn trạng thái "Cấm sử dụng"
+    xu_ly_srs: Thời gian cách ly không bắt buộc; bảng hiện "—"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1979
+  - ma: AF02
+    mo_ta: Bấm vào dòng có nguồn "Dùng chung"
+    xu_ly_srs: Không mở form sửa; không có thao tác sửa / xóa
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-11
+    - MB-SX-12
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1980
+  - ma: AF03
+    mo_ta: Bấm "Hủy" hoặc đóng khi đã nhập
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1981
+  - ma: AF04
+    mo_ta: Mọi dòng đều lỗi
+    xu_ly_srs: Nút "Nhập" bị khóa; chỉ hiện danh sách lỗi
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1982
+  - ma: EX01
+    mo_ta: Bỏ trống trường bắt buộc
+    xu_ly_srs: Đánh dấu ô lỗi; không lưu
+    thong_bao:
+    - Vui lòng nhập {tên trường}.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu:
+    - EX02 do backend
+    nguon: docs/srs/srs.md:2067
+  - ma: EX02
+    mo_ta: Vật tư trùng
+    xu_ly_srs: Không lưu; cho sửa
+    thong_bao:
+    - Vật tư này đã có trong danh mục.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu:
+    - EX02 do backend
+    nguon: docs/srs/srs.md:2068
+  - ma: EX03
+    mo_ta: Thời gian cách ly âm, thập phân hoặc không phải số
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-12
+    ghi_chu:
+    - EX02 do backend
+    nguon: docs/srs/srs.md:2069
+  - ma: EX04
+    mo_ta: Tệp không phải `.xlsx`, không đọc được hoặc sai cột so với tệp mẫu
+    xu_ly_srs: Không đọc dữ liệu
+    thong_bao:
+    - Tệp không đúng mẫu. Vui lòng dùng tệp mẫu.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2070
+  - ma: EX05
+    mo_ta: Dòng dữ liệu không hợp lệ
+    xu_ly_srs: Bỏ qua dòng lỗi khi nhập
+    thong_bao:
+    - 'Dòng {số dòng}: {lý do}.'
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2071
+  - ma: EX06
+    mo_ta: Vai trò không được phép mở màn, thêm, nhập, hoặc gửi thao tác sửa / xóa mục dùng chung
+    xu_ly_srs: Từ chối; không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2072
+  - ma: EX07
+    mo_ta: Không tải được dữ liệu
+    xu_ly_srs: Giữ màn; bấm "Thử lại" thì tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2073
+- ma: UC_SX_04
+  ten: Quản lý quy trình mẫu và biểu mẫu
+  tep_yeu_cau: requirements/uc/UC_SX_04.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem quy trình
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Chỉ xem
+    man:
+    - MB-SX-13
+    - MB-SX-14
+    ghi_chu:
+    - Có hiện phiên bản, nguồn
+    nguon: docs/srs/srs.md:2123
+  - ma: MF02
+    mo_ta: Tạo quy trình mới
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Chỉ xem trên mobile
+    nguon: docs/srs/srs.md:2130
+  - ma: MF03
+    mo_ta: Nhân bản quy trình
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2138
+  - ma: MF04
+    mo_ta: Soạn bước, biểu mẫu và lưu
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2145
+  - ma: AF01
+    mo_ta: Quy trình đang chọn là quy trình chuẩn của nền tảng
+    xu_ly_srs: 'Chỉ xem: khóa kéo thả, "+ Thêm bước", "Thêm trường", cờ, "Lưu quy trình"; "Nhân bản" vẫn dùng được'
+    thong_bao: []
+    trang_thai_mobile:
+    - Chỉ xem
+    man:
+    - MB-SX-14
+    ghi_chu:
+    - Mọi quy trình đều chỉ xem
+    nguon: docs/srs/srs.md:2160
+  - ma: AF02
+    mo_ta: Bấm vào một trường có sẵn
+    xu_ly_srs: Mở MH02 với cấu hình hiện tại để sửa
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2161
+  - ma: AF03
+    mo_ta: Quy trình đang được ít nhất một vụ áp dụng
+    xu_ly_srs: Lưu thành phiên bản mới; vụ đang chạy giữ phiên bản cũ (TBD-C10); báo "Đã lưu phiên bản mới. Các vụ đang chạy vẫn dùng phiên bản cũ."
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2162
+  - ma: AF04
+    mo_ta: Chọn quy trình khác hoặc rời màn khi có thay đổi chưa lưu
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2163
+  - ma: EX01
+    mo_ta: Chưa chọn tiêu chuẩn hoặc cây trồng
+    xu_ly_srs: Không tạo
+    thong_bao:
+    - Vui lòng chọn {tên trường}.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2244
+  - ma: EX02
+    mo_ta: Đơn vị đã có quy trình cùng tiêu chuẩn và cây trồng
+    xu_ly_srs: Không tạo (chờ TBD01)
+    thong_bao:
+    - Đơn vị đã có quy trình {Tiêu chuẩn} · {Cây trồng}.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2245
+  - ma: EX03
+    mo_ta: Tên bước trống hoặc trùng
+    xu_ly_srs: Không thêm bước
+    thong_bao:
+    - Vui lòng nhập tên bước.
+    - Tên bước đã có trong quy trình.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2246
+  - ma: EX04
+    mo_ta: Tên trường trống hoặc trùng trong bước
+    xu_ly_srs: Không lưu trường
+    thong_bao:
+    - Vui lòng nhập tên trường.
+    - Tên trường đã có trong bước này.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2247
+  - ma: EX05
+    mo_ta: Trường Lựa chọn có dưới 2 giá trị
+    xu_ly_srs: Không lưu trường
+    thong_bao:
+    - Trường lựa chọn cần ít nhất 2 giá trị.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2248
+  - ma: EX06
+    mo_ta: Quy trình không có bước, hoặc có bước không có trường
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - 'Quy trình cần ít nhất 1 bước và mỗi bước cần ít nhất 1 trường. Bước chưa có trường: {tên bước}.'
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2249
+  - ma: EX07
+    mo_ta: Bước có cờ chặn cách ly nhưng thiếu trường Thuốc BVTV bắt buộc
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Bước {tên bước} kích hoạt chặn cách ly nên cần một trường “Danh mục vật tư
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Thuộc phần soạn
+    nguon: docs/srs/srs.md:2250
+  - ma: EX08
+    mo_ta: Vai trò không được phép, hoặc gửi thao tác sửa quy trình chuẩn
+    xu_ly_srs: Từ chối; không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2251
+  - ma: EX09
+    mo_ta: Không tải được dữ liệu
+    xu_ly_srs: Giữ màn; bấm "Thử lại" thì tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2252
+- ma: UC_SX_05
+  ten: Quản lý sản phẩm, chứng nhận, kiểm nghiệm
+  tep_yeu_cau: requirements/uc/UC_SX_05.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem sản phẩm
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-15
+    - MB-SX-16
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2305
+  - ma: MF02
+    mo_ta: Thêm / sửa sản phẩm
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-SX-17
+    ghi_chu:
+    - Không có ảnh xem trước trong form
+    nguon: docs/srs/srs.md:2312
+  - ma: MF03
+    mo_ta: Thêm chứng nhận
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-18
+    ghi_chu:
+    - Ngày gõ tay; thêm chuyển JPEG→PDF
+    nguon: docs/srs/srs.md:2321
+  - ma: MF04
+    mo_ta: Thêm kết quả kiểm nghiệm
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-19
+    ghi_chu:
+    - Ngày gõ tay; kết quả dạng ô chọn
+    nguon: docs/srs/srs.md:2328
+  - ma: AF01
+    mo_ta: Bấm "PDF" ở một chứng nhận hoặc kiểm nghiệm
+    xu_ly_srs: Mở tệp PDF ở thẻ mới
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-16
+    ghi_chu:
+    - Mở bằng ứng dụng ngoài
+    nguon: docs/srs/srs.md:2339
+  - ma: AF02
+    mo_ta: Đang thêm sản phẩm chưa lưu
+    xu_ly_srs: Khối "Chứng nhận", "Kết quả kiểm nghiệm" khóa, ghi "Lưu sản phẩm trước khi thêm chứng nhận, kiểm nghiệm."
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    ghi_chu:
+    - Khối thông báo; nút thêm chỉ có ở chi tiết
+    nguon: docs/srs/srs.md:2340
+  - ma: AF03
+    mo_ta: Bấm "Hủy" hoặc chọn sản phẩm khác khi có thay đổi chưa lưu
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2341
+  - ma: EX01
+    mo_ta: Bỏ trống trường bắt buộc, hoặc hạn sử dụng không phải số nguyên dương
+    xu_ly_srs: Đánh dấu ô lỗi; không lưu
+    thong_bao:
+    - Vui lòng nhập {tên trường}.
+    - Hạn sử dụng phải là số ngày lớn hơn 0.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2432
+  - ma: EX02
+    mo_ta: GTIN đã dùng cho sản phẩm khác của đơn vị
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - GTIN đã được dùng cho sản phẩm khác.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-19
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:2433
+  - ma: EX03
+    mo_ta: Ảnh không phải JPG / PNG hoặc quá dung lượng
+    xu_ly_srs: Không nhận tệp
+    thong_bao:
+    - Ảnh phải là JPG hoặc PNG và không vượt dung lượng cho phép.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2434
+  - ma: EX04
+    mo_ta: GTIN sai độ dài hoặc số kiểm tra
+    xu_ly_srs: Không có dấu "✓"; không lưu
+    thong_bao:
+    - 'GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2435
+  - ma: EX05
+    mo_ta: Tệp chứng từ không phải PDF hoặc quá dung lượng
+    xu_ly_srs: Không nhận tệp
+    thong_bao:
+    - Tệp phải là PDF và không vượt dung lượng cho phép.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2436
+  - ma: EX06
+    mo_ta: Lô không tồn tại hoặc không thuộc sản phẩm
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Lô không tồn tại hoặc không thuộc sản phẩm này.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-19
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:2437
+  - ma: EX07
+    mo_ta: Ngày kiểm nghiệm sau ngày hôm nay
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Ngày kiểm nghiệm không được sau ngày hôm nay.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-SX-17
+    - MB-SX-18
+    - MB-SX-19
+    - TP-TEP
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2438
+  - ma: EX08
+    mo_ta: Không tải được dữ liệu
+    xu_ly_srs: Giữ màn; bấm "Thử lại" thì tải lại
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2439
+  - ma: EX09
+    mo_ta: Vai trò không được phép mở màn hoặc gửi thao tác
+    xu_ly_srs: Từ chối; không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Như trên
+    nguon: docs/srs/srs.md:2440
+man_can_phu:
+- ma: MB-SX-01
+  ten: Thêm (mục dẫn vào khu Sản xuất)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:54
+- ma: MB-SX-02
+  ten: Vùng trồng & cơ sở
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:85
+- ma: MB-SX-03
+  ten: Chi tiết vùng / cơ sở
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:129
+- ma: MB-SX-04
+  ten: Thêm vùng / cơ sở; Sửa vùng / cơ sở
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:176
+- ma: MB-SX-05
+  ten: Chi tiết thửa
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:237
+- ma: MB-SX-06
+  ten: Thêm thửa; Sửa thửa
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:263
+- ma: MB-SX-07
+  ten: Nông hộ
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:311
+- ma: MB-SX-08
+  ten: Chi tiết nông hộ
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:371
+- ma: MB-SX-09
+  ten: Thêm nông hộ
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:395
+- ma: MB-SX-10
+  ten: Danh mục vật tư
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:439
+- ma: MB-SX-11
+  ten: Chi tiết vật tư
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:488
+- ma: MB-SX-12
+  ten: Thêm vật tư; Sửa vật tư
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:514
+- ma: MB-SX-13
+  ten: Quy trình mẫu
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:559
+- ma: MB-SX-14
+  ten: Chi tiết quy trình
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:590
+- ma: MB-SX-15
+  ten: Sản phẩm & chứng nhận
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:625
+- ma: MB-SX-16
+  ten: Chi tiết sản phẩm
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:656
+- ma: MB-SX-17
+  ten: Thêm sản phẩm; Sửa sản phẩm
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:691
+- ma: MB-SX-18
+  ten: Thêm chứng nhận
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:736
+- ma: MB-SX-19
+  ten: Thêm kết quả kiểm nghiệm
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:774
+- ma: TP-BĐ
+  ten: Bản đồ vẽ ranh (`features/san-xuat/ban-do.tsx`, `hinh-hoc.ts`)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:817
+- ma: TP-TEP
+  ten: Tệp đính kèm (`features/san-xuat/tep-dinh-kem.tsx`, `anh-pdf.ts`)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:857
+cau_hoi_mo_can_phu:
+- ma: CH-SX-01
+  tieu_de: Câu báo không quyền / lỗi tải khác SRS
+  man: []
+- ma: CH-SX-02
+  tieu_de: Chuyển JPEG sang PDF luôn khai báo `/ColorSpace /DeviceRGB`
+  man: []
+- ma: CH-SX-03
+  tieu_de: Chế độ PDF vẫn nhận PNG ở bước đầu
+  man: []
+- ma: CH-SX-04
+  tieu_de: Đổi loại vật tư khi thêm giữ nguyên "Nhóm" cũ
+  man: []
+- ma: CH-SX-05
+  tieu_de: Đổi loại cơ sở khi sửa
+  man: []
+- ma: CH-SX-06
+  tieu_de: Danh sách rỗng dùng câu mặc định "Chưa có dữ liệu"
+  man: []
+- ma: CH-SX-07
+  tieu_de: Ô tìm vật tư gọi API mỗi lần gõ
+  man: []
+- ma: CH-SX-08
+  tieu_de: Thửa đã có vụ thì không xóa được vụ
+  man: []
+- ma: CH-SX-09
+  tieu_de: Ô quy trình ẩn quy trình dùng chung
+  man: []
+- ma: CH-SX-10
+  tieu_de: Chi tiết nông hộ và chi tiết thửa tải cả danh sách để tìm một bản ghi
+  man: []
+- ma: CH-SX-11
+  tieu_de: '"Chứng nhận" ở chi tiết vùng hiện mã'
+  man: []
+- ma: CH-SX-12
+  tieu_de: Thêm sản phẩm xong quay về danh sách
+  man: []
+- ma: CH-SX-13
+  tieu_de: '"Xóa ranh" không hỏi xác nhận'
+  man: []
+- ma: CH-SX-14
+  tieu_de: Hiệu lực đến của chứng nhận nhận ngày quá khứ
+  man: []
+- ma: CH-SX-15
+  tieu_de: Ngày "hôm nay" ở MB-SX-19 lấy theo đồng hồ máy
+  man:
+  - MB-SX-19

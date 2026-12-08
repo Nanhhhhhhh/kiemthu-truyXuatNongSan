@@ -1,0 +1,1828 @@
+khu: CK-XT
+ten_khu: Công khai và xác thực
+owner: Bá Bách
+ghi_chu: 'Ca dự phòng: bị loại khỏi vòng 1 bởi automation/rut_gon.py (đích phủ đã có ca khác). Không đẩy Zephyr. Ca gộp ''Bỏ'' giữ bản gốc ở đây.'
+cases:
+- ma: TC-MB-XT-01-01
+  ten: Cán bộ HTX đăng nhập bằng mật khẩu đúng, vào khu Quản lý
+  uc: UC_NT_01
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-XT-01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tài khoản: admin@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Mở màn Đăng nhập (deep link /dang-nhap).
+  - Giữ tab "Cán bộ HTX", nhập Tài khoản và Mật khẩu.
+  - Bấm "Vào bảng điều khiển".
+  mong_doi: Vào khu Quản lý, màn "Tổng quan" của HTX Thí điểm hiện số liệu. Có dòng refresh_token mới cho tài khoản, user_agent okhttp.
+- ma: TC-MB-XT-01-03
+  ten: Nông hộ nhận OTP tự điền từ SMS trên máy thật
+  uc: UC_NT_01
+  muc:
+  - MF02
+  man:
+  - MB-XT-01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần máy thật nhận SMS. Bản demo gửi OTP vào hộp thư giả lập (NFR07), emulator không nhận SMS thật.
+  tien_dieu_kien: Máy thật có SIM, tài khoản nông hộ có số điện thoại của SIM đó.
+  du_lieu: Số điện thoại của SIM
+  buoc:
+  - Chọn tab "Nông hộ", nhập số điện thoại, bấm "Nhận mã OTP".
+  - Chờ SMS về máy.
+  mong_doi: Bàn phím gợi ý hoặc tự điền mã 6 số vào ô "Mã OTP".
+- ma: TC-MB-CK-01-02
+  ten: Trang chủ hiện đủ các mục nội dung tĩnh theo thứ tự của SRS
+  uc: UC_CK_01
+  muc:
+  - MF01
+  man:
+  - MB-CK-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở app (deep link /).
+  - Cuộn từ đầu tới cuối Trang chủ, ghi lại các mục theo thứ tự.
+  mong_doi: Trang hiện khối đầu có ô kiểm tra mã, rồi các mục Giải pháp, Quy trình, Ai dùng?, Dành cho cán bộ, Thực địa, Bài viết, Thí điểm và footer (Khám phá, Người mua, Liên hệ) đúng thứ tự MH01 (UC_CK_01 AC01).
+  ghi_chu: Đặc tả mobile ghi không có các mục nội dung tĩnh (Giải pháp, Quy trình, Ai dùng?, Thực địa…), không có footer; chỉ có khối đầu, thẻ đăng nhập và bài viết → dự kiến Fail.
+- ma: TC-MB-CK-01-03
+  ten: Trang chủ không tràn ngang trên khổ màn nhỏ 320 px
+  uc: UC_CK_01
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-CK-01
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Emulator Pixel_API_30 (320×640).
+  buoc:
+  - Mở app (deep link /).
+  - Cuộn hết trang, thử vuốt ngang ở từng khối.
+  mong_doi: Không cuộn ngang; chữ, thẻ và nút không bị cắt hay đè nhau. Nút "Quét tem QR" thấy được ngay khi mở trang.
+  ghi_chu: Phần ☰ và menu của BR03 thuộc AF07 đã duyệt bỏ trên mobile, không kiểm ở ca này.
+- ma: TC-MB-CK-01-13
+  ten: Bấm "VI / EN" đổi ngôn ngữ, giữ nguyên vị trí đang xem
+  uc: UC_CK_01
+  muc:
+  - AF06
+  man:
+  - MB-CK-01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF06 VI/EN).
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở Trang chủ, cuộn tới mục "Giải pháp".
+  - Bấm "VI / EN".
+  mong_doi: Nội dung chuyển sang tiếng Anh, vẫn ở mục "Giải pháp" (UC_CK_01 AC11).
+- ma: TC-MB-CK-01-14
+  ten: Bấm ☰ mở menu và cuộn tới mục đã chọn
+  uc: UC_CK_01
+  muc:
+  - AF07
+  man:
+  - MB-CK-01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF07 menu ☰).
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở Trang chủ.
+  - Bấm ☰, chọn "Quy trình".
+  mong_doi: Danh sách menu mở (Giải pháp, Quy trình, Ai dùng?, Thực địa, Bài viết, VI / EN, Đăng nhập); chọn một mục thì danh sách đóng và trang cuộn tới mục đó.
+- ma: TC-MB-CK-01-15
+  ten: Bấm nút phát video hoặc "Nói chuyện với tư vấn viên" ở Trang chủ
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Mục AF08 đã duyệt "Chỉ xem" trên mobile, không có video, tư vấn viên (doi-chieu-srs.md); SRS cũng để TBD02, TBD03 chưa chốt hành vi.
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở Trang chủ, cuộn tới mục "Thực địa".
+  - Bấm nút phát video.
+  - Cuộn tới mục "Thí điểm", bấm "Nói chuyện với tư vấn viên".
+  mong_doi: Xử lý theo TBD02, TBD03 của UC_CK_01.
+- ma: TC-MB-CK-01-16
+  ten: Mục Bài viết ở Trang chủ chỉ hiện tối đa 3 bài
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-01
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có ít nhất 4 bài viết đã đăng (thiếu thì Quản trị nền tảng đăng thêm ở khu Nền tảng, tab Bài viết).
+  buoc:
+  - Mở app (deep link /).
+  - Cuộn tới mục "Bài viết".
+  mong_doi: Mục "Bài viết" hiện đúng 3 bài, mỗi bài có tiêu đề, tóm tắt, ngày đăng; có liên kết "Xem tất cả".
+- ma: TC-MB-CK-01-18
+  ten: Đăng xuất ở Trang chủ kết thúc phiên và về màn Đăng nhập
+  uc: UC_NT_01
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-CK-01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở Trang chủ (thẻ "Đang đăng nhập").
+  buoc:
+  - Mở Trang chủ (deep link /).
+  - Bấm "Đăng xuất".
+  mong_doi: Phiên kết thúc; app chuyển về màn Đăng nhập, tab "Cán bộ HTX" đang chọn (UC_NT_01 MF03 bước 3, AC03). Dòng refresh_token của phiên bị thu hồi.
+  ghi_chu: Đặc tả mobile ghi đăng xuất về Trang chủ `/`, không về Đăng nhập → dự kiến Fail.
+- ma: TC-MB-CK-01-19
+  ten: Sau đăng xuất bấm Back hoặc mở deep link khu Quản lý không vào lại được
+  uc: UC_NT_01
+  muc:
+  - BR06
+  man:
+  - MB-CK-01
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở khu Quản lý.
+  buoc:
+  - Về Trang chủ, bấm "Đăng xuất".
+  - Bấm nút Back của Android.
+  - Mở deep link /quan-ly.
+  mong_doi: Không mở lại được màn nào của khu Quản lý; người dùng ở trạng thái khách (UC_NT_01 BR06, AC03).
+- ma: TC-MB-CK-01-20
+  ten: Đăng xuất khi mất mạng vẫn kết thúc phiên trên máy
+  uc: UC_NT_01
+  muc:
+  - MF03
+  man:
+  - MB-CK-01
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở Trang chủ.
+  buoc:
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Bấm "Đăng xuất".
+  - Bật lại mạng, mở deep link /quan-ly.
+  mong_doi: Máy về trạng thái khách ngay khi bấm; bật mạng lại vẫn không vào được khu Quản lý khi chưa đăng nhập lại (BR06).
+- ma: TC-MB-CK-01-21
+  ten: Đang có phiên mở app thì được đưa vào khu theo vai trò
+  uc: UC_NT_01
+  muc:
+  - AF08
+  - BR03
+  man:
+  - MB-CK-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập kythuat@htx-demo.local rồi đóng app (stopApp), phiên còn hạn.
+  buoc:
+  - Mở lại app (deep link /).
+  - Nếu đang ở Trang chủ, bấm "Vào khu làm việc".
+  mong_doi: Người dùng tới khu Quản lý màn "Tổng quan" theo vai trò (BR03) mà không phải đăng nhập lại. Nếu dừng ở Trang chủ thì thẻ ghi "Đang đăng nhập" kèm vai trò và họ tên.
+  ghi_chu: Đặc tả mobile ghi mở app khi có phiên vẫn vào Trang chủ, phải bấm "Vào khu làm việc" (không tự chuyển) → AF08 Một phần.
+- ma: TC-MB-CK-02-02
+  ten: Lần đầu mở màn quét, cấp quyền camera thì khung camera hoạt động
+  uc: UC_CK_02
+  muc:
+  - MF01
+  man:
+  - MB-CK-02
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Quyền camera của Expo Go chưa từng được hỏi (gỡ quyền trong Cài đặt Android).
+  buoc:
+  - Mở Trang chủ, bấm "Quét tem QR".
+  - Ở hộp thoại quyền hệ thống, chọn cho phép khi dùng ứng dụng.
+  mong_doi: Màn "Quét tem" hiện khung camera và dòng "Đưa mã QR trên tem vào trong khung"; không còn banner lỗi quyền.
+- ma: TC-MB-CK-02-04
+  ten: Đã từ chối một lần, bấm "Cho phép dùng camera" và cấp quyền thì quét được
+  uc: UC_CK_02
+  muc:
+  - EX04
+  man:
+  - MB-CK-02
+  loai: Permission
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã từ chối quyền camera một lần (hệ điều hành còn cho hỏi lại).
+  buoc:
+  - Mở màn quét tem (deep link /quet).
+  - Bấm "Cho phép dùng camera".
+  - Chọn cho phép ở hộp thoại hệ thống.
+  mong_doi: Banner lỗi quyền biến mất, khung camera mở, hiện "Đưa mã QR trên tem vào trong khung".
+- ma: TC-MB-CK-02-06
+  ten: Quét QR không phải tem của nền tảng thì báo và quét tiếp
+  uc: UC_CK_02
+  muc:
+  - EX06
+  man:
+  - MB-CK-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Cần thiết bị thật có camera và tem QR in thật; emulator không quét được tem in (HUONG-DAN-VIET: camera quét tem in thật).'
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có QR in của một URL website khác và QR chứa văn bản thường.
+  buoc:
+  - Mở màn quét tem.
+  - Đưa QR website khác vào khung, đóng hộp thoại.
+  - Đưa QR văn bản thường vào khung.
+  mong_doi: Hiện "Mã QR này không phải tem truy xuất nguồn gốc của hệ thống."; không ghi lượt quét; sau đó camera quét tiếp được.
+- ma: TC-MB-CK-02-10
+  ten: iPhone iOS 16+ dùng trình quét hệ thống đọc tem
+  uc: UC_CK_02
+  muc:
+  - MF01
+  man:
+  - MB-CK-02
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Chỉ có trên iOS 16+ và cần camera thật; nhóm chỉ có emulator Android.
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. iPhone iOS 16 trở lên, có tem QR in thật.
+  buoc:
+  - Mở màn quét tem.
+  - Bấm "Dùng trình quét của iPhone".
+  - Đưa tem vào trình quét hệ thống.
+  mong_doi: Trình quét hệ thống đọc mã, tự đóng và mở màn "Hành trình sản phẩm" như khi quét bằng khung camera.
+- ma: TC-MB-CK-03-02
+  ten: Số lô gõ chữ thường được tra như chữ hoa
+  uc: UC_CK_02
+  muc:
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có mã truy xuất <GTIN>-<số lô> của một lô có sự kiện đã duyệt (GTIN 13 số của sản phẩm, số lô xem ở khu Quản lý, Lô & tem).
+  du_lieu: 'Mã: <GTIN>-<số lô viết thường>, ví dụ dạng 8931234560010-l0412'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã với số lô viết thường.
+  - Bấm "Tra cứu".
+  mong_doi: 'Mở hồ sơ hành trình của cùng lô như khi gõ chữ hoa (BR01: không phân biệt hoa thường).'
+- ma: TC-MB-CK-03-03
+  ten: Khoảng trắng đầu và cuối mã được bỏ khi tra cứu
+  uc: UC_CK_02
+  muc:
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có mã truy xuất <GTIN>-<số lô> của một lô có sự kiện đã duyệt (GTIN 13 số của sản phẩm, số lô xem ở khu Quản lý, Lô & tem).
+  du_lieu: 'Mã: "  <GTIN>-<số lô>  "'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã có hai dấu cách ở đầu và cuối.
+  - Bấm "Tra cứu".
+  mong_doi: Không báo lỗi định dạng; mở hồ sơ hành trình của lô.
+- ma: TC-MB-CK-03-04
+  ten: GTIN 8 chữ số đúng số kiểm tra được nhận
+  uc: UC_CK_02
+  muc:
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 96385074-L0412 (GTIN-8 đúng số kiểm tra)'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã GTIN 8 số.
+  - Bấm "Tra cứu".
+  mong_doi: Không báo lỗi định dạng; mở màn hành trình (mã không có lô nên hiện "Không tìm thấy sản phẩm"), URL tem hiện GTIN 00000096385074.
+- ma: TC-MB-CK-03-07
+  ten: GTIN 11 chữ số bị từ chối
+  uc: UC_CK_02
+  muc:
+  - EX02
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 89385001234-L0412'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã GTIN 11 số.
+  - Bấm "Tra cứu".
+  mong_doi: Hiện "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412." Không chuyển màn.
+- ma: TC-MB-CK-03-08
+  ten: Thiếu dấu gạch giữa mã sản phẩm và số lô bị từ chối
+  uc: UC_CK_02
+  muc:
+  - EX02
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 8938500123450L0412'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã liền không có dấu gạch.
+  - Bấm "Tra cứu".
+  mong_doi: Hiện "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412." Mã vẫn còn trong ô.
+- ma: TC-MB-CK-03-09
+  ten: Số lô dài đúng 20 ký tự được nhận
+  uc: UC_CK_02
+  muc:
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 8938500123450-ABCDEFGHIJ0123456789 (số lô 20 ký tự)'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã có số lô 20 ký tự.
+  - Bấm "Tra cứu".
+  mong_doi: Không báo lỗi định dạng; mở màn hành trình (lô không có nên hiện "Không tìm thấy sản phẩm").
+- ma: TC-MB-CK-03-10
+  ten: Số lô dài 21 ký tự bị từ chối
+  uc: UC_CK_02
+  muc:
+  - EX02
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 8938500123450-ABCDEFGHIJ01234567890 (số lô 21 ký tự)'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập mã có số lô 21 ký tự.
+  - Bấm "Tra cứu".
+  mong_doi: Hiện "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412." Không chuyển màn.
+- ma: TC-MB-CK-03-11
+  ten: Số lô có ký tự đặc biệt bị từ chối
+  uc: UC_CK_02
+  muc:
+  - EX02
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 8938500123450-L04#1/2'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - 'Nhập mã có số lô chứa ký tự # và /.'
+  - Bấm "Tra cứu".
+  mong_doi: 'Hiện "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412." (BR01: số lô gồm chữ và số).'
+- ma: TC-MB-CK-03-12
+  ten: Gõ lại sau khi báo lỗi thì lỗi biến mất
+  uc: UC_CK_02
+  muc:
+  - EX02
+  man:
+  - MB-CK-03
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: abc rồi abcd'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Nhập "abc", bấm "Tra cứu".
+  - Gõ thêm một ký tự vào ô.
+  mong_doi: Sau bước 2 có câu lỗi sai định dạng; sau bước 3 câu lỗi biến mất, mã vẫn giữ để sửa.
+- ma: TC-MB-CK-03-13
+  ten: Ô mã truy xuất không nhận quá 35 ký tự
+  uc: UC_CK_02
+  muc:
+  - BR01
+  man:
+  - MB-CK-03
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Chuỗi: 89385001234500-ABCDEFGHIJ0123456789XXXXX (40 ký tự)'
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Gõ chuỗi 40 ký tự vào ô "Mã truy xuất".
+  mong_doi: Ô chỉ giữ 35 ký tự đầu (GTIN 14 số, dấu gạch và 20 ký tự số lô).
+- ma: TC-MB-CK-03-14
+  ten: Bấm "Quét mã QR" ở màn nhập mã chuyển sang màn quét tem
+  uc: UC_CK_02
+  muc:
+  - MF01
+  man:
+  - MB-CK-03
+  - MB-CK-02
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Expo Go đã được cấp quyền camera.
+  buoc:
+  - Mở màn nhập mã (deep link /tra-cuu).
+  - Bấm "Quét mã QR".
+  mong_doi: Mở màn "Quét tem" với khung camera.
+- ma: TC-MB-CK-04-02
+  ten: Tóm tắt hành trình có 6 bước cố định, bước chưa có sự kiện hiện mờ
+  uc: UC_CK_03
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Xem mục "Tóm tắt hành trình".
+  mong_doi: Tiêu đề ghi số sự kiện và khoảng ngày từ sự kiện đầu tới sự kiện cuối. Có đủ 6 bước Gieo, Chăm sóc, Phun BVTV, Thu hái, Đóng gói, Kích hoạt tem; bước đã có sự kiện có dấu ✓, bước chưa có hiện dạng mờ.
+- ma: TC-MB-CK-04-03
+  ten: Nhật ký hành trình chỉ hiện sự kiện đã duyệt, xếp theo ngày tăng dần
+  uc: UC_CK_03
+  muc:
+  - MF01
+  - BR04
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Lô có sự kiện còn chờ duyệt và sự kiện cán bộ nhập hộ (demo-data).
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Cuộn tới mục "Nhật ký hành trình".
+  - So danh sách với nhật ký của lô ở khu Quản lý.
+  mong_doi: Chỉ có sự kiện đã duyệt, xếp theo ngày tăng dần; sự kiện chờ duyệt không hiện (BR-C12). Lần phun ghi tên thuốc, thời gian cách ly; bón phân, tưới liên tiếp gộp một dòng có số lần; sự kiện nhập hộ có ghi chú cán bộ HTX ghi thay; sự kiện có vị trí hiện "Có vị trí GPS".
+  ghi_chu: Đặc tả mobile ghi nhãn nhập hộ là "HTX ghi hộ", SRS BR04 ghi "cán bộ HTX ghi thay, đã duyệt" → kiểm chữ, có thể lệch.
+- ma: TC-MB-CK-04-04
+  ten: Dòng Cách ly thuốc hiện đủ số ngày cách ly của lô
+  uc: UC_CK_03
+  muc:
+  - BR02
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Lô có lần phun thuốc đã đủ cách ly.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Đọc dòng "Cách ly thuốc" trên thẻ sản phẩm.
+  mong_doi: Dòng "Cách ly thuốc" hiện dạng Đủ N/N ngày màu xanh, N là thời gian cách ly áp dụng cho lô theo BR-C01 (thuốc có cách ly dài nhất của vụ).
+- ma: TC-MB-CK-04-05
+  ten: Tự kiểm chứng tem quét có chữ ký cho ba dòng kết quả khớp
+  uc: UC_CK_03
+  muc:
+  - MF02
+  - BR06
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Bấm "Tự kiểm chứng".
+  - Chờ kết quả.
+  mong_doi: 'Hiện "Đang kiểm chứng…" rồi ba dòng: "Chữ ký tem" có dấu ✓ Khớp kèm tên đơn vị; "Chuỗi dữ liệu" có dấu ✓ x/y với x = y và đuôi mã chuỗi; "Lịch sử quét" có dấu ✓ Lần thứ N · bình thường. Nút đổi thành "Kiểm chứng lại".'
+- ma: TC-MB-CK-04-17
+  ten: Mở giấy tờ đi kèm xem được tệp chứng nhận
+  uc: UC_CK_03
+  muc:
+  - BR05
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Sản phẩm của lô có chứng nhận kèm tệp PDF.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Cuộn tới "Giấy tờ đi kèm".
+  - Bấm "Mở" ở một giấy tờ.
+  mong_doi: Mục "Giấy tờ đi kèm" ghi tên, trạng thái giấy tờ; bấm "Mở" thì mở được tệp trong trình duyệt trong app.
+- ma: TC-MB-CK-04-21
+  ten: Mỗi lượt tra cứu ra kết quả được ghi nhận lượt quét
+  uc: UC_CK_02
+  muc:
+  - BR04
+  man:
+  - MB-CK-04
+  - MB-CK-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có mã truy xuất <GTIN>-<số lô> của một lô có sự kiện đã duyệt (GTIN 13 số của sản phẩm, số lô xem ở khu Quản lý, Lô & tem). Có quyền đọc CSDL bản cô lập.
+  buoc:
+  - Đếm số lượt quét của lô trong CSDL.
+  - Tra mã gõ tay ở màn nhập mã, mở hồ sơ.
+  - Đếm lại số lượt quét.
+  mong_doi: Có thêm đúng một lượt quét với thời điểm, tỉnh/thành gần đúng, mã tem, cách tra là gõ tay và kết quả; người mua không phải nhập gì thêm.
+- ma: TC-MB-CK-04-23
+  ten: Bản đồ vùng trồng vẽ đúng ranh thửa
+  uc: UC_CK_03
+  muc:
+  - MF01
+  man:
+  - MB-CK-04
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Vùng trồng của lô có ranh thửa.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Cuộn tới "Bản đồ vùng trồng".
+  - So vị trí đa giác với ranh thửa ở khu Quản lý.
+  mong_doi: Bản đồ hiện đa giác ranh thửa đúng chỗ; dưới bản đồ có "Mã vùng trồng", "Địa chỉ", "Diện tích" (đơn vị ha).
+- ma: TC-MB-CK-04-24
+  ten: Hồ sơ hành trình xem được khi đang đăng nhập
+  uc: UC_CK_03
+  muc:
+  - MF01
+  man:
+  - MB-CK-04
+  loai: Permission
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đã đăng nhập chixem@htx-demo.local. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local.
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  mong_doi: Mở được màn "Hành trình sản phẩm" như khách; không bị chuyển về khu Quản lý hay màn Đăng nhập.
+- ma: TC-MB-CK-04-25
+  ten: Hồ sơ hành trình không tràn ngang trên khổ 320 px, thanh 6 bước xếp hai hàng
+  uc: UC_CK_03
+  muc:
+  - BR08
+  man:
+  - MB-CK-04
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Emulator Pixel_API_30 (320×640).
+  buoc:
+  - Mở URL tem trong app bằng deep link /01/<gtin>/<ai>/<giá trị>?s=…&v=… (giữ nguyên tham số s, v).
+  - Cuộn hết màn, thử vuốt ngang ở từng khối.
+  mong_doi: Không cuộn ngang, chữ không bị cắt; thanh 6 bước xếp 2 hàng 3; không có đường dẫn "Tra cứu / <số lô>" đè ở đầu màn.
+- ma: TC-MB-CK-05-03
+  ten: Thời điểm quét trên trang tem không hợp lệ đúng giờ Việt Nam
+  uc: UC_CK_03
+  muc:
+  - MF03
+  man:
+  - MB-CK-05
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local.
+  buoc:
+  - Ghi giờ hiện tại theo giờ Việt Nam.
+  - Mở URL tem đã sửa chữ ký bằng deep link.
+  - Đọc dòng "Thời điểm quét".
+  mong_doi: Dòng "Thời điểm quét" hiện dạng dd/mm/yyyy · HH:mm, đúng ngày giờ Việt Nam lúc quét (lệch không quá 1 phút).
+- ma: TC-MB-CK-05-07
+  ten: Mã vừa quét dài xuống dòng trọn trong khung trên khổ 320 px
+  uc: UC_CK_03
+  muc:
+  - BR08
+  man:
+  - MB-CK-05
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local. Emulator Pixel_API_30 (320×640).
+  buoc:
+  - Mở URL tem đã sửa chữ ký bằng deep link.
+  - Xem thẻ "Mã vừa quét".
+  mong_doi: Nhãn ở trên, giá trị ở dưới; URL dài xuống dòng trọn trong khung, không cuộn ngang.
+- ma: TC-MB-CK-06-02
+  ten: Báo tem giả từ tem đã thu hồi tự điền mã tem vừa quét, khóa không sửa
+  uc: UC_CK_04
+  muc:
+  - BR01
+  man:
+  - MB-CK-06
+  - MB-CK-07
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký của một tem đã thu hồi.
+  buoc:
+  - Mở URL tem đã thu hồi bằng deep link.
+  - Bấm "Báo tem nghi giả".
+  - Thử sửa ô "Mã tem".
+  mong_doi: Form báo tem nghi giả mở, ô "Mã tem" là mã tem vừa quét và không sửa được.
+- ma: TC-MB-CK-06-05
+  ten: Bấm "Tra cứu mã khác" ở thông báo không tìm thấy mở lại màn nhập mã
+  uc: UC_CK_02
+  muc:
+  - EX03
+  man:
+  - MB-CK-06
+  - MB-CK-03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã: 8938500123450-L0412'
+  buoc:
+  - Tra mã 8938500123450-L0412 ở màn nhập mã.
+  - Ở thông báo "Không tìm thấy sản phẩm", bấm "Tra cứu mã khác".
+  mong_doi: Mở màn nhập mã có ô "Mã truy xuất" để nhập hoặc quét lại.
+- ma: TC-MB-CK-06-06
+  ten: Tem đã kích hoạt nhưng chưa gán lô hiện thông báo hồ sơ chưa công bố
+  uc: UC_CK_02
+  muc:
+  - BR03
+  man:
+  - MB-CK-06
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký của một tem đã kích hoạt, chưa gán lô (kích hoạt một đợt mới ở khu Quản lý nếu demo-data không có).
+  buoc:
+  - Mở URL tem bằng deep link.
+  mong_doi: Hiện "Hồ sơ sản phẩm chưa được công bố" và câu "Đơn vị sản xuất chưa công bố hồ sơ hành trình cho sản phẩm mang tem này. Bạn vui lòng quét lại sau ít ngày, hoặc báo cho chúng tôi nếu nghi tem giả." kèm nút "Báo tem nghi giả".
+  ghi_chu: Trạng thái PENDING là bổ sung của mobile, SRS BR03 chỉ nói tem đã kích hoạt / đã gán lô thì mở hồ sơ → cần chốt kết quả đúng.
+- ma: TC-MB-CK-07-01
+  ten: Gửi báo cáo tem nghi giả hợp lệ từ hồ sơ hành trình
+  uc: UC_CK_04
+  muc:
+  - MF01
+  - BR02
+  - BR05
+  man:
+  - MB-CK-07
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. App chưa đăng nhập. Có URL tem có chữ ký (tham số s, v) của một tem đã kích hoạt, đã gán lô có sự kiện đã duyệt của HTX Thí điểm, lấy bằng `GET /api/label/batches/{id}/preview` (trường url) với tài khoản admin@htx-demo.local.
+  du_lieu: 'Mô tả: Bao bì khác hẳn hàng mua lần trước; Nơi mua: Chợ Cao Lãnh'
+  buoc:
+  - Mở URL tem bằng deep link, bấm "Báo tem nghi giả".
+  - Nhập "Mô tả điều bất thường" và "Nơi mua".
+  - Bấm "Gửi báo cáo".
+  mong_doi: Màn "Đã gửi" hiện "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất." với nút "Tra cứu tem khác" và "Về trang chủ". Báo cáo trạng thái Mới hiện ở danh sách báo cáo tem giả của HTX Thí điểm (khu Quản lý, admin@htx-demo.local).
+- ma: TC-MB-CK-07-05
+  ten: Bấm "Tra cứu tem khác" sau khi gửi mở màn nhập mã
+  uc: UC_CK_04
+  muc:
+  - AF03
+  man:
+  - MB-CK-07
+  - MB-CK-03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Màu bao bì khác thường lệ'
+  buoc:
+  - Mở Trang chủ, bấm "Báo tem nghi giả".
+  - Nhập mã 8938500123450-L0412 và mô tả, bấm "Gửi báo cáo".
+  - Bấm "Tra cứu tem khác".
+  mong_doi: Mở màn nhập mã có ô "Mã truy xuất".
+- ma: TC-MB-CK-07-07
+  ten: Mã tem không thuộc đơn vị nào kèm ảnh thì báo ảnh chưa gửi kèm, báo cáo vẫn ghi nhận
+  uc: UC_CK_04
+  muc:
+  - AF04
+  man:
+  - MB-CK-07
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Thư viện ảnh của emulator có một ảnh JPG < 5 MB (đẩy bằng adb push).
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Có ảnh tem chụp tại quầy'
+  buoc:
+  - Mở Trang chủ, bấm "Báo tem nghi giả".
+  - Nhập mã không có trên nền tảng và mô tả.
+  - Bấm "Chọn ảnh", chọn một ảnh JPG.
+  - Bấm "Gửi báo cáo".
+  mong_doi: Màn đã gửi có banner "Chưa xác định được đơn vị sở hữu mã tem này nên ảnh chưa được gửi kèm. Báo cáo của bạn vẫn được ghi nhận."
+- ma: TC-MB-CK-07-10
+  ten: Mô tả đúng 10 ký tự được nhận
+  uc: UC_CK_04
+  muc:
+  - EX02
+  man:
+  - MB-CK-07
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Tem giả 12 (10 ký tự)'
+  buoc:
+  - Mở Trang chủ, bấm "Báo tem nghi giả".
+  - Nhập mã tem hợp lệ và mô tả 10 ký tự.
+  - Bấm "Gửi báo cáo".
+  mong_doi: Không có lỗi ở ô mô tả; gửi thành công, hiện "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- ma: TC-MB-CK-07-11
+  ten: Mô tả toàn khoảng trắng bị coi là rỗng
+  uc: UC_CK_04
+  muc:
+  - EX02
+  man:
+  - MB-CK-07
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: 15 dấu cách'
+  buoc:
+  - Mở Trang chủ, bấm "Báo tem nghi giả".
+  - Nhập mã tem hợp lệ, ô mô tả gõ 15 dấu cách.
+  - Bấm "Gửi báo cáo".
+  mong_doi: Hiện "Vui lòng mô tả điều bất thường (ít nhất 10 ký tự)."; không gửi.
+- ma: TC-MB-CK-07-13
+  ten: Chọn 4 ảnh một lần thì chỉ giữ 3 ảnh và báo giới hạn
+  uc: UC_CK_04
+  muc:
+  - EX04
+  - BR04
+  man:
+  - MB-CK-07
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Thư viện ảnh emulator có 4 ảnh JPG < 5 MB.
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Bấm "Chọn ảnh", chọn cả 4 ảnh.
+  mong_doi: Chỉ giữ 3 ảnh hợp lệ; banner "Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB."; đủ 3 ảnh thì nút "Chụp ảnh", "Chọn ảnh" ẩn.
+- ma: TC-MB-CK-07-14
+  ten: Ảnh lớn hơn 5 MB bị bỏ, ảnh hợp lệ được giữ
+  uc: UC_CK_04
+  muc:
+  - EX04
+  - BR04
+  man:
+  - MB-CK-07
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Thư viện ảnh emulator có một ảnh JPG 6 MB và một ảnh PNG 1 MB.
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Bấm "Chọn ảnh", chọn cả hai ảnh.
+  mong_doi: Ảnh 6 MB bị bỏ, ảnh PNG 1 MB được giữ; banner "Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB."
+- ma: TC-MB-CK-07-15
+  ten: Ảnh không phải JPG hoặc PNG bị bỏ
+  uc: UC_CK_04
+  muc:
+  - EX04
+  - BR04
+  man:
+  - MB-CK-07
+  cau_hoi_mo:
+  - CH-CK-XT-08
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Thư viện ảnh emulator có một ảnh GIF và một ảnh WebP.
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Bấm "Chọn ảnh", chọn ảnh GIF và WebP.
+  mong_doi: Cả hai ảnh bị bỏ; banner "Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB."
+  ghi_chu: 'Câu hỏi mở 8: ảnh không có mimeType hoặc fileSize có thể được cho qua → nếu ảnh lạ vẫn được giữ thì Fail.'
+- ma: TC-MB-CK-07-17
+  ten: Ảnh HEIC chụp trên iPhone được xử lý đúng quy tắc JPG/PNG
+  uc: UC_CK_04
+  muc:
+  - EX04
+  - BR04
+  man:
+  - MB-CK-07
+  cau_hoi_mo:
+  - CH-CK-XT-08
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Chỉ có trên iOS (ảnh HEIC); nhóm chỉ có emulator Android.
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. iPhone có ảnh HEIC trong thư viện.
+  buoc:
+  - Mở form báo tem nghi giả.
+  - Bấm "Chọn ảnh", chọn ảnh HEIC.
+  - Bấm "Gửi báo cáo".
+  mong_doi: Ảnh HEIC hoặc được chuyển sang JPG trước khi gửi, hoặc bị bỏ kèm banner "Chỉ nhận tối đa 3 ảnh JPG hoặc PNG, mỗi ảnh không quá 5 MB."; không gửi tệp sai định dạng.
+- ma: TC-MB-CK-07-19
+  ten: Số điện thoại liên hệ không bắt đầu bằng 0 ở form báo tem giả bị từ chối
+  uc: UC_CK_04
+  muc:
+  - EX05
+  man:
+  - MB-CK-07
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Tem dán chồng lên tem cũ; SĐT: 1912345678'
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Nhập mã tem, mô tả hợp lệ và số 1912345678.
+  - Bấm "Gửi báo cáo".
+  mong_doi: Hiện "Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng 0."; không gửi.
+- ma: TC-MB-CK-07-20
+  ten: Xóa trống ô số điện thoại thì gửi được không kèm số
+  uc: UC_CK_04
+  muc:
+  - EX05
+  - BR02
+  man:
+  - MB-CK-07
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Tem dán chồng lên tem cũ'
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ, nhập mã tem, mô tả, số 091234567.
+  - Bấm "Gửi báo cáo" (bị báo lỗi số điện thoại).
+  - Xóa trống ô số điện thoại, bấm "Gửi báo cáo".
+  mong_doi: Lần gửi thứ hai thành công, hiện "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."; báo cáo lưu không có số điện thoại.
+- ma: TC-MB-CK-07-23
+  ten: Bấm "Gửi báo cáo" nhiều lần liên tiếp chỉ tạo một báo cáo
+  uc: UC_CK_04
+  muc:
+  - BR03
+  man:
+  - MB-CK-07
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có quyền đọc CSDL bản cô lập.
+  du_lieu: 'Mã tem: 8938500123450-L0412; Mô tả: Thử bấm gửi lặp nhiều lần'
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ, nhập mã tem và mô tả.
+  - Bấm nhanh "Gửi báo cáo" 3 lần liên tiếp.
+  - Đếm báo cáo mới trong CSDL.
+  mong_doi: Nút khóa từ lúc bấm tới khi có kết quả; chỉ có đúng một báo cáo mới.
+- ma: TC-MB-CK-07-24
+  ten: Lỗi từng ô được báo ngay khi rời ô
+  uc: UC_CK_04
+  muc:
+  - MF01
+  man:
+  - MB-CK-07
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mô tả: Tem g'
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Nhập mô tả 5 ký tự, chạm sang ô "Nơi mua".
+  mong_doi: Câu "Vui lòng mô tả điều bất thường (ít nhất 10 ký tự)." hiện ngay khi rời ô mô tả, chưa cần bấm gửi (UC_CK_04 MF01 bước 2).
+  ghi_chu: Đặc tả mobile ghi chỉ kiểm lỗi khi bấm gửi, không kiểm khi rời ô → dự kiến Fail.
+- ma: TC-MB-CK-07-25
+  ten: Nút "Gửi báo cáo" luôn thấy khi bàn phím mở trên khổ 320 px
+  uc: UC_CK_04
+  muc:
+  - BR07
+  man:
+  - MB-CK-07
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Emulator Pixel_API_30 (320×640).
+  buoc:
+  - Mở form báo tem nghi giả từ Trang chủ.
+  - Chạm vào ô "Mô tả điều bất thường" để mở bàn phím.
+  mong_doi: Form một cột vừa màn hình; nút "Gửi báo cáo" vẫn nhìn thấy khi bàn phím đang mở.
+- ma: TC-MB-CK-08-01
+  ten: Bấm "Xem tất cả" mở danh sách bài viết
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-08
+  - MB-CK-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có bài viết đã đăng, trong đó có bài nổi bật.
+  buoc:
+  - Mở Trang chủ, bấm "Xem tất cả" ở mục "Bài viết".
+  mong_doi: Màn bài viết liệt kê các bài với tiêu đề, tóm tắt, ngày đăng; bài nổi bật có nhãn "Nổi bật".
+- ma: TC-MB-CK-08-02
+  ten: Danh sách bài viết lỗi tải thì báo lỗi kèm Thử lại
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-08
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Mở màn bài viết (deep link /bai-viet).
+  - Bật lại mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng hiện câu lỗi kèm nút "Thử lại" (BR-C14); bấm "Thử lại" khi có mạng thì danh sách tải được.
+- ma: TC-MB-CK-09-01
+  ten: Bấm một bài viết mở trang chi tiết
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-09
+  - MB-CK-08
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có bài viết đã đăng, nội dung nhiều đoạn.
+  buoc:
+  - Mở màn bài viết (deep link /bai-viet).
+  - Bấm bài đầu tiên.
+  mong_doi: 'Mở chi tiết bài: ảnh bìa (nếu có), tiêu đề, ngày đăng, nội dung chia đoạn theo dòng trống.'
+- ma: TC-MB-CK-09-02
+  ten: Mở bài viết có slug không tồn tại thì báo lỗi kèm Thử lại
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-CK-09
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở deep link /bai-viet/khong-ton-tai-123.
+  mong_doi: Hiện câu lỗi (câu của máy chủ, hoặc "Không tìm thấy dữ liệu.") kèm nút "Thử lại"; app không văng.
+- ma: TC-MB-CK-10-07
+  ten: Chưa tick ô đồng ý thì không gửi, giữ dữ liệu đã nhập
+  uc: UC_NT_04
+  muc:
+  - EX01
+  man:
+  - MB-CK-10
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 0312345678; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 0987654321; không tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký (deep link /dang-ky-thi-diem).
+  - Nhập đủ các ô bắt buộc, không tick ô đồng ý.
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Vui lòng xác nhận đồng ý trước khi gửi."; không gửi; các ô đã nhập giữ nguyên.
+- ma: TC-MB-CK-10-08
+  ten: Mã số thuế 9 chữ số bị từ chối
+  uc: UC_NT_04
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-CK-10
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 031234567; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 0987654321; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc với Mã số thuế 9 chữ số.
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Mã số thuế phải gồm 10 chữ số." dưới ô Mã số thuế; không gửi.
+  ghi_chu: 'Đặc tả mobile ghi câu lỗi "Mã số thuế phải gồm 10 hoặc 13 chữ số." (SRS: "Mã số thuế phải gồm 10 chữ số.") → dự kiến Fail câu chữ.'
+- ma: TC-MB-CK-10-09
+  ten: Mã số thuế 11 chữ số bị từ chối
+  uc: UC_NT_04
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-CK-10
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 03123456789; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 0987654321; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc với Mã số thuế 11 chữ số.
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Mã số thuế phải gồm 10 chữ số."; không gửi.
+  ghi_chu: Đặc tả mobile ghi câu lỗi khác SRS ("Mã số thuế phải gồm 10 hoặc 13 chữ số.") → dự kiến Fail câu chữ.
+- ma: TC-MB-CK-10-11
+  ten: Email liên hệ sai định dạng bị từ chối
+  uc: UC_NT_04
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-CK-10
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 0312345678; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: abc@; Điện thoại: 0987654321; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc với email "abc@".
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Email không đúng định dạng." dưới ô Email liên hệ; không gửi.
+- ma: TC-MB-CK-10-12
+  ten: Điện thoại liên hệ sai định dạng bị từ chối
+  uc: UC_NT_04
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-CK-10
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 0312345678; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 098765432; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc với điện thoại 9 chữ số.
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0." dưới ô Điện thoại liên hệ; không gửi.
+- ma: TC-MB-CK-10-14
+  ten: Mã số thuế của đơn vị Đang hoạt động bị từ chối
+  uc: UC_NT_04
+  muc:
+  - EX03
+  - BR04
+  man:
+  - MB-CK-10
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Seed có HTX Thí điểm Đang hoạt động, MST 0000000001.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 0000000001; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 0987654321; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc với MST 0000000001.
+  - Bấm "Gửi đăng ký".
+  mong_doi: Hiện "Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ."; không tạo đơn vị mới.
+- ma: TC-MB-CK-10-17
+  ten: Chọn tệp ĐKKD lớn hơn 5 MB thì bỏ tệp và báo lỗi
+  uc: UC_NT_04
+  muc:
+  - EX05
+  - BR03
+  man:
+  - MB-CK-10
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có tệp PDF 6 MB trong bộ nhớ emulator.
+  buoc:
+  - Mở màn đăng ký (deep link /dang-ky-thi-diem).
+  - Bấm "Chọn tệp", chọn tệp PDF 6 MB.
+  mong_doi: Hiện "Tệp vượt quá dung lượng cho phép."; tệp không được giữ.
+- ma: TC-MB-CK-10-19
+  ten: Bấm "Gửi đăng ký" nhiều lần khi đang gửi chỉ tạo một đơn vị
+  uc: UC_NT_04
+  muc:
+  - MF01
+  man:
+  - MB-CK-10
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Tên đơn vị: HTX Rau sạch Tân Hòa; Mã số thuế: 0312345684; Loại hình: Hợp tác xã; Chữ ký số: Đã có; Họ tên: Nguyễn Thị Hằng; Email: lienhe.tanhoa@example.vn; Điện thoại: 0987654321; tick ô đồng ý'
+  buoc:
+  - Mở màn đăng ký, nhập đủ ô bắt buộc.
+  - Bấm nhanh "Gửi đăng ký" 3 lần.
+  - Đăng nhập platform@agri.local, đếm đơn vị Chờ duyệt có MST này.
+  mong_doi: Nút ở trạng thái tải, bấm lặp không gửi thêm; chỉ có một đơn vị mới.
+- ma: TC-MB-XT-01-05
+  ten: Để trống Mật khẩu thì báo bắt nhập, giữ tài khoản
+  uc: UC_NT_01
+  muc:
+  - EX01
+  man:
+  - MB-XT-01
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập, tab "Cán bộ HTX".
+  du_lieu: 'Tài khoản: admin@htx-demo.local'
+  buoc:
+  - Nhập Tài khoản, để trống Mật khẩu.
+  - Bấm "Vào bảng điều khiển".
+  mong_doi: Hiện "Vui lòng nhập Mật khẩu."; ô Tài khoản giữ nguyên.
+- ma: TC-MB-XT-01-06
+  ten: Để trống số điện thoại nông hộ thì báo bắt nhập theo EX01
+  uc: UC_NT_01
+  muc:
+  - EX01
+  man:
+  - MB-XT-01
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  buoc:
+  - Chọn tab "Nông hộ".
+  - Để trống số điện thoại, bấm "Nhận mã OTP".
+  mong_doi: Hiện câu theo mẫu "Vui lòng nhập [tên trường]." cho ô số điện thoại; không gửi OTP.
+  ghi_chu: Đặc tả mobile ghi để trống số điện thoại hiện câu EX06 "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0." → dự kiến Fail.
+- ma: TC-MB-XT-01-07
+  ten: Tài khoản không tồn tại trả cùng thông báo như sai mật khẩu
+  uc: UC_NT_01
+  muc:
+  - EX02
+  - BR01
+  man:
+  - MB-XT-01
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập, tab "Cán bộ HTX".
+  du_lieu: 'Tài khoản: khongco@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Nhập email không có tài khoản và một mật khẩu.
+  - Bấm "Vào bảng điều khiển".
+  mong_doi: Banner đỏ "Tài khoản hoặc mật khẩu không đúng." giống hệt ca sai mật khẩu, không cho biết sai trường nào; ô Mật khẩu bị xóa.
+- ma: TC-MB-XT-01-09
+  ten: Tài khoản Đã khoá không đăng nhập được
+  uc: UC_NT_01
+  muc:
+  - EX04
+  - BR02
+  man:
+  - MB-XT-01
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Quản trị HTX đã khóa tài khoản chixem@htx-demo.local (khu Quản lý, Tài khoản).
+  du_lieu: 'Tài khoản: chixem@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Ở tab "Cán bộ HTX", nhập chixem@htx-demo.local và mật khẩu đúng.
+  - Bấm "Vào bảng điều khiển".
+  mong_doi: Hiện "Tài khoản đã bị khoá. Vui lòng liên hệ quản trị đơn vị."; không tạo phiên.
+  ghi_chu: Mở khóa lại sau khi chạy.
+- ma: TC-MB-XT-01-11
+  ten: Nông hộ của đơn vị bị tạm ngừng không nhận được OTP
+  uc: UC_NT_01
+  muc:
+  - EX05
+  - BR09
+  man:
+  - MB-XT-01
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Quản trị nền tảng đã tạm ngừng HTX Thí điểm.
+  du_lieu: 'Số điện thoại: 0912345678'
+  buoc:
+  - Chọn tab "Nông hộ", nhập 0912345678.
+  - Bấm "Nhận mã OTP".
+  - Mở hộp thư giả lập (deep link /hop-thu).
+  mong_doi: Hiện "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."; hộp thư giả lập không có tin OTP mới.
+  ghi_chu: Kích hoạt lại HTX Thí điểm sau khi chạy.
+- ma: TC-MB-XT-01-14
+  ten: Số điện thoại nông hộ không bắt đầu bằng 0 bị từ chối
+  uc: UC_NT_01
+  muc:
+  - EX06
+  - BR04
+  man:
+  - MB-XT-01
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  du_lieu: 'Số điện thoại: 8912345678'
+  buoc:
+  - Chọn tab "Nông hộ", nhập 8912345678.
+  - Bấm "Nhận mã OTP".
+  mong_doi: Hiện "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0."; không gửi OTP.
+- ma: TC-MB-XT-01-15
+  ten: Số điện thoại có khoảng trắng vẫn được nhận
+  uc: UC_NT_01
+  muc:
+  - BR04
+  - MF02
+  man:
+  - MB-XT-01
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  du_lieu: 'Số điện thoại: 0912 345 678'
+  buoc:
+  - Chọn tab "Nông hộ", nhập "0912 345 678".
+  - Bấm "Nhận mã OTP".
+  mong_doi: Không báo lỗi định dạng; chuyển sang bước nhập OTP; hộp thư giả lập có tin OTP tới 0912345678.
+- ma: TC-MB-XT-01-21
+  ten: Yêu cầu gửi OTP quá số lần cho phép thì bị tạm dừng gửi mã
+  uc: UC_NT_01
+  muc:
+  - EX10
+  - BR05
+  man:
+  - MB-XT-01
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Số 0912345678 chưa nhận OTP trong 15 phút qua (mặc định tối đa 3 lần gửi / 15 phút, cách nhau 60 giây).
+  buoc:
+  - Nhận OTP, bấm "Đổi số điện thoại", chờ 60 giây, bấm "Nhận mã OTP"; lặp tới lần gửi thứ 4.
+  mong_doi: Lần thứ 4 hiện "Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau" kèm số phút; hộp thư không có tin OTP thứ 4.
+- ma: TC-MB-XT-01-24
+  ten: Đang ở bước nhập OTP đổi tab rồi quay lại thì Nông hộ mở ở bước nhập số
+  uc: UC_NT_01
+  muc:
+  - AF03
+  man:
+  - MB-XT-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã nhận OTP cho 0912345678, đang ở bước nhập OTP.
+  buoc:
+  - Chọn tab "Cán bộ HTX".
+  - Chọn lại tab "Nông hộ".
+  mong_doi: Tab "Nông hộ" mở ở bước nhập số điện thoại, ô số trống, không còn ô "Mã OTP" (UC_NT_01 AC19).
+- ma: TC-MB-XT-01-26
+  ten: Mỗi vai trò cán bộ đơn vị đăng nhập vào khu Quản lý
+  uc: UC_NT_01
+  muc:
+  - BR03
+  - MF01
+  man:
+  - MB-XT-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Mật khẩu: Admin@123'
+  buoc:
+  - Lần lượt đăng nhập kythuat@htx-demo.local, donggoi@htx-demo.local, chixem@htx-demo.local (đăng xuất giữa các lần).
+  mong_doi: 'Cả ba vào khu Quản lý, màn "Tổng quan" của HTX Thí điểm (BR03: mọi vai trò cán bộ đơn vị vào Dashboard).'
+- ma: TC-MB-XT-01-27
+  ten: Ô Tài khoản bỏ khoảng trắng đầu và cuối khi đăng nhập
+  uc: UC_NT_01
+  muc:
+  - MF01
+  - MH01
+  man:
+  - MB-XT-01
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập, tab "Cán bộ HTX".
+  du_lieu: 'Tài khoản: "  admin@htx-demo.local  "; Mật khẩu: Admin@123'
+  buoc:
+  - Nhập tài khoản có dấu cách đầu và cuối, mật khẩu đúng.
+  - Bấm "Vào bảng điều khiển".
+  mong_doi: Đăng nhập thành công, vào khu Quản lý.
+- ma: TC-MB-XT-01-28
+  ten: Ô Mật khẩu ẩn ký tự khi gõ
+  uc: UC_NT_01
+  muc:
+  - MH01
+  man:
+  - MB-XT-01
+  loai: Security
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  du_lieu: 'Mật khẩu: Admin@123'
+  buoc:
+  - Gõ mật khẩu vào ô Mật khẩu.
+  - Chụp màn hình.
+  mong_doi: Ô Mật khẩu chỉ hiện ký tự che, không hiện chữ thật (MH01 STT 6).
+- ma: TC-MB-XT-01-31
+  ten: Mất kết nối khi đăng nhập thì báo lỗi, giữ dữ liệu, nút bấm lại được
+  uc: UC_NT_01
+  muc:
+  - EX15
+  man:
+  - MB-XT-01
+  cau_hoi_mo:
+  - CH-CK-XT-02
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập, tab "Cán bộ HTX".
+  du_lieu: 'Tài khoản: admin@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Nhập tài khoản và mật khẩu đúng.
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Bấm "Vào bảng điều khiển", chờ 30 giây.
+  mong_doi: Nút hiện trạng thái đang tải rồi hiện "Không kết nối được hệ thống. Vui lòng thử lại."; ô Tài khoản giữ nguyên; nút trở lại bấm được (UC_NT_01 AC20).
+  ghi_chu: Đặc tả mobile ghi câu đúng nhưng offline có thể treo ở trạng thái tải (câu hỏi mở 2) → nếu treo thì Fail.
+- ma: TC-MB-XT-01-32
+  ten: Mất kết nối khi nhận OTP thì báo lỗi dưới ô số điện thoại
+  uc: UC_NT_01
+  muc:
+  - EX15
+  man:
+  - MB-XT-01
+  cau_hoi_mo:
+  - CH-CK-XT-02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  du_lieu: 'Số điện thoại: 0912345678'
+  buoc:
+  - Chọn tab "Nông hộ", nhập 0912345678.
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Bấm "Nhận mã OTP", chờ 30 giây.
+  mong_doi: Hiện "Không kết nối được hệ thống. Vui lòng thử lại."; số đã nhập giữ nguyên; nút "Nhận mã OTP" bấm lại được.
+- ma: TC-MB-XT-01-33
+  ten: Đăng nhập xong chuyển thẳng vào đúng khu, không nháy màn hay điều hướng hai lần
+  uc: UC_NT_01
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-XT-01
+  cau_hoi_mo:
+  - CH-CK-XT-11
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Bật quay màn hình emulator.
+  du_lieu: 'Mật khẩu: Admin@123'
+  buoc:
+  - Đăng nhập admin@htx-demo.local.
+  - Xem lại bản quay chậm.
+  mong_doi: Sau khi bấm "Vào bảng điều khiển" chỉ có một lần chuyển màn tới "Tổng quan"; không thấy Trang chủ hay màn khác nháy qua.
+- ma: TC-MB-XT-01-34
+  ten: Đang có phiên mở màn Đăng nhập thì chuyển thẳng vào khu theo vai trò
+  uc: UC_NT_01
+  muc:
+  - AF08
+  - BR03
+  man:
+  - MB-XT-01
+  - MB-CK-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local.
+  buoc:
+  - Mở deep link /dang-nhap.
+  mong_doi: App chuyển thẳng tới khu Quản lý màn "Tổng quan", không hiện form đăng nhập.
+  ghi_chu: Đặc tả mobile ghi người đã có phiên không mở được màn này (route bị chặn) thay vì tự chuyển vào khu → dự kiến Fail.
+- ma: TC-MB-XT-01-36
+  ten: Đơn vị bị tạm ngừng khi đang có phiên thì thao tác kế tiếp về màn Đăng nhập
+  uc: UC_NT_01
+  muc:
+  - EX05
+  - BR10
+  man:
+  - MB-XT-01
+  cau_hoi_mo:
+  - CH-CK-XT-03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Máy A (emulator) đang đăng nhập admin@htx-b.local ở khu Quản lý.
+  buoc:
+  - Từ web hoặc máy khác, platform@agri.local tạm ngừng HTX B.
+  - Trên máy A, mở một màn khác trong khu Quản lý.
+  mong_doi: Phiên hết hiệu lực; thao tác kế tiếp đưa về màn Đăng nhập (MH01) kèm thông báo "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."
+  ghi_chu: Đặc tả mobile ghi bị đẩy ra khỏi khu, không về Đăng nhập, không thông báo → dự kiến Fail. Kích hoạt lại HTX B sau khi chạy.
+- ma: TC-MB-XT-01-37
+  ten: Màn Đăng nhập không tràn ngang, form ở đầu màn trên khổ 320 px
+  uc: UC_NT_01
+  muc:
+  - MF01
+  man:
+  - MB-XT-01
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Emulator Pixel_API_30 (320×640).
+  buoc:
+  - Mở màn Đăng nhập (deep link /dang-nhap).
+  - Thử vuốt ngang, mở bàn phím ở ô Mật khẩu.
+  mong_doi: Không cuộn ngang; form đăng nhập nằm ở đầu màn; nút "Vào bảng điều khiển" vẫn bấm được khi bàn phím mở (UC_NT_01 AC21).
+- ma: TC-MB-XT-02-01
+  ten: Gửi yêu cầu quên mật khẩu hiện thông báo chung và khóa nút 60 giây
+  uc: UC_NT_01
+  muc:
+  - MF04
+  man:
+  - MB-XT-02
+  - MB-XT-01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đang ở màn Đăng nhập.
+  du_lieu: 'Email: kythuat@htx-demo.local'
+  buoc:
+  - Bấm "Quên mật khẩu?".
+  - Nhập kythuat@htx-demo.local, bấm "Gửi hướng dẫn".
+  - Mở hộp thư giả lập.
+  mong_doi: Mở màn "Quên mật khẩu". Sau khi gửi hiện "Nếu email đã đăng ký, hướng dẫn đặt lại mật khẩu đã được gửi tới hộp thư."; nút đổi thành đếm ngược và bị khóa. Hộp thư giả lập có thư chứa liên kết đặt lại mật khẩu có token.
+- ma: TC-MB-XT-02-02
+  ten: Email không có tài khoản cũng nhận cùng thông báo, không có thư
+  uc: UC_NT_01
+  muc:
+  - MF04
+  - BR07
+  man:
+  - MB-XT-02
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Email: khongco@htx-demo.local'
+  buoc:
+  - Mở màn quên mật khẩu (deep link /quen-mat-khau).
+  - Nhập email không có tài khoản, bấm "Gửi hướng dẫn".
+  - Mở hộp thư giả lập.
+  mong_doi: Hiện đúng câu "Nếu email đã đăng ký, hướng dẫn đặt lại mật khẩu đã được gửi tới hộp thư." như email có thật; không có thư mới.
+- ma: TC-MB-XT-02-03
+  ten: Tài khoản Đã khoá yêu cầu quên mật khẩu không nhận được thư
+  uc: UC_NT_01
+  muc:
+  - BR07
+  man:
+  - MB-XT-02
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Quản trị HTX đã khóa chixem@htx-demo.local.
+  du_lieu: 'Email: chixem@htx-demo.local'
+  buoc:
+  - Mở màn quên mật khẩu (deep link /quen-mat-khau).
+  - Nhập chixem@htx-demo.local, bấm "Gửi hướng dẫn".
+  - Mở hộp thư giả lập.
+  mong_doi: 'Vẫn hiện thông báo chung; hộp thư không có thư đặt lại mật khẩu cho chixem@htx-demo.local (BR07: chỉ gửi cho tài khoản Hoạt động).'
+  ghi_chu: Mở khóa lại sau khi chạy.
+- ma: TC-MB-XT-02-04
+  ten: Để trống email thì báo bắt nhập
+  uc: UC_NT_01
+  muc:
+  - EX01
+  man:
+  - MB-XT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Mở màn quên mật khẩu (deep link /quen-mat-khau).
+  - Để trống Email, bấm "Gửi hướng dẫn".
+  mong_doi: Hiện "Vui lòng nhập Email."; không gửi yêu cầu.
+- ma: TC-MB-XT-02-06
+  ten: Hết 60 giây đếm ngược thì nút gửi lại bấm được
+  uc: UC_NT_01
+  muc:
+  - MF04
+  man:
+  - MB-XT-02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Email: kythuat@htx-demo.local'
+  buoc:
+  - Gửi hướng dẫn cho kythuat@htx-demo.local.
+  - Chờ 60 giây.
+  - Bấm "Gửi lại".
+  mong_doi: Trong 60 giây nút bị khóa và đếm ngược; hết giờ nút đổi thành "Gửi lại", bấm được và có thư thứ hai trong hộp thư.
+- ma: TC-MB-XT-03-01
+  ten: Dán liên kết trong thư, đặt mật khẩu mới rồi đăng nhập bằng mật khẩu mới
+  uc: UC_NT_01
+  muc:
+  - MF04
+  - BR07
+  man:
+  - MB-XT-03
+  - MB-XT-06
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã gửi hướng dẫn quên mật khẩu cho kythuat@htx-demo.local; liên kết lấy từ hộp thư giả lập.
+  du_lieu: 'Mật khẩu mới: MatKhauMoi@2026'
+  buoc:
+  - Mở màn đặt lại mật khẩu (deep link /dat-lai-mat-khau).
+  - Dán liên kết vào ô "Liên kết trong email".
+  - Nhập "Mật khẩu mới" và "Nhập lại mật khẩu" giống nhau, bấm "Đặt lại mật khẩu".
+  - Đăng nhập kythuat@htx-demo.local bằng mật khẩu mới.
+  mong_doi: Sau bước 2 hiện "Đang kiểm tra liên kết…" rồi form mật khẩu. Sau bước 3 về màn Đăng nhập có banner "Đặt lại mật khẩu thành công. Vui lòng đăng nhập." Bước 4 vào khu Quản lý (UC_NT_01 AC04).
+- ma: TC-MB-XT-03-03
+  ten: Đặt lại mật khẩu kết thúc mọi phiên đang mở của tài khoản
+  uc: UC_NT_01
+  muc:
+  - MF04
+  man:
+  - MB-XT-03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Máy B (web hoặc emulator khác) đang đăng nhập kythuat@htx-demo.local.
+  buoc:
+  - Trên emulator, làm luồng quên và đặt lại mật khẩu cho kythuat@htx-demo.local.
+  - Trên máy B, mở một màn cần đăng nhập.
+  mong_doi: Phiên trên máy B hết hiệu lực, phải đăng nhập lại (MF04 bước 6).
+- ma: TC-MB-XT-03-05
+  ten: Liên kết quá thời hạn bị từ chối
+  uc: UC_NT_01
+  muc:
+  - EX12
+  - BR07
+  man:
+  - MB-XT-03
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có liên kết đặt lại mật khẩu chưa dùng, đã quá thời hạn (mặc định AUTH_RESET_TTL = 30 phút).
+  buoc:
+  - Chờ quá 30 phút sau khi nhận thư.
+  - Mở màn đặt lại mật khẩu, dán liên kết.
+  mong_doi: Hiện "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."; không hiện form.
+- ma: TC-MB-XT-03-06
+  ten: Dán chuỗi token rác thì báo liên kết không hợp lệ
+  uc: UC_NT_01
+  muc:
+  - EX12
+  man:
+  - MB-XT-03
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  du_lieu: 'Chuỗi: abcdefghij0123456789'
+  buoc:
+  - Mở màn đặt lại mật khẩu (deep link /dat-lai-mat-khau).
+  - Dán chuỗi 20 ký tự ngẫu nhiên vào ô "Liên kết trong email".
+  mong_doi: Báo liên kết không còn hiệu lực theo câu "Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."; không hiện form mật khẩu.
+- ma: TC-MB-XT-03-09
+  ten: Để trống mật khẩu mới thì báo bắt nhập
+  uc: UC_NT_01
+  muc:
+  - EX01
+  man:
+  - MB-XT-03
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã mở form đặt lại mật khẩu bằng liên kết còn hạn.
+  buoc:
+  - Để trống hai ô mật khẩu.
+  - Bấm "Đặt lại mật khẩu".
+  mong_doi: Hiện "Vui lòng nhập Mật khẩu mới."; không gửi yêu cầu.
+- ma: TC-MB-XT-03-10
+  ten: Mất kết nối khi kiểm liên kết thì báo lỗi và cho thử lại
+  uc: UC_NT_01
+  muc:
+  - EX15
+  man:
+  - MB-XT-03
+  cau_hoi_mo:
+  - CH-CK-XT-02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có liên kết đặt lại mật khẩu còn hạn.
+  buoc:
+  - Mở màn đặt lại mật khẩu.
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Dán liên kết.
+  - Bật lại mạng.
+  mong_doi: Hiện "Không kết nối được hệ thống. Vui lòng thử lại."; dữ liệu giữ nguyên, có nút bấm lại được để kiểm lại liên kết khi có mạng (EX15).
+  ghi_chu: Đặc tả mobile ghi lỗi mạng khi kiểm token không có nút thử lại → dự kiến Fail.
+- ma: TC-MB-XT-03-12
+  ten: Bấm liên kết https trong email trên điện thoại mở thẳng màn đặt lại mật khẩu
+  uc: UC_NT_01
+  muc:
+  - MF04
+  man:
+  - MB-XT-03
+  cau_hoi_mo:
+  - CH-CK-XT-07
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần bản build thật có App Links (autoVerify) / tệp apple-app-site-association trên tsng.hopphu.vn; Expo Go trên emulator không bắt được liên kết https; bản cô lập gửi liên kết localhost.
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Bản build cài đặt thật có App Links/Universal Links, email chứa https://tsng.hopphu.vn/dat-lai-mat-khau?token=….
+  buoc:
+  - Mở thư trong ứng dụng email của điện thoại, bấm liên kết.
+  mong_doi: App mở thẳng màn đặt lại mật khẩu với token đã điền (Android và iOS).
+- ma: TC-MB-XT-04-02
+  ten: Hai ô mật khẩu kích hoạt không khớp thì báo lỗi
+  uc: UC_NT_02
+  muc:
+  - AF01
+  man:
+  - MB-XT-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã mở form kích hoạt bằng liên kết mời còn hạn.
+  du_lieu: 'Mật khẩu: KichHoat@2026; Nhập lại: KichHoat@2027'
+  buoc:
+  - Nhập "Mật khẩu" và "Nhập lại mật khẩu" khác nhau.
+  - Bấm "Kích hoạt".
+  mong_doi: Hiện "Mật khẩu nhập lại không khớp."; tài khoản vẫn Chờ kích hoạt.
+- ma: TC-MB-XT-04-03
+  ten: Để trống mật khẩu kích hoạt thì báo bắt nhập
+  uc: UC_NT_02
+  muc:
+  - AF01
+  man:
+  - MB-XT-04
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã mở form kích hoạt bằng liên kết mời còn hạn.
+  buoc:
+  - Để trống hai ô mật khẩu.
+  - Bấm "Kích hoạt".
+  mong_doi: Hiện "Vui lòng nhập Mật khẩu."; không gửi yêu cầu.
+- ma: TC-MB-XT-04-04
+  ten: Mật khẩu kích hoạt không đạt quy tắc thì báo lỗi
+  uc: UC_NT_02
+  muc:
+  - AF01
+  man:
+  - MB-XT-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã mở form kích hoạt bằng liên kết mời còn hạn.
+  du_lieu: 'Mật khẩu: abc'
+  buoc:
+  - Nhập "abc" vào hai ô mật khẩu.
+  - Bấm "Kích hoạt".
+  mong_doi: Banner báo mật khẩu chưa đạt quy tắc của UC_NT_01 ("Mật khẩu chưa đạt yêu cầu" kèm quy tắc); tài khoản vẫn Chờ kích hoạt.
+- ma: TC-MB-XT-04-05
+  ten: Liên kết mời đã dùng bị từ chối
+  uc: UC_NT_02
+  muc:
+  - AF01
+  - BR10
+  man:
+  - MB-XT-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Có liên kết mời đã dùng để kích hoạt.
+  buoc:
+  - Mở màn kích hoạt (deep link /kich-hoat), dán liên kết đã dùng.
+  mong_doi: Banner đỏ báo liên kết không còn hiệu lực; không hiện form mật khẩu; tài khoản không đổi.
+- ma: TC-MB-XT-04-06
+  ten: Gửi lại thư mời thì liên kết trong thư cũ hết hiệu lực
+  uc: UC_NT_02
+  muc:
+  - AF01
+  - BR10
+  man:
+  - MB-XT-04
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. admin@htx-demo.local đã mời moi.kt02@htx-demo.local, rồi gửi lại thư mời; hộp thư có hai thư.
+  buoc:
+  - Dán liên kết trong thư cũ vào màn kích hoạt.
+  - Dán liên kết trong thư mới.
+  mong_doi: Liên kết cũ bị từ chối (banner lỗi, không có form); liên kết mới mở được form đặt mật khẩu.
+- ma: TC-MB-XT-04-08
+  ten: Mở liên kết kích hoạt khi máy đang đăng nhập tài khoản khác
+  uc: UC_NT_02
+  muc:
+  - AF01
+  man:
+  - MB-XT-04
+  cau_hoi_mo:
+  - CH-CK-XT-07
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local. Có liên kết mời còn hạn của moi.kt03@htx-demo.local.
+  buoc:
+  - Mở deep link /kich-hoat?token=<token>.
+  mong_doi: Màn kích hoạt mở với lời chào người được mời, hoặc app báo rõ cần đăng xuất trước; không im lặng bỏ qua liên kết.
+  ghi_chu: Đặc tả mobile ghi /kich-hoat nằm trong nhóm (auth), bị chặn khi có phiên (câu hỏi mở 7) → dự kiến Fail.
+- ma: TC-MB-XT-04-09
+  ten: Mất kết nối khi bấm Kích hoạt thì báo lỗi, giữ dữ liệu
+  uc: UC_NT_01
+  muc:
+  - EX15
+  man:
+  - MB-XT-04
+  cau_hoi_mo:
+  - CH-CK-XT-02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Đã mở form kích hoạt bằng liên kết mời còn hạn.
+  du_lieu: 'Mật khẩu: KichHoat@2026'
+  buoc:
+  - Nhập hai ô mật khẩu giống nhau.
+  - Tắt mạng emulator (chế độ máy bay hoặc Extended controls > Cellular/Wi-Fi tắt).
+  - Bấm "Kích hoạt", chờ 30 giây.
+  mong_doi: Hiện "Không kết nối được hệ thống. Vui lòng thử lại."; dữ liệu giữ; nút "Kích hoạt" bấm lại được.
+- ma: TC-MB-XT-05-01
+  ten: Đăng nhập nhanh tài khoản Kỹ thuật vào khu Quản lý
+  uc: UC_NT_01
+  muc:
+  - BR03
+  man:
+  - MB-XT-05
+  - MB-XT-01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Backend bản cô lập bật devtools.
+  buoc:
+  - Mở màn Đăng nhập, bấm "Đăng nhập nhanh tài khoản demo".
+  - Bấm dòng kythuat@htx-demo.local.
+  mong_doi: Màn đăng nhập nhanh liệt kê tài khoản mẫu (họ tên, email, đơn vị, vai trò); bấm thì vào khu Quản lý màn "Tổng quan".
+- ma: TC-MB-XT-05-02
+  ten: Đăng nhập nhanh tài khoản Nông hộ vào khu nông dân
+  uc: UC_NT_01
+  muc:
+  - BR03
+  man:
+  - MB-XT-05
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Backend bản cô lập bật devtools.
+  buoc:
+  - Mở deep link /dang-nhap-nhanh.
+  - Bấm dòng nongho@htx-demo.local.
+  mong_doi: Vào khu nông dân (/nong-dan), không vào khu Quản lý.
+- ma: TC-MB-XT-06-01
+  ten: Hộp thư giả lập hiện tin OTP mới với người nhận và nội dung
+  uc: UC_NT_01
+  muc:
+  - MF02
+  - BR05
+  man:
+  - MB-XT-06
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập.
+  buoc:
+  - Ở tab "Nông hộ" nhận OTP cho 0912345678.
+  - Bấm "Hộp thư giả lập (xem mã OTP)", chờ tự tải lại (5 giây).
+  mong_doi: 'Có tin mới: kênh, thời điểm, người nhận là số 0912345678, nội dung có mã 6 số; chọn và sao chép được nội dung (NFR07).'
+- ma: TC-MB-XT-06-02
+  ten: Bấm "Xóa" làm trống hộp thư giả lập
+  uc: UC_NT_01
+  muc:
+  - MF02
+  man:
+  - MB-XT-06
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. App chưa đăng nhập. Hộp thư giả lập đang có ít nhất một tin.
+  buoc:
+  - Mở deep link /hop-thu.
+  - Bấm "Xóa" ở góc phải thanh đầu.
+  mong_doi: Mọi tin bị xóa; hiện "Chưa có tin" và "Gửi OTP hoặc yêu cầu đặt lại mật khẩu rồi quay lại đây."
+- ma: TC-MB-XT-06-03
+  ten: Người đang đăng nhập Quản trị HTX không mở được hộp thư giả lập
+  uc: UC_NT_01
+  muc:
+  - BR05
+  man:
+  - MB-XT-06
+  cau_hoi_mo:
+  - CH-CK-XT-07
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy (V up, M up), CSDL vừa seed. Đã đăng nhập admin@htx-demo.local.
+  buoc:
+  - Mở deep link /hop-thu.
+  mong_doi: Không xem được nội dung hộp thư (không lộ OTP của nông hộ cho cán bộ).

@@ -1,0 +1,475 @@
+khu: CHUNG
+ten_khu: Chung và phi chức năng
+owner: Nam Anh
+cases:
+- ma: TC-CHUNG-PHIEN-01
+  ten: Tắt hẳn app rồi mở lại vẫn còn phiên và vào đúng khu của vai trò
+  uc: CHUNG
+  muc:
+  - PQ
+  man:
+  - MB-CK-01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Có mạng. Đã đăng nhập lần lượt từng tài khoản ở dữ liệu.
+  du_lieu: admin@htx-demo.local (khu Quản lý), nongho@htx-demo.local (khu Nông hộ, OTP qua 0912345678), platform@agri.local (khu Nền tảng)
+  buoc:
+  - Đăng nhập tài khoản thứ nhất, chờ vào khu làm việc.
+  - Dừng hẳn app (Maestro stopApp hoặc vuốt khỏi danh sách đa nhiệm).
+  - Mở lại app, chờ hết màn "Đang mở…".
+  - Nếu đang ở Trang chủ, bấm "Vào khu làm việc".
+  - Lặp lại cho hai tài khoản còn lại (đăng xuất tài khoản trước).
+  mong_doi: Không phải đăng nhập lại. Trang chủ có thẻ "Đang đăng nhập" kèm nhãn vai trò, bấm "Vào khu làm việc" vào đúng khu của vai trò (Quản lý, Nông hộ, Nền tảng). Dữ liệu trong khu tải được.
+  ghi_chu: Hướng dẫn kiểm thử mục 5.3 ghi mở lại thì vào đúng khu; đặc tả Điều hướng và phiên ghi app mở lại vẫn dừng ở Trang chủ, không tự chuyển vào khu. Ghi nhận app có tự chuyển hay không.
+- ma: TC-CHUNG-PQ-12
+  ten: Trang công khai mở được khi chưa đăng nhập và khi đang đăng nhập bất kỳ vai trò
+  uc: CHUNG
+  muc:
+  - NFR04
+  - PQ
+  man:
+  - MB-CK-01
+  - MB-CK-03
+  - MB-CK-04
+  - MB-CK-08
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy `scripts/demo-data.mjs` (có tem của "Bưởi da xanh", GTIN 08931234560010, lô P-2026-0002).
+  du_lieu: Deep link /01/08931234560010/10/P-2026-0002; tài khoản nongho@htx-demo.local và platform@agri.local
+  buoc:
+  - Chưa đăng nhập, mở deep link hành trình, rồi mở Bài viết và Nhập mã tem.
+  - Đăng nhập nông hộ, mở lại deep link hành trình.
+  - Đăng xuất, đăng nhập quản trị nền tảng, mở lại deep link hành trình.
+  mong_doi: Cả ba lần hồ sơ hành trình của lô hiện đầy đủ, không màn nào đòi đăng nhập. Bài viết và Nhập mã tem dùng được khi là khách.
+  ghi_chu: Phần "không cần cài ứng dụng" của NFR04 là trang web công khai, kiểm trên web, ngoài phạm vi app mobile.
+- ma: TC-CHUNG-BAOMAT-01
+  ten: Quản trị HTX B không thấy dữ liệu HTX Thí điểm ở bất kỳ danh sách nào
+  uc: CHUNG
+  muc:
+  - BR-C06
+  man:
+  - MB-QL-TQ01
+  - MB-QL-NK01
+  - MB-QL-LT01
+  - MB-SX-02
+  - MB-SX-07
+  - MB-SX-10
+  - MB-SX-13
+  - MB-SX-15
+  - MB-QT-03
+  - MB-QT-06
+  - MB-QL-CB01
+  - MB-QL-CB04
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy `scripts/demo-data.mjs` (HTX Thí điểm có lô, tem, lượt quét, báo tem giả). Ghi lại tên vài bản ghi của HTX Thí điểm (vùng trồng, nông hộ, mã lô, sản phẩm, email cán bộ). Đăng nhập admin@htx-b.local.
+  du_lieu: admin@htx-b.local / Admin@123
+  buoc:
+  - Mở Tổng quan, tab Nhật ký, tab Lô & tem.
+  - Từ menu Thêm, mở Vùng trồng, Nông hộ, Danh mục vật tư, Quy trình mẫu, Sản phẩm & chứng nhận, Tài khoản & phân quyền, Audit log, Cảnh báo tem, Báo tem giả.
+  - Ở mỗi danh sách, tìm tên các bản ghi HTX Thí điểm đã ghi lại.
+  mong_doi: Không danh sách nào có bản ghi của HTX Thí điểm. Số liệu Tổng quan chỉ tính dữ liệu HTX B. Danh mục vật tư chỉ có mục của HTX B và mục dùng chung. Audit log không có dòng của HTX Thí điểm.
+- ma: TC-CHUNG-BAOMAT-08
+  ten: CCCD nông hộ hiện dạng che ở mọi màn với vai trò không phải Quản trị HTX
+  uc: CHUNG
+  muc:
+  - BR-C07
+  man:
+  - MB-SX-07
+  - MB-SX-08
+  - MB-QL-NK03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đăng nhập kythuat@htx-demo.local. Seed có nông hộ có CCCD.
+  du_lieu: kythuat@htx-demo.local / Admin@123
+  buoc:
+  - Mở Nông hộ, xem thẻ từng nông hộ.
+  - Mở chi tiết một nông hộ.
+  - Mở Nhập hộ nhật ký, mở ô chọn nông hộ.
+  mong_doi: CCCD chỉ hiện dạng che như `079•••••••523` (3 số đầu, 3 số cuối). Không có nút "Xem CCCD" ở bất kỳ đâu. Không màn nào hiện đủ 12 số.
+- ma: TC-CHUNG-BAOMAT-11
+  ten: Dữ liệu lưu trên máy chủ đặt tại Việt Nam
+  uc: CHUNG
+  muc:
+  - NFR05
+  man: []
+  loai: Security
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Yêu cầu về hạ tầng máy chủ, không quan sát được từ app mobile. Bản cô lập chạy trên máy cá nhân, không phải máy chủ triển khai thật.
+  tien_dieu_kien: Có quyền xem cấu hình hạ tầng máy chủ triển khai.
+  buoc:
+  - Xác định nơi đặt máy chủ ứng dụng, CSDL, kho tệp của bản triển khai.
+  mong_doi: Máy chủ ứng dụng, CSDL và kho tệp đặt tại Việt Nam.
+- ma: TC-CHUNG-NGHIEPVU-01
+  ten: Ngày được thu hoạch lấy ngày hết cách ly muộn nhất, giống nhau ở khu Nông hộ và khu Quản lý
+  uc: CHUNG
+  muc:
+  - BR-C01
+  - NFR08
+  man:
+  - MB-NH-07
+  - MB-NH-03
+  - MB-QL-LT02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Danh mục HTX Thí điểm có hai thuốc BVTV thời gian cách ly khác nhau, ví dụ 21 ngày và 3 ngày (thêm ở Danh mục vật tư nếu seed chưa có). Thửa T của nongho@htx-demo.local đang có vụ, chưa phun lần nào. Gọi được API đồng hồ demo (PUT /api/dev/clock).
+  du_lieu: 'Ngày D: phun thuốc cách ly 21 ngày; ngày D+9: phun thuốc cách ly 3 ngày. Ngày được thu hoạch kỳ vọng: D+21'
+  buoc:
+  - Ghim đồng hồ demo về ngày D. Nông hộ ghi nhật ký phun thuốc 21 ngày cho thửa T.
+  - Ghim đồng hồ về D+9. Nông hộ ghi phun thuốc 3 ngày cho thửa T. Kỹ thuật duyệt cả hai nhật ký.
+  - Xem ngày được thu hoạch ở Chi tiết vụ (khu Nông hộ) và khi bắt đầu ghi thu hoạch.
+  - Đăng nhập kythuat@htx-demo.local, ở Tạo lô thu hoạch chọn thửa T, xem ngày được thu hoạch.
+  - Ghim đồng hồ về D+20 rồi D+21, thử ghi thu hoạch và tạo lô mỗi ngày. Cuối cùng trả đồng hồ bằng {"today":null}.
+  mong_doi: Cả hai khu cùng hiện ngày được thu hoạch D+21 (không phải D+12 của lần phun gần nhất). Ngày D+20 thu hoạch và tạo lô bị chặn; ngày D+21 làm được.
+  ghi_chu: Cách đếm ngày phun (TBD-C01) chưa chốt; nếu hệ thống đếm khác một ngày thì ghi lại, so với cả hai khu cùng một cách đếm.
+- ma: TC-CHUNG-NGHIEPVU-02
+  ten: Tạo lô trước ngày được thu hoạch bị từ chối, chỉ Quản trị HTX ghi đè kèm lý do và ghi audit log
+  uc: CHUNG
+  muc:
+  - BR-C02
+  - BR-C08
+  - PQ
+  man:
+  - MB-QL-LT02
+  - MB-QT-06
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Thửa T vừa có nhật ký phun hôm nay với thuốc có thời gian cách ly lớn hơn 0 (nông hộ ghi, kỹ thuật duyệt).
+  du_lieu: kythuat@htx-demo.local, admin@htx-demo.local (Admin@123); lý do ghi đè "KT-MB-ghi đè thử"
+  buoc:
+  - Đăng nhập kythuat, mở Tạo lô thu hoạch, chọn thửa T, nhập sản lượng, bấm "Tạo lô".
+  - Đăng xuất, đăng nhập admin, lặp lại; bật ghi đè nhưng để trống lý do, bấm "Tạo lô".
+  - Nhập lý do ở dữ liệu, bấm "Tạo lô".
+  - Mở Audit log, tab "Ghi đè chặn thu hoạch".
+  mong_doi: Kỹ thuật bị từ chối, không có lựa chọn ghi đè, không tạo lô. Quản trị HTX bị báo thiếu lý do khi để trống; có lý do thì tạo được lô. Audit log có dòng "Ghi đè chặn thu hoạch" kèm lý do.
+- ma: TC-CHUNG-NGHIEPVU-03
+  ten: Lần phun ghi sau khi đã tạo lô làm lô bị cảnh báo cách ly, không đóng gói và không kích hoạt tem được
+  uc: CHUNG
+  muc:
+  - BR-C03
+  - BR-C08
+  man:
+  - MB-QL-NK04
+  - MB-QL-LT03
+  - MB-QL-LT06
+  - MB-QL-LT08
+  - MB-QT-06
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Thửa T đã qua cách ly và đã có lô thu hoạch L ngày H. Gọi được API đồng hồ demo.
+  du_lieu: Nhập hộ một lần phun ngày H-1 bằng thuốc cách ly 7 ngày (ngày được thu hoạch mới H+6 > H)
+  buoc:
+  - Đăng nhập kythuat, Nhập hộ nhật ký phun cho thửa T với ngày ở dữ liệu.
+  - Mở chi tiết lô L.
+  - Thử gộp và đóng gói lô L; thử tạo và kích hoạt tem cho lô L.
+  - Đăng nhập admin, xử lý cảnh báo cách ly của lô L. Mở Audit log.
+  mong_doi: Lô L bị gắn cảnh báo cách ly. Không đóng gói được, không kích hoạt tem được tới khi Quản trị HTX xử lý. Sau khi xử lý, audit log có dòng "Gỡ cảnh báo cách ly".
+  ghi_chu: Kiểm thêm khi nông hộ là người ghi lần phun (khu Nông hộ) nếu biểu mẫu nông hộ cho chọn ngày quá khứ.
+- ma: TC-CHUNG-NGHIEPVU-04
+  ten: Lần phun đang chờ duyệt vẫn chặn tạo lô ngay khi ghi
+  uc: CHUNG
+  muc:
+  - BR-C04
+  man:
+  - MB-NH-02
+  - MB-QL-LT02
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Thửa T của nông hộ đã hết cách ly, tạo lô đang được phép.
+  du_lieu: nongho@htx-demo.local; kythuat@htx-demo.local / Admin@123; thuốc có cách ly 7 ngày
+  buoc:
+  - Nông hộ ghi nhật ký phun cho thửa T, gửi thành công (trạng thái chờ duyệt). Đăng xuất.
+  - Kỹ thuật mở Tạo lô thu hoạch, chọn thửa T (không duyệt nhật ký trước).
+  mong_doi: Tạo lô cho thửa T bị chặn theo ngày được thu hoạch mới (hôm nay + 7) ngay cả khi nhật ký phun còn chờ duyệt.
+- ma: TC-CHUNG-NGHIEPVU-05
+  ten: Nhật ký đã lưu không sửa không xóa được ở mọi khu, sửa sai chỉ bằng sự kiện điều chỉnh
+  uc: CHUNG
+  muc:
+  - BR-C05
+  - BR-C08
+  man:
+  - MB-NH-05
+  - MB-QL-NK02
+  - MB-QT-06
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Có một nhật ký đã duyệt của nongho@htx-demo.local.
+  du_lieu: nongho@htx-demo.local; admin@htx-demo.local / Admin@123
+  buoc:
+  - Nông hộ mở Chi tiết nhật ký đó, tìm nút sửa, xóa.
+  - Admin mở Chi tiết nhật ký đó ở khu Quản lý, tìm nút sửa, xóa; tạo một sự kiện điều chỉnh đổi một giá trị, kèm lý do.
+  - Mở lại chi tiết nhật ký và Audit log tab "Sự kiện điều chỉnh".
+  mong_doi: Không khu nào có nút sửa hay xóa nhật ký. Điều chỉnh tạo bản ghi mới nối vào nhật ký, giá trị gốc vẫn còn, có "Mã kiểm chứng". Audit log có dòng "Sự kiện điều chỉnh" ghi giá trị cũ → mới và lý do.
+- ma: TC-CHUNG-NGHIEPVU-07
+  ten: GTIN và GLN sai số kiểm tra GS1 bị từ chối ở mọi form nhập mã
+  uc: CHUNG
+  muc:
+  - BR-C09
+  man:
+  - MB-SX-17
+  - MB-QT-02
+  - MB-SX-04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đăng nhập admin@htx-demo.local.
+  du_lieu: GTIN đúng 8931234560010, sai số kiểm tra 8931234560011, thiếu số 893123456001; GLN đúng 8931234000011, sai 8931234000012, 12 số 893123400001
+  buoc:
+  - Thêm sản phẩm, nhập lần lượt ba GTIN ở dữ liệu, bấm lưu mỗi lần.
+  - Hồ sơ đơn vị, nhập lần lượt ba GLN vào "GLN trụ sở", lưu mỗi lần.
+  - Thêm vùng / cơ sở loại cơ sở đóng gói, nhập lần lượt ba GLN, lưu mỗi lần.
+  mong_doi: Mã sai độ dài hoặc sai số kiểm tra GS1 bị báo lỗi tại ô, không lưu. Mã đúng lưu được. Ba form cùng một quy tắc.
+  ghi_chu: Câu lỗi GLN ở hai form khác nhau (profileForm.ts "cần 13 chữ số", vung-trong.tsx "cần đủ 13 số"); ghi lại nếu nhóm muốn thống nhất. SSCC do hệ thống sinh khi tạo tem thùng, không có ô nhập.
+- ma: TC-CHUNG-NGHIEPVU-08
+  ten: Thuốc trạng thái Cấm không hiện trong ô chọn khi nông hộ ghi và khi cán bộ nhập hộ
+  uc: CHUNG
+  muc:
+  - BR-C10
+  man:
+  - MB-NH-02
+  - MB-QL-NK04
+  - MB-SX-10
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Danh mục có một thuốc BVTV trạng thái Cấm, tên ghi lại (đặt ở Danh mục vật tư hoặc danh mục dùng chung nếu seed chưa có).
+  du_lieu: nongho@htx-demo.local; kythuat@htx-demo.local / Admin@123
+  buoc:
+  - Nông hộ mở Ghi nhật ký bước phun thuốc, mở ô chọn thuốc, tìm tên thuốc Cấm.
+  - Kỹ thuật mở Nhập hộ nhật ký bước phun thuốc, mở ô chọn thuốc, tìm tên thuốc Cấm.
+  - Kỹ thuật mở Danh mục vật tư.
+  mong_doi: Thuốc Cấm không có trong ô chọn ở cả hai nơi. Danh mục vật tư vẫn liệt kê thuốc đó kèm trạng thái Cấm.
+- ma: TC-CHUNG-NGHIEPVU-09
+  ten: Đơn vị bị tạm ngừng thì cán bộ không đăng nhập được, mở lại thì đăng nhập được
+  uc: CHUNG
+  muc:
+  - BR-C11
+  man:
+  - MB-NT-02
+  - MB-XT-01
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: HTX B đang hoạt động.
+  du_lieu: platform@agri.local, admin@htx-b.local (Admin@123); lý do tạm ngừng "KT-MB-tạm ngừng thử"
+  buoc:
+  - Đăng nhập platform, mở chi tiết HTX B, bấm "Tạm ngừng", nhập lý do, xác nhận. Đăng xuất.
+  - Đăng nhập admin@htx-b.local bằng mật khẩu.
+  - Đăng nhập platform, "Mở lại" HTX B. Đăng xuất. Đăng nhập lại admin@htx-b.local.
+  mong_doi: Khi HTX B tạm ngừng, đăng nhập bị từ chối với "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng." và không vào khu Quản lý. Sau khi mở lại, đăng nhập được.
+- ma: TC-CHUNG-NGHIEPVU-11
+  ten: Hồ sơ hành trình công khai chỉ hiện nhật ký đã duyệt
+  uc: CHUNG
+  muc:
+  - BR-C12
+  man:
+  - MB-QL-NK01
+  - MB-CK-04
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Đã chạy `scripts/demo-data.mjs`. Thửa–vụ nguồn của lô P-2026-0002 có nhật ký ở các trạng thái khác nhau; nếu chưa có thì nông hộ ghi thêm một nhật ký và kỹ thuật từ chối một nhật ký khác.
+  du_lieu: Deep link /01/08931234560010/10/P-2026-0002
+  buoc:
+  - Kythuat mở Nhật ký canh tác, lọc theo thửa nguồn của lô, ghi lại nhật ký từng trạng thái.
+  - Chưa đăng nhập, mở deep link hành trình, đối chiếu dòng thời gian với danh sách đã ghi.
+  mong_doi: Dòng thời gian công khai chỉ gồm nhật ký đã duyệt. Nhật ký chờ duyệt hoặc bị từ chối không xuất hiện.
+- ma: TC-CHUNG-DEMO-01
+  ten: OTP, thư đặt lại mật khẩu và thư mời đều gửi giả lập vào hộp thư giả lập
+  uc: CHUNG
+  muc:
+  - NFR07
+  man:
+  - MB-XT-06
+  - MB-NT-09
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, devtools bật.
+  du_lieu: Số 0912345678; email kythuat@htx-demo.local; email mời kt-mb-moi@htx-demo.local
+  buoc:
+  - Ở Đăng nhập tab "Nông hộ", yêu cầu OTP cho số ở dữ liệu.
+  - Ở Quên mật khẩu, gửi yêu cầu cho kythuat@htx-demo.local.
+  - Đăng nhập admin@htx-demo.local, mời người dùng với email ở dữ liệu. Đăng xuất.
+  - Mở Hộp thư giả lập (hoặc tab "Tôi" › "Hộp thư giả lập" của quản trị nền tảng).
+  mong_doi: Hộp thư có ba tin mới (OTP cho số điện thoại, thư đặt lại mật khẩu, thư mời). Mỗi tin ghi kênh, người nhận, nội dung. Không có tin nào gửi ra ngoài thật.
+- ma: TC-CHUNG-MANG-03
+  ten: Mất mạng đúng lúc bấm Lưu thì báo lỗi và giữ nguyên dữ liệu đã nhập để gửi lại
+  uc: CHUNG
+  muc:
+  - BR-C14
+  man:
+  - MB-SX-12
+  - MB-SX-09
+  - MB-QT-05
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Đăng nhập admin@htx-demo.local, mở Thêm vật tư.
+  du_lieu: Tên "KT-MB-Phân bón thử mạng", điền đủ các ô bắt buộc
+  buoc:
+  - Điền form.
+  - Bật chế độ máy bay, bấm lưu.
+  - Đọc thông báo, kiểm tra các ô.
+  - Tắt chế độ máy bay, bấm lưu lần nữa.
+  - Lặp lại với Thêm nông hộ và Sửa tài khoản.
+  mong_doi: Khi mất mạng app báo lỗi (không treo nút ở trạng thái tải), mọi ô vẫn giữ giá trị đã nhập. Có mạng lại bấm lưu thành công, danh sách chỉ có một bản ghi mới.
+  ghi_chu: Nhật ký nông hộ có hàng đợi offline riêng, không thuộc ca này.
+- ma: TC-CHUNG-QUYEN-03
+  ten: Thu hồi quyền camera trong Cài đặt khi app chạy nền, quay lại app không văng và còn phiên
+  uc: CHUNG
+  muc:
+  - NFR01
+  - PQ
+  man:
+  - MB-QL-LT10
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Quyền camera đã cấp. Đăng nhập donggoi@htx-demo.local, đang ở tab "Quét", camera đang chạy.
+  buoc:
+  - Bấm Home, vào Cài đặt › Ứng dụng › Expo Go › Quyền, thu hồi camera.
+  - Mở lại app từ danh sách đa nhiệm.
+  mong_doi: Android khởi động lại tiến trình app; app mở lại không văng, vẫn đăng nhập, màn quét hiện câu cần quyền camera và ô nhập mã.
+- ma: TC-CHUNG-GIAODIEN-10
+  ten: Số dùng dấu chấm ngăn nghìn và dấu phẩy thập phân
+  uc: CHUNG
+  muc:
+  - BR-C13
+  man:
+  - MB-QL-TQ01
+  - MB-SX-03
+  - MB-SX-05
+  - MB-QL-LT03
+  - MB-QL-LT09
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy `scripts/demo-data.mjs`. Có vùng trồng diện tích lẻ (ví dụ 12,4 ha) và lô sản lượng trên 1000 kg; tạo thêm nếu thiếu.
+  buoc:
+  - Mở Tổng quan, đọc các thẻ số và biểu đồ.
+  - Mở chi tiết vùng trồng, chi tiết thửa, chi tiết lô, chi tiết đợt tem.
+  mong_doi: Số nguyên từ 1000 trở lên có dấu chấm ngăn nghìn (1.240). Số thập phân dùng dấu phẩy (12,4 ha). Không có dấu phẩy ngăn nghìn hay dấu chấm thập phân.
+- ma: TC-CHUNG-TRUYCAP-01
+  ten: TalkBack đọc được nhãn của nút chỉ có biểu tượng
+  uc: CHUNG
+  muc:
+  - NFR01
+  - NFR06
+  man:
+  - MB-NH-05
+  - MB-QL-NK02
+  - MB-QL-TQ01
+  - MB-QT-01
+  loai: Accessibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bật TalkBack. Đăng nhập nông hộ, sau đó Quản trị HTX. Có nhật ký có ảnh.
+  buoc:
+  - Vuốt qua nút Quay lại ở thanh tiêu đề (chỉ có mũi tên) của một màn chi tiết.
+  - Vuốt qua ô ảnh trong chi tiết nhật ký (khu Nông hộ và khu Quản lý).
+  - Vuốt qua các tab ở thanh tab dưới và các ô trong menu Thêm.
+  - Vuốt qua biểu đồ ở Tổng quan.
+  mong_doi: Mỗi phần tử đọc ra nhãn tiếng Việt có nghĩa và vai trò nút (ví dụ "Xem ảnh lớn", "Xem ảnh", tên tab, tên mục menu, "Lượt quét theo tuần" kèm số liệu). Không có phần tử bấm được mà TalkBack chỉ đọc "Nút" hoặc tên biểu tượng tiếng Anh.
+- ma: TC-CHUNG-TUONGTHICH-01
+  ten: Màn công khai trên emulator 320×640 không cuộn ngang, không tràn chữ
+  uc: CHUNG
+  muc:
+  - NFR01
+  man:
+  - MB-CK-01
+  - MB-CK-02
+  - MB-CK-03
+  - MB-CK-04
+  - MB-CK-05
+  - MB-CK-07
+  - MB-CK-08
+  - MB-CK-09
+  - MB-CK-10
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Emulator Pixel_API_30 320×640. Đã chạy `scripts/demo-data.mjs`. Chưa đăng nhập.
+  buoc:
+  - Mở từng màn ở `man` (hành trình mở bằng deep link tem hợp lệ và tem sai).
+  - Cuộn dọc hết màn, vuốt ngang ở giữa màn.
+  - Chụp màn hình mỗi màn.
+  mong_doi: Không màn nào cuộn ngang được hay có phần nội dung bị cắt ngoài mép phải. Chữ xuống dòng, nút đủ rộng để đọc hết nhãn.
+  ghi_chu: 320 hẹp hơn mức 360px của NFR01. Lỗi chỉ thấy ở 320 thì ghi Low và đối chiếu lại ở 360 (TUONGTHICH-03) trước khi kết luận trái NFR01.
+- ma: TC-CHUNG-TUONGTHICH-02
+  ten: Màn nông hộ trên emulator 320×640 không cuộn ngang, ô công việc đọc được
+  uc: CHUNG
+  muc:
+  - NFR01
+  man:
+  - MB-NH-01
+  - MB-NH-02
+  - MB-NH-03
+  - MB-NH-04
+  - MB-NH-05
+  - MB-NH-06
+  - MB-NH-07
+  - MB-NH-08
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Emulator 320×640. Đăng nhập nongho@htx-demo.local.
+  buoc:
+  - Mở từng màn ở `man`.
+  - Cuộn dọc hết màn, vuốt ngang ở giữa màn.
+  mong_doi: Không cuộn ngang. Ba ô công việc mỗi hàng ở Trang chính hiện đủ nhãn, không chồng chữ. Form Ghi nhật ký và ảnh chụp vừa bề ngang.
+- ma: TC-CHUNG-TUONGTHICH-05
+  ten: Màn quản trị trên web ở 1280px và 1440px, bảng nhiều cột mở form dạng ngăn kéo
+  uc: CHUNG
+  muc:
+  - NFR02
+  man: []
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: NFR02 chỉ áp dụng cho web quản trị trên màn máy tính; app mobile không có màn 1280px hay bảng nhiều cột. Ngoài phạm vi kiểm thử app mobile.
+  tien_dieu_kien: Web quản trị mở trên trình duyệt máy tính.
+  buoc:
+  - Đặt cửa sổ 1280px rồi 1440px, mở các màn có bảng từ 6 cột.
+  mong_doi: Hiển thị đủ; form mở dạng ngăn kéo hoặc hộp thoại.
+- ma: TC-CHUNG-TUONGTHICH-06
+  ten: Mọi màn quản trị dùng chung khung menu trái và thanh đầu trang
+  uc: CHUNG
+  muc:
+  - NFR03
+  man: []
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: NFR03 là bố cục web. Trên mobile menu trái được thay bằng thanh tab và lưới ô menu Thêm (đặc tả 05, MB-QT-01), không có thanh đầu trang như web.
+  tien_dieu_kien: Web quản trị mở trên trình duyệt máy tính.
+  buoc:
+  - Mở các màn quản trị trên web.
+  mong_doi: Mọi màn có menu trái, thanh đầu trang có tên đơn vị, vai trò, đăng xuất.
+- ma: TC-CHUNG-HIEUNANG-01
+  ten: Thời gian mở app lạnh tới Trang chủ khi chưa đăng nhập
+  uc: CHUNG
+  muc:
+  - NFR01
+  man:
+  - MB-CK-01
+  loai: Performance
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Emulator vừa khởi động lại, bản cô lập chạy, chưa đăng nhập. Metro đã đóng gói xong bundle (lần mở đầu tiên không tính).
+  buoc:
+  - Dừng hẳn app. Bấm biểu tượng, bấm đồng hồ bấm giờ.
+  - Dừng đồng hồ khi Trang chủ hiện nút "Quét tem QR" và danh sách bài viết.
+  - Lặp lại 5 lần, lấy trung vị.
+  mong_doi: Trung vị không quá 5 giây, không lần nào treo ở "Đang mở…".
+  ghi_chu: SRS không nêu ngưỡng thời gian; 5 giây là ngưỡng nhóm kiểm thử đặt cho emulator. Ghi cả 5 số đo vào kết quả.

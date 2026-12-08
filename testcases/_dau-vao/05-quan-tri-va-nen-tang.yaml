@@ -1,0 +1,852 @@
+khu: QT-NT
+ten_khu: Quản trị đơn vị và nền tảng
+owner: Nam Anh
+tep_test_case: testcases/05-quan-tri-va-nen-tang.yaml
+phien_ban_sut: 0f65843
+uc:
+- ma: UC_NT_02
+  ten: Quản lý tài khoản và phân quyền
+  tep_yeu_cau: requirements/uc/UC_NT_02.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Mời người dùng
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-03
+    - MB-QT-04
+    ghi_chu:
+    - Màn riêng thay hộp thoại; kiểm lỗi hoàn toàn ở server
+    nguon: docs/srs/srs.md:539
+  - ma: MF02
+    mo_ta: Sửa tài khoản, đổi vai trò
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-05
+    ghi_chu:
+    - Ô vai trò khoá với chính mình
+    nguon: docs/srs/srs.md:549
+  - ma: MF03
+    mo_ta: Khóa, mở khóa tài khoản
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-05
+    ghi_chu:
+    - Câu xác nhận khớp MH05
+    nguon: docs/srs/srs.md:558
+  - ma: MF04
+    mo_ta: Thêm vai trò riêng
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu:
+    - Chỉ có trên web; mobile chỉ xem vai trò riêng
+    nguon: docs/srs/srs.md:567
+  - ma: AF02
+    mo_ta: Tài khoản đang "Chờ kích hoạt"
+    xu_ly_srs: Hộp thoại có thêm nút "Gửi lại lời mời"; bấm thì gửi thư mời mới, thư cũ hết hiệu lực
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-05
+    ghi_chu:
+    - 'Lỗi có `field: status` không hiện (xem Câu hỏi mở)'
+    nguon: docs/srs/srs.md:581
+  - ma: AF03
+    mo_ta: Bấm "Huỷ" hoặc đóng hộp thoại
+    xu_ly_srs: Không lưu thay đổi
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Huỷ form bằng nút quay lại
+    nguon: docs/srs/srs.md:582
+  - ma: AF04
+    mo_ta: Bấm "Huỷ" ở hộp xác nhận
+    xu_ly_srs: Giữ nguyên trạng thái
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Huỷ form bằng nút quay lại
+    nguon: docs/srs/srs.md:583
+  - ma: EX01
+    mo_ta: Người không có quyền mở màn hoặc gửi thao tác
+    xu_ly_srs: Không hiển thị dữ liệu; không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-03
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - 'Câu khác: "Bạn không có quyền truy cập trang này."'
+    nguon: docs/srs/srs.md:698
+  - ma: EX02
+    mo_ta: Trường bắt buộc để trống hoặc quá độ dài
+    xu_ly_srs: Giữ hộp thoại và dữ liệu
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    - '[Tên trường] tối đa [n] ký tự.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Câu do server trả
+    nguon: docs/srs/srs.md:699
+  - ma: EX03
+    mo_ta: Email sai định dạng
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Email không đúng định dạng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Câu do server trả
+    nguon: docs/srs/srs.md:700
+  - ma: EX04
+    mo_ta: Email đã có tài khoản
+    xu_ly_srs: Không tạo tài khoản
+    thong_bao:
+    - Email này đã có tài khoản.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Câu do server trả
+    nguon: docs/srs/srs.md:701
+  - ma: EX05
+    mo_ta: Tên vai trò trùng
+    xu_ly_srs: Không tạo vai trò
+    thong_bao:
+    - Tên vai trò đã tồn tại.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:702
+  - ma: EX06
+    mo_ta: Tự khóa hoặc tự đổi vai trò của mình
+    xu_ly_srs: Không thay đổi
+    thong_bao:
+    - Bạn không thể khoá hoặc đổi vai trò của chính mình.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - Câu do server trả
+    nguon: docs/srs/srs.md:703
+  - ma: EX07
+    mo_ta: Không chọn quyền nào
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng chọn ít nhất một quyền.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:704
+  - ma: EX08
+    mo_ta: Lỗi khi lưu hoặc mất kết nối
+    xu_ly_srs: Không thay đổi dữ liệu; giữ hộp thoại và dữ liệu đã nhập
+    thong_bao:
+    - Không lưu được thay đổi. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-04
+    - MB-QT-05
+    ghi_chu:
+    - '"Không lưu được thay đổi. Vui lòng thử lại."'
+    nguon: docs/srs/srs.md:705
+- ma: UC_NT_03
+  ten: Cập nhật hồ sơ đơn vị
+  tep_yeu_cau: requirements/uc/UC_NT_03.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Cập nhật thông tin pháp lý và mã GS1
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - MST nhận cả 13 số; không có "✓" cho GLN
+    nguon: docs/srs/srs.md:761
+  - ma: MF02
+    mo_ta: Tải logo
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - 'Chỉ PNG (SRS: PNG/SVG)'
+    nguon: docs/srs/srs.md:770
+  - ma: MF03
+    mo_ta: Thay bản scan giấy ĐKKD
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - PDF/JPG/PNG ≤ 5 MB
+    nguon: docs/srs/srs.md:778
+  - ma: MF04
+    mo_ta: Cập nhật chứng thư số
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - Hiện thông báo "sẽ có ở bản chính thức"
+    nguon: docs/srs/srs.md:786
+  - ma: AF01
+    mo_ta: Rời màn khi có thay đổi chưa lưu
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Rời trang?" với "Rời trang" / "Ở lại"
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:797
+  - ma: AF02
+    mo_ta: Đơn vị chưa có logo
+    xu_ly_srs: Ô logo hiện chữ "Logo đơn vị"; trang tra cứu hiện tên đơn vị thay logo
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:798
+  - ma: AF03
+    mo_ta: Đơn vị chưa tải bản scan ĐKKD khi đăng ký
+    xu_ly_srs: Khối bản scan hiện "Chưa có tệp" và nút "Tải tệp lên" thay "Thay tệp"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:799
+  - ma: EX01
+    mo_ta: Người không có quyền mở màn hoặc gửi thao tác
+    xu_ly_srs: Không hiển thị dữ liệu; không lưu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - Câu khác SRS
+    nguon: docs/srs/srs.md:874
+  - ma: EX02
+    mo_ta: Trường bắt buộc để trống
+    xu_ly_srs: Viền đỏ trường lỗi; không lưu
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:875
+  - ma: EX03
+    mo_ta: MST không đủ 10 chữ số
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Mã số thuế phải gồm 10 chữ số.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:876
+  - ma: EX04
+    mo_ta: MST đã thuộc đơn vị khác
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Mã số thuế đã được đơn vị khác sử dụng trên nền tảng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:877
+  - ma: EX05
+    mo_ta: GLN sai độ dài hoặc sai số kiểm tra
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - 'GLN không hợp lệ: cần 13 chữ số và đúng số kiểm tra GS1.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:878
+  - ma: EX06
+    mo_ta: Ngày cấp sai định dạng hoặc sau hôm nay; điện thoại, email sai định dạng
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Ngày cấp ĐKKD không hợp lệ.
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    - Email không đúng định dạng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:879
+  - ma: EX07
+    mo_ta: Tệp sai định dạng
+    xu_ly_srs: Bỏ tệp vừa chọn; giữ tệp cũ
+    thong_bao:
+    - Logo phải là tệp PNG hoặc SVG.
+    - Định dạng tệp không được hỗ trợ.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - 'Logo: "Logo phải là tệp PNG."'
+    nguon: docs/srs/srs.md:880
+  - ma: EX08
+    mo_ta: Tệp quá dung lượng
+    xu_ly_srs: Bỏ tệp vừa chọn; giữ tệp cũ
+    thong_bao:
+    - Logo tối đa 2 MB.
+    - Tệp vượt quá dung lượng cho phép.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - 'Logo: "Logo phải là tệp PNG."'
+    nguon: docs/srs/srs.md:881
+  - ma: EX09
+    mo_ta: Lỗi khi lưu hoặc mất kết nối
+    xu_ly_srs: Giữ dữ liệu đã nhập trên màn; dữ liệu đã lưu không đổi
+    thong_bao:
+    - Không lưu được thay đổi. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-02
+    ghi_chu:
+    - EX03 câu khác ("10 hoặc 13 chữ số")
+    nguon: docs/srs/srs.md:882
+- ma: UC_NT_05
+  ten: Duyệt đơn vị đăng ký
+  tep_yeu_cau: requirements/uc/UC_NT_05.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Duyệt đơn vị
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-01
+    - MB-NT-02
+    ghi_chu:
+    - Nút duyệt chỉ trong chi tiết; câu xác nhận khác MH03
+    nguon: docs/srs/srs.md:1079
+  - ma: MF02
+    mo_ta: Từ chối đơn vị
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1090
+  - ma: AF01
+    mo_ta: Bấm tab "Đang hoạt động"
+    xu_ly_srs: Hiện đơn vị đã duyệt; cột thao tác không có "Duyệt", "Từ chối"; bấm tên mở MH02 chỉ xem
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-01
+    - MB-NT-02
+    ghi_chu:
+    - Thêm tab "Tạm ngừng"
+    nguon: docs/srs/srs.md:1103
+  - ma: AF02
+    mo_ta: Bấm tab "Bị từ chối"
+    xu_ly_srs: Hiện đơn vị bị từ chối; MH02 hiện thêm lý do, người và thời điểm từ chối; không có thao tác
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-01
+    - MB-NT-02
+    ghi_chu:
+    - Thêm tab "Tạm ngừng"
+    nguon: docs/srs/srs.md:1104
+  - ma: AF03
+    mo_ta: Bấm "Huỷ" ở hộp xác nhận / hộp lý do
+    xu_ly_srs: Không thay đổi
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1105
+  - ma: AF04
+    mo_ta: Bấm menu "Đồng bộ Cổng TXNG (GĐ 2)" hoặc "Cấu hình hệ thống"
+    xu_ly_srs: Hiện "Chức năng sắp có." (Phần I mục 8; TBD-C18)
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Theo phạm vi đã duyệt
+    nguon: docs/srs/srs.md:1106
+  - ma: AF05
+    mo_ta: Bấm menu "Danh mục dùng chung" hoặc "Quy trình mẫu chuẩn"
+    xu_ly_srs: Chuyển sang UC_NT_06
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-09
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1107
+  - ma: EX01
+    mo_ta: Người không phải Quản trị nền tảng mở màn hoặc gửi thao tác
+    xu_ly_srs: Không hiển thị dữ liệu; không thay đổi
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man: []
+    ghi_chu:
+    - Chặn bằng nhóm route theo vai trò, không hiện câu EX01
+    nguon: docs/srs/srs.md:1204
+  - ma: EX02
+    mo_ta: Lý do trống hoặc dưới 10 ký tự
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng nhập lý do từ chối (ít nhất 10 ký tự).
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1205
+  - ma: EX03
+    mo_ta: Đơn vị đã được xử lý bởi người khác
+    xu_ly_srs: Không thay đổi; tải lại danh sách và số đếm
+    thong_bao:
+    - Đơn vị này đã được xử lý. Danh sách đã được cập nhật.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1206
+  - ma: EX04
+    mo_ta: Không tạo được tài khoản hoặc không gửi được thư mời
+    xu_ly_srs: Đơn vị giữ "Chờ duyệt"; không tạo tài khoản
+    thong_bao:
+    - Không duyệt được đơn vị. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-NT-02
+    ghi_chu:
+    - App hiện câu chung thay vì "Không duyệt được đơn vị. Vui lòng thử lại."
+    nguon: docs/srs/srs.md:1207
+  - ma: EX05
+    mo_ta: Lỗi khi lưu hoặc mất kết nối
+    xu_ly_srs: Không thay đổi trạng thái
+    thong_bao:
+    - Không lưu được thay đổi. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1208
+- ma: UC_NT_06
+  ten: Quản lý danh mục dùng chung và quy trình chuẩn
+  tep_yeu_cau: requirements/uc/UC_NT_06.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Thêm, sửa mục danh mục dùng chung
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu:
+    - Chỉ trên web
+    nguon: docs/srs/srs.md:1258
+  - ma: MF02
+    mo_ta: Ngừng dùng mục danh mục
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-04
+    - MB-NT-05
+    ghi_chu:
+    - Thông báo "Đã lưu." thay cho "Đã ngừng dùng [tên mục]."
+    nguon: docs/srs/srs.md:1269
+  - ma: MF03
+    mo_ta: Quản lý quy trình mẫu chuẩn
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Chỉ xem
+    man:
+    - MB-NT-05
+    - MB-NT-06
+    ghi_chu:
+    - Soạn kéo thả bỏ theo phạm vi
+    nguon: docs/srs/srs.md:1277
+  - ma: AF01
+    mo_ta: Bấm "Huỷ" hoặc đóng form khi có thay đổi
+    xu_ly_srs: Hỏi "Bạn có thay đổi chưa lưu. Đóng form?"; chọn đóng thì không lưu
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Không có form trên mobile
+    nguon: docs/srs/srs.md:1291
+  - ma: AF02
+    mo_ta: 'Danh mục Thuốc BVTV, Phân bón: dùng nút "Nhập từ Excel"'
+    xu_ly_srs: Theo luồng nhập Excel của UC_SX_03, mục nhập vào có nguồn "Dùng chung" (phạm vi Màn, TBD-C02)
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Theo phạm vi
+    nguon: docs/srs/srs.md:1292
+  - ma: AF03
+    mo_ta: Gõ từ khóa vào ô tìm kiếm của bảng
+    xu_ly_srs: Lọc theo tên mục
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-04
+    - MB-NT-05
+    ghi_chu:
+    - Tìm theo tên/mã/hoạt chất/cây trồng
+    nguon: docs/srs/srs.md:1293
+  - ma: AF04
+    mo_ta: Bấm menu "Doanh nghiệp đăng ký"
+    xu_ly_srs: Chuyển sang UC_NT_05
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1294
+  - ma: EX01
+    mo_ta: Người không phải Quản trị nền tảng mở màn hoặc gửi thao tác
+    xu_ly_srs: Không hiển thị dữ liệu; không thay đổi
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1393
+  - ma: EX02
+    mo_ta: Trường bắt buộc trống, sai kiểu hoặc ngoài khoảng
+    xu_ly_srs: Giữ form và dữ liệu
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    - Thời gian cách ly phải là số nguyên từ 0 đến 365.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Không có form
+    nguon: docs/srs/srs.md:1394
+  - ma: EX03
+    mo_ta: Mục đã tồn tại
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Mục này đã có trong danh mục dùng chung.
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Không có form
+    nguon: docs/srs/srs.md:1395
+  - ma: EX04
+    mo_ta: Lỗi khi lưu hoặc mất kết nối
+    xu_ly_srs: Dữ liệu không đổi; giữ form
+    thong_bao:
+    - Không lưu được thay đổi. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-NT-04
+    - MB-NT-05
+    ghi_chu:
+    - Cho thao tác bật/tắt
+    nguon: docs/srs/srs.md:1396
+- ma: UC_NT_07
+  ten: Tra cứu audit log
+  tep_yeu_cau: requirements/uc/UC_NT_07.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem và lọc audit log
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-06
+    ghi_chu:
+    - Ô gõ ngày thay bộ chọn
+    nguon: docs/srs/srs.md:1446
+  - ma: MF02
+    mo_ta: Xuất Excel
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Theo phạm vi
+    nguon: docs/srs/srs.md:1455
+  - ma: AF01
+    mo_ta: Bấm "Huỷ" ở bộ chọn ngày
+    xu_ly_srs: Giữ khoảng ngày cũ
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu:
+    - Không có bộ chọn; chưa bấm "Áp dụng" thì bộ lọc giữ nguyên
+    nguon: docs/srs/srs.md:1467
+  - ma: AF02
+    mo_ta: Bấm vào ô Đối tượng có liên kết (lô, nông hộ, tem, nhật ký, tài khoản)
+    xu_ly_srs: 'Có mở màn chi tiết đối tượng không: TBD03'
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu:
+    - TBD03
+    nguon: docs/srs/srs.md:1468
+  - ma: AF03
+    mo_ta: Không có dòng nào theo bộ lọc
+    xu_ly_srs: Hiện trạng thái rỗng (MH01 dòng 14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-06
+    ghi_chu:
+    - Câu đúng SRS (tách hai dòng)
+    nguon: docs/srs/srs.md:1469
+  - ma: EX01
+    mo_ta: Người không có quyền mở màn, xuất Excel, hoặc gửi yêu cầu sửa / xóa audit log
+    xu_ly_srs: Không hiển thị, không xuất, không thay đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QT-06
+    ghi_chu:
+    - '"…thực hiện chức năng này." thay "…thao tác này."'
+    nguon: docs/srs/srs.md:1528
+  - ma: EX02
+    mo_ta: '"Từ ngày" sau "Đến ngày", hoặc "Đến ngày" sau hôm nay'
+    xu_ly_srs: Giữ bộ chọn ngày mở; không lọc
+    thong_bao:
+    - Khoảng ngày không hợp lệ. Vui lòng chọn lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1529
+  - ma: EX03
+    mo_ta: Không có dòng nào theo bộ lọc
+    xu_ly_srs: Không tạo tệp
+    thong_bao:
+    - Không có dữ liệu để xuất.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1530
+  - ma: EX04
+    mo_ta: Vượt giới hạn số dòng xuất
+    xu_ly_srs: Không tạo tệp
+    thong_bao:
+    - Dữ liệu quá lớn để xuất một lần. Vui lòng thu hẹp khoảng ngày.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1531
+  - ma: EX05
+    mo_ta: Lỗi tải dữ liệu, lỗi tạo tệp hoặc mất kết nối
+    xu_ly_srs: Hiện nút "Thử lại"; bộ lọc giữ nguyên
+    thong_bao:
+    - Không tải được audit log.
+    - Không xuất được tệp. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QT-06
+    ghi_chu:
+    - '"Không tải được audit log."'
+    nguon: docs/srs/srs.md:1532
+man_can_phu:
+- ma: MB-QT-01
+  ten: Thêm
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:119
+- ma: MB-QT-02
+  ten: Hồ sơ đơn vị
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:153
+- ma: MB-QT-03
+  ten: Tài khoản & phân quyền
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:252
+- ma: MB-QT-04
+  ten: Mời người dùng
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:303
+- ma: MB-QT-05
+  ten: Sửa tài khoản
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:345
+- ma: MB-QT-06
+  ten: Audit log
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:411
+- ma: MB-NT-01
+  ten: Doanh nghiệp (đơn vị đăng ký)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:485
+- ma: MB-NT-02
+  ten: Chi tiết đơn vị
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:532
+- ma: MB-NT-03
+  ten: Danh mục dùng chung
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:610
+- ma: MB-NT-04
+  ten: Danh sách một danh mục dùng chung
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:649
+- ma: MB-NT-05
+  ten: Quy trình mẫu chuẩn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:706
+- ma: MB-NT-06
+  ten: Chi tiết quy trình mẫu chuẩn
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:741
+- ma: MB-NT-07
+  ten: Bài viết
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:774
+- ma: MB-NT-08
+  ten: Chi tiết bài viết
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:809
+- ma: MB-NT-09
+  ten: Tôi (quản trị nền tảng)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:840
+cau_hoi_mo_can_phu:
+- ma: CH-QT-NT-01
+  tieu_de: Lỗi "Gửi lại lời mời" có thể không hiện
+  man:
+  - MB-QT-05
+- ma: CH-QT-NT-02
+  tieu_de: Lỗi EX04 khi duyệt bị đổi câu
+  man:
+  - MB-NT-02
+- ma: CH-QT-NT-03
+  tieu_de: Lỗi tải danh sách bị hiện như "không tìm thấy"
+  man:
+  - MB-QT-05
+- ma: CH-QT-NT-04
+  tieu_de: Câu thiếu quyền không thống nhất với nhau và với SRS
+  man:
+  - MB-QT-06
+- ma: CH-QT-NT-05
+  tieu_de: Khi bị chặn quyền, màn chỉ hiện `Empty`
+  man: []
+- ma: CH-QT-NT-06
+  tieu_de: Hồ sơ đơn vị có chế độ chỉ xem không bao giờ dùng tới
+  man:
+  - MB-QT-02
+- ma: CH-QT-NT-07
+  tieu_de: URL tệp hồ sơ có mở được trên máy thật không
+  man: []
+- ma: CH-QT-NT-08
+  tieu_de: Thanh tab khu quản lý không ẩn theo quyền
+  man: []
+- ma: CH-QT-NT-09
+  tieu_de: Một số mã hành động audit chưa có nhãn
+  man:
+  - MB-QT-06
+- ma: CH-QT-NT-10
+  tieu_de: Khu nền tảng không kiểm mã quyền `nen_tang.quan_tri` ở app
+  man: []
+- ma: CH-QT-NT-11
+  tieu_de: '"Mở lại" đơn vị bị tạm ngừng chạy ngay, không hỏi xác nhận'
+  man: []
+- ma: CH-QT-NT-12
+  tieu_de: Đăng xuất không nhất quán giữa hai khu
+  man:
+  - MB-NT-09
+  - MB-QT-01
+- ma: CH-QT-NT-13
+  tieu_de: Ô tìm quy trình mẫu chuẩn gọi API mỗi lần gõ
+  man:
+  - MB-NT-05
+- ma: CH-QT-NT-14
+  tieu_de: Danh sách tài khoản không sắp xếp ở app
+  man: []
+- ma: CH-QT-NT-15
+  tieu_de: Logo vừa chọn được tải lên ngay
+  man: []

@@ -1,0 +1,1208 @@
+khu: CK-XT
+ten_khu: Công khai và xác thực
+owner: Bá Bách
+tep_test_case: testcases/01-cong-khai-va-xac-thuc.yaml
+phien_ban_sut: 0f65843
+uc:
+- ma: UC_CK_01
+  ten: Xem trang chủ
+  tep_yeu_cau: requirements/uc/UC_CK_01.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem trang chủ
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-01
+    ghi_chu:
+    - Chỉ khối đầu, thẻ đăng nhập/đăng ký, 3 bài viết; không có nội dung tĩnh, menu
+    nguon: docs/srs/srs.md:3988
+  - ma: MF02
+    mo_ta: Kiểm tra mã từ đầu trang
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-03
+    ghi_chu:
+    - Không có ô trên trang chủ; nút mở màn nhập mã
+    nguon: docs/srs/srs.md:3996
+  - ma: AF01
+    mo_ta: Bấm "Quét mã" hoặc "mở camera để quét tem →"
+    xu_ly_srs: Mở màn TraCuu, tab "Quét bằng camera"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4008
+  - ma: AF02
+    mo_ta: Bấm "Đăng nhập" hoặc "Vào trang quản trị →"
+    xu_ly_srs: Mở màn Login
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4009
+  - ma: AF03
+    mo_ta: Bấm "Đăng ký thí điểm"
+    xu_ly_srs: Mở form đăng ký thí điểm
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4010
+  - ma: AF04
+    mo_ta: Bấm "Tra cứu tem" ở footer
+    xu_ly_srs: Mở màn TraCuu
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-03
+    ghi_chu:
+    - Nút "Nhập mã in dưới tem"
+    nguon: docs/srs/srs.md:4011
+  - ma: AF05
+    mo_ta: Bấm "Báo tem nghi giả" ở footer
+    xu_ly_srs: Mở form báo tem nghi giả, mã tem để trống
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4012
+  - ma: AF06
+    mo_ta: Bấm "VI / EN"
+    xu_ly_srs: Đổi ngôn ngữ trang, giữ nguyên vị trí đang xem
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4013
+  - ma: AF07
+    mo_ta: Trên điện thoại, bấm ☰
+    xu_ly_srs: 'Mở danh sách menu: Giải pháp, Quy trình, Ai dùng?, Thực địa, Bài viết, VI / EN, Đăng nhập. Bấm một mục thì đóng danh sách và cuộn tới mục đó'
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4014
+  - ma: AF08
+    mo_ta: Bấm một bài viết, "Tất cả bài viết →", nút phát video, hoặc "Nói chuyện với tư vấn viên"
+    xu_ly_srs: Xử lý theo TBD02, TBD03
+    thong_bao: []
+    trang_thai_mobile:
+    - Chỉ xem
+    man:
+    - MB-CK-08
+    - MB-CK-09
+    ghi_chu:
+    - Không video, tư vấn viên
+    nguon: docs/srs/srs.md:4015
+  - ma: EX01
+    mo_ta: Ô mã truy xuất rỗng
+    xu_ly_srs: Không tra cứu; giữ người dùng ở ô nhập
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4081
+  - ma: EX02
+    mo_ta: Mã sai định dạng (UC_CK_02 – BR01)
+    xu_ly_srs: Không tra cứu; giữ nguyên mã đã nhập để sửa
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4082
+  - ma: EX03
+    mo_ta: Kết quả tra cứu là ngoại lệ của UC_CK_02
+    xu_ly_srs: Theo UC_CK_02
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4083
+- ma: UC_CK_02
+  ten: Tra cứu nguồn gốc
+  tep_yeu_cau: requirements/uc/UC_CK_02.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Quét tem bằng camera
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-02
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4134
+  - ma: MF02
+    mo_ta: Tra cứu bằng mã gõ tay
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-03
+    - MB-CK-04
+    ghi_chu:
+    - Chỉ AI 10
+    nguon: docs/srs/srs.md:4146
+  - ma: AF01
+    mo_ta: Người mua quét tem bằng ứng dụng camera có sẵn trên điện thoại (không qua màn Tra cứu)
+    xu_ly_srs: Trình duyệt mở thẳng đường dẫn trong tem
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Cần cấu hình App Links / Universal Links
+    nguon: docs/srs/srs.md:4160
+  - ma: AF02
+    mo_ta: Bấm tab "Nhập mã"
+    xu_ly_srs: Tắt camera, chuyển sang tab "Nhập mã"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-02
+    - MB-CK-03
+    ghi_chu:
+    - Màn riêng thay cho tab
+    nguon: docs/srs/srs.md:4161
+  - ma: AF03
+    mo_ta: Chữ ký không khớp
+    xu_ly_srs: Ghi nhận lượt quét với kết quả "Không khớp" (dùng cho cảnh báo chữ ký không hợp lệ ở UC_LT_04 – BR02), mở trang tem không hợp lệ
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-05
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4162
+  - ma: AF04
+    mo_ta: Bấm "Xem ví dụ kết quả tem không hợp lệ"
+    xu_ly_srs: Mở trang tem không hợp lệ bằng dữ liệu mẫu; không ghi lượt quét
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4163
+  - ma: AF05
+    mo_ta: Bấm "Báo tem nghi giả" ở footer
+    xu_ly_srs: Mở form báo tem nghi giả, mã tem để trống
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-01
+    - MB-CK-07
+    ghi_chu:
+    - Màn tra cứu không có nút này
+    nguon: docs/srs/srs.md:4164
+  - ma: EX01
+    mo_ta: Ô "Mã truy xuất" rỗng
+    xu_ly_srs: Không tra cứu
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-03
+    ghi_chu:
+    - Câu nguyên văn
+    nguon: docs/srs/srs.md:4217
+  - ma: EX02
+    mo_ta: Mã sai định dạng hoặc sai số kiểm tra
+    xu_ly_srs: Không tra cứu; giữ nguyên mã để sửa
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-03
+    ghi_chu:
+    - Câu nguyên văn
+    nguon: docs/srs/srs.md:4218
+  - ma: EX03
+    mo_ta: Mã đúng định dạng nhưng không có trong hệ thống
+    xu_ly_srs: Không ghi lượt quét; cho nhập hoặc quét lại
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4219
+  - ma: EX04
+    mo_ta: Người mua từ chối quyền camera
+    xu_ly_srs: Tự chuyển sang tab "Nhập mã", đặt con trỏ vào ô "Mã truy xuất"
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-02
+    ghi_chu:
+    - Không tự chuyển sang nhập mã
+    nguon: docs/srs/srs.md:4220
+  - ma: EX05
+    mo_ta: Thiết bị không có camera hoặc camera đang bận
+    xu_ly_srs: Như EX04
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-02
+    ghi_chu:
+    - Câu lỗi khác SRS
+    nguon: docs/srs/srs.md:4221
+  - ma: EX06
+    mo_ta: Mã QR đọc được không phải tem của nền tảng
+    xu_ly_srs: Không ghi lượt quét; camera tiếp tục quét
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-02
+    ghi_chu:
+    - Hộp thoại, quét tiếp
+    nguon: docs/srs/srs.md:4222
+  - ma: EX07
+    mo_ta: Chữ ký không khớp
+    xu_ly_srs: AF03
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4223
+  - ma: EX08
+    mo_ta: Tem đã thu hồi
+    xu_ly_srs: Ghi lượt quét kết quả "Đã thu hồi"; không mở hồ sơ hành trình; hiện link "Báo tem nghi giả" (UC_CK_04, tự điền mã tem). Cách hiển thị theo TBD01
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-06
+    ghi_chu:
+    - Có nút báo tem giả
+    nguon: docs/srs/srs.md:4224
+  - ma: EX09
+    mo_ta: Tem chưa kích hoạt
+    xu_ly_srs: Không mở hồ sơ hành trình. Có ghi lượt quét hay không theo TBD01
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4225
+  - ma: EX10
+    mo_ta: Mất kết nối hoặc hệ thống lỗi
+    xu_ly_srs: Hiện nút "Thử lại"; giữ nguyên mã đã nhập (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Câu "Không tải được hồ sơ hành trình…" (EX08 UC_CK_03), không phải EX10; offline có thể treo
+    nguon: docs/srs/srs.md:4226
+- ma: UC_CK_03
+  ten: Xem hành trình sản phẩm và tự kiểm chứng
+  tep_yeu_cau: requirements/uc/UC_CK_03.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem hồ sơ hành trình
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4282
+  - ma: MF02
+    mo_ta: Tự kiểm chứng dữ liệu
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4290
+  - ma: MF03
+    mo_ta: Xem trang tem không hợp lệ
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-05
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4298
+  - ma: AF01
+    mo_ta: Mở từ mã gõ tay (UC_CK_02 – MF02)
+    xu_ly_srs: Khối "Tem chính hãng" và dòng "Chữ ký tem" hiện theo TBD-C20. Chuỗi dữ liệu vẫn kiểm. Dòng "Lịch sử quét" theo UC_CK_02 – TBD02
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Vẫn hiện "Tem chính hãng"
+    nguon: docs/srs/srs.md:4309
+  - ma: AF02
+    mo_ta: Bấm "Thu gọn kết quả"
+    xu_ly_srs: Ẩn khối kết quả, nút trở lại "Tự kiểm chứng dữ liệu". Bấm lại thì kiểm lại từ đầu
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Thay bằng "Kiểm chứng lại"
+    nguon: docs/srs/srs.md:4310
+  - ma: AF03
+    mo_ta: Bấm "Quét tem khác" hoặc "Tra cứu" ở đường dẫn đầu trang
+    xu_ly_srs: Mở màn Tra cứu
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Dùng nút quay lại
+    nguon: docs/srs/srs.md:4311
+  - ma: AF04
+    mo_ta: Bấm "Gửi báo cáo →"
+    xu_ly_srs: Mở form báo tem nghi giả, tự điền mã tem đang xem
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4312
+  - ma: AF05
+    mo_ta: Bấm "Quét lại"
+    xu_ly_srs: Mở màn Tra cứu, tab "Quét bằng camera"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-05
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4313
+  - ma: AF06
+    mo_ta: Bấm "Gửi báo cáo tem giả"
+    xu_ly_srs: Mở form báo tem nghi giả, tự điền mã vừa quét
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-05
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4314
+  - ma: AF07
+    mo_ta: Bấm "Về trang chủ"
+    xu_ly_srs: Mở trang chủ
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4315
+  - ma: EX01
+    mo_ta: Chữ ký tem kiểm lại không khớp
+    xu_ly_srs: Dòng "Chữ ký tem" hiện đỏ; ẩn khối "Tem chính hãng"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4395
+  - ma: EX02
+    mo_ta: Có sự kiện trong chuỗi dữ liệu kiểm không đạt
+    xu_ly_srs: Dòng "Chuỗi dữ liệu" hiện đỏ; các dòng khác giữ kết quả riêng
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4396
+  - ma: EX03
+    mo_ta: Tem đang có cảnh báo quét bất thường
+    xu_ly_srs: Dòng "Lịch sử quét" hiện màu cảnh báo, kèm link "Báo tem nghi giả" (AF04)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4397
+  - ma: EX04
+    mo_ta: Mất kết nối, không kiểm được
+    xu_ly_srs: Hiện nút "Thử lại"; không hiện kết quả từng phần (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Câu khác SRS
+    nguon: docs/srs/srs.md:4398
+  - ma: EX05
+    mo_ta: Lô chưa có sự kiện đã duyệt
+    xu_ly_srs: Dòng thời gian rỗng; các mục khác vẫn hiện
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Ẩn mục, không có câu
+    nguon: docs/srs/srs.md:4399
+  - ma: EX06
+    mo_ta: Vùng trồng chưa có ranh thửa
+    xu_ly_srs: Ẩn bản đồ; vẫn hiện mã vùng, diện tích, địa chỉ
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-04
+    ghi_chu:
+    - Câu khác SRS
+    nguon: docs/srs/srs.md:4400
+  - ma: EX07
+    mo_ta: Không mở được tệp giấy tờ
+    xu_ly_srs: Giữ nguyên trang
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4401
+  - ma: EX08
+    mo_ta: Không tải được hồ sơ
+    xu_ly_srs: Hiện nút "Thử lại" (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4402
+- ma: UC_CK_04
+  ten: Báo tem nghi giả
+  tep_yeu_cau: requirements/uc/UC_CK_04.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Gửi báo cáo tem nghi giả
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    - Bỏ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Thuộc khu công khai
+    nguon: docs/srs/srs.md:4458
+  - ma: AF01
+    mo_ta: Bấm "Hủy" hoặc đóng form
+    xu_ly_srs: Đóng form, không lưu, quay lại trang trước
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4472
+  - ma: AF02
+    mo_ta: Mở từ footer TraCuu, TrangChu (không có mã tem)
+    xu_ly_srs: Ô mã tem để trống, người mua tự nhập
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4473
+  - ma: AF03
+    mo_ta: Bấm "Về trang chủ" hoặc "Tra cứu tem khác" ở MH02
+    xu_ly_srs: Mở trang tương ứng
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4474
+  - ma: AF04
+    mo_ta: Mã tem không thuộc sản phẩm nào trên nền tảng
+    xu_ly_srs: Vẫn lưu báo cáo; nơi nhận theo TBD02
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Banner bỏ ảnh
+    nguon: docs/srs/srs.md:4475
+  - ma: EX01
+    mo_ta: Mã tem rỗng
+    xu_ly_srs: Không gửi; giữ dữ liệu đã nhập
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Kiểm khi bấm gửi
+    nguon: docs/srs/srs.md:4534
+  - ma: EX02
+    mo_ta: Mô tả rỗng hoặc ít hơn 10 ký tự
+    xu_ly_srs: Không gửi; giữ dữ liệu đã nhập
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Kiểm khi bấm gửi
+    nguon: docs/srs/srs.md:4535
+  - ma: EX03
+    mo_ta: Mã tem nhập tay sai định dạng
+    xu_ly_srs: Không gửi
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Kiểm khi bấm gửi
+    nguon: docs/srs/srs.md:4536
+  - ma: EX04
+    mo_ta: Ảnh sai định dạng, quá 5 MB hoặc quá 3 ảnh
+    xu_ly_srs: Bỏ ảnh không hợp lệ; giữ các ảnh hợp lệ
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Kiểm khi bấm gửi
+    nguon: docs/srs/srs.md:4537
+  - ma: EX05
+    mo_ta: Số điện thoại sai định dạng
+    xu_ly_srs: Không gửi; có thể xóa trống ô để gửi không kèm số
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Kiểm khi bấm gửi
+    nguon: docs/srs/srs.md:4538
+  - ma: EX06
+    mo_ta: Vượt giới hạn gửi
+    xu_ly_srs: Không lưu báo cáo; giữ dữ liệu đã nhập
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Hiện câu EX07 thay cho câu máy chủ
+    nguon: docs/srs/srs.md:4539
+  - ma: EX07
+    mo_ta: Mất kết nối hoặc hệ thống lỗi
+    xu_ly_srs: Không lưu; giữ dữ liệu đã nhập; mở lại nút "Gửi báo cáo" (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-07
+    ghi_chu:
+    - Cần kiểm offline
+    nguon: docs/srs/srs.md:4540
+- ma: UC_NT_01
+  ten: Đăng nhập, đăng xuất, quên mật khẩu
+  tep_yeu_cau: requirements/uc/UC_NT_01.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Cán bộ đăng nhập bằng mật khẩu
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:316
+  - ma: MF02
+    mo_ta: Nông hộ đăng nhập bằng OTP
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu:
+    - Một ô OTP
+    nguon: docs/srs/srs.md:325
+  - ma: MF03
+    mo_ta: Đăng xuất
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-01
+    ghi_chu:
+    - Về Trang chủ, không về Đăng nhập
+    nguon: docs/srs/srs.md:335
+  - ma: MF04
+    mo_ta: Quên mật khẩu
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-02
+    - MB-XT-03
+    ghi_chu: []
+    nguon: docs/srs/srs.md:343
+  - ma: AF01
+    mo_ta: Tài khoản là Quản trị nền tảng
+    xu_ly_srs: Chuyển tới màn QuanTriNenTang
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu:
+    - Vào `/nen-tang`
+    nguon: docs/srs/srs.md:358
+  - ma: AF02
+    mo_ta: Bấm "Đổi số điện thoại"
+    xu_ly_srs: Quay về trạng thái nhập số điện thoại, giữ số đã nhập; mã OTP đã gửi hết hiệu lực
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:359
+  - ma: AF03
+    mo_ta: Đổi tab "Cán bộ HTX" / "Nông hộ"
+    xu_ly_srs: Xóa dữ liệu đã nhập ở tab cũ; tab "Nông hộ" luôn mở ở trạng thái nhập số điện thoại
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:360
+  - ma: AF04
+    mo_ta: Bấm "Đăng ký thí điểm"
+    xu_ly_srs: Chuyển sang UC_NT_04
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man: []
+    ghi_chu:
+    - Chỉ có ở Trang chủ
+    nguon: docs/srs/srs.md:361
+  - ma: AF05
+    mo_ta: Bấm "Trang chủ" hoặc logo
+    xu_ly_srs: Chuyển tới màn TrangChu
+    thong_bao: []
+    trang_thai_mobile:
+    - Bỏ
+    man: []
+    ghi_chu:
+    - Dùng nút quay lại
+    nguon: docs/srs/srs.md:362
+  - ma: AF06
+    mo_ta: Mã OTP hết hạn (EX09)
+    xu_ly_srs: Người dùng bấm "Đổi số điện thoại" rồi "Nhận mã OTP" để nhận mã mới
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:363
+  - ma: AF07
+    mo_ta: Nông hộ đăng xuất trên điện thoại
+    xu_ly_srs: Đăng xuất từ mục "Tôi" ở thanh điều hướng dưới màn NongHo (TBD04)
+    thong_bao: []
+    trang_thai_mobile:
+    - (ngoài phạm vi tệp này)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:364
+  - ma: AF08
+    mo_ta: Người dùng đã có phiên còn hiệu lực mở màn Login
+    xu_ly_srs: Chuyển thẳng tới màn theo vai trò (BR03)
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-01
+    ghi_chu:
+    - Route bị chặn; vào Trang chủ có nút "Vào khu làm việc"
+    nguon: docs/srs/srs.md:365
+  - ma: EX01
+    mo_ta: Trường bắt buộc để trống
+    xu_ly_srs: Viền đỏ trường lỗi; giữ dữ liệu đã nhập
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-XT-01
+    - MB-XT-02
+    - MB-XT-03
+    ghi_chu:
+    - Số điện thoại trống hiện EX06
+    nguon: docs/srs/srs.md:463
+  - ma: EX02
+    mo_ta: Sai tài khoản hoặc mật khẩu
+    xu_ly_srs: Xóa ô mật khẩu; giữ ô tài khoản
+    thong_bao:
+    - Tài khoản hoặc mật khẩu không đúng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:464
+  - ma: EX03
+    mo_ta: Tài khoản "Chờ kích hoạt"
+    xu_ly_srs: Không tạo phiên
+    thong_bao:
+    - Tài khoản chưa được kích hoạt. Vui lòng mở thư mời trong email để kích hoạt.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:465
+  - ma: EX04
+    mo_ta: Tài khoản "Đã khoá"
+    xu_ly_srs: Không tạo phiên; phiên đang mở bị kết thúc
+    thong_bao:
+    - Tài khoản đã bị khoá. Vui lòng liên hệ quản trị đơn vị.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:466
+  - ma: EX05
+    mo_ta: Đơn vị chưa được duyệt hoặc bị tạm ngừng
+    xu_ly_srs: Không tạo phiên; không gửi OTP
+    thong_bao:
+    - Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:467
+  - ma: EX06
+    mo_ta: Số điện thoại sai định dạng
+    xu_ly_srs: Giữ số đã nhập
+    thong_bao:
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:468
+  - ma: EX07
+    mo_ta: Số chưa được đăng ký cho nông hộ nào
+    xu_ly_srs: Không gửi OTP
+    thong_bao:
+    - Số điện thoại chưa được đăng ký. Vui lòng liên hệ HTX của bạn.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:469
+  - ma: EX08
+    mo_ta: Mã OTP sai
+    xu_ly_srs: Xóa 6 ô mã; giữ trạng thái 3
+    thong_bao:
+    - Mã OTP không đúng. Bạn còn [n] lần thử.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:470
+  - ma: EX09
+    mo_ta: Mã OTP hết hạn
+    xu_ly_srs: Đi AF06
+    thong_bao:
+    - Mã OTP đã hết hạn. Vui lòng nhận mã mới.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:471
+  - ma: EX10
+    mo_ta: Nhập sai hoặc yêu cầu gửi mã quá số lần cho phép
+    xu_ly_srs: Tạm dừng gửi mã và xác nhận mã cho số điện thoại này trong thời gian TBD03
+    thong_bao:
+    - Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau [m] phút.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:472
+  - ma: EX11
+    mo_ta: Email sai định dạng
+    xu_ly_srs: Giữ dữ liệu đã nhập
+    thong_bao:
+    - Email không đúng định dạng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:473
+  - ma: EX12
+    mo_ta: Đường dẫn hết hạn hoặc đã dùng
+    xu_ly_srs: Hiện link "Gửi lại hướng dẫn" về MH02
+    thong_bao:
+    - Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-XT-03
+    ghi_chu:
+    - Không có "Gửi lại hướng dẫn"
+    nguon: docs/srs/srs.md:474
+  - ma: EX13
+    mo_ta: Mật khẩu mới không đạt quy tắc
+    xu_ly_srs: Giữ màn MH03
+    thong_bao:
+    - 'Mật khẩu chưa đạt yêu cầu: [quy tắc theo TBD01].'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-XT-01
+    - MB-XT-03
+    ghi_chu:
+    - Câu do máy chủ trả
+    nguon: docs/srs/srs.md:475
+  - ma: EX14
+    mo_ta: Hai ô mật khẩu không khớp
+    xu_ly_srs: Xóa ô "Nhập lại mật khẩu"
+    thong_bao:
+    - Mật khẩu nhập lại không khớp.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-XT-03
+    ghi_chu:
+    - Không xóa ô nhập lại
+    nguon: docs/srs/srs.md:476
+  - ma: EX15
+    mo_ta: Không kết nối được hệ thống
+    xu_ly_srs: Giữ dữ liệu đã nhập; nút trở lại trạng thái bấm được
+    thong_bao:
+    - Không kết nối được hệ thống. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-XT-01
+    ghi_chu:
+    - Câu đúng; offline có thể treo
+    nguon: docs/srs/srs.md:477
+- ma: UC_NT_02
+  ten: Quản lý tài khoản và phân quyền
+  tep_yeu_cau: requirements/uc/UC_NT_02.yaml
+  muc_can_phu:
+  - ma: AF01
+    mo_ta: Người được mời mở thư mời, đặt mật khẩu
+    xu_ly_srs: Tài khoản chuyển "Hoạt động"; người dùng vào Dashboard. Đặt mật khẩu theo quy tắc của UC_NT_01 (TBD01 của UC_NT_01)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    - Chưa làm
+    man:
+    - MB-XT-04
+    ghi_chu:
+    - Tự đăng nhập sau kích hoạt
+    - Ngoài phạm vi màn này (luồng web/đăng nhập, cần kiểm tra)
+    nguon: docs/srs/srs.md:580
+- ma: UC_NT_04
+  ten: Đăng ký đơn vị thí điểm
+  tep_yeu_cau: requirements/uc/UC_NT_04.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Gửi hồ sơ đăng ký thí điểm
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:939
+  - ma: AF01
+    mo_ta: Không tải bản scan ĐKKD
+    xu_ly_srs: Cho gửi; hồ sơ ghi "Thiếu ĐKKD"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:953
+  - ma: AF02
+    mo_ta: Chọn "Chưa có" ở trường Chữ ký số
+    xu_ly_srs: Cho gửi; hồ sơ ghi chữ ký số "Thiếu"
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:954
+  - ma: AF03
+    mo_ta: Bấm "Quay lại"
+    xu_ly_srs: Về màn trước (TrangChu hoặc Login); không lưu dữ liệu
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu:
+    - Nút quay lại thanh đầu
+    nguon: docs/srs/srs.md:955
+  - ma: AF04
+    mo_ta: Bấm "Về trang chủ"
+    xu_ly_srs: Mở TrangChu
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:956
+  - ma: EX01
+    mo_ta: Trường bắt buộc để trống hoặc chưa tick đồng ý
+    xu_ly_srs: Viền đỏ trường lỗi; giữ dữ liệu
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    - Vui lòng xác nhận đồng ý trước khi gửi.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1023
+  - ma: EX02
+    mo_ta: MST, email, điện thoại sai định dạng
+    xu_ly_srs: Không gửi
+    thong_bao:
+    - Mã số thuế phải gồm 10 chữ số.
+    - Email không đúng định dạng.
+    - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-CK-10
+    ghi_chu:
+    - Nhận 10 hoặc 13 số, câu khác
+    nguon: docs/srs/srs.md:1024
+  - ma: EX03
+    mo_ta: MST đã có đơn vị Chờ duyệt hoặc Đang hoạt động
+    xu_ly_srs: Không tạo đơn vị
+    thong_bao:
+    - Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu:
+    - Câu máy chủ
+    nguon: docs/srs/srs.md:1025
+  - ma: EX04
+    mo_ta: Lỗi khi lưu hoặc mất kết nối
+    xu_ly_srs: Không tạo đơn vị; giữ dữ liệu đã nhập
+    thong_bao:
+    - Không gửi được đăng ký. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1026
+  - ma: EX05
+    mo_ta: Tệp ĐKKD sai định dạng hoặc quá dung lượng
+    xu_ly_srs: Bỏ tệp vừa chọn
+    thong_bao:
+    - Định dạng tệp không được hỗ trợ.
+    - Tệp vượt quá dung lượng cho phép.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu: []
+    nguon: docs/srs/srs.md:1027
+  - ma: EX06
+    mo_ta: Vượt giới hạn gửi
+    xu_ly_srs: Không tạo đơn vị
+    thong_bao:
+    - Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-CK-10
+    ghi_chu:
+    - Câu máy chủ
+    nguon: docs/srs/srs.md:1028
+man_can_phu:
+- ma: MB-CK-01
+  ten: Trang chủ
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:73
+- ma: MB-CK-02
+  ten: Quét tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:118
+- ma: MB-CK-03
+  ten: Nhập mã tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:170
+- ma: MB-CK-04
+  ten: Hành trình sản phẩm (hồ sơ)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:208
+- ma: MB-CK-05
+  ten: Hành trình sản phẩm (tem không hợp lệ)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:271
+- ma: MB-CK-06
+  ten: Hành trình sản phẩm (thông báo trạng thái tem)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:304
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:339
+- ma: MB-CK-08
+  ten: Bài viết
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:389
+- ma: MB-CK-09
+  ten: Bài viết (chi tiết)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:415
+- ma: MB-CK-10
+  ten: Đăng ký thí điểm
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:437
+- ma: MB-XT-01
+  ten: Đăng nhập
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:484
+- ma: MB-XT-02
+  ten: Quên mật khẩu
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:544
+- ma: MB-XT-03
+  ten: Đặt lại mật khẩu
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:578
+- ma: MB-XT-04
+  ten: Kích hoạt tài khoản
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:621
+- ma: MB-XT-05
+  ten: Đăng nhập nhanh (demo)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:661
+- ma: MB-XT-06
+  ten: Hộp thư giả lập
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:685
+cau_hoi_mo_can_phu:
+- ma: CH-CK-XT-01
+  tieu_de: Mở app khi mất mạng thì bị coi là đã đăng xuất
+  man: []
+- ma: CH-CK-XT-02
+  tieu_de: Mất mạng làm nút treo ở trạng thái tải
+  man: []
+- ma: CH-CK-XT-03
+  tieu_de: Phiên hết hạn không về màn Đăng nhập và không báo gì
+  man: []
+- ma: CH-CK-XT-04
+  tieu_de: Báo tem giả vượt giới hạn hiện sai câu
+  man:
+  - MB-CK-07
+- ma: CH-CK-XT-05
+  tieu_de: '"Tem chính hãng" hiện trước khi kiểm'
+  man:
+  - MB-CK-04
+- ma: CH-CK-XT-06
+  tieu_de: Máy quét nhận QR host `localhost` và chuỗi chỉ có đường dẫn
+  man: []
+- ma: CH-CK-XT-07
+  tieu_de: Deep link đặt lại mật khẩu / kích hoạt khi đang có phiên
+  man: []
+- ma: CH-CK-XT-08
+  tieu_de: Ảnh báo tem giả không rõ kích thước được cho qua
+  man:
+  - MB-CK-07
+- ma: CH-CK-XT-09
+  tieu_de: Lỗi tải bài viết ở Trang chủ bị che
+  man:
+  - MB-CK-01
+- ma: CH-CK-XT-10
+  tieu_de: Đăng ký thí điểm nhận MST 13 số
+  man:
+  - MB-CK-10
+- ma: CH-CK-XT-11
+  tieu_de: Đăng nhập xong có thể bị điều hướng hai lần
+  man:
+  - MB-XT-01
+- ma: CH-CK-XT-12
+  tieu_de: Kích hoạt lỗi token không cho dán lại
+  man:
+  - MB-XT-04

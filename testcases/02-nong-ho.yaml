@@ -1,0 +1,598 @@
+khu: NH
+ten_khu: Nông hộ
+owner: Đoàn Huy
+cases:
+- ma: TC-MB-NH-01-02
+  ten: Danh sách thửa chỉ gồm thửa được giao cho nông hộ đang đăng nhập
+  uc: UC_NK_01
+  muc:
+  - BR01
+  man:
+  - MB-NH-01
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Seed: A-03, A-04 giao cho nông hộ này; B-11 của Trần Văn Hộ Khác.'
+  buoc:
+  - Ở Trang chính, bấm ô "Thửa đang ghi".
+  - Đọc toàn bộ danh sách lựa chọn.
+  mong_doi: Danh sách chỉ có A-03 và A-04 (Vụ Đông Xuân 2026). Không có B-11 của hộ khác.
+- ma: TC-MB-NH-01-04
+  ten: Nông hộ không còn thửa đang canh tác thì thấy thông báo EX01 và không có 6 ô
+  uc: UC_NK_01
+  muc:
+  - EX01
+  man:
+  - MB-NH-01
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). QT HTX đã chuyển thửa A-03 và A-04 sang nông hộ NH-002 trên web (UC_SX_01), nông hộ đang đăng nhập không còn thửa nào.
+  buoc:
+  - Mở tab "Trang chính" (kéo xuống để làm mới nếu đang mở).
+  mong_doi: Hiện "Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX." Không hiện 6 ô công việc.
+- ma: TC-MB-NH-01-05
+  ten: Bấm ô Khác khi quy trình của vụ không có bước Khác thì báo EX02, không mở biểu mẫu
+  uc: UC_NK_01
+  muc:
+  - EX02
+  - AF01
+  man:
+  - MB-NH-01
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Quy trình mẫu của seed không có bước "Khác".
+  buoc:
+  - Ở Trang chính chọn thửa A-03.
+  - Bấm ô "Khác".
+  mong_doi: Hiện hộp thoại "Chưa có bước" với nội dung theo mẫu "Quy trình của vụ này không có bước [tên công việc]. Hãy liên hệ HTX." ([tên công việc] là khác). Không mở biểu mẫu, vẫn ở Trang chính.
+- ma: TC-MB-NH-01-07
+  ten: Lỗi tải dữ liệu màn chính hiện thông báo EX09 và Thử lại tải lại được
+  uc: UC_NK_01
+  muc:
+  - EX09
+  man:
+  - MB-NH-01
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Trang chính đã từng mở được.
+  buoc:
+  - Dừng container CSDL của bản cô lập để API trả lỗi 5xx.
+  - Tắt hẳn app (vuốt khỏi đa nhiệm) rồi mở lại, vào Trang chính.
+  - Bật lại container CSDL, bấm "Thử lại".
+  mong_doi: 'Khi lỗi: giữ màn, hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại". Sau khi bấm "Thử lại": màn chính tải lại đủ thửa, 6 ô và "Đã ghi gần đây".'
+  ghi_chu: Đặc tả mobile ghi thông điệp là lỗi thật của máy chủ, không phải câu cố định của SRS → dự kiến Fail phần câu thông báo.
+- ma: TC-MB-NH-01-16
+  ten: Thanh điều hướng dưới chuyển đúng tới các màn Nhật ký, Thửa, Tôi, Trang chính
+  uc: UC_NK_01
+  muc:
+  - AF05
+  man:
+  - MB-NH-01
+  - MB-NH-04
+  - MB-NH-06
+  - MB-NH-08
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu).
+  buoc:
+  - Bấm lần lượt "Nhật ký", "Thửa", "Tôi", "Trang chính" trên thanh dưới.
+  mong_doi: 'Mỗi lần bấm mở đúng màn tương ứng: danh sách nhật ký, "Thửa của tôi", thông tin tài khoản, Trang chính. Thanh dưới luôn hiện đủ 4 mục.'
+- ma: TC-MB-NH-01-18
+  ten: Tài khoản cán bộ kỹ thuật mở đường dẫn màn chính nông hộ thì bị từ chối
+  uc: UC_NK_01
+  muc:
+  - EX10
+  man:
+  - MB-NH-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy. App đăng nhập bằng kythuat@htx-demo.local / Admin@123.
+  buoc:
+  - Mở deep link exp://127.0.0.1:<metro>/--/nong-dan.
+  mong_doi: Không hiện dữ liệu thửa hay nhật ký nông hộ; hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: 'Đặc tả mobile: vai trò khác không vào được nhóm route nong-dan (có thể bị điều hướng về khu của mình thay vì thấy câu EX10). Ghi nhận màn thực tế.'
+- ma: TC-MB-NH-01-27
+  ten: Wi-Fi có kết nối nhưng không ra Internet thì nhật ký vẫn chờ và không mất, không trùng
+  uc: UC_NK_01
+  muc:
+  - AF04
+  man:
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-10
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Đã lưu tạm 1 nhật ký khi mất mạng. Máy host ngắt Internet nhưng emulator vẫn có Wi-Fi.
+  buoc:
+  - Tắt chế độ máy bay. Quan sát thẻ "Chờ gửi" và log backend trong 2 phút.
+  - Khôi phục Internet của máy host, chờ gửi.
+  mong_doi: Trong lúc không ra Internet, thẻ vẫn "Chờ gửi", nhật ký không mất. Khi có Internet tự gửi đúng một lần.
+  ghi_chu: 'CH-NH-10: isInternetReachable có thể là null lúc đầu, app coi là có mạng; ghi nhận số lần gửi lỗi liên tiếp.'
+- ma: TC-MB-NH-01-28
+  ten: Một bản lưu tạm lỗi tệp ảnh không chặn các nhật ký sau trong hàng đợi
+  uc: UC_NK_01
+  muc:
+  - AF04
+  - EX08
+  man:
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-02
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Đã lưu tạm 2 nhật ký (Bón phân rồi Tưới) khi mất mạng. Emulator chạy được `adb root`.
+  buoc:
+  - Dùng adb xóa tệp ảnh nhat-ky-* của nhật ký Bón phân trong thư mục tài liệu của Expo Go.
+  - Tắt chế độ máy bay.
+  - Chờ 2 phút, quan sát hai thẻ.
+  mong_doi: Nhật ký Tưới vẫn được gửi và thành "Chờ HTX duyệt"; nhật ký Bón phân hiện nhãn lỗi kèm lý do, không thử lại mãi.
+  ghi_chu: 'CH-NH-02: lỗi không có mã HTTP bị coi là tạm thời, bản ghi đầu bị thử lại mỗi 30 giây và chặn bản sau → dự kiến Fail.'
+- ma: TC-MB-NH-01-29
+  ten: Thẻ Chờ gửi hiện đúng tên bước, giờ, số ảnh, nhãn GPS và không bấm được
+  uc: UC_NK_01
+  muc:
+  - AF03
+  - MH01
+  man:
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-09
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Đã lưu tạm 1 nhật ký Bón phân của A-03 khi mất mạng (như ca lưu tạm Bón phân của MB-NH-02), máy vẫn ở chế độ máy bay.
+  buoc:
+  - Ở Trang chính đọc thẻ "Chờ gửi".
+  - Bấm vào thẻ.
+  mong_doi: Thẻ có tên bước, giờ ghi, số ảnh, nhãn GPS chỉ khi ảnh có vị trí, nhãn "Chờ gửi"; bấm vào không mở màn nào.
+  ghi_chu: 'CH-NH-09: chữ " · GPS" trên thẻ là cố định, không xét ảnh có tọa độ.'
+- ma: TC-MB-NH-02-09
+  ten: Bỏ trống trường chọn bắt buộc Nguồn nước của bước Tưới thì báo lỗi bắt buộc
+  uc: UC_NK_01
+  muc:
+  - EX06
+  man:
+  - MB-NH-02
+  cau_hoi_mo:
+  - CH-NH-08
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu).
+  buoc:
+  - Mở ô "Tưới" của A-03.
+  - Để trống Nguồn nước, bấm "Lưu nhật ký".
+  mong_doi: Không lưu; dưới Nguồn nước hiện lỗi theo mẫu "Vui lòng nhập [tên trường]."
+  ghi_chu: 'CH-NH-08: ô chọn vẫn dùng chữ "Vui lòng nhập" (khớp câu SRS EX06); ghi lại chữ thực tế.'
+- ma: TC-MB-NH-02-11
+  ten: Liều bằng 0 thì báo Liều phải là số lớn hơn 0 (AC13)
+  uc: UC_NK_01
+  muc:
+  - EX07
+  man:
+  - MB-NH-02
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu).
+  du_lieu: 'Liều lượng: 0'
+  buoc:
+  - Mở "Phun thuốc" của A-03, chọn [Tên thuốc A], nhập Liều lượng 0, Nước 64.
+  - Bấm "Lưu nhật ký".
+  mong_doi: Không lưu; dưới ô Liều hiện "Liều (ml) phải là số lớn hơn 0."
+  ghi_chu: Quy trình mẫu seed khai Liều lượng là ô chữ tối đa 50 ký tự (không kiểm số) trong khi SRS MH02 STT 5 là số dương → dự kiến Fail.
+- ma: TC-MB-NH-02-16
+  ten: Danh mục không còn thuốc được phép thì báo EX03 và không lưu được phun thuốc
+  uc: UC_NK_01
+  muc:
+  - EX03
+  man:
+  - MB-NH-02
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). QT nền tảng và QT HTX đã chuyển mọi thuốc BVTV đơn vị dùng ([Tên thuốc A], B, C, D, F) sang Cấm trên web.
+  buoc:
+  - Mở "Phun thuốc" của A-03.
+  - Mở ô "Thuốc sử dụng".
+  - Nhập Liều lượng, Nước, bấm "Lưu nhật ký".
+  mong_doi: Hiện "Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX."; danh sách thuốc trống; không lưu nhật ký.
+- ma: TC-MB-NH-02-17
+  ten: Từ chối quyền vị trí khi chụp thì báo EX04, không nhận ảnh, giữ dữ liệu đã nhập
+  uc: UC_NK_01
+  muc:
+  - EX04
+  man:
+  - MB-NH-02
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Quyền vị trí của Expo Go chưa cấp (thu hồi trong Cài đặt Android).
+  buoc:
+  - Mở "Phun thuốc" của A-03, chọn thuốc, nhập Liều lượng, Nước.
+  - Bấm "Chụp ảnh tại ruộng", cho phép máy ảnh.
+  - Ở hộp thoại hệ thống xin vị trí, chọn Từ chối.
+  mong_doi: Hiện "Chưa lấy được vị trí. Hãy bật định vị và cho phép trình duyệt dùng vị trí, rồi chụp lại." Không có ảnh mới. Thuốc, Liều lượng, Nước vẫn giữ nguyên.
+  ghi_chu: Đặc tả mobile ghi chữ "ứng dụng" thay "trình duyệt" → dự kiến Fail phần câu chữ.
+- ma: TC-MB-NH-02-22
+  ten: Ảnh chụp ngoài thửa khi có mạng thì báo EX05, gắn nhãn ngoài thửa và vẫn lưu được
+  uc: UC_NK_01
+  muc:
+  - EX05
+  - BR06
+  man:
+  - MB-NH-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). GPS emulator: adb emu geo fix 106.3900 10.2500 (ngoài ranh mọi thửa).'
+  buoc:
+  - Mở "Bón phân" của A-03, chọn phân bón, nhập Lượng bón.
+  - Bấm "Chụp ảnh tại ruộng", chụp 1 ảnh.
+  - Đóng hộp thoại, bấm "Lưu nhật ký".
+  mong_doi: Hiện hộp thoại "Ảnh ngoài thửa" theo mẫu "Ảnh được chụp ngoài thửa [mã]. Nhật ký vẫn lưu và ghi chú" (mã A-03); ảnh có nhãn "Đã lấy vị trí · ngoài thửa" A-03. Lưu thành công; nhật ký có nhãn "ngoài thửa".
+- ma: TC-MB-NH-02-25
+  ten: Tệp ảnh tạm được dọn sau khi xóa ảnh và sau khi gửi xong
+  uc: UC_NK_01
+  muc:
+  - AF04
+  - MH02
+  man:
+  - MB-NH-02
+  cau_hoi_mo:
+  - CH-NH-03
+  loai: Performance
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Emulator chạy được `adb root`. GPS emulator: adb emu geo fix 106.3755 10.2405 (trong ranh thửa A-03).'
+  buoc:
+  - Dùng adb liệt kê và đếm tệp nhat-ky-* trong thư mục tài liệu của Expo Go.
+  - Mở "Bón phân", chụp 2 ảnh, "Xóa ảnh" một ảnh, lưu nhật ký khi có mạng.
+  - Chờ gửi xong, đếm lại tệp nhat-ky-*.
+  mong_doi: Sau khi gửi xong không còn tệp ảnh của nhật ký đó và của ảnh đã xóa; bộ nhớ app không tăng dần theo số nhật ký.
+  ghi_chu: SRS không nói rõ việc dọn tệp; CH-NH-03 ghi tệp không bao giờ bị xóa (AnhChup.tsx, queue.ts) → dự kiến Fail.
+- ma: TC-MB-NH-02-33
+  ten: Giờ trên biểu mẫu, thẻ Chờ gửi và nhật ký đã gửi là cùng một giờ khi đồng hồ máy lệch
+  uc: UC_NK_01
+  muc:
+  - BR08
+  - AF04
+  man:
+  - MB-NH-02
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-07
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Tắt giờ tự động, chỉnh giờ máy nhanh hơn giờ thật 2 tiếng. Biểu mẫu Bón phân đã lưu sẵn. GPS: adb emu geo fix 106.3755 10.2405 (trong ranh thửa A-03).'
+  buoc:
+  - Khi có mạng, mở "Bón phân" của A-03, ghi lại "Thời gian thực hiện" và giờ dưới ảnh sau khi chụp 1 ảnh.
+  - Bật chế độ máy bay trên emulator (vuốt thanh trạng thái hoặc `adb shell cmd connectivity airplane-mode enable`). Bấm "Lưu nhật ký".
+  - Ở Trang chính ghi lại giờ trên thẻ "Chờ gửi".
+  - Tắt chế độ máy bay. Chờ gửi xong, mở chi tiết, ghi lại "Thời gian thực hiện".
+  mong_doi: Ba chỗ (biểu mẫu, thẻ "Chờ gửi", chi tiết sau khi gửi) hiện cùng một thời điểm thực hiện; giờ chụp ảnh giữ nguyên.
+  ghi_chu: 'CH-NH-07: biểu mẫu và ảnh hiện giờ đã cộng độ lệch máy chủ, thẻ "Chờ gửi" hiện giờ máy → dự kiến Fail.'
+- ma: TC-MB-NH-02-34
+  ten: Nhật ký lưu tạm gửi theo thứ tự bấm lưu, không theo giờ mở biểu mẫu
+  uc: UC_NK_01
+  muc:
+  - AF04
+  man:
+  - MB-NH-02
+  cau_hoi_mo:
+  - CH-NH-04
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Đồng hồ demo 04/12/2026, A-04 chưa có lần phun (không bị chặn thu hoạch). GPS emulator trong A-04 (adb emu geo fix 106.3767 10.2405).
+  du_lieu: 'Sản lượng: 500; [Tên thuốc A], Liều lượng 20, Nước 64'
+  buoc:
+  - Khi có mạng, bấm ô "Thu hoạch" của A-04, biểu mẫu thu hoạch mở; nhập Sản lượng, chụp 1 ảnh, chưa lưu.
+  - Bật chế độ máy bay trên emulator (vuốt thanh trạng thái hoặc `adb shell cmd connectivity airplane-mode enable`).
+  - Mở deep link exp://127.0.0.1:<metro>/--/nong-dan/ghi/00000000-0000-7000-8013-000000000002/spraying, ghi phun [Tên thuốc A] đủ trường, 1 ảnh, bấm "Lưu nhật ký" (lưu tạm).
+  - Quay lại biểu mẫu thu hoạch còn trong ngăn xếp, bấm "Lưu nhật ký" (lưu tạm).
+  - Tắt chế độ máy bay. Chờ hết thẻ "Chờ gửi".
+  mong_doi: Nhật ký phun thuốc (lưu trước) được gửi trước; khi gửi nhật ký thu hoạch thì thửa đang cách ly nên thu hoạch bị từ chối (UC_NK_02 EX04), không có nhật ký thu hoạch trên máy chủ.
+  ghi_chu: 'CH-NH-04: app gửi theo giờ mở biểu mẫu nên thu hoạch đi trước phun và được ghi nhận dù thửa đang cách ly → dự kiến Fail, mức nghiêm trọng cao (an toàn thực phẩm). Ca cần giữ được hai biểu mẫu cùng lúc bằng deep link; nếu lưu phun thuốc làm mất biểu mẫu thu hoạch thì ghi Blocked kèm lý do.'
+- ma: TC-MB-NH-03-01
+  ten: Bấm ô Thu hoạch thì chuyển sang kiểm tra cách ly của UC_NK_02
+  uc: UC_NK_01
+  muc:
+  - AF02
+  man:
+  - MB-NH-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026.
+  buoc:
+  - Ở Trang chính chọn A-03.
+  - Bấm ô "Thu hoạch".
+  mong_doi: Hiện "Đang kiểm tra cách ly…" rồi chuyển sang màn chặn thu hoạch của A-03; không mở biểu mẫu thu hoạch.
+- ma: TC-MB-NH-03-05
+  ten: Đúng ngày được thu hoạch thì không bị chặn, mở thẳng biểu mẫu thu hoạch (AC03)
+  uc: UC_NK_02
+  muc:
+  - AF01
+  - MF03
+  man:
+  - MB-NH-03
+  - MB-NH-02
+  loai: Boundary
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] ngày 01/12/2026. Đặt đồng hồ demo ngày 08/12/2026.
+  buoc:
+  - Ở Trang chính chọn A-03, bấm ô "Thu hoạch".
+  mong_doi: Không hiện màn chặn; mở biểu mẫu bước Thu hoạch của quy trình (trường Sản lượng), không có dòng xem trước ngày được thu hoạch.
+- ma: TC-MB-NH-03-09
+  ten: Tắt rồi bật công tắc nhắc thì lưu ngay và mở lại màn vẫn đúng trạng thái
+  uc: UC_NK_02
+  muc:
+  - MF01
+  - AF02
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026.
+  buoc:
+  - Bấm ô "Thu hoạch" của A-03, tắt công tắc "Nhắc tôi khi hết cách ly".
+  - Bấm "Đã hiểu", bấm lại "Thu hoạch".
+  - Bật công tắc, bấm "Đã hiểu", bấm lại "Thu hoạch".
+  mong_doi: Lần mở lại thứ nhất công tắc tắt (lịch nhắc đã hủy); lần thứ hai công tắc bật sẵn (lịch nhắc đang chờ gửi).
+- ma: TC-MB-NH-03-10
+  ten: Lưu bật tắt nhắc không thành công thì báo EX02 và công tắc về trạng thái trước
+  uc: UC_NK_02
+  muc:
+  - EX02
+  man:
+  - MB-NH-03
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026. Màn chặn đang mở, công tắc nhắc đang bật.
+  buoc:
+  - Bật chế độ máy bay trên emulator (vuốt thanh trạng thái hoặc `adb shell cmd connectivity airplane-mode enable`).
+  - Tắt công tắc "Nhắc tôi khi hết cách ly".
+  mong_doi: Hiện "Chưa lưu được cài đặt nhắc. Vui lòng thử lại."; công tắc trở về bật.
+  ghi_chu: 'Đặc tả mobile: hộp thoại "Không lưu được lịch nhắc" kèm lỗi kết nối, khác câu SRS → dự kiến Fail phần câu chữ.'
+- ma: TC-MB-NH-03-11
+  ten: Báo HTX kiểm tra ngày phun thì hỏi xác nhận, gửi yêu cầu và khóa nút
+  uc: UC_NK_02
+  muc:
+  - MF02
+  man:
+  - MB-NH-03
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026.
+  buoc:
+  - Bấm ô "Thu hoạch" của A-03.
+  - Bấm "Ghi sai ngày phun? Báo HTX kiểm tra".
+  - Bấm "Gửi".
+  mong_doi: Hộp xác nhận hỏi gửi yêu cầu kiểm tra lần phun [Tên thuốc A] ngày 01/12 của thửa A-03 với nút Gửi và Hủy. Sau khi gửi báo "Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác."; nút đổi thành "Đã báo HTX kiểm tra" và không bấm được; thửa vẫn bị chặn; yêu cầu hiện ở màn duyệt của HTX.
+  ghi_chu: Đặc tả mobile ghi ngày đủ năm (dd/MM/yyyy) thay cho dd/mm của SRS → dự kiến Fail phần định dạng ngày.
+- ma: TC-MB-NH-03-12
+  ten: Bấm Hủy ở hộp xác nhận báo HTX thì không gửi yêu cầu
+  uc: UC_NK_02
+  muc:
+  - AF03
+  man:
+  - MB-NH-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026.
+  buoc:
+  - Bấm ô "Thu hoạch" của A-03.
+  - Bấm "Ghi sai ngày phun? Báo HTX kiểm tra".
+  - Bấm "Hủy".
+  mong_doi: Hộp xác nhận đóng; vẫn ở màn chặn; nút vẫn là "Ghi sai ngày phun? Báo HTX kiểm tra"; không có yêu cầu mới.
+- ma: TC-MB-NH-03-13
+  ten: Lần phun đã có yêu cầu đang mở thì gửi lần nữa báo EX03, không tạo yêu cầu thứ hai
+  uc: UC_NK_02
+  muc:
+  - EX03
+  man:
+  - MB-NH-03
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026. Màn chặn của A-03 đang mở, chưa báo HTX.
+  buoc:
+  - Gọi API POST /api/diary/farmer/seasons/<A-03>/check-requests bằng phiên nông hộ (curl) để tạo yêu cầu.
+  - Trên app (màn chưa làm mới) bấm "Ghi sai ngày phun? Báo HTX kiểm tra", bấm "Gửi".
+  mong_doi: Hiện "Bác đã báo HTX kiểm tra lần phun này. HTX đang xử lý."; CSDL chỉ có một yêu cầu đang mở cho lần phun đó.
+- ma: TC-MB-NH-03-14
+  ten: Không tải được dữ liệu cách ly thì báo EX01, không mở biểu mẫu, Thử lại được
+  uc: UC_NK_02
+  muc:
+  - EX01
+  man:
+  - MB-NH-03
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lần phun [Tên thuốc A] (cách ly 7 ngày) ghi ngày 01/12/2026. Đặt đồng hồ demo ngày 04/12/2026.
+  buoc:
+  - Dừng container CSDL của bản cô lập để API trả lỗi 5xx.
+  - Bấm ô "Thu hoạch" của A-03.
+  - Bật lại container CSDL, bấm "Thử lại".
+  mong_doi: 'Khi lỗi: hiện "Không tải được thông tin cách ly. Vui lòng thử lại." kèm "Thử lại"; không mở biểu mẫu thu hoạch. Sau khi bấm "Thử lại": hiện màn chặn của A-03.'
+  ghi_chu: 'Đặc tả mobile: hiện thông điệp lỗi thật kèm "Thử lại", khác câu SRS → dự kiến Fail phần câu chữ.'
+- ma: TC-MB-NH-03-16
+  ten: Thu hoạch lưu tạm khi mất mạng bị từ chối lúc gửi vì HTX vừa nhập hộ lần phun mới (AC13)
+  uc: UC_NK_02
+  muc:
+  - AF05
+  - EX04
+  - BR08
+  man:
+  - MB-NH-03
+  - MB-NH-01
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Đồng hồ demo 04/12/2026; A-04 không bị chặn. GPS trong A-04.
+  buoc:
+  - Khi có mạng bấm ô "Thu hoạch" của A-04, biểu mẫu mở.
+  - Bật chế độ máy bay trên emulator (vuốt thanh trạng thái hoặc `adb shell cmd connectivity airplane-mode enable`).
+  - Nhập Sản lượng, chụp 1 ảnh, bấm "Lưu nhật ký" (lưu tạm).
+  - Trên web, kythuat@htx-demo.local nhập hộ lần phun [Tên thuốc A] cho A-04.
+  - Tắt chế độ máy bay. Chờ lượt gửi.
+  mong_doi: Không ghi nhật ký thu hoạch trên máy chủ; nông hộ thấy thông báo theo mẫu "Thửa [mã] chưa được thu hoạch đến dd/mm. Nhật ký thu hoạch chưa được ghi."
+  ghi_chu: 'Đặc tả mobile: thẻ "Chưa gửi được" với lý do máy chủ ở Trang chính, không mở màn chặn; Đặc tả mobile ghi ngày đủ năm (dd/MM/yyyy) thay cho dd/mm của SRS → dự kiến Fail phần định dạng ngày.'
+- ma: TC-MB-NH-03-17
+  ten: Mất mạng rồi bấm Thu hoạch thì vẫn ghi được thu hoạch lưu tạm theo SRS AF05
+  uc: UC_NK_02
+  muc:
+  - AF05
+  man:
+  - MB-NH-03
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-06
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Thửa A-04 không bị chặn thu hoạch; Trang chính đã mở khi có mạng. GPS trong A-04.
+  buoc:
+  - Bật chế độ máy bay trên emulator (vuốt thanh trạng thái hoặc `adb shell cmd connectivity airplane-mode enable`).
+  - Ở Trang chính chọn A-04, bấm ô "Thu hoạch".
+  - Nếu mở được biểu mẫu, nhập Sản lượng, chụp 1 ảnh, bấm "Lưu nhật ký".
+  mong_doi: Biểu mẫu thu hoạch mở được khi mất mạng; lưu tạm với nhãn chờ gửi; có mạng thì tự gửi và máy chủ kiểm lại cách ly.
+  ghi_chu: 'Đặc tả mobile: hiện "Cần có mạng để kiểm tra cách ly trước khi mở biểu mẫu thu hoạch.", biểu mẫu thu hoạch không được tải sẵn → dự kiến Fail (CH-NH-06).'
+- ma: TC-MB-NH-03-18
+  ten: Đặt nhắc rồi có lần phun mới làm ngày được thu hoạch muộn hơn thì lịch nhắc dời sang ngày mới (AC06)
+  uc: UC_NK_02
+  muc:
+  - AF04
+  man:
+  - MB-NH-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 phun [Tên thuốc A] ngày 01/12/2026 (được thu hoạch 08/12), công tắc nhắc đang bật.
+  buoc:
+  - Đặt đồng hồ demo 05/12/2026, ghi phun [Tên thuốc A] cho A-03 trên app (được thu hoạch 12/12).
+  - Đặt đồng hồ demo 08/12/2026 sau 7:00, mở /hop-thu.
+  - Đặt đồng hồ demo 12/12/2026 sau 7:00, mở /hop-thu.
+  mong_doi: Ngày 08/12 không có tin nhắc cho nông hộ; ngày 12/12 có đúng một tin nhắc. Công tắc trên app vẫn bật.
+- ma: TC-MB-NH-03-19
+  ten: Hệ thống gửi tin nhắc vào ngày được thu hoạch (MF04)
+  uc: UC_NK_02
+  muc:
+  - MF04
+  man:
+  - MB-NH-03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ: Phía máy chủ, không có màn mobile).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lịch nhắc ngày 08/12/2026.
+  buoc:
+  - Đặt đồng hồ demo 08/12/2026 sau 7:00.
+  - Mở /hop-thu.
+  mong_doi: Hộp thư giả lập có đúng một tin nhắc cho nông hộ vào ngày 08/12.
+- ma: TC-MB-NH-03-20
+  ten: Gửi tin nhắc lỗi thì lịch nhắc chuyển Gửi lỗi, nông hộ không thấy thông báo
+  uc: UC_NK_02
+  muc:
+  - EX05
+  man:
+  - MB-NH-03
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Phải làm hỏng kênh gửi tin phía máy chủ (thao tác phá hủy ngoài phạm vi app mobile); mobile không có màn cho trạng thái lịch nhắc.
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). A-03 có lịch nhắc ngày 08/12/2026; kênh gửi tin bị làm hỏng.
+  buoc:
+  - Đặt đồng hồ demo 08/12/2026 sau 7:00.
+  - Mở app, vào màn chặn của A-03.
+  mong_doi: Lịch nhắc ở trạng thái Gửi lỗi trong CSDL; app không hiện thông báo lỗi cho nông hộ.
+- ma: TC-MB-NH-03-21
+  ten: Tài khoản Đóng gói mở đường dẫn màn kiểm tra thu hoạch thì bị từ chối
+  uc: UC_NK_02
+  muc:
+  - EX06
+  man:
+  - MB-NH-03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy. App đăng nhập bằng donggoi@htx-demo.local / Admin@123.
+  buoc:
+  - Mở deep link exp://127.0.0.1:<metro>/--/nong-dan/ghi/00000000-0000-7000-8013-000000000001/harvesting.
+  mong_doi: Không hiện dữ liệu cách ly hay biểu mẫu; hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: 'Đặc tả mobile: vai trò khác không vào được nhóm route nong-dan; ghi nhận màn thực tế.'
+- ma: TC-MB-NH-05-01
+  ten: Bổ sung nhật ký Cần bổ sung bằng ảnh thì gửi được, về Chờ duyệt, dữ liệu gốc giữ nguyên (AC10)
+  uc: UC_NK_01
+  muc:
+  - MF02
+  - BR10
+  man:
+  - MB-NH-05
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Cán bộ kỹ thuật (kythuat@htx-demo.local) đã yêu cầu bổ sung một nhật ký phun thuốc của thửa A-03 với lý do "Thiếu ảnh nhãn thuốc" (UC_NK_03). GPS emulator: adb emu geo fix 106.3755 10.2405 (trong ranh thửa A-03).'
+  buoc:
+  - Mở nhật ký Cần bổ sung từ Trang chính.
+  - Đọc lý do, chụp thêm 1 ảnh ở phần bổ sung.
+  - Bấm "Lưu nhật ký".
+  mong_doi: 'Thấy lý do Thiếu ảnh nhãn thuốc. Sau khi lưu báo "Đã gửi bổ sung. Chờ HTX duyệt."; trạng thái về "Chờ HTX duyệt"; mục "Các lần bổ sung" có 1 lần với 1 ảnh; thuốc, liều, nước và ảnh gốc không đổi. CSDL: bản bổ sung là bản ghi mới gắn với nhật ký gốc.'
+  ghi_chu: 'Đối chiếu ghi Một phần: SRS MF02 mở biểu mẫu với dữ liệu đã ghi; mobile chỉ cho thêm ghi chú/ảnh, không sửa trường (TBD04).'
+- ma: TC-MB-NH-07-07
+  ten: Ghi nhật ký từ Chi tiết vụ của thửa khác thì sau khi lưu màn chính hiện đúng thửa vừa ghi
+  uc: UC_NK_01
+  muc:
+  - MF01
+  man:
+  - MB-NH-07
+  - MB-NH-01
+  - MB-NH-02
+  cau_hoi_mo:
+  - CH-NH-05
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). GPS emulator: adb emu geo fix 106.3755 10.2405 (trong ranh thửa A-03).'
+  buoc:
+  - Ở Trang chính chọn tay thửa A-04.
+  - Mở tab "Thửa", thẻ A-03 bấm "Xem vụ và đặt nhắc thu hoạch".
+  - Bấm ô "Bón phân", nhập đủ, chụp 1 ảnh, bấm "Lưu nhật ký".
+  mong_doi: Về Trang chính với ô "Thửa đang ghi" là A-03; nhật ký Bón phân vừa lưu đứng đầu "Đã ghi gần đây".
+  ghi_chu: 'CH-NH-05: lựa chọn tay A-04 có thể đè tham số vu → dự kiến Fail.'
+- ma: TC-MB-NH-08-05
+  ten: Bản Chưa gửi được vẫn nằm trên máy và tab Tôi vẫn đếm nó
+  uc: UC_NK_01
+  muc:
+  - EX08
+  man:
+  - MB-NH-08
+  - MB-NH-01
+  cau_hoi_mo:
+  - CH-NH-01
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ Hoàng Văn Nông Hộ (SĐT 0912345678, OTP lấy ở /hop-thu). Có 1 nhật ký lưu tạm đã chuyển "Chưa gửi được" (như ca EX08 thuốc Cấm).
+  buoc:
+  - Tắt hẳn app, mở lại khi có mạng.
+  - Xem thẻ ở Trang chính, tìm cách xóa hoặc sửa thẻ.
+  - Bấm tab "Tôi".
+  mong_doi: 'Thẻ "Chưa gửi được" vẫn còn với nhãn lỗi và "Hãy liên hệ HTX." (đúng EX08: giữ trên máy). Ghi nhận: có hay không cách dọn bản này; banner tab Tôi có còn đếm bản không bao giờ gửi lại.'
+  ghi_chu: 'CH-NH-01: không có nút xóa/sửa/gửi lại; banner tab Tôi luôn báo còn nhật ký và bảo đăng nhập lại để gửi, gây hiểu nhầm. SRS không quy định cách dọn.'

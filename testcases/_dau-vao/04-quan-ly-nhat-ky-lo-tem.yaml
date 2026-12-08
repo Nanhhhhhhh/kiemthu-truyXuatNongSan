@@ -1,0 +1,1300 @@
+khu: QL
+ten_khu: Quản lý – nhật ký, lô, tem
+owner: Hoàng Nam
+tep_test_case: testcases/04-quan-ly-nhat-ky-lo-tem.yaml
+phien_ban_sut: 0f65843
+uc:
+- ma: UC_CK_05
+  ten: Xem tổng quan và xuất báo cáo
+  tep_yeu_cau: requirements/uc/UC_CK_05.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Xem tổng quan
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Bản đồ nhiệt thay bằng thanh ngang
+    nguon: docs/srs/srs.md:4594
+  - ma: MF02
+    mo_ta: Xuất Excel
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Chia sẻ tệp thay tải về; câu lỗi khác
+    nguon: docs/srs/srs.md:4603
+  - ma: AF01
+    mo_ta: Bấm "Điều tra ngay →" (chỉ số cảnh báo) hoặc "Điều tra" (Cần xử lý)
+    xu_ly_srs: Mở màn Tem QR, mục cảnh báo tem
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Mở thẳng chi tiết cảnh báo
+    nguon: docs/srs/srs.md:4615
+  - ma: AF02
+    mo_ta: Bấm "Duyệt" (mục Chờ duyệt) hoặc "Xem tất cả"
+    xu_ly_srs: Mở màn Nhật ký canh tác, lọc nhật ký chờ duyệt
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Chạm thẻ; không có "Xem tất cả"
+    nguon: docs/srs/srs.md:4616
+  - ma: AF03
+    mo_ta: Bấm "Chi tiết" (mục Đang cách ly)
+    xu_ly_srs: Mở màn Lô thu hoạch tại thửa / lô tương ứng
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man:
+    - MB-QL-TQ01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4617
+  - ma: AF04
+    mo_ta: Bấm "Tạo lô" (mục Sẵn sàng)
+    xu_ly_srs: Mở màn Lô thu hoạch, lọc thửa sẵn sàng
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4618
+  - ma: AF05
+    mo_ta: Bấm "nhập hộ" ở dòng hộ còn thiếu nhật ký
+    xu_ly_srs: Mở màn Nhập hộ
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Chỉ có câu gợi ý
+    nguon: docs/srs/srs.md:4619
+  - ma: EX01
+    mo_ta: Chưa đăng nhập hoặc hết phiên
+    xu_ly_srs: Chuyển tới Login (UC_NT_01); đăng nhập xong quay lại Tổng quan
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4681
+  - ma: EX02
+    mo_ta: Vai trò không có quyền (Nông hộ, Quản trị nền tảng)
+    xu_ly_srs: Không hiện số liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4682
+  - ma: EX03
+    mo_ta: Vụ chưa có dữ liệu, hoặc đơn vị chưa có vụ nào
+    xu_ly_srs: Thẻ chỉ số hiện 0; biểu đồ, bản đồ hiện trạng thái rỗng; khóa "Xuất Excel" (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4683
+  - ma: EX04
+    mo_ta: Tạo tệp lỗi
+    xu_ly_srs: Mở lại nút "Xuất Excel"
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-TQ01
+    ghi_chu:
+    - Câu khác
+    nguon: docs/srs/srs.md:4684
+  - ma: EX05
+    mo_ta: Mất kết nối hoặc hệ thống lỗi khi tải số liệu
+    xu_ly_srs: Khối lỗi hiện nút "Thử lại"; khối tải được vẫn hiện (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4685
+  - ma: EX06
+    mo_ta: Không có việc cần xử lý
+    xu_ly_srs: Danh sách "Cần xử lý" hiện trạng thái rỗng
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-TQ01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:4686
+- ma: UC_LT_01
+  ten: Tạo lô thu hoạch
+  tep_yeu_cau: requirements/uc/UC_LT_01.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Tạo lô từ thửa đã đủ cách ly
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT02
+    ghi_chu:
+    - Nút không khoá; thông báo khác
+    nguon: docs/srs/srs.md:3242
+  - ma: MF02
+    mo_ta: Xử lý lô bị cảnh báo cách ly
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    - Đủ
+    man:
+    - MB-QL-LT03
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3252
+  - ma: AF01
+    mo_ta: Thửa còn cách ly, người dùng là Quản trị HTX
+    xu_ly_srs: Hiện khối báo chặn (EX01) kèm khối "Ghi đè (chỉ quản trị HTX)". Nút "Tạo lô" bị khóa
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    ghi_chu:
+    - Ô tích thay khối "Ghi đè và tạo lô"
+    nguon: docs/srs/srs.md:3266
+  - ma: AF02
+    mo_ta: Quản trị HTX nhập "Lý do ghi đè", bấm "Ghi đè và tạo lô"
+    xu_ly_srs: Tạo lô như MF01 bước 5, ghi audit log hành động "Ghi đè chặn thu hoạch" kèm lý do, tên người thực hiện
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    ghi_chu:
+    - Ô tích thay khối "Ghi đè và tạo lô"
+    nguon: docs/srs/srs.md:3267
+  - ma: AF03
+    mo_ta: Bấm "Huỷ"
+    xu_ly_srs: Đóng form, không lưu dữ liệu
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3268
+  - ma: AF04
+    mo_ta: Bấm "Tách / gộp lô"
+    xu_ly_srs: Chuyển sang màn Đóng gói & đồ thị lô
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3269
+  - ma: EX01
+    mo_ta: Ngày thu hoạch trước ngày được thu hoạch
+    xu_ly_srs: Khóa nút "Tạo lô". Quản trị HTX thấy khối ghi đè (AF01)
+    thong_bao:
+    - Không thể tạo lô — đang trong thời gian cách ly
+    - Phun [tên thuốc] ngày dd/mm + N ngày cách ly → được thu hoạch từ dd/mm/yyyy.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3361
+  - ma: EX02
+    mo_ta: Thiếu hoặc sai thửa, ngày thu hoạch, sản lượng
+    xu_ly_srs: Báo dưới trường lỗi, giữ dữ liệu đã nhập
+    thong_bao:
+    - Vui lòng chọn thửa.
+    - Ngày thu hoạch không hợp lệ.
+    - Sản lượng phải lớn hơn 0.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3362
+  - ma: EX03
+    mo_ta: Ghi đè khi chưa nhập lý do
+    xu_ly_srs: Không tạo lô
+    thong_bao:
+    - Vui lòng nhập lý do ghi đè.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3363
+  - ma: EX04
+    mo_ta: Người không có quyền gửi thao tác (kể cả gửi trực tiếp, không qua giao diện)
+    xu_ly_srs: Từ chối, không đổi dữ liệu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3364
+  - ma: EX05
+    mo_ta: Gỡ cảnh báo khi chưa nhập lý do
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng nhập lý do gỡ cảnh báo.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3365
+  - ma: EX06
+    mo_ta: Hủy lô đã tách, đã gộp hoặc đã đóng gói
+    xu_ly_srs: Từ chối
+    thong_bao:
+    - Không thể hủy lô đã tách, gộp hoặc đóng gói.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3366
+  - ma: EX07
+    mo_ta: Lỗi tải hoặc lưu dữ liệu
+    xu_ly_srs: Hiện nút "Thử lại"; không tạo lô dở dang
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Không lưu được lô. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT02
+    - MB-QL-LT03
+    ghi_chu:
+    - EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+    nguon: docs/srs/srs.md:3367
+- ma: UC_LT_02
+  ten: Tách, gộp, đóng gói lô
+  tep_yeu_cau: requirements/uc/UC_LT_02.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Tách lô
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT04
+    - MB-QL-LT05
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3422
+  - ma: MF02
+    mo_ta: Gộp và đóng gói lô
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT06
+    ghi_chu:
+    - Không tự bỏ tích lô vi phạm (EX03)
+    nguon: docs/srs/srs.md:3432
+  - ma: MF03
+    mo_ta: Xem đồ thị nguồn gốc lô
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT07
+    ghi_chu:
+    - Không gọn thùng (AF02), không nút tem
+    nguon: docs/srs/srs.md:3442
+  - ma: AF01
+    mo_ta: Chọn đúng một lô nguồn
+    xu_ly_srs: Đóng gói lô đó, không gộp
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT06
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3453
+  - ma: AF02
+    mo_ta: Lô sản phẩm có trên 2 thùng
+    xu_ly_srs: Hiện 2 thùng đầu, kèm "+ N thùng khác"
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3454
+  - ma: EX01
+    mo_ta: Tổng lô con khác khối lượng lô cha
+    xu_ly_srs: Không tách, giữ dữ liệu đã nhập
+    thong_bao:
+    - Tổng khối lượng các lô con ([tổng] kg) phải bằng khối lượng lô cha ([khối lượng] kg).
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3528
+  - ma: EX02
+    mo_ta: Chưa chọn lô cần tách; lô con trống hoặc ≤ 0
+    xu_ly_srs: Báo dưới trường lỗi
+    thong_bao:
+    - Vui lòng chọn lô cần tách.
+    - Khối lượng lô con phải lớn hơn 0.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3529
+  - ma: EX03
+    mo_ta: Không chọn lô nguồn; hoặc lô nguồn không còn đủ điều kiện lúc lưu
+    xu_ly_srs: Không đóng gói; bỏ tích lô vi phạm, cập nhật nhãn
+    thong_bao:
+    - Vui lòng chọn ít nhất một lô thu hoạch nguồn.
+    - Lô [mã lô] chưa đủ thời gian cách ly hoặc đang bị cảnh báo cách ly, không thể đóng gói.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3530
+  - ma: EX04
+    mo_ta: Thiếu sản phẩm, cơ sở; số thùng, số đơn vị không hợp lệ; GTIN/GLN sai
+    xu_ly_srs: Báo dưới trường lỗi
+    thong_bao:
+    - Vui lòng chọn sản phẩm.
+    - Vui lòng chọn cơ sở đóng gói.
+    - Số thùng phải là số nguyên lớn hơn 0.
+    - Số đơn vị / thùng phải là số nguyên lớn hơn 0.
+    - Mã GTIN/GLN không hợp lệ, kiểm tra lại ở danh mục.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3531
+  - ma: EX05
+    mo_ta: Đơn vị chưa khai báo mã doanh nghiệp GS1
+    xu_ly_srs: Không đóng gói
+    thong_bao:
+    - Đơn vị chưa khai báo mã doanh nghiệp GS1. Cập nhật ở Hồ sơ đơn vị trước khi đóng gói.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3532
+  - ma: EX06
+    mo_ta: Lô cha đã tách, đóng gói, hủy (do người khác thao tác cùng lúc)
+    xu_ly_srs: Không tách, tải lại danh sách
+    thong_bao:
+    - Lô [mã lô] đã được xử lý, không thể tách. Vui lòng tải lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3533
+  - ma: EX07
+    mo_ta: Người không có quyền gửi thao tác
+    xu_ly_srs: Từ chối
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3534
+  - ma: EX08
+    mo_ta: Lỗi tải hoặc lưu
+    xu_ly_srs: Nút "Thử lại"; không sinh dữ liệu dở dang (không có lô con, SSCC lẻ)
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Không lưu được. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT05
+    - MB-QL-LT06
+    ghi_chu:
+    - EX05, EX06 câu backend
+    nguon: docs/srs/srs.md:3535
+- ma: UC_LT_03
+  ten: Phát hành và quản lý vòng đời tem QR
+  tep_yeu_cau: requirements/uc/UC_LT_03.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Tạo đợt tem
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3588
+  - ma: MF02
+    mo_ta: Kích hoạt và gán lô
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT09
+    ghi_chu:
+    - Gán lô không xác nhận
+    nguon: docs/srs/srs.md:3598
+  - ma: MF03
+    mo_ta: Thu hồi tem
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT09
+    ghi_chu:
+    - Thiếu câu cảnh báo; thông báo khác
+    nguon: docs/srs/srs.md:3607
+  - ma: MF04
+    mo_ta: Xem trước và in PDF
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-LT09
+    ghi_chu:
+    - Thiếu câu giải thích `s`; in qua chia sẻ PDF
+    nguon: docs/srs/srs.md:3615
+  - ma: AF01
+    mo_ta: Loại mã "SSCC (00) · thùng"
+    xu_ly_srs: Chọn lô sản phẩm; số lượng tự điền bằng số thùng của lô, không sửa
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3627
+  - ma: AF02
+    mo_ta: Loại mã "GTIN + serial" và chọn sẵn lô sản phẩm
+    xu_ly_srs: Đợt tạo xong vẫn ở "Đã tạo"; gán lô theo MF02 bước 3 (TBD02)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3628
+  - ma: AF03
+    mo_ta: Thu hồi từ cảnh báo tem
+    xu_ly_srs: Theo UC_LT_04
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3629
+  - ma: AF04
+    mo_ta: Bấm "Huỷ" trên hộp thoại
+    xu_ly_srs: Đóng, không đổi dữ liệu
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3630
+  - ma: EX01
+    mo_ta: Thiếu sản phẩm hoặc lô theo loại mã; lô SSCC chưa có mã thùng
+    xu_ly_srs: Không tạo đợt
+    thong_bao:
+    - Vui lòng chọn sản phẩm.
+    - Vui lòng chọn lô sản phẩm.
+    - Lô [mã lô] chưa có mã thùng SSCC. Đóng gói lô trước khi phát hành tem thùng.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3723
+  - ma: EX02
+    mo_ta: Số lượng trống, ≤ 0, không nguyên, vượt giới hạn
+    xu_ly_srs: Không tạo đợt
+    thong_bao:
+    - Số lượng phải là số nguyên lớn hơn 0.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3724
+  - ma: EX03
+    mo_ta: Lô của đợt có cờ cảnh báo cách ly
+    xu_ly_srs: Giữ trạng thái
+    thong_bao:
+    - Lô [mã lô] đang bị cảnh báo cách ly. Không thể kích hoạt tem tới khi Quản trị HTX xử lý.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3725
+  - ma: EX04
+    mo_ta: Lô khác sản phẩm, chưa đóng gói, bị cảnh báo hoặc đã hủy
+    xu_ly_srs: Giữ trạng thái
+    thong_bao:
+    - 'Không thể gán tem cho lô [mã lô]: lô không cùng sản phẩm, chưa đóng gói, đã hủy hoặc đang bị cảnh báo cách ly.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3726
+  - ma: EX05
+    mo_ta: Chưa nhập lý do thu hồi
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng nhập lý do thu hồi.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3727
+  - ma: EX06
+    mo_ta: Đợt chỉ còn tem đã thu hồi; tạo PDF lỗi
+    xu_ly_srs: Không tạo file
+    thong_bao:
+    - Đợt tem không còn tem nào để in.
+    - Không tạo được file PDF. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3728
+  - ma: EX07
+    mo_ta: Người không có quyền gửi thao tác
+    xu_ly_srs: Từ chối
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3729
+  - ma: EX08
+    mo_ta: Thao tác trái vòng đời (kích hoạt lại, thao tác trên tem đã thu hồi, do người khác vừa đổi trạng thái)
+    xu_ly_srs: Từ chối, tải lại bảng
+    thong_bao:
+    - Trạng thái tem đã thay đổi, không thể thực hiện thao tác. Vui lòng tải lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3730
+  - ma: EX09
+    mo_ta: Lỗi tải dữ liệu
+    xu_ly_srs: Nút "Thử lại"
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-LT08
+    - MB-QL-LT09
+    ghi_chu:
+    - EX03, EX04, EX06, EX08 câu backend
+    nguon: docs/srs/srs.md:3731
+- ma: UC_LT_04
+  ten: Xử lý cảnh báo tem
+  tep_yeu_cau: requirements/uc/UC_LT_04.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Hệ thống tạo cảnh báo
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man: []
+    ghi_chu:
+    - Phía backend; mobile chỉ hiển thị
+    nguon: docs/srs/srs.md:3784
+  - ma: MF02
+    mo_ta: Điều tra và kết thúc cảnh báo
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-CB01
+    - MB-QL-CB02
+    ghi_chu:
+    - Không tự chuyển "Đang điều tra" khi mở; lý do không điền sẵn
+    nguon: docs/srs/srs.md:3793
+  - ma: MF03
+    mo_ta: Xem báo cáo tem nghi giả
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB04
+    - MB-QL-CB05
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3803
+  - ma: AF01
+    mo_ta: Bấm "Bỏ qua" hoặc "Thu hồi tem" ngay trên dòng cảnh báo "Mới"
+    xu_ly_srs: Xử lý như MF02 bước 3a / 3b, không qua "Đang điều tra"
+    thong_bao: []
+    trang_thai_mobile:
+    - Chưa làm
+    man:
+    - MB-QL-CB01
+    ghi_chu:
+    - Phải vào chi tiết
+    nguon: docs/srs/srs.md:3814
+  - ma: AF02
+    mo_ta: Bấm "Xem bản đồ"
+    xu_ly_srs: Mở bản đồ vị trí lượt quét của các cảnh báo đang mở
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB03
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3815
+  - ma: AF03
+    mo_ta: Cảnh báo "Chữ ký không hợp lệ"
+    xu_ly_srs: Chi tiết hiện URL đã quét, lý do sai chữ ký. "Thu hồi tem" chỉ hiện khi mã trong URL trùng một tem của đơn vị (TBD03)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3816
+  - ma: AF04
+    mo_ta: Bấm "Huỷ" trên hộp thoại
+    xu_ly_srs: Đóng, không đổi trạng thái
+    thong_bao: []
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3817
+  - ma: EX01
+    mo_ta: Cảnh báo không tồn tại hoặc thuộc đơn vị khác
+    xu_ly_srs: Quay về MH01
+    thong_bao:
+    - Không tìm thấy cảnh báo.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3926
+  - ma: EX02
+    mo_ta: Bỏ qua thiếu lý do (nếu TBD01 chốt bắt buộc)
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng nhập lý do bỏ qua.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3927
+  - ma: EX03
+    mo_ta: Thu hồi thiếu lý do
+    xu_ly_srs: Giữ hộp thoại
+    thong_bao:
+    - Vui lòng nhập lý do thu hồi.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3928
+  - ma: EX04
+    mo_ta: Cảnh báo đã được người khác xử lý; tem đã thu hồi
+    xu_ly_srs: Từ chối, tải lại khối
+    thong_bao:
+    - Cảnh báo đã được xử lý. Vui lòng tải lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3929
+  - ma: EX05
+    mo_ta: Người không có quyền gửi thao tác
+    xu_ly_srs: Từ chối
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3930
+  - ma: EX06
+    mo_ta: Lỗi tải hoặc lưu
+    xu_ly_srs: Nút "Thử lại"; trạng thái cảnh báo không đổi
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Không lưu được. Vui lòng thử lại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-CB02
+    ghi_chu:
+    - Câu backend
+    nguon: docs/srs/srs.md:3931
+- ma: UC_NK_03
+  ten: Duyệt và điều chỉnh nhật ký
+  tep_yeu_cau: requirements/uc/UC_NK_03.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Duyệt nhật ký
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK01
+    - MB-QL-NK02
+    ghi_chu:
+    - Có xác nhận trước khi duyệt
+    nguon: docs/srs/srs.md:2863
+  - ma: MF02
+    mo_ta: Yêu cầu bổ sung
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2873
+  - ma: MF03
+    mo_ta: Tạo sự kiện điều chỉnh
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - Thiếu xem trước ngày được thu hoạch; câu thành công khác
+    nguon: docs/srs/srs.md:2881
+  - ma: MF04
+    mo_ta: Xử lý yêu cầu "Báo HTX kiểm tra"
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - Có đóng yêu cầu; nhãn khác SRS
+    nguon: docs/srs/srs.md:2890
+  - ma: AF01
+    mo_ta: Cán bộ bấm "Nhập hộ nhật ký"
+    xu_ly_srs: Mở màn nhập hộ
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK01
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2903
+  - ma: AF02
+    mo_ta: Nhật ký ở trạng thái Đã duyệt hoặc Cần bổ sung
+    xu_ly_srs: Ẩn "Duyệt", "Yêu cầu bổ sung"; vẫn cho tạo sự kiện điều chỉnh
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2904
+  - ma: AF03
+    mo_ta: Cán bộ bấm "Hủy"
+    xu_ly_srs: Đóng hộp thoại; không đổi trạng thái
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu: []
+    nguon: docs/srs/srs.md:2905
+  - ma: AF04
+    mo_ta: Điều chỉnh làm ngày được thu hoạch muộn hơn ngày thu hoạch của lô đã tạo từ thửa
+    xu_ly_srs: Lô bị đánh dấu cảnh báo cách ly (BR-C03); báo thêm "Lô [mã] bị đánh dấu cảnh báo cách ly."
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - Banner vàng
+    nguon: docs/srs/srs.md:2906
+  - ma: AF05
+    mo_ta: Tab hoặc bộ lọc không có nhật ký
+    xu_ly_srs: Hiện trạng thái rỗng (BR-C14)
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK01
+    ghi_chu:
+    - Câu rỗng khác
+    nguon: docs/srs/srs.md:2907
+  - ma: EX01
+    mo_ta: Không tải được danh sách hoặc chi tiết
+    xu_ly_srs: Giữ bộ lọc đang chọn
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK01
+    - MB-QL-NK02
+    ghi_chu:
+    - Câu lỗi lấy từ backend/mạng
+    nguon: docs/srs/srs.md:3015
+  - ma: EX02
+    mo_ta: Nhật ký đã được người khác duyệt hoặc yêu cầu bổ sung
+    xu_ly_srs: Không đổi trạng thái; tải lại chi tiết
+    thong_bao:
+    - Nhật ký này đã được xử lý bởi [người] lúc HH:mm dd/mm/yyyy.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - Câu do backend trả (cần kiểm tra)
+    nguon: docs/srs/srs.md:3016
+  - ma: EX03
+    mo_ta: Lý do / kết quả bỏ trống hoặc ngắn hơn 5 ký tự
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Vui lòng nhập lý do (tối thiểu 5 ký tự).
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - EX03 cho đóng yêu cầu dùng câu riêng
+    nguon: docs/srs/srs.md:3017
+  - ma: EX04
+    mo_ta: Lý do điều chỉnh bỏ trống hoặc ngắn hơn 5 ký tự
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Vui lòng nhập lý do điều chỉnh (tối thiểu 5 ký tự).
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - EX03 cho đóng yêu cầu dùng câu riêng
+    nguon: docs/srs/srs.md:3018
+  - ma: EX05
+    mo_ta: Giá trị mới không hợp lệ hoặc trùng giá trị hiện tại
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Giá trị mới không hợp lệ.
+    - Giá trị mới trùng giá trị hiện tại.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK02
+    ghi_chu:
+    - EX03 cho đóng yêu cầu dùng câu riêng
+    nguon: docs/srs/srs.md:3019
+  - ma: EX06
+    mo_ta: Vai trò không được phép mở màn hoặc thao tác
+    xu_ly_srs: Không hiển thị dữ liệu; không thực hiện thao tác
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK01
+    - MB-QL-NK02
+    ghi_chu:
+    - Câu "Bạn không có quyền truy cập trang này."
+    nguon: docs/srs/srs.md:3020
+- ma: UC_NK_04
+  ten: Nhập hộ nhật ký
+  tep_yeu_cau: requirements/uc/UC_NK_04.yaml
+  muc_can_phu:
+  - ma: MF01
+    mo_ta: Nhập hộ nhật ký phun thuốc
+    xu_ly_srs: ''
+    thong_bao: []
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK03
+    - MB-QL-NK04
+    ghi_chu:
+    - Thiếu khung "Người nhập / Nhập thay cho"; lưu xong về màn chọn
+    nguon: docs/srs/srs.md:3080
+  - ma: AF01
+    mo_ta: Chọn công việc khác (Gieo trồng, Bón phân, Tưới)
+    xu_ly_srs: Hiển thị biểu mẫu của bước tương ứng; khung "Sự kiện sẽ được ghi" không có dòng ngày bị chặn
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK03
+    - MB-QL-NK04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3097
+  - ma: AF02
+    mo_ta: Cán bộ bấm "Lưu & nhập tiếp"
+    xu_ly_srs: Lưu như MF01 bước 6–7; ở lại màn, giữ nông hộ, thửa, công việc, lý do nhập hộ; xóa các trường còn lại, ảnh, ghi chú, cam kết
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3098
+  - ma: AF03
+    mo_ta: Ngày được thu hoạch mới muộn hơn ngày thu hoạch của lô đã tạo từ thửa
+    xu_ly_srs: Đánh dấu lô cảnh báo cách ly (BR-C03); báo thêm "Lô [mã] bị đánh dấu cảnh báo cách ly. Quản trị HTX cần xử lý trước khi đóng gói."
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Câu kèm "Quản trị HTX cần xử lý…"
+    nguon: docs/srs/srs.md:3099
+  - ma: AF04
+    mo_ta: Chọn công việc "Thu hoạch" khi thửa đã hết cách ly tại ngày thực hiện
+    xu_ly_srs: Hiển thị biểu mẫu bước Thu hoạch; lưu thành nhật ký Chờ duyệt, không tạo lô (TBD-C06)
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Theo backend
+    nguon: docs/srs/srs.md:3100
+  - ma: AF05
+    mo_ta: Cán bộ bấm "← Về danh sách nhật ký"
+    xu_ly_srs: Về UC_NK_03; dữ liệu chưa lưu bị bỏ
+    thong_bao: []
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK03
+    - MB-QL-NK04
+    ghi_chu:
+    - Nút quay lại hệ thống
+    nguon: docs/srs/srs.md:3101
+  - ma: EX01
+    mo_ta: Nông hộ không có thửa đang canh tác
+    xu_ly_srs: Tắt ô Thửa và biểu mẫu
+    thong_bao:
+    - Nông hộ này chưa có thửa đang canh tác.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK03
+    ghi_chu:
+    - Câu hơi khác
+    nguon: docs/srs/srs.md:3173
+  - ma: EX02
+    mo_ta: Vụ của thửa chưa áp dụng quy trình hoặc quy trình không có bước đã chọn
+    xu_ly_srs: Không hiện biểu mẫu
+    thong_bao:
+    - Vụ của thửa [mã] chưa có bước [công việc] trong quy trình.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Câu do backend trả (cần kiểm tra)
+    nguon: docs/srs/srs.md:3174
+  - ma: EX03
+    mo_ta: Không có thuốc được phép trong danh mục
+    xu_ly_srs: Không lưu được nhật ký phun thuốc
+    thong_bao:
+    - Chưa có thuốc được phép trong danh mục. Hãy cập nhật Danh mục vật tư.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Câu do backend trả (cần kiểm tra)
+    nguon: docs/srs/srs.md:3175
+  - ma: EX04
+    mo_ta: Ngày giờ thực hiện sai định dạng hoặc sau thời điểm hiện tại
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Ngày giờ thực hiện không hợp lệ.
+    - Ngày giờ thực hiện không được sau thời điểm hiện tại.
+    trang_thai_mobile:
+    - Một phần
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Sai định dạng dùng câu "Vui lòng nhập ngày giờ thực hiện."
+    nguon: docs/srs/srs.md:3176
+  - ma: EX05
+    mo_ta: Bỏ trống trường bắt buộc hoặc số không hợp lệ
+    xu_ly_srs: Không lưu; đưa con trỏ tới trường lỗi đầu tiên
+    thong_bao:
+    - Vui lòng nhập [tên trường].
+    - '[Tên trường] phải là số lớn hơn 0.'
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Không đưa con trỏ tới trường lỗi
+    nguon: docs/srs/srs.md:3177
+  - ma: EX06
+    mo_ta: Ảnh sai định dạng, quá 10 MB, hoặc quá 5 ảnh
+    xu_ly_srs: Không nhận ảnh lỗi; giữ ảnh đã thêm
+    thong_bao:
+    - Ảnh phải là JPG hoặc PNG, tối đa 10 MB, không quá 5 ảnh.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Không đưa con trỏ tới trường lỗi
+    nguon: docs/srs/srs.md:3178
+  - ma: EX07
+    mo_ta: Chưa tick cam kết
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Vui lòng xác nhận cam kết trước khi lưu.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Không đưa con trỏ tới trường lỗi
+    nguon: docs/srs/srs.md:3179
+  - ma: EX08
+    mo_ta: Thu hoạch khi thửa còn cách ly tại ngày thực hiện
+    xu_ly_srs: Không lưu
+    thong_bao:
+    - Thửa [mã] chưa được thu hoạch đến dd/mm/yyyy. Không thể ghi thu hoạch.
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK04
+    ghi_chu:
+    - Câu do backend trả (cần kiểm tra)
+    nguon: docs/srs/srs.md:3180
+  - ma: EX09
+    mo_ta: Không tải được danh sách nông hộ, thửa hoặc biểu mẫu
+    xu_ly_srs: Giữ dữ liệu đã nhập
+    thong_bao:
+    - Không tải được dữ liệu. Vui lòng thử lại.
+    - Thử lại
+    trang_thai_mobile:
+    - Đủ
+    man:
+    - MB-QL-NK03
+    - MB-QL-NK04
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3181
+  - ma: EX10
+    mo_ta: Vai trò không được phép mở màn hoặc lưu
+    xu_ly_srs: Không hiển thị dữ liệu; không lưu
+    thong_bao:
+    - Bạn không có quyền thực hiện thao tác này.
+    trang_thai_mobile:
+    - (chưa đối chiếu)
+    man: []
+    ghi_chu: []
+    nguon: docs/srs/srs.md:3182
+man_can_phu:
+- ma: MB-QL-TQ01
+  ten: Tổng quan
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:49
+- ma: MB-QL-NK01
+  ten: Nhật ký canh tác
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:106
+- ma: MB-QL-NK02
+  ten: Chi tiết nhật ký
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:152
+- ma: MB-QL-NK03
+  ten: Nhập hộ nhật ký
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:228
+- ma: MB-QL-NK04
+  ten: Nhập hộ · <công việc>
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:272
+- ma: MB-QL-LT01
+  ten: Lô & tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:338
+- ma: MB-QL-LT02
+  ten: Tạo lô thu hoạch
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:388
+- ma: MB-QL-LT03
+  ten: Chi tiết lô thu hoạch
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:441
+- ma: MB-QL-LT04
+  ten: Tách, gộp, đóng gói
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:482
+- ma: MB-QL-LT05
+  ten: Tách lô
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:512
+- ma: MB-QL-LT06
+  ten: Gộp và đóng gói
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:550
+- ma: MB-QL-LT07
+  ten: Đồ thị lô
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:593
+- ma: MB-QL-LT08
+  ten: Tạo đợt tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:620
+- ma: MB-QL-LT09
+  ten: Chi tiết đợt tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:659
+- ma: MB-QL-LT10
+  ten: Quét tem / Kết quả quét
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:708
+- ma: MB-QL-CB01
+  ten: Cảnh báo tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:760
+- ma: MB-QL-CB02
+  ten: Chi tiết cảnh báo tem
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:789
+- ma: MB-QL-CB03
+  ten: Bản đồ lượt quét
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:839
+- ma: MB-QL-CB04
+  ten: Báo tem nghi giả
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:870
+- ma: MB-QL-CB05
+  ten: Báo tem nghi giả (chi tiết)
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:899
+cau_hoi_mo_can_phu:
+- ma: CH-QL-01
+  tieu_de: Backend bỏ qua tham số tìm `q`
+  man:
+  - MB-QL-LT10
+- ma: CH-QL-02
+  tieu_de: '`lo/tao.tsx:63-64,183`: khi thửa còn cách ly mà chưa tích ghi đè, bấm "Tạo lô" g'
+  man: []
+- ma: CH-QL-03
+  tieu_de: '`lo/[id].tsx:32`: lỗi tải (mất mạng, 5xx) hiện "Không tìm thấy lô." thay vì câu '
+  man: []
+- ma: CH-QL-04
+  tieu_de: '`dong-goi/tach.tsx:37-39`: không xử lý lỗi tải `GET /lot/sources` → ô chọn rỗng,'
+  man: []
+- ma: CH-QL-05
+  tieu_de: '`features/nhat-ky/AdjustDialog.tsx:44,51`: giá trị số có dấu phẩy ("1,5") được g'
+  man: []
+- ma: CH-QL-06
+  tieu_de: '`tem/tao.tsx:66-68`: lỗi 400 có `details` được gán thẳng làm lỗi trường; nếu kho'
+  man: []
+- ma: CH-QL-07
+  tieu_de: '`features/lo-tem/QuetTem.tsx` + `utils/gs1.ts:41`: chỉ nhận AI 10 và 21; tem thù'
+  man:
+  - MB-QL-LT10
+- ma: CH-QL-08
+  tieu_de: Các màn trả `Loading`/`ErrorView`/thiếu quyền ngoài `Screen` (ví dụ `nhap-ho/ind
+  man: []
+- ma: CH-QL-09
+  tieu_de: '`(tabs)/index.tsx:284`: câu "Không có việc cần xử lý." vẫn hiện khi các khối bị '
+  man: []
+- ma: CH-QL-10
+  tieu_de: '`(tabs)/_layout.tsx`: tab "Nhật ký" và "Lô & tem" vẫn hiện với vai trò Chỉ xem ('
+  man: []
+- ma: CH-QL-11
+  tieu_de: '`nhap-ho/[...]/[bizStep].tsx:125`: ảnh không có `fileSize` (một số máy Android) '
+  man: []
+- ma: CH-QL-12
+  tieu_de: '`canh-bao/[id].tsx`: mở chi tiết cảnh báo không tự chuyển "Đang điều tra" như SR'
+  man: []
+- ma: CH-QL-13
+  tieu_de: '`bao-tem-gia/[id].tsx:52`: số điện thoại người báo hiện đầy đủ; SRS BR06 cho phé'
+  man: []
