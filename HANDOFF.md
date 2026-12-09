@@ -1,26 +1,125 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-09 (cuối phiên 2).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-09 (cuối phiên 3).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (mở rộng sau lát dọc)
+## Bắt đầu phiên mới: làm tiếp bước 5 (chạy ca)
 
-**Trạng thái (2026-12-08, phiên 2):** lát dọc bước 5 **xong và ổn định**, đã commit trên nhánh `buoc-1-4`.
-- Runner `automation/chay_ca.py`: kiểm flow (mỗi `assertVisible` phải lấy nguyên văn từ `mong_doi`/`du_lieu`), chạy Maestro tuần tự, đo giây, ghi `results/vong1_execution.json`. `--kiem` kiểm cả kết quả: Fail phải được phân loại và trỏ tới một bug nháp trong `results/bugs.yaml`.
-- 5 flow ở `flows/ck-xt/`, flow con `flows/_chung/dang-xuat-sach.yaml`. Run `20261208-133745`: 4 Pass (CK-01-05, CK-01-06, CK-03-06, XT-01-04) xanh 3/3 lần; CK-01-01 **Fail** 4/4 lần → **BUG-01** (High): mở app khi chưa đăng nhập vào màn Đăng nhập, khách không có lối về Trang chủ.
-- Kiểm nhanh: `python3 automation/chay_ca.py --kiem` phải ra 0 flow sai, 0 lỗi kết quả.
-- Emulator và backend đã tắt. Bằng chứng ở `runs/20261208-133745/evidence/ca/<mã>/lan<N>/` (gitignored; bước 6 tải lên Jira).
+**Cập nhật 2026-12-09 (phiên 3).** Nhánh `buoc-1-4`, đã commit, **chưa push**.
 
-**Việc tiếp theo:** viết flow cho các ca `tu-dong` còn lại theo khu (subagent viết song song, mỗi agent một thư mục `flows/<khu>/`), rồi **chạy tuần tự** bằng `chay_ca.py --khu <KHU> --lap 2`, phân loại từng Fail theo ảnh lúc hỏng. Sau đó các ca `tay` (adb khi được) và Not Executed kèm lý do.
+### Tình hình bước 5
 
-**CK-XT XONG (2026-12-09 01:02):** 66/66 ca `tu-dong` có kết quả: **49 Pass, 17 Fail**, `--kiem` 0 lỗi. 16 bug nháp BUG-01..16 trong `results/bugs.yaml` (BUG-01 High, BUG-14 High "Tem chính hãng" hiện khi chưa kiểm chữ ký, BUG-07 Medium, còn lại Low). Môi trường run `20261208-135311` vẫn chạy (demo-data đã nạp lúc 23:39; thiếu 1 báo cáo tem giả kèm ảnh vì chạm giới hạn, khu QL có thể bị ảnh hưởng).
-- Đã kiểm lại theo ảnh và bảng đối chiếu: BUG-01..06, BUG-09..16. BUG-07, BUG-08 (đặt lại mật khẩu khi đang đăng nhập; liên kết mời sai) chưa được người thứ hai xem ảnh.
-- Cần nhóm chốt: BUG-06 (MST 13 số, đội phát triển ghi "nhận 10 hoặc 13 số").
+| Khu | Ca `tu-dong` | Đã chạy | Pass | Fail | Trạng thái |
+|---|---|---|---|---|---|
+| CK-XT | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
+| NH | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
+| SX | 42 | 0 | — | — | **chưa làm** |
+| QL | 77 | 0 | — | — | **chưa làm** |
+| QT-NT | 48 | 0 | — | — | **chưa làm** |
+| CHUNG | 14 | 0 | — | — | **chưa làm** |
 
-**Việc tiếp theo:** khu khác theo cùng cách (một subagent một khu, chạy tuần tự trên emulator): NH 14 ca tự động, SX 42, QL 77, QT-NT 48, CHUNG 14. Sau đó ca `tay` (adb khi được) và Not Executed kèm lý do; rồi bước 6.
+Tổng đang có: **80/261 ca `tu-dong` đã chạy thật — 60 Pass, 20 Fail**. Ca `tay` (104 ca) và `khong-chay` (22 ca) **chưa đụng tới**.
 
-**Runner (`automation/chay_ca.py`) hiện có:** gộp đợt một lần gọi Maestro; tự chạy lại ca đỏ một lần, trừ flow có dòng `# chay-lai: khong` (ca tiêu hạn mức, đánh dấu rộng tay); `--ghi` để phân loại/Blocked; đọc lại tệp kết quả trước khi ghi; truyền `-e API=`. Flow con chung: `mo.yaml`, `dang-xuat-sach.yaml`, `khoi-dong.yaml`, `dang-nhap-nhanh.yaml`, `dien-dang-ky.yaml`, `nhan-otp.yaml`, `api.js` (dựng tiền điều kiện qua API: URL tem, liên kết đặt lại/kích hoạt, OTP, tạm ngừng HTX B).
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → phải ra `0 flow sai, 0 lỗi kết quả` (hiện đúng như vậy).
 
-**Bài học từ CK-XT:**
+### Môi trường
+
+Run `20261208-135311` **vẫn đang chạy** (emulator `Pixel_API_30`, Metro, backend, Postgres/S3; `demo-data.mjs` đã nạp lúc 23:39). Đừng tắt nếu còn làm tiếp. Kiểm trước khi chạy ca:
+
+```bash
+cd /Users/macos/Projects/kiemthu-truyXuatNongSan
+node .claude/skills/verify-agritrace/scripts/mobile.mjs doctor   # phải 7/7 OK
+node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có thể FAIL, không ảnh hưởng ca mobile
+```
+
+Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
+
+### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..20)
+
+Mức = Priority = Severity. `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
+
+| Mã | Mức | Tóm tắt | Ca Fail |
+|---|---|---|---|
+| BUG-01 | High | Mở app khi chưa đăng nhập vào màn Đăng nhập, khách không có lối về Trang chủ | CK-01-01 |
+| BUG-02 | Low | Màn quét tem / nhập mã thiếu nút "Xem ví dụ kết quả tem không hợp lệ" | CK-02-09 |
+| BUG-03 | Low | Màn nhập mã tem không có "Báo tem nghi giả" ở chân màn | CK-03-15 |
+| BUG-04 | Low | Màn Đăng nhập thiếu liên kết "Đăng ký thí điểm" | XT-01-13 |
+| BUG-05 | Low | Đăng xuất (nông hộ, mục "Tôi") về Trang chủ thay vì màn Đăng nhập | XT-01-29 |
+| BUG-06 | Low | Form đăng ký thí điểm nhận MST 13 số, SRS chỉ cho 10 — **chờ nhóm chốt** | CK-10-06 |
+| BUG-07 | Medium | Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì im lặng về Trang chủ | XT-03-11 |
+| BUG-08 | Low | Màn kích hoạt gặp liên kết mời sai thì chỉ còn banner lỗi, không có lối thử lại | XT-04-07 |
+| BUG-09 | Low | Liên kết đặt lại hết hạn thiếu link "Gửi lại hướng dẫn" | XT-03-07 |
+| BUG-10 | Low | Đặt lại mật khẩu hai ô không khớp thì không xóa ô "Nhập lại mật khẩu" | XT-03-08 |
+| BUG-11 | Low | Trang chủ không có ô mã truy xuất và nút kiểm tra ở khối đầu | CK-01-09 |
+| BUG-12 | Low | Trang tem không hợp lệ thiếu nút "Về trang chủ" | CK-05-05 |
+| BUG-13 | Low | Báo tem giả vượt giới hạn báo câu chung thay câu vượt giới hạn | CK-07-21 |
+| BUG-14 | High | Hồ sơ hành trình hiện "Tem chính hãng" trước khi kiểm chữ ký | CK-04-06 |
+| BUG-15 | Low | Hồ sơ hành trình không có nút "Thu gọn kết quả" | CK-04-08 |
+| BUG-16 | Low | Dòng "Lịch sử quét" bất thường không kèm link "Báo tem nghi giả" | CK-04-13 |
+| BUG-17 | High | Khu NH: mọi dải cảnh báo có chèn dữ liệu không hiện chữ, thay bằng lỗi "Text strings must be rendered within a `<Text>` component." | `ca: []` |
+| BUG-18 | Low | Nhãn mục "Thửa" ở thanh dưới đổi thành "Thửa của tôi" sau khi mở tab | `ca: []` |
+| BUG-19 | Low | Vai trò khác mở route khu NH thì về Trang chủ công khai, thiếu câu EX10/EX06 | NH-01-18, NH-03-21 |
+| BUG-20 | Medium | Ô "Liều lượng" bước Phun thuốc không áp EX07 (nhận 0 và chữ) | NH-02-11 |
+
+**Bug chưa được người thứ hai xem ảnh:** BUG-07, BUG-08. Mọi bug còn lại (BUG-01..06, BUG-09..20) đã được xem ảnh và đối chiếu SRS.
+
+**Cần nhóm chốt (không tự quyết):**
+- BUG-06: MST 13 số — đội phát triển ghi "nhận 10 hoặc 13 số", SRS UC_NT_04 BR02 ghi 10.
+- **Định dạng ngày `dd/mm` của SRS so với `dd/MM/yyyy` app đang in.** Bằng chứng mới của khu NH: hộp xác nhận "Báo HTX kiểm tra" ghi "lần phun [Tên thuốc C] ngày **07/12/2026**", SRS UC_NK_02 MF02 ghi mẫu "ngày dd/mm" (ảnh ca TC-MB-NH-03-11, TC-MB-NH-03-12). BR-C13 lại ghi định dạng chung là `dd/mm/yyyy`. Chốt xong mới biết có phải bug không (nếu có thì mức thấp, gom một bug cho cả app).
+
+### Việc tiếp theo (đúng thứ tự)
+
+1. **Khu SX (42 ca `tu-dong`)**, rồi **QL (77)**, **QT-NT (48)**, **CHUNG (14)**. Một subagent một khu, viết flow vào `flows/<khu>/`; **chạy tuần tự**, emulator là tài nguyên dùng chung duy nhất (xem "Bẫy đã gặp" bên dưới).
+2. **Ca `tay` (104 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
+3. **Ca `khong-chay` (22 ca)**: ghi `Not Executed` kèm lý do bằng `chay_ca.py --ghi <mã> --trang-thai "Not Executed" --ghi-chu "<lý do>"`.
+4. **Xem lại BUG-07, BUG-08** (người thứ hai xem ảnh).
+5. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
+6. **Bước 7**: dashboard + báo cáo Markdown.
+
+### Runner `automation/chay_ca.py`
+
+- Gộp cả đợt vào **một** lần gọi Maestro; tự chạy lại ca đỏ **một** lần, trừ flow có dòng `# chay-lai: khong`.
+- `--kiem` kiểm flow + kết quả. `--ghi <mã> --ghi-chu "…" [--bug BUG-nn --phan-loai]` để phân loại; `--ghi <mã> --trang-thai Blocked|"Not Executed" --ghi-chu "lý do"`.
+- Truyền sẵn `-e METRO=` và `-e API=` cho flow.
+- **Lint `assertVisible`:** mọi chuỗi `assertVisible` phải có nguyên văn trong `mong_doi` (hoặc `du_lieu`) của ca; `.*` là phần động, từng khúc còn lại vẫn phải khớp. `extendedWaitUntil`, `tapOn`, `scrollUntilVisible`, `assertNotVisible` **không** bị lint.
+- Truyền danh sách mã theo thứ tự thì runner chạy **đúng thứ tự đó**; `--khu <KHU>` thì chạy theo thứ tự chữ cái (cẩn thận với ca phụ thuộc thứ tự).
+
+### Flow con dùng chung (`flows/_chung/`)
+
+`mo.yaml` (ca khách), `dang-xuat-sach.yaml`, `khoi-dong.yaml` (runner tự gọi một lần đầu đợt), `dang-nhap-nhanh.yaml`, `dien-dang-ky.yaml`, `nhan-otp.yaml`, `api.js`.
+
+**`api.js` — dựng tiền điều kiện qua API** (`runScript` + `env: {VIEC: …}`, kết quả ở `output.*`). Chỉ dùng cho tiền điều kiện và dữ liệu đầu vào, không thay cho bước cần chứng minh trên app.
+
+| VIEC | Làm gì | Trả lại trạng thái cũ bằng |
+|---|---|---|
+| `tem` | Lấy URL tem có chữ ký của các đợt tem demo, đổi thành deep link | — (chỉ đọc) |
+| `otp` | Đọc mã OTP mới nhất trong hộp thư giả lập | — (chỉ đọc) |
+| `dat-lai` / `dat-mat-khau` | Yêu cầu và dùng liên kết đặt lại mật khẩu | — |
+| `moi` | Mời tài khoản và lấy liên kết kích hoạt | — |
+| `tam-ngung-htx-b` | Tạm ngừng HTX B | `mo-lai-htx-b` |
+| `dong-ho` + `NGAY` | Ghim "hôm nay" của máy chủ (`PUT /dev/clock`); `NGAY: ""` là trả về giờ thật | `dong-ho` với `NGAY: ""` |
+| `cam-het-thuoc` | Chuyển 5 thuốc BVTV đơn vị dùng được sang Cấm | `mo-lai-thuoc` |
+| `chuyen-thua` | Chuyển A-03, A-04 sang nông hộ NH-002 | `tra-thua` |
+| `bat-nhac` + `VU` | Bật lịch nhắc hết cách ly của một vụ | tự nó (ca kết thúc ở trạng thái bật) |
+| `dong-bao-htx` + `PHUN` | HTX đóng yêu cầu kiểm tra ngày phun còn mở | tự nó (dọn ở **đầu** ca) |
+
+**Quy tắc dọn tiền điều kiện (quan trọng):** ca nào đổi dữ liệu dùng chung thì phải trả lại trong `onFlowComplete` (chạy cả khi flow đỏ), **hoặc** tự dọn ở đầu ca cho thao tác một chiều. Chạy xong khu thì kiểm lại bằng API trước khi commit.
+
+### Bẫy đã gặp (đọc trước khi chạy ca)
+
+- **Chỉ một emulator.** Hai tiến trình `maestro` cùng lúc làm chết device server (`DeviceServerDiedException`, mọi ca đỏ 0 giây). Trước khi chạy đợt mới: `ps aux | grep '[m]aestro.cli.AppKt'` và `ps aux | grep '[c]hay_ca.py'` phải trống; tiến trình `java` của Maestro **sống sót** sau khi shell gọi nó bị kill, phải `pkill -9 -f maestro.cli.AppKt`.
+- **Bất biến "giữa hai ca app chưa đăng nhập".** Màn "Đăng nhập nhanh" nằm trong nhóm route `(auth)`, chỉ được đăng ký khi **không có phiên** (`app/_layout.tsx`, `Stack.Protected guard={!area}`). Còn phiên thì deep link `/--/dang-nhap-nhanh` rơi về Trang chủ công khai và flow đỏ ở bước chờ "Chọn một tài khoản mẫu…". Ca đổi vai trò giữa chừng phải chạy `../_chung/dang-xuat-sach.yaml` trước khi gọi lại (xem `flows/nh/TC-MB-NH-03-11.yaml`). Ca bị kill giữa chừng cũng để lại phiên, làm ca sau đỏ oan.
+- **Maestro khớp CẢ chuỗi** (regex full match), không phải chuỗi con: `assertVisible "A-03"` không khớp ô "A-03 · Bưởi · Vụ Đông Xuân 2026", phải viết `"A-03.*Vụ Đông Xuân 2026"`. Ký tự `?`, `(`, `)`, `[`, `]` trong nhãn là ký tự đặc biệt: nhãn "Ghi sai ngày phun? Báo HTX kiểm tra" khớp bằng `"Ghi sai ngày phun.*Báo HTX kiểm tra"`.
+- **Maestro không phân biệt hoa thường**, nên `"Ghi nhật ký hôm nay"` vẫn khớp chữ in hoa trên màn. Ca kiểm chữ hoa/thường phải xem ảnh hoặc `uiautomator dump`.
+- **Nhãn ô nhập có đơn vị**: `nhanTruong` ghép `label (unit)`, nên ô "Nước" có nhãn trợ năng "Nước (lít)" → `tapOn: "Nước.*"`. Ô bắt buộc thêm dấu `*` vào **nhãn chữ** nhưng không vào nhãn trợ năng, nên `tapOn: "Thuốc sử dụng"` trúng đúng ô chọn.
+- **Ô chọn (Select)**: nhãn chữ và nút bấm cùng mang một chuỗi → chạm vào nhãn chữ thì không mở. Chạm vào **giá trị đang hiện** (ví dụ `tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"`).
+- **Công tắc (Switch)**: nhãn chữ và công tắc cùng mang chuỗi; lọc bằng `checked: true` khi đang bật, bằng `index: 0` khi đang tắt (Maestro xếp theo vị trí, công tắc nằm cao hơn nhãn chữ).
+- **Nút bị khóa**: React Native bỏ luôn nút trợ năng, cây phần tử chỉ còn TextView `enabled=true`, nên **không assert được** `enabled: false`. Kiểm bằng mắt trên ảnh.
+- **Hộp lỗi dev của React Native (BUG-17) ghim ở dải đáy** `[10,568]-[310,615]` (khổ 320×640) và **nuốt cú chạm** vào nút cuối màn ("Đã hiểu"). Đóng nó bằng dấu ✕ của chính nó: `tapOn: {point: "92%,92%"}` trong `runFlow when: visible: "Text strings must be rendered within a <Text> component."`.
+- **Biểu mẫu dài hơn một màn 320×640**: đừng `extendedWaitUntil` vào nút "Lưu nhật ký" (nằm dưới mép) — chờ ô đầu tiên rồi `scrollUntilVisible` tới nút.
+- **Trạng thái tải thoáng qua không bắt được**: backend chạy ngay trên máy nên "Đang kiểm tra cách ly…" xong nhanh hơn một nhịp đọc màn của Maestro (đo 3/3 lần hụt). Để bước chờ `optional: true` và ghi rõ vào `ghi_chu` là chưa kiểm được.
+- **Thứ tự ca có ràng buộc**: ca gửi dữ liệu một chiều phải chạy sau ca kiểm trạng thái "chưa gửi" (TC-MB-NH-03-12 trước TC-MB-NH-03-11); ca đổi dữ liệu dùng chung nên chạy cuối (TC-MB-NH-01-04).
+
+### Bẫy riêng của khu CK-XT (giữ lại từ phiên trước)
 - Maestro gõ từng ký tự, kể cả `pasteText`: màn kích hoạt/đặt lại mật khẩu đọc token ngay khi ô có "?token=" + 1 ký tự nên token cụt. Dán thật qua Android: hộp thư giả lập → chạm giữ thân thư → Select all → Copy; ô đích → chạm giữ → Paste.
 - Chạm lại vào ô đặt con trỏ giữa chuỗi; chạm mép phải trong ô để con trỏ về cuối. Bàn phím số che nút ở 320×640: `hideKeyboard` trước khi kiểm nút.
 - `assertVisible` khớp cả chuỗi (regex): câu có đuôi động dùng `"tiền tố.*"`.
@@ -30,6 +129,23 @@
 - Hồ sơ hành trình có khi mở ra đã cuộn giữa trang (chưa rõ vì sao): cuộn lên "Số lô" trước khi kiểm. Nhật ký dài cần timeout 60–120 giây.
 - Đợt tem theo lô sau kích hoạt ở trạng thái ACTIVATED.
 - Thời gian máy CK-XT: khoảng 21 phút (phiên đầu) + 64 phút (phiên nối, gồm chờ cooldown OTP). Ca 5–105 giây; OTP chậm nhất.
+
+### Khu NH — chi tiết (xong 2026-12-09)
+
+14/14 ca `tu-dong`: **11 Pass, 3 Fail**. Flow ở `flows/nh/`. Thời gian máy khoảng 45 phút kể cả các lần sửa flow; mỗi ca 26–70 giây.
+
+- **Fail (đều là lỗi sản phẩm, tái hiện 2/2 lần):** TC-MB-NH-01-18 và TC-MB-NH-03-21 → BUG-19; TC-MB-NH-02-11 → BUG-20.
+- **Pass:** 01-02, 01-04, 01-05, 01-16, 02-09, 02-16, 03-01, 03-05, 03-09, 03-11, 03-12. Mọi ca đều có `ghi_chu` nói rõ phần nào kiểm bằng flow, phần nào bằng mắt trên ảnh.
+- **Phần `mong_doi` chưa kiểm được:** TC-MB-NH-03-01 không bắt được chữ "Đang kiểm tra cách ly…"; TC-MB-NH-03-11 không assert được "nút không bấm được" (xem Bẫy ở trên). Cả hai đã ghi vào `ghi_chu` của ca.
+- **Dữ liệu seed lệch tiền điều kiện của ca:** lần phun quyết định ngày thu hoạch của A-03 là **[Tên thuốc C] ngày 07/12/2026 (cách ly 3 ngày)**, không phải "[Tên thuốc A] ngày 01/12" như ca mô tả; điều ca thật sự cần ("thửa đang bị chặn") vẫn đúng. Ca TC-MB-NH-03-05 ghim đồng hồ sang 10/12/2026 để rơi đúng ngày biên AC03.
+- **Trả lời câu hỏi mở CH-NH-08:** ô **chọn** bỏ trống vẫn báo "Vui lòng nhập nguồn nước." (không phải "Vui lòng chọn"), khớp mẫu câu SRS EX06 — ảnh ca TC-MB-NH-02-09.
+- **Tài khoản nông hộ demo:** `nongho@htx-demo.local` (Hoàng Văn Nông Hộ, NH-001) có trong "Đăng nhập nhanh", nên không cần đi đường OTP để dựng tiền điều kiện.
+
+### Ghi chép cũ (phiên 1–2) — vẫn đúng, chỗ nào chồng lấn thì mục "Bẫy đã gặp" ở trên là bản mới hơn
+
+Một lưu ý đã lỗi thời: "ca trạng thái rỗng chạy trước `demo-data.mjs`" không còn làm được trên run
+`20261208-135311` vì demo-data đã nạp lúc 23:39 ngày 2026-12-08. Ca cần CSDL trống phải đợi một run mới
+(`V down && V up`), hoặc ghi `Blocked` kèm lý do.
 
 **Bài học từ lát dọc (đọc trước khi viết flow):**
 - **BUG-01 chặn Trang chủ:** ca cần "đang ở Trang chủ" làm tiền điều kiện thì mở `exp://127.0.0.1:${METRO}/--/(cong-khai)` và ghi `ghi_chu` nói rõ. Chỉ ca kiểm chính việc mở app mới đi qua `/--/`.
@@ -170,7 +286,7 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.
      - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
-5. **Chạy** (đang làm): CK-XT xong 66/66 (xem đầu tệp). Còn: NH, SX, QL, QT-NT, CHUNG; ca tay; Not Executed.
+5. **Chạy** (đang làm): CK-XT xong 66/66 (49 Pass / 17 Fail) và NH xong 14/14 (11 Pass / 3 Fail) — xem đầu tệp. Còn: SX 42, QL 77, QT-NT 48, CHUNG 14 ca tự động; 104 ca tay; 22 ca Not Executed.
 6. **Cycle + execution + bug:** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority.
 7. **Dashboard + báo cáo.**
 
