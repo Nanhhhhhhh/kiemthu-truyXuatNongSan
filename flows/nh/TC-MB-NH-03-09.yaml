@@ -1,0 +1,110 @@
+# TC-MB-NH-03-09: tắt rồi bật công tắc "Nhắc tôi khi hết cách ly" thì lưu ngay, mở lại màn vẫn đúng trạng thái.
+# Seed để lịch nhắc của A-03 đang BẬT, nên ca tắt trước rồi bật lại và kết thúc đúng trạng thái gốc. Lần chạy
+# trước dừng giữa chừng thì công tắc còn tắt, nên ca tự dựng lại tiền điều kiện "đang bật" qua API
+# (flows/_chung/api.js, VIEC: bat-nhac) — đây là trạng thái đầu vào, không phải bước cần chứng minh trên app.
+# Trạng thái công tắc không phải là chữ nên không có nguyên văn trong `mong_doi` (runner chặn assertVisible tự
+# nghĩ ra): nó được chốt bằng extendedWaitUntil trên thuộc tính `checked` của chính công tắc — bước này vẫn làm
+# đỏ flow khi trạng thái sai — và bằng ảnh 01..02. Cả nhãn chữ và công tắc cùng mang chữ "Nhắc tôi khi hết cách
+# ly" (nhãn chữ mang `text`, công tắc mang nhãn trợ năng), nên chạm công tắc phải lọc thêm: lúc đang bật dùng
+# `checked: true`; lúc đang tắt dùng `index: 0` — Maestro xếp phần tử theo vị trí trên màn và công tắc nằm cao
+# hơn nhãn chữ (đo ở cây phần tử: công tắc [239,482][287,530], nhãn chữ [33,495][231,517]).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: bat-nhac
+      VU: "00000000-0000-7000-8013-000000000001"
+- assertTrue: ${output.nhac == true}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible:
+      text: "Nhắc tôi khi hết cách ly"
+      checked: true
+    timeout: 30000
+# Tắt công tắc (đang bật nên lọc được bằng checked: true)
+- tapOn:
+    text: "Nhắc tôi khi hết cách ly"
+    checked: true
+- extendedWaitUntil:
+    notVisible:
+      text: "Nhắc tôi khi hết cách ly"
+      checked: true
+    timeout: 20000
+# Hộp lỗi dev của React Native (BUG-17) ghim ở dải đáy [10,568]-[310,615] và che đúng tâm nút "Đã hiểu"
+# ([33,547]-[287,591]), nên cú chạm rơi vào hộp lỗi và mở màn LogBox. Cuộn hết cỡ nút vẫn nằm đó, nên đóng
+# hộp lỗi bằng dấu ✕ của chính nó ([278,582]-[298,602] → 92%, 92% của khổ 320×640) khi nó đang hiện.
+- runFlow:
+    when:
+      visible: "Text strings must be rendered within a <Text> component."
+    commands:
+      - tapOn:
+          point: "92%,92%"
+- scrollUntilVisible:
+    element: "Đã hiểu"
+    timeout: 20000
+- tapOn: "Đã hiểu"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+# Lần mở lại thứ nhất: công tắc phải tắt
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible: "Nhắc tôi khi hết cách ly"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      text: "Nhắc tôi khi hết cách ly"
+      checked: true
+    timeout: 10000
+- takeScreenshot: 01-mo-lai-cong-tac-tat
+# Bật lại công tắc (đang tắt, cả nhãn chữ lẫn công tắc đều checked=false nên chọn theo vị trí)
+- tapOn:
+    text: "Nhắc tôi khi hết cách ly"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      text: "Nhắc tôi khi hết cách ly"
+      checked: true
+    timeout: 20000
+# Hộp lỗi dev của React Native (BUG-17) ghim ở dải đáy [10,568]-[310,615] và che đúng tâm nút "Đã hiểu"
+# ([33,547]-[287,591]), nên cú chạm rơi vào hộp lỗi và mở màn LogBox. Cuộn hết cỡ nút vẫn nằm đó, nên đóng
+# hộp lỗi bằng dấu ✕ của chính nó ([278,582]-[298,602] → 92%, 92% của khổ 320×640) khi nó đang hiện.
+- runFlow:
+    when:
+      visible: "Text strings must be rendered within a <Text> component."
+    commands:
+      - tapOn:
+          point: "92%,92%"
+- scrollUntilVisible:
+    element: "Đã hiểu"
+    timeout: 20000
+- tapOn: "Đã hiểu"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+# Lần mở lại thứ hai: công tắc phải bật sẵn
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible:
+      text: "Nhắc tôi khi hết cách ly"
+      checked: true
+    timeout: 30000
+- takeScreenshot: 02-mo-lai-cong-tac-bat

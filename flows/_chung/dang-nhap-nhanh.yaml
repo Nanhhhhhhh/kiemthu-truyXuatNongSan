@@ -1,13 +1,18 @@
 # Flow con dựng tiền điều kiện "đã đăng nhập ${EMAIL}" bằng "Đăng nhập nhanh tài khoản demo" (/dev/login của bản
 # dev). Chỉ dùng làm tiền điều kiện, không làm bằng chứng cho ca đăng nhập. Flow gọi nó phải khai
 # `onFlowComplete: [runFlow: ../_chung/dang-xuat-sach.yaml]`. Ca tự đợi màn khu của vai trò.
+# TIỀN ĐIỀU KIỆN: app đang CHƯA đăng nhập. Nhóm route (auth) chỉ được đăng ký khi không có phiên
+# (app/_layout.tsx, `Stack.Protected guard={!area}`), nên còn phiên thì deep link /--/dang-nhap-nhanh rơi về
+# Trang chủ công khai và flow này đỏ ở bước chờ "Chọn một tài khoản mẫu...". Ca nào đổi vai trò giữa chừng
+# phải chạy ../_chung/dang-xuat-sach.yaml trước khi gọi lại flow này (xem flows/nh/TC-MB-NH-03-11.yaml).
 appId: host.exp.exponent
 ---
 - stopApp
 - openLink: exp://127.0.0.1:${METRO}/--/dang-nhap-nhanh
+# 60 giây: ca đầu của một đợt phải chờ Metro dựng gói, đo được 1 lần quá 20 giây (TC-MB-NH-01-02, 2026-12-09).
 - extendedWaitUntil:
     visible: "Chọn một tài khoản mẫu để vào thẳng.*"
-    timeout: 20000
+    timeout: 60000
 # Danh sách dài hơn một màn 320×640: cuộn tới tài khoản cần dùng
 - scrollUntilVisible:
     element: ${EMAIL}

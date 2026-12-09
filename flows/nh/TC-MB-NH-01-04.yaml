@@ -1,0 +1,29 @@
+# TC-MB-NH-01-04: nông hộ không còn thửa đang canh tác thì Trang chính báo EX01 và không hiện 6 ô công việc.
+# Tiền điều kiện "QT HTX đã chuyển A-03, A-04 sang NH-002" dựng qua API quản lý vùng trồng (flows/_chung/api.js,
+# VIEC: chuyen-thua); hậu điều kiện trả hai thửa về NH-001. PUT /farmarea/plots giữ nguyên vụ đang chạy nên
+# seasonId, nhật ký và lịch nhắc không đổi. Ca này phải chạy sau mọi ca NH khác dùng A-03/A-04.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: tra-thua
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: chuyen-thua
+- assertTrue: ${output.soThuaNH001 == 0}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX."
+    timeout: 60000
+- assertVisible: "Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX."
+- assertNotVisible: "Gieo trồng"
+- assertNotVisible: "Thu hoạch"
+- assertNotVisible: "Thửa đang ghi"
+- takeScreenshot: 01-khong-con-thua

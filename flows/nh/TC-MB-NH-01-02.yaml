@@ -1,0 +1,24 @@
+# TC-MB-NH-01-02: ô "Thửa đang ghi" của nông hộ chỉ liệt kê thửa được giao cho chính nông hộ đó (A-03, A-04),
+# không có B-11 của Trần Văn Hộ Khác. Đăng nhập nhanh chỉ để dựng tiền điều kiện "đã đăng nhập nông hộ".
+# Ô chọn mở ra một tấm danh sách; chạm vào giá trị đang hiện (thửa mặc định A-04) để mở, không chạm nhãn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- takeScreenshot: 01-trang-chinh
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Đóng"
+    timeout: 10000
+# Maestro khớp cả chuỗi, mà mỗi dòng là "<mã thửa> · <cây trồng> · <tên vụ>", nên dùng `.*` cho khúc giữa.
+- assertVisible: "A-03.*Vụ Đông Xuân 2026"
+- assertVisible: "A-04.*Vụ Đông Xuân 2026"
+- assertNotVisible: "B-11.*"
+- takeScreenshot: 02-danh-sach-thua

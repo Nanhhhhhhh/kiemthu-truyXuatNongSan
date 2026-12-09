@@ -1,0 +1,38 @@
+# TC-MB-NH-01-05: quy trình mẫu của vụ không có bước "Khác" (API trả 5 bước: Gieo trồng, Bón phân, Phun thuốc
+# BVTV, Tưới, Thu hoạch), nên bấm ô "Khác" phải ra hộp thoại "Chưa có bước" và không mở biểu mẫu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Khác"
+    timeout: 20000
+- tapOn: "Khác"
+- extendedWaitUntil:
+    visible: "Chưa có bước"
+    timeout: 10000
+- assertVisible: "Chưa có bước"
+- assertVisible: "Quy trình của vụ này không có bước.*Hãy liên hệ HTX."
+- takeScreenshot: 01-hop-thoai-chua-co-buoc
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 10000
+- assertVisible: "Trang chính"
+- assertNotVisible: "Lưu nhật ký"
+- takeScreenshot: 02-van-o-trang-chinh

@@ -5,6 +5,22 @@
 var GOC = (typeof API !== 'undefined' && API) ? API : 'http://localhost:54000/api';
 var XSRF = 'kiemthu-xsrf';
 var HTX_B = '00000000-0000-7000-8000-000000000002'; // id cố định trong seed R__seed_dev
+// Khu NH: id cố định trong seed R__seed_dev (đã đối chiếu với API của bản đang chạy).
+var NH_001 = '00000000-0000-7000-8010-000000000001'; // Hoàng Văn Nông Hộ (tài khoản nongho@htx-demo.local)
+var NH_002 = '00000000-0000-7000-8010-000000000002'; // Trần Văn Hộ Khác
+var THUA_NH_001 = ['00000000-0000-7000-8012-000000000001', '00000000-0000-7000-8012-000000000002']; // A-03, A-04
+var VUNG_BUOI = '00000000-0000-7000-8011-000000000001';
+// Thuốc BVTV đơn vị HTX Thí điểm dùng được, kèm trạng thái và thời gian cách ly gốc của seed (để trả lại sau
+// ca TC-MB-NH-02-16). `chung: true` là vật tư dùng chung (sửa ở khu Nền tảng), false là vật tư riêng của đơn vị.
+// Phải ghi lại cả `cachLy`: chuyển sang Cấm thì máy chủ xóa luôn thời gian cách ly (MaterialRules, AF01), nên
+// lúc mở lại không đọc được giá trị cũ từ API nữa.
+var THUOC = [
+  { id: '00000000-0000-7000-8001-000000000001', chung: true, goc: 'ALLOWED', cachLy: 7 },              // [Tên thuốc A]
+  { id: '00000000-0000-7000-8001-000000000002', chung: true, goc: 'ALLOWED', cachLy: 14 },             // [Tên thuốc B]
+  { id: '00000000-0000-7000-8001-000000000004', chung: true, goc: 'ALLOWED', cachLy: 21 },             // [Tên thuốc D]
+  { id: '00000000-0000-7000-8001-000000000003', chung: false, goc: 'ALLOWED', cachLy: 3 },             // [Tên thuốc C]
+  { id: '00000000-0000-7000-8001-000000000006', chung: false, goc: 'RESTRICTED_ORGANIC', cachLy: 10 }, // [Tên thuốc F]
+];
 
 function goi(phien, method, path, body) {
   var headers = { 'Cookie': 'XSRF-TOKEN=' + XSRF + (phien ? '; agri_at=' + phien : ''), 'X-XSRF-TOKEN': XSRF };
@@ -14,7 +30,9 @@ function goi(phien, method, path, body) {
     headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(body === undefined ? {} : body);
   }
-  var r = method === 'GET' ? http.get(GOC + path, opts) : http.post(GOC + path, opts);
+  var r = method === 'GET' ? http.get(GOC + path, opts)
+    : method === 'PUT' ? http.put(GOC + path, opts)
+      : http.post(GOC + path, opts);
   if (r.status >= 400) throw new Error(method + ' ' + path + ' → ' + r.status + ': ' + r.body);
   return r;
 }
@@ -117,6 +135,63 @@ if (viec === 'tam-ngung-htx-b') {
   // Tem bị sửa chữ ký: đổi một ký tự của tham số s
   tem.suaChuKy = tem.lo.replace(/([?&]s=)(.)/, function (_, a, c) { return a + (c === 'A' ? 'B' : 'A'); });
   output.tem = tem;
+} else if (viec === 'bat-nhac') {
+  // Tiền điều kiện "lịch nhắc hết cách ly của vụ VU đang bật" (như seed), để TC-MB-NH-03-09 chạy lại được
+  // dù lần trước dừng giữa chừng lúc công tắc đang tắt.
+  var pNh = dangNhap('nongho@htx-demo.local');
+  output.nhac = docJson(goi(pNh, 'PUT', '/diary/farmer/seasons/' + VU + '/reminder', { enabled: true })).enabled;
+} else if (viec === 'dong-bao-htx') {
+  // Tiền điều kiện "chưa có yêu cầu kiểm tra ngày phun đang mở" cho nhật ký phun PHUN: HTX đóng yêu cầu còn
+  // mở (UC_NK_03 MF03). Gửi yêu cầu là thao tác một chiều của nông hộ, nên TC-MB-NH-03-11 tự dọn ở đầu ca.
+  var pD = dangNhap('admin@htx-demo.local');
+  var ct = docJson(goi(pD, 'GET', '/diary/review/entries/' + PHUN)).checkRequest;
+  if (ct) goi(pD, 'POST', '/diary/review/check-requests/' + ct.id + '/close', { reason: 'Dọn tiền điều kiện cho ca kiểm thử TC-MB-NH-03-11; ngày phun giữ nguyên.' });
+  output.conMo = !!docJson(goi(pD, 'GET', '/diary/review/entries/' + PHUN)).checkRequest;
+} else if (viec === 'dong-ho') {
+  // Ghim "hôm nay" của máy chủ sang NGAY (yyyy-MM-dd); NGAY rỗng thì trả về giờ thật. Chỉ đổi ngày, không
+  // đổi dữ liệu, nên ca nào ghim thì phải trả lại ngay trong onFlowComplete.
+  var ngay = (typeof NGAY !== 'undefined' && NGAY) ? NGAY : null;
+  output.homNay = docJson(goi(null, 'PUT', '/dev/clock', { today: ngay })).today;
+} else if (viec === 'cam-het-thuoc' || viec === 'mo-lai-thuoc') {
+  // Chuyển mọi thuốc BVTV đơn vị dùng được sang Cấm (tiền điều kiện TC-MB-NH-02-16) rồi trả lại trạng thái
+  // gốc của seed. Vật tư dùng chung sửa bằng tài khoản nền tảng, vật tư riêng bằng quản trị HTX.
+  var pNen = dangNhap('platform@agri.local');
+  var pHtx = dangNhap('admin@htx-demo.local');
+  var conPhep = 0;
+  for (var i = 0; i < THUOC.length; i++) {
+    var t = THUOC[i];
+    var phien = t.chung ? pNen : pHtx;
+    var duong = (t.chung ? '/nen-tang/catalog/materials/' : '/catalog/materials/') + t.id;
+    var cu = docJson(goi(pHtx, 'GET', '/catalog/materials/' + t.id)); // đơn vị đọc được cả vật tư dùng chung
+    var cam = viec === 'cam-het-thuoc';
+    var moi = cam ? 'BANNED' : t.goc;
+    if (cu.status !== moi) {
+      goi(phien, 'PUT', duong, {
+        type: cu.type, name: cu.name, activeIngredient: cu.activeIngredient,
+        category: cu.category, phiDays: cam ? null : t.cachLy, unit: cu.unit, status: moi,
+      });
+    }
+    if (docJson(goi(pHtx, 'GET', '/catalog/materials/' + t.id)).status !== 'BANNED') conPhep++;
+  }
+  output.conPhep = conPhep; // 0 sau 'cam-het-thuoc', 5 sau 'mo-lai-thuoc'
+} else if (viec === 'chuyen-thua' || viec === 'tra-thua') {
+  // Chuyển A-03, A-04 sang NH-002 (tiền điều kiện "nông hộ không còn thửa", TC-MB-NH-01-04) rồi trả lại
+  // NH-001. PUT /farmarea/plots giữ nguyên vụ đang chạy khi tên vụ và quy trình không đổi (PlotService.update),
+  // nên seasonId, nhật ký và lịch nhắc không đổi. Gửi lại nguyên mã, ranh, tên vụ và quy trình đang có.
+  var pA = dangNhap('admin@htx-demo.local');
+  var chu = viec === 'chuyen-thua' ? NH_002 : NH_001;
+  var thua = docJson(goi(pA, 'GET', '/farmarea/facilities/' + VUNG_BUOI + '/plots'));
+  for (var j = 0; j < thua.length; j++) {
+    var o = thua[j];
+    if (THUA_NH_001.indexOf(o.id) < 0 || o.farmerId === chu) continue;
+    goi(pA, 'PUT', '/farmarea/plots/' + o.id, {
+      code: o.code, farmerId: chu, seasonName: o.seasonName, templateId: o.templateId, boundary: o.boundary,
+    });
+  }
+  var sau = docJson(goi(pA, 'GET', '/farmarea/facilities/' + VUNG_BUOI + '/plots'));
+  var cua001 = 0;
+  for (var k = 0; k < sau.length; k++) if (sau[k].farmerId === NH_001) cua001++;
+  output.soThuaNH001 = cua001; // 0 sau 'chuyen-thua', 2 sau 'tra-thua'
 } else {
   throw new Error('VIEC lạ: ' + viec);
 }

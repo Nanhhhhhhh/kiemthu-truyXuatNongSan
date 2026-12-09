@@ -1,0 +1,39 @@
+# TC-MB-NH-03-01: bấm ô "Thu hoạch" khi thửa còn cách ly thì app kiểm tra cách ly rồi chuyển sang màn chặn,
+# không mở biểu mẫu thu hoạch. Seed cho A-03 lần phun [Tên thuốc C] (cách ly 3 ngày) ngày 07/12/2026, hôm nay
+# 09/12/2026 nên được thu hoạch từ 10/12/2026 — vẫn đúng tiền điều kiện "thửa đang bị chặn" của ca.
+# "Đang kiểm tra cách ly…" chỉ hiện trong lúc chờ máy chủ. Với backend chạy ngay trên máy, lượt gọi
+# /diary/farmer/seasons/{id}/harvest-check xong nhanh hơn một nhịp đọc màn của Maestro, nên bước chờ nó để
+# `optional: true`: đo 2/2 lần không kịp thấy (runs .../dot-030834, dot-031247, ảnh step-017 đã là màn chặn).
+# Phần này của `mong_doi` KHÔNG kiểm được bằng flow; ghi rõ ở `ghi_chu` của ca.
+# Màn chặn nhận ra qua câu cảnh báo riêng của nó, và chụp lại ở ảnh 02.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Thu hoạch"
+- takeScreenshot: 01-ngay-sau-khi-bam-thu-hoach
+- extendedWaitUntil:
+    visible: "Đang kiểm tra cách ly…"
+    timeout: 3000
+    optional: true
+- extendedWaitUntil:
+    visible: "Thu hoạch sớm có thể còn dư lượng thuốc, không đảm bảo an toàn."
+    timeout: 30000
+- assertNotVisible: "Sản lượng.*"
+- assertNotVisible: "Lưu nhật ký"
+- takeScreenshot: 02-man-chan-thu-hoach

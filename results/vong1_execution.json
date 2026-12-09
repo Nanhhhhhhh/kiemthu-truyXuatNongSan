@@ -1583,6 +1583,817 @@
   "sec": 52,
   "status": "Pass"
  },
+ "TC-MB-NH-01-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Bảo mật OK: tấm \"Thửa đang ghi\" chỉ có A-03 và A-04 (Vụ Đông Xuân 2026), không có B-11 của Trần Văn Hộ Khác (B-11 có thật trong seed, cùng vùng trồng). Tiền điều kiện \"đã đăng nhập nông hộ\" dựng bằng Đăng nhập nhanh, không phải bằng OTP như ca mô tả.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-02",
+  "ghi_chu": "Bảo mật OK: tấm \"Thửa đang ghi\" chỉ có A-03 và A-04 (Vụ Đông Xuân 2026), không có B-11 của Trần Văn Hộ Khác (B-11 có thật trong seed, cùng vùng trồng). Tiền điều kiện \"đã đăng nhập nông hộ\" dựng bằng Đăng nhập nhanh, không phải bằng OTP như ca mô tả.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025334/2026-12-09_025347/TC-MB-NH-01-02",
+    "hong": "Assertion is false: \"Chọn một tài khoản mẫu để vào thẳng.*\" is visible",
+    "luc": "2026-12-09T02:53:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 35
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-02",
+    "hong": null,
+    "luc": "2026-12-09T02:55:47",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 27
+   }
+  ],
+  "phan_loai": true,
+  "sec": 27,
+  "status": "Pass"
+ },
+ "TC-MB-NH-01-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"nông hộ không còn thửa\" dựng qua API quản lý vùng trồng (api.js VIEC: chuyen-thua chuyển A-03, A-04 sang NH-002), hậu điều kiện trả về NH-001; đã kiểm lại sau khi chạy: hai thửa về đúng chủ, seasonId và ranh không đổi.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-032039/2026-12-09_032051/TC-MB-NH-01-04",
+  "ghi_chu": "Tiền điều kiện \"nông hộ không còn thửa\" dựng qua API quản lý vùng trồng (api.js VIEC: chuyen-thua chuyển A-03, A-04 sang NH-002), hậu điều kiện trả về NH-001; đã kiểm lại sau khi chạy: hai thửa về đúng chủ, seasonId và ranh không đổi.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032039/2026-12-09_032051/TC-MB-NH-01-04",
+    "hong": null,
+    "luc": "2026-12-09T03:20:39",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 26
+   }
+  ],
+  "phan_loai": true,
+  "sec": 26,
+  "status": "Pass"
+ },
+ "TC-MB-NH-01-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hộp thoại đúng nguyên văn SRS EX02: \"Chưa có bước\" / \"Quy trình của vụ này không có bước khác. Hãy liên hệ HTX.\" Ảnh còn cho thấy hộp lỗi dev \"Text strings must be rendered within a <Text> component.\" ở chân Trang chính khi chọn thửa A-03 (BUG-17); chỗ đó không thuộc mong_doi của ca nên không làm ca đỏ.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-025334/2026-12-09_025347/TC-MB-NH-01-05",
+  "ghi_chu": "Hộp thoại đúng nguyên văn SRS EX02: \"Chưa có bước\" / \"Quy trình của vụ này không có bước khác. Hãy liên hệ HTX.\" Ảnh còn cho thấy hộp lỗi dev \"Text strings must be rendered within a <Text> component.\" ở chân Trang chính khi chọn thửa A-03 (BUG-17); chỗ đó không thuộc mong_doi của ca nên không làm ca đỏ.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025334/2026-12-09_025347/TC-MB-NH-01-05",
+    "hong": null,
+    "luc": "2026-12-09T02:53:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 34
+   }
+  ],
+  "phan_loai": true,
+  "sec": 34,
+  "status": "Pass"
+ },
+ "TC-MB-NH-01-16": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Bốn màn mở đúng, thanh dưới luôn đủ 4 mục (kiểm bằng mắt trên ảnh 01..04). Tên màn Nhật ký và Tôi không có nguyên văn trong mong_doi nên chốt bằng extendedWaitUntil vào chữ riêng của từng màn (\"Trạng thái\", \"Vai trò\"). Nhãn mục thứ ba đổi từ \"Thửa\" thành \"Thửa của tôi\" sau lần mở đầu, lệch SRS MH01 STT 9 → BUG-18; mong_doi của ca không đòi nguyên văn nhãn nên không làm ca đỏ.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16",
+  "ghi_chu": "Bốn màn mở đúng, thanh dưới luôn đủ 4 mục (kiểm bằng mắt trên ảnh 01..04). Tên màn Nhật ký và Tôi không có nguyên văn trong mong_doi nên chốt bằng extendedWaitUntil vào chữ riêng của từng màn (\"Trạng thái\", \"Vai trò\"). Nhãn mục thứ ba đổi từ \"Thửa\" thành \"Thửa của tôi\" sau lần mở đầu, lệch SRS MH01 STT 9 → BUG-18; mong_doi của ca không đòi nguyên văn nhãn nên không làm ca đỏ.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025334/2026-12-09_025347/TC-MB-NH-01-16",
+    "hong": "Assertion is false: \"Thửa\" is visible",
+    "luc": "2026-12-09T02:53:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 48
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-16",
+    "hong": "Assertion is false: \"Thửa\" is visible",
+    "luc": "2026-12-09T02:55:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 47
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025916/2026-12-09_025919/TC-MB-NH-01-16",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (80ms since last byte, connection age 80ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025920/2026-12-09_025922/TC-MB-NH-01-16",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (77ms since last byte, connection age 77ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025947/2026-12-09_025950/TC-MB-NH-01-16",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (90ms since last byte, connection age 90ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025951/2026-12-09_025954/TC-MB-NH-01-16",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (84ms since last byte, connection age 84ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025831/2026-12-09_025844/TC-MB-NH-01-16",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T02:58:31",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030013/2026-12-09_030024/TC-MB-NH-01-16",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (81ms since last byte, connection age 81ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:00:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-01-16",
+    "hong": "Assertion is false: \"Chọn một tài khoản mẫu để vào thẳng.*\" is visible",
+    "luc": "2026-12-09T03:00:45",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 78
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16",
+    "hong": null,
+    "luc": "2026-12-09T03:05:08",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 34
+   }
+  ],
+  "phan_loai": true,
+  "sec": 34,
+  "status": "Pass"
+ },
+ "TC-MB-NH-01-18": {
+  "bug": "BUG-19",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible Lỗi sản phẩm, tái hiện 2/2 lần: cán bộ kỹ thuật mở /--/nong-dan thì app đưa về Trang chủ công khai (thẻ \"Đang đăng nhập · Cán bộ kỹ thuật\"), không hiện câu EX10. Phần chặn dữ liệu của SRS vẫn đúng: không thấy thửa, nhật ký hay cách ly. Đã tự xem ảnh 01-man-thuc-te.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-18",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: cán bộ kỹ thuật mở /--/nong-dan thì app đưa về Trang chủ công khai (thẻ \"Đang đăng nhập · Cán bộ kỹ thuật\"), không hiện câu EX10. Phần chặn dữ liệu của SRS vẫn đúng: không thấy thửa, nhật ký hay cách ly. Đã tự xem ảnh 01-man-thuc-te.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025916/2026-12-09_025919/TC-MB-NH-01-18",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (88ms since last byte, connection age 88ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025920/2026-12-09_025922/TC-MB-NH-01-18",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (85ms since last byte, connection age 85ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025947/2026-12-09_025950/TC-MB-NH-01-18",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (97ms since last byte, connection age 97ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025951/2026-12-09_025954/TC-MB-NH-01-18",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (91ms since last byte, connection age 91ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025831/2026-12-09_025844/TC-MB-NH-01-18",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T02:58:31",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030013/2026-12-09_030024/TC-MB-NH-01-18",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (88ms since last byte, connection age 88ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:00:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-01-18",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-09T03:00:45",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 37
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-18",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-09T03:05:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 38
+   }
+  ],
+  "phan_loai": true,
+  "sec": 38,
+  "status": "Fail"
+ },
+ "TC-MB-NH-02-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đúng SRS EX06: dưới ô Nguồn nước hiện \"Vui lòng nhập nguồn nước.\", viền đỏ, không lưu. Trả lời câu hỏi mở CH-NH-08: ô CHỌN vẫn dùng chữ \"Vui lòng nhập\" (không phải \"Vui lòng chọn\"), khớp mẫu câu của SRS.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-02-09",
+  "ghi_chu": "Đúng SRS EX06: dưới ô Nguồn nước hiện \"Vui lòng nhập nguồn nước.\", viền đỏ, không lưu. Trả lời câu hỏi mở CH-NH-08: ô CHỌN vẫn dùng chữ \"Vui lòng nhập\" (không phải \"Vui lòng chọn\"), khớp mẫu câu của SRS.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025916/2026-12-09_025919/TC-MB-NH-02-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (93ms since last byte, connection age 93ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025920/2026-12-09_025922/TC-MB-NH-02-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (91ms since last byte, connection age 91ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025947/2026-12-09_025950/TC-MB-NH-02-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (104ms since last byte, connection age 104ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDev",
+    "luc": "2026-12-09T02:59:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025951/2026-12-09_025954/TC-MB-NH-02-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (97ms since last byte, connection age 97ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025831",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T02:58:31",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030013/2026-12-09_030024/TC-MB-NH-02-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (94ms since last byte, connection age 94ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:00:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-02-09",
+    "hong": null,
+    "luc": "2026-12-09T03:00:45",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-NH-02-11": {
+  "bug": "BUG-20",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Liều (ml) phải là số lớn hơn 0.\" is visible Lỗi sản phẩm, tái hiện 2/2 lần: nhập Liều lượng 0 và Nước 64 với [Tên thuốc A] rồi bấm Lưu nhật ký thì không có lỗi nào dưới ô Liều; nhật ký không lưu nhưng chỉ vì thiếu ảnh (\"Vui lòng chụp ít nhất 1 ảnh.\"). Quy trình mẫu của seed khai ô Liều lượng là ô chữ (max 50) nên quy tắc EX07 không áp. Đã tự xem ảnh 01-da-nhap-lieu-0 và 02-sau-khi-luu.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-02-11",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: nhập Liều lượng 0 và Nước 64 với [Tên thuốc A] rồi bấm Lưu nhật ký thì không có lỗi nào dưới ô Liều; nhật ký không lưu nhưng chỉ vì thiếu ảnh (\"Vui lòng chụp ít nhất 1 ảnh.\"). Quy trình mẫu của seed khai ô Liều lượng là ô chữ (max 50) nên quy tắc EX07 không áp. Đã tự xem ảnh 01-da-nhap-lieu-0 và 02-sau-khi-luu.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025916/2026-12-09_025919/TC-MB-NH-02-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (96ms since last byte, connection age 96ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025920/2026-12-09_025922/TC-MB-NH-02-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (94ms since last byte, connection age 94ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025947/2026-12-09_025950/TC-MB-NH-02-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (108ms since last byte, connection age 108ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDev",
+    "luc": "2026-12-09T02:59:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025951/2026-12-09_025954/TC-MB-NH-02-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (101ms since last byte, connection age 101ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDev",
+    "luc": "2026-12-09T02:59:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025831",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T02:58:31",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030013/2026-12-09_030024/TC-MB-NH-02-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (99ms since last byte, connection age 99ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:00:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-02-11",
+    "hong": "Assertion is false: \"Lưu nhật ký\" is visible",
+    "luc": "2026-12-09T03:00:45",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 60
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-02-11",
+    "hong": "Assertion is false: \"Lưu nhật ký\" is visible",
+    "luc": "2026-12-09T03:05:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 60
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11",
+    "hong": "Assertion is false: \"Liều (ml) phải là số lớn hơn 0.\" is visible",
+    "luc": "2026-12-09T03:08:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 67
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-02-11",
+    "hong": "Assertion is false: \"Liều (ml) phải là số lớn hơn 0.\" is visible",
+    "luc": "2026-12-09T03:12:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 68
+   }
+  ],
+  "phan_loai": true,
+  "sec": 68,
+  "status": "Fail"
+ },
+ "TC-MB-NH-02-16": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tiền điều kiện \"mọi thuốc BVTV đều Cấm\" dựng qua API danh mục (api.js VIEC: cam-het-thuoc cho [Tên thuốc A], B, D dùng chung và C, F riêng của đơn vị), hậu điều kiện trả lại trạng thái seed; đã kiểm lại sau khi chạy: 5 thuốc về đúng trạng thái và thời gian cách ly gốc.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-031628/2026-12-09_031640/TC-MB-NH-02-16",
+  "ghi_chu": "Tiền điều kiện \"mọi thuốc BVTV đều Cấm\" dựng qua API danh mục (api.js VIEC: cam-het-thuoc cho [Tên thuốc A], B, D dùng chung và C, F riêng của đơn vị), hậu điều kiện trả lại trạng thái seed; đã kiểm lại sau khi chạy: 5 thuốc về đúng trạng thái và thời gian cách ly gốc.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031628/2026-12-09_031640/TC-MB-NH-02-16",
+    "hong": null,
+    "luc": "2026-12-09T03:16:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 50
+   }
+  ],
+  "phan_loai": true,
+  "sec": 50,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Chuyển đúng sang màn chặn thu hoạch và không mở biểu mẫu (không thấy \"Sản lượng\", \"Lưu nhật ký\"). CHƯA kiểm được phần \"Đang kiểm tra cách ly…\": backend chạy ngay trên máy nên lượt gọi harvest-check xong nhanh hơn một nhịp đọc màn của Maestro, đo 3/3 lần không bắt kịp; bước chờ nó để optional. Dữ liệu seed lệch tiền điều kiện của ca: lần phun quyết định là [Tên thuốc C] ngày 07/12/2026 (cách ly 3 ngày), không phải [Tên thuốc A] ngày 01/12; điều cần có là \"thửa đang bị chặn\" thì vẫn đúng.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-031628/2026-12-09_031640/TC-MB-NH-03-01",
+  "ghi_chu": "Chuyển đúng sang màn chặn thu hoạch và không mở biểu mẫu (không thấy \"Sản lượng\", \"Lưu nhật ký\"). CHƯA kiểm được phần \"Đang kiểm tra cách ly…\": backend chạy ngay trên máy nên lượt gọi harvest-check xong nhanh hơn một nhịp đọc màn của Maestro, đo 3/3 lần không bắt kịp; bước chờ nó để optional. Dữ liệu seed lệch tiền điều kiện của ca: lần phun quyết định là [Tên thuốc C] ngày 07/12/2026 (cách ly 3 ngày), không phải [Tên thuốc A] ngày 01/12; điều cần có là \"thửa đang bị chặn\" thì vẫn đúng.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-01",
+    "hong": "Assertion is false: \"Đang kiểm tra cách ly…\" is visible",
+    "luc": "2026-12-09T03:08:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 51
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-03-01",
+    "hong": "Assertion is false: \"Đang kiểm tra cách ly…\" is visible",
+    "luc": "2026-12-09T03:12:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031628/2026-12-09_031640/TC-MB-NH-03-01",
+    "hong": null,
+    "luc": "2026-12-09T03:16:28",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 35
+   }
+  ],
+  "phan_loai": true,
+  "sec": 35,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đúng biên AC03: ghim đồng hồ demo của máy chủ sang 10/12/2026 (api.js VIEC: dong-ho) để hôm nay bằng đúng ngày được thu hoạch của A-03; màn chặn không hiện, biểu mẫu Thu hoạch mở thẳng với ô \"Sản lượng (kg)\" và không có dòng xem trước ngày thu hoạch. Đồng hồ đã trả về giờ thật ở cuối ca (đã kiểm lại: overridden=false).",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-05",
+  "ghi_chu": "Đúng biên AC03: ghim đồng hồ demo của máy chủ sang 10/12/2026 (api.js VIEC: dong-ho) để hôm nay bằng đúng ngày được thu hoạch của A-03; màn chặn không hiện, biểu mẫu Thu hoạch mở thẳng với ô \"Sản lượng (kg)\" và không có dòng xem trước ngày thu hoạch. Đồng hồ đã trả về giờ thật ở cuối ca (đã kiểm lại: overridden=false).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-05",
+    "hong": null,
+    "luc": "2026-12-09T03:08:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Tắt rồi bật công tắc đều lưu ngay và giữ đúng trạng thái khi mở lại màn (ảnh 01, 02). Trạng thái công tắc không phải chữ nên chốt bằng thuộc tính checked của chính công tắc trong extendedWaitUntil. Ca tự dựng lại tiền điều kiện \"lịch nhắc đang bật\" qua API (api.js VIEC: bat-nhac) để chạy lại được; kết thúc ca lịch nhắc bật như seed.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-033325/2026-12-09_033337/TC-MB-NH-03-09",
+  "ghi_chu": "Tắt rồi bật công tắc đều lưu ngay và giữ đúng trạng thái khi mở lại màn (ảnh 01, 02). Trạng thái công tắc không phải chữ nên chốt bằng thuộc tính checked của chính công tắc trong extendedWaitUntil. Ca tự dựng lại tiền điều kiện \"lịch nhắc đang bật\" qua API (api.js VIEC: bat-nhac) để chạy lại được; kết thúc ca lịch nhắc bật như seed.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Nhắc tôi khi hết cách ly\" is not visible",
+    "luc": "2026-12-09T03:08:34",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Nhắc tôi khi hết cách ly\" is not visible",
+    "luc": "2026-12-09T03:12:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031628/2026-12-09_031640/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Ghi nhật ký hôm nay\" is visible",
+    "luc": "2026-12-09T03:16:28",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 57
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-031906/2026-12-09_031918/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Nhắc tôi khi hết cách ly\" is visible",
+    "luc": "2026-12-09T03:19:06",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 62
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032039/2026-12-09_032051/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Nhắc tôi khi hết cách ly\" is visible",
+    "luc": "2026-12-09T03:20:39",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 62
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032319/2026-12-09_032334/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Nhắc tôi khi hết cách ly\" is visible",
+    "luc": "2026-12-09T03:23:19",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 62
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032511/2026-12-09_032526/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Ghi nhật ký hôm nay\" is visible",
+    "luc": "2026-12-09T03:25:11",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 66
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032916/2026-12-09_032918/TC-MB-NH-03-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (85ms since last byte, connection age 85ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:29:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032920/2026-12-09_032922/TC-MB-NH-03-09",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (80ms since last byte, connection age 80ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:29:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032738/2026-12-09_032750/TC-MB-NH-03-09",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T03:27:38",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-033002/2026-12-09_033014/TC-MB-NH-03-09",
+    "hong": "Assertion is false: \"Chọn một tài khoản mẫu để vào thẳng.*\" is visible",
+    "luc": "2026-12-09T03:30:02",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 78
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-033325/2026-12-09_033337/TC-MB-NH-03-09",
+    "hong": null,
+    "luc": "2026-12-09T03:33:25",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 53
+   }
+  ],
+  "phan_loai": true,
+  "sec": 53,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-11": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Đủ các bước: hộp xác nhận có nút Gửi/Hủy và nhắc đúng thửa A-03, gửi xong báo \"Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác.\", nút đổi thành \"Đã báo HTX kiểm tra\", thửa vẫn bị chặn, và yêu cầu hiện ở màn duyệt nhật ký của HTX (\"Nông hộ báo HTX kiểm tra lúc 07:11 09/12/2026\", ảnh 04). Phần \"không bấm được\" kiểm bằng mắt trên ảnh 03 (nút xám): khi nút bị khóa React Native bỏ nút trợ năng nên Maestro không đọc được thuộc tính enabled. CẦN NHÓM CHỐT: hộp xác nhận ghi ngày dạng dd/MM/yyyy (\"ngày 07/12/2026\") trong khi SRS UC_NK_02 MF02 ghi mẫu \"ngày dd/mm\".",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-071052/2026-12-09_071105/TC-MB-NH-03-11",
+  "ghi_chu": "Đủ các bước: hộp xác nhận có nút Gửi/Hủy và nhắc đúng thửa A-03, gửi xong báo \"Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác.\", nút đổi thành \"Đã báo HTX kiểm tra\", thửa vẫn bị chặn, và yêu cầu hiện ở màn duyệt nhật ký của HTX (\"Nông hộ báo HTX kiểm tra lúc 07:11 09/12/2026\", ảnh 04). Phần \"không bấm được\" kiểm bằng mắt trên ảnh 03 (nút xám): khi nút bị khóa React Native bỏ nút trợ năng nên Maestro không đọc được thuộc tính enabled. CẦN NHÓM CHỐT: hộp xác nhận ghi ngày dạng dd/MM/yyyy (\"ngày 07/12/2026\") trong khi SRS UC_NK_02 MF02 ghi mẫu \"ngày dd/mm\".",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032039/2026-12-09_032051/TC-MB-NH-03-11",
+    "hong": "Assertion is false: \"Đã báo HTX kiểm tra\", disabled is visible",
+    "luc": "2026-12-09T03:20:39",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 57
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032511/2026-12-09_032526/TC-MB-NH-03-11",
+    "hong": "Assertion is false: \"Đã báo HTX kiểm tra\", disabled is visible",
+    "luc": "2026-12-09T03:25:11",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 63
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032916/2026-12-09_032918/TC-MB-NH-03-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (96ms since last byte, connection age 96ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:29:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032920/2026-12-09_032922/TC-MB-NH-03-11",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (90ms since last byte, connection age 90ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:29:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-032738",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T03:27:38",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-033002/2026-12-09_033014/TC-MB-NH-03-11",
+    "hong": "Assertion is false: \"Chọn một tài khoản mẫu để vào thẳng.*\" is visible",
+    "luc": "2026-12-09T03:30:02",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 110
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-033325/2026-12-09_033337/TC-MB-NH-03-11",
+    "hong": "Assertion is false: \"Chọn một tài khoản mẫu để vào thẳng.*\" is visible",
+    "luc": "2026-12-09T03:33:25",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 111
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-071052/2026-12-09_071105/TC-MB-NH-03-11",
+    "hong": null,
+    "luc": "2026-12-09T07:10:52",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 70
+   }
+  ],
+  "phan_loai": true,
+  "sec": 70,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Bấm Hủy thì hộp xác nhận đóng, vẫn ở màn chặn, nút giữ nguyên \"Ghi sai ngày phun? Báo HTX kiểm tra\" và không có yêu cầu mới. Ảnh 01 là bằng chứng cho câu hỏi định dạng ngày của nhóm: hộp ghi \"lần phun [Tên thuốc C] ngày 07/12/2026\" (dd/MM/yyyy), SRS ghi mẫu dd/mm.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-12",
+  "ghi_chu": "Bấm Hủy thì hộp xác nhận đóng, vẫn ở màn chặn, nút giữ nguyên \"Ghi sai ngày phun? Báo HTX kiểm tra\" và không có yêu cầu mới. Ảnh 01 là bằng chứng cho câu hỏi định dạng ngày của nhóm: hộp ghi \"lần phun [Tên thuốc C] ngày 07/12/2026\" (dd/MM/yyyy), SRS ghi mẫu dd/mm.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-12",
+    "hong": null,
+    "luc": "2026-12-09T03:08:34",
+    "rc": 0,
+    "runId": "20261208-135311",
+    "sec": 36
+   }
+  ],
+  "phan_loai": true,
+  "sec": 36,
+  "status": "Pass"
+ },
+ "TC-MB-NH-03-21": {
+  "bug": "BUG-19",
+  "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible Lỗi sản phẩm, tái hiện 2/2 lần: cán bộ đóng gói mở /--/nong-dan/ghi/<vụ A-03>/harvesting thì app đưa về Trang chủ công khai (thẻ \"Đang đăng nhập · Cán bộ đóng gói\"), không hiện câu EX06. Không lộ dữ liệu cách ly hay biểu mẫu. Đã tự xem ảnh 01-man-thuc-te.",
+  "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-03-21",
+  "ghi_chu": "Lỗi sản phẩm, tái hiện 2/2 lần: cán bộ đóng gói mở /--/nong-dan/ghi/<vụ A-03>/harvesting thì app đưa về Trang chủ công khai (thẻ \"Đang đăng nhập · Cán bộ đóng gói\"), không hiện câu EX06. Không lộ dữ liệu cách ly hay biểu mẫu. Đã tự xem ảnh 01-man-thuc-te.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025916/2026-12-09_025919/TC-MB-NH-03-21",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (90ms since last byte, connection age 90ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:16",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025920/2026-12-09_025922/TC-MB-NH-03-21",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (88ms since last byte, connection age 88ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:20",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025947/2026-12-09_025950/TC-MB-NH-03-21",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (101ms since last byte, connection age 101ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDev",
+    "luc": "2026-12-09T02:59:47",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025951/2026-12-09_025954/TC-MB-NH-03-21",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (94ms since last byte, connection age 94ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T02:59:51",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-025831/2026-12-09_025844/TC-MB-NH-03-21",
+    "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt",
+    "luc": "2026-12-09T02:58:31",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030013/2026-12-09_030024/TC-MB-NH-03-21",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'deviceInfo' on emulator-5584 (91ms since last byte, connection age 91ms): StatusRuntimeException: UNAVAILABLE\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:319)\n\tat maestro.android.AndroidDevic",
+    "luc": "2026-12-09T03:00:13",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 0
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-03-21",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-09T03:00:45",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 40
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-03-21",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-09T03:05:08",
+    "rc": 1,
+    "runId": "20261208-135311",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Fail"
+ },
  "TC-MB-XT-01-02": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Dùng 1/5 lượt sai mật khẩu của admin@htx-demo.local. Ô Mật khẩu bị xóa, ô Tài khoản giữ email, banner đỏ: kiểm bằng flow và bằng mắt trên ảnh 02, đạt.",

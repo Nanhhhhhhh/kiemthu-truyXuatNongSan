@@ -1,0 +1,43 @@
+# TC-MB-NH-03-05 (biên AC03): đúng ngày được thu hoạch thì KHÔNG bị chặn, mở thẳng biểu mẫu Thu hoạch.
+# Seed cho A-03 lần phun [Tên thuốc C] (cách ly 3 ngày) ngày 07/12/2026 → được thu hoạch từ 10/12/2026.
+# Ghim đồng hồ demo của máy chủ sang đúng 10/12/2026 (PUT /dev/clock, flows/_chung/api.js VIEC: dong-ho) để
+# rơi đúng vào ngày biên, rồi trả đồng hồ về giờ thật ở onFlowComplete. Chỉ đổi ngày, không đổi dữ liệu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: dong-ho
+        NGAY: ""
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dong-ho
+      NGAY: "2026-12-10"
+- assertTrue: ${output.homNay == '2026-12-10'}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible: "Lưu nhật ký"
+    timeout: 30000
+- assertVisible: "Thu hoạch"
+- assertVisible: "Sản lượng.*"
+- assertNotVisible: "Thu hoạch sớm có thể còn dư lượng thuốc, không đảm bảo an toàn."
+- assertNotVisible: "Đã hiểu"
+- takeScreenshot: 01-bieu-mau-thu-hoach

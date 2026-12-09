@@ -1,0 +1,19 @@
+# TC-MB-NH-01-18: cán bộ kỹ thuật mở deep link màn chính nông hộ thì phải bị từ chối kèm câu EX10.
+# Đăng nhập nhanh chỉ để dựng tiền điều kiện "đang đăng nhập kythuat@htx-demo.local" (ca này không kiểm đăng nhập).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan
+- takeScreenshot: 01-man-thuc-te
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."
+- assertNotVisible: "Thửa đang ghi"
+- assertNotVisible: "Ghi nhật ký hôm nay"
+- takeScreenshot: 02-tu-choi

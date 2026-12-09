@@ -363,3 +363,148 @@ BUG-16:
     - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-13
     - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-13   # ảnh lúc hỏng step-017: "! Lần thứ 39 · bất thường", không có link
   jira: null
+BUG-17:
+  tom_tat: Khu Nông hộ - mọi banner có chèn dữ liệu không hiện chữ, thay bằng lỗi "Text strings must be rendered within a <Text> component."
+  priority: High
+  man: [MB-NH-01, MB-NH-03, MB-NH-02, MB-NH-05, MB-NH-06, MB-NH-08]
+  uc: UC_NK_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập nông hộ Hoàng Văn Nông Hộ (nongho@htx-demo.local).
+    - Ở Trang chính chọn thửa A-03 (thửa còn cách ly, được thu hoạch từ 10/12/2026, hôm nay 09/12/2026).
+    - Đọc dải cảnh báo đỏ đầu phần tổng quan; rồi bấm ô "Thu hoạch" và đọc dải cảnh báo đầu màn chặn.
+  thuc_te: >-
+    Cả hai màn đều KHÔNG hiện câu cảnh báo cách ly. Thay vào đó app bật một hộp lỗi đỏ ở chân màn, nội dung
+    "Text strings must be rendered within a <Text> component." Hộp lỗi này bám lại khi chuyển sang tab Nhật ký,
+    Thửa, Tôi. Kết xuất cây phần tử (uiautomator dump) của cả hai màn không có nút văn bản nào chứa
+    "Chưa được thu hoạch" hay "Đang cách ly thuốc", nhưng có nút lỗi nói trên.
+  mong_doi: >-
+    Theo UC_NK_02 MH01 (STT 4, 5, 6) và BR01: màn chặn hiện nhãn "Chưa được thu hoạch", câu giải thích và ngày
+    được thu hoạch; Trang chính hiện "Đang cách ly thuốc. Chưa được thu hoạch đến [ngày]." Không có hộp lỗi kỹ thuật nào.
+  anh_huong: >-
+    Nông hộ mất hẳn thông tin quan trọng nhất của UC_NK_02 (còn cách ly tới ngày nào) ở cả Trang chính lẫn màn chặn,
+    và thấy một câu lỗi kỹ thuật tiếng Anh. Trong bản phát hành (không phải dev) React Native ném lỗi thay vì vẽ hộp
+    đỏ, nên nguy cơ màn trắng. Cùng lỗi gốc còn làm hỏng 3 dải cảnh báo khác của khu (xem nguyen_nhan_nghi_ngo).
+    Trên bản dev, hộp lỗi còn phủ dải đáy màn (đo: [10,568]-[310,615] ở khổ 320×640) và nuốt cú chạm, nên nút
+    "Đã hiểu" ở cuối màn chặn không bấm được nếu không cuộn cho nút lên giữa màn.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn ở commit ghim: `src/ui/index.tsx:193` `Banner` chỉ bọc con vào `<Text>` khi `typeof children === 'string'`;
+    con là mảng (chữ + biểu thức) thì render thẳng chuỗi vào `<View>`. Năm chỗ gọi trong khu nông hộ rơi vào trường hợp này:
+    `features/nong-dan/chung.tsx:48` (Trang chính, Thửa), `features/nong-dan/ThuHoach.tsx:110` (màn chặn),
+    `features/nong-dan/GhiNhatKy.tsx:278` (xem trước ngày thu hoạch khi ghi phun thuốc),
+    `features/nong-dan/Toi.tsx:30` (còn nhật ký lưu trên máy), `features/nong-dan/ChiTietNhatKy.tsx:76` (HTX yêu cầu bổ sung).
+    Đã kiểm chạy thật 3 chỗ đầu (Trang chính + màn Thửa, màn chặn thu hoạch, dải xem trước ngày thu hoạch ở
+    biểu mẫu Phun thuốc); 2 chỗ còn lại (màn Tôi, chi tiết nhật ký) suy từ mã nguồn, cần ca riêng xác nhận.
+  ghi_chu: >-
+    Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 137) ghi UC_NK_02 MF01 "Một phần - Thiếu nhãn
+    'Chưa được thu hoạch', câu giải thích, thứ trong tuần", tức đã biết thiếu chữ; nhưng không ghi việc màn bật
+    hộp lỗi kỹ thuật và mất cả dòng "Chưa được thu hoạch đến [ngày]" mà chính mã nguồn có ý định hiện.
+  ca: []   # không ca tu-dong nào của khu NH Fail vì bug này: `mong_doi` của chúng không đòi câu cảnh báo
+           # cách ly. Bug tìm được lúc chạy, thấy trên ảnh của TC-MB-NH-01-05, 01-16, 02-11, 03-09, 03-12
+           # (các ca đó Pass theo đúng `mong_doi` của mình). Ca kiểm thẳng màn chặn là nhóm `tay`
+           # TC-MB-NH-03-13/14/16; vòng sau nên thêm một ca tu-dong đòi nguyên văn câu cảnh báo.
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/bug-nh-banner                                               # 2 kết xuất uiautomator + README cách dựng lại
+    - runs/20261208-135311/evidence/ca/dot-025334/2026-12-09_025347/TC-MB-NH-01-05                 # ảnh 01: hộp lỗi đỏ ở chân Trang chính khi chọn A-03
+    - runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-16                 # ảnh step-027: hộp lỗi vẫn bám ở tab Tôi
+    - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16                 # ảnh 02-thua: thẻ A-03 có dải đỏ RỖNG, thẻ A-04 (hết cách ly) vẫn hiện đủ chữ
+    - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11                 # ảnh 02-sau-khi-luu: dải vàng xem trước ngày thu hoạch cũng RỖNG
+    - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-09                 # ảnh lúc hỏng step-019: dải đỏ RỖNG đầu màn chặn thu hoạch
+  jira: null
+BUG-18:
+  tom_tat: Nhãn mục "Thửa" trên thanh điều hướng dưới đổi thành "Thửa của tôi" sau khi mở tab, không về lại
+  priority: Low
+  man: [MB-NH-01, MB-NH-06]
+  uc: UC_NK_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Đăng nhập nông hộ, xem thanh điều hướng dưới (4 mục "Trang chính", "Nhật ký", "Thửa", "Tôi").
+    - Bấm mục "Thửa", rồi bấm sang "Tôi" hoặc "Trang chính" và xem lại thanh dưới.
+  thuc_te: >-
+    Trước khi mở, mục thứ ba ghi "Thửa". Sau khi mở tab đó một lần, nhãn đổi thành "Thửa của tôi" và giữ nguyên
+    ở mọi tab khác cho tới khi khởi động lại app. Ba mục kia ("Trang chính", "Nhật ký", "Tôi") không đổi.
+  mong_doi: >-
+    Theo SRS UC_NK_01 MH01 STT 9 và đặc tả mobile 02-nong-ho.md dòng 26, thanh tab dưới luôn là
+    "Trang chính", "Nhật ký", "Thửa", "Tôi".
+  anh_huong: >-
+    Chỉ lệch chữ, không chặn thao tác; thanh dưới vẫn đủ 4 mục và mở đúng màn. Nhãn dài hơn làm mục thứ ba
+    dễ bị cắt ở khổ 320px.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán, chưa kiểm: màn `features/nong-dan/Thua.tsx` dùng `<Screen title="Thửa của tôi">`, tiêu đề này ghi đè
+    `options.title` của `Tabs.Screen name="thua"` (`app/nong-dan/(tabs)/_layout.tsx`), mà expo-router lấy
+    `title` làm cả nhãn tab lẫn tiêu đề màn.
+  ghi_chu: >-
+    Đặc tả mobile 02-nong-ho.md dòng 323 để ngỏ đúng chỗ này ("thanh tiêu đề của tab có thể vẫn ghi 'Thửa',
+    cần kiểm tra"). Quan sát thật trả lời: nhãn tab đổi theo tiêu đề màn.
+  ca: []   # TC-MB-NH-01-16 Pass: `mong_doi` của ca chỉ đòi "thanh dưới luôn hiện đủ 4 mục" và mở đúng màn,
+           # không đòi nguyên văn nhãn. Lệch nhãn so với SRS thấy trên ảnh của chính ca đó.
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-16   # ảnh step-027: thanh dưới ghi "Thửa của tôi"; assertVisible "Thửa" đỏ 2/2 lần
+    - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16   # ảnh 01-nhat-ky (còn ghi "Thửa") rồi 03-toi, 04-trang-chinh (đã thành "Thửa của tôi")
+  jira: null
+BUG-19:
+  tom_tat: Vai trò khác mở đường dẫn khu Nông hộ thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
+  priority: Low
+  man: [MB-NH-01, MB-NH-03]
+  uc: UC_NK_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Đăng nhập cán bộ kỹ thuật (kythuat@htx-demo.local), đợi màn "Tổng quan" của khu Quản lý.
+    - Mở deep link exp://127.0.0.1:<metro>/--/nong-dan.
+    - Làm lại với cán bộ đóng gói (donggoi@htx-demo.local) và deep link exp://127.0.0.1:<metro>/--/nong-dan/ghi/<seasonId A-03>/harvesting.
+  thuc_te: >-
+    Cả hai lần app chuyển về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập ·
+    Cán bộ kỹ thuật" / "Cán bộ đóng gói"). Không có câu "Bạn không có quyền thực hiện thao tác này."
+    Dữ liệu thửa, nhật ký, cách ly đều không hiện (phần chặn dữ liệu của SRS là đúng).
+  mong_doi: >-
+    Theo SRS UC_NK_01 EX10 và UC_NK_02 EX06: hiện "Bạn không có quyền thực hiện thao tác này." và không hiển thị dữ liệu.
+  anh_huong: >-
+    Không lộ dữ liệu nên không phải lỗ hổng bảo mật; nhưng người dùng bị đẩy về Trang chủ mà không biết vì sao,
+    khó báo lỗi khi bị cấp nhầm đường dẫn. App có sẵn câu đúng (`FORBIDDEN_MSG`, dùng ở `QuyenNongHo`), chỉ là
+    không tới được màn đó.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán từ mã nguồn ở commit ghim: `src/app/_layout.tsx` bọc màn `nong-dan` trong
+    `<Stack.Protected guard={area === 'nong-dan'}>`, nên với vai trò khác route không được đăng ký và expo-router
+    rơi về màn neo `(cong-khai)/index` trước khi `QuyenNongHo` (`features/nong-dan/chung.tsx:21`) kịp chạy.
+  ghi_chu: >-
+    Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 136 và 149) ghi EX10 và EX06 là "Đủ" với lý do
+    "Không vào được nhóm route nếu sai vai trò"; quan sát thật cho thấy phần thông báo của SRS thì chưa có.
+  ca: [TC-MB-NH-01-18, TC-MB-NH-03-21]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-01-18   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ kỹ thuật"
+    - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-03-21   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ đóng gói"
+  jira: null
+BUG-20:
+  tom_tat: Ô "Liều lượng" của bước Phun thuốc nhận số 0 và chữ bất kỳ, không áp quy tắc "phải là số lớn hơn 0" (EX07)
+  priority: Medium
+  man: [MB-NH-02]
+  uc: UC_NK_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
+  buoc_tai_hien:
+    - Đăng nhập nông hộ (nongho@htx-demo.local), ở Trang chính chọn thửa A-03.
+    - Bấm ô "Phun thuốc", chọn thuốc "[Tên thuốc A] · Cách ly 7 ngày · được phép".
+    - Nhập Liều lượng = 0, Nước (lít) = 64, bấm "Lưu nhật ký".
+  thuc_te: >-
+    Ô Liều lượng nhận giá trị 0 và không hiện lỗi nào. Nhật ký không lưu, nhưng chỉ vì thiếu ảnh
+    ("Vui lòng chụp ít nhất 1 ảnh."), không phải vì liều sai. Bàn phím của ô là bàn phím chữ, không phải
+    bàn phím số. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NK_01 EX07 (và MH02 STT 5 khai Liều là số dương): dưới ô Liều hiện "[Tên trường] phải là số
+    lớn hơn 0." và không lưu.
+  anh_huong: >-
+    Nhật ký canh tác - bằng chứng truy xuất nguồn gốc - nhận được liều 0 hoặc chữ bất kỳ (tối đa 50 ký tự),
+    nên số liệu thuốc BVTV không tin được. Không chặn thao tác nào khác.
+  nguyen_nhan_nghi_ngo: >-
+    Suy đoán, có số đo: app áp quy tắc theo `kind` của từng trường do máy chủ trả
+    (`features/nong-dan/bieu-mau.ts:20-34` chỉ kiểm số khi `kind === 'number'`). Quy trình mẫu của seed
+    ("Quy trình VietGAP bưởi (mẫu)") khai trường `lieu` là `kind: text, max: 50`, còn `nuoc` là
+    `kind: number, unit: lít` - đọc từ GET /api/diary/farmer/seasons/<A-03>/steps/spraying/form của bản
+    đang chạy. Vậy chỗ sai nằm ở quy trình mẫu, không ở mã kiểm. Chưa kiểm ô "Nước (lít)" với số 0.
+  ghi_chu: >-
+    Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 133) ghi EX06, EX07 là "Đủ". EX06 đúng là đủ
+    (TC-MB-NH-02-09 Pass), còn EX07 thì không áp được cho ô Liều với quy trình mẫu hiện tại.
+  ca: [TC-MB-NH-02-11]
+  bang_chung:
+    - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11   # ảnh 01-da-nhap-lieu-0, 02-sau-khi-luu
+    - runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-02-11   # lần 2, cùng kết quả
+  jira: null

@@ -1,0 +1,81 @@
+# TC-MB-NH-03-11: báo HTX kiểm tra ngày phun thì hỏi xác nhận, gửi yêu cầu và khóa nút.
+# Gửi yêu cầu là thao tác một chiều: gửi xong backend giữ yêu cầu mở và nút khóa luôn. Để ca chạy lại được,
+# đầu ca dựng lại tiền điều kiện "chưa có yêu cầu đang mở" bằng cách cho HTX đóng yêu cầu còn mở
+# (flows/_chung/api.js, VIEC: dong-bao-htx; đóng yêu cầu không đổi ngày phun, xem ReviewService.closeCheckRequest).
+# Phải chạy SAU TC-MB-NH-03-12. Dấu "?" là ký tự đặc biệt của biểu thức chính quy nên nhãn nút khớp bằng
+# "Ghi sai ngày phun.*Báo HTX kiểm tra". Nội dung hộp xác nhận (tên thuốc, ngày phun) là dữ liệu của seed,
+# không có nguyên văn trong `mong_doi`, nên chỉ kiểm khúc "của thửa A-03" và đọc nguyên câu trên ảnh 01.
+# Bước cuối đăng nhập nhanh quản trị HTX để thấy yêu cầu ở màn duyệt nhật ký (không phải ca đăng nhập);
+# 01a2515f-d0b0-7bde-be49-3890f8cb0169 là nhật ký phun quyết định ngày thu hoạch của A-03 trong seed.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dong-bao-htx
+      PHUN: "01a2515f-d0b0-7bde-be49-3890f8cb0169"
+- assertTrue: ${output.conMo == false}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+    timeout: 30000
+- tapOn: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+- extendedWaitUntil:
+    visible: "Gửi"
+    timeout: 15000
+- assertVisible: ".*của thửa A-03.*"
+- assertVisible: "Gửi"
+- assertVisible: "Hủy"
+- takeScreenshot: 01-hop-xac-nhan
+- tapOn: "Gửi"
+- extendedWaitUntil:
+    visible: "Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác."
+    timeout: 20000
+- assertVisible: "Đã gửi yêu cầu. HTX sẽ kiểm tra và liên hệ bác."
+- takeScreenshot: 02-da-gui
+- tapOn: "OK"
+# Nút nằm cuối màn và hộp lỗi dev (BUG-17) phủ dải đáy, nên cuộn cho nút ra giữa màn trước khi kiểm.
+- scrollUntilVisible:
+    element: "Đã báo HTX kiểm tra"
+    centerElement: true
+    timeout: 20000
+# "không bấm được" KHÔNG assert được: khi nút bị khóa, React Native bỏ luôn nút trợ năng của nó, cây phần tử
+# chỉ còn một TextView "Đã báo HTX kiểm tra" với enabled=true (đo ở runs .../dot-032511). Trạng thái xám của
+# nút kiểm bằng mắt trên ảnh 03; flow chỉ chốt được nhãn đã đổi và nhãn cũ đã biến mất.
+- assertVisible: "Đã báo HTX kiểm tra"
+- assertNotVisible: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+- assertNotVisible: "Sản lượng.*"
+- takeScreenshot: 03-nut-bi-khoa
+# Yêu cầu phải hiện ở màn duyệt nhật ký của HTX. Phải đăng xuất nông hộ trước: màn "Đăng nhập nhanh" nằm
+# trong nhóm route (auth), mà nhóm này chỉ được đăng ký khi CHƯA có phiên (app/_layout.tsx,
+# `Stack.Protected guard={!area}`); còn phiên thì deep link /--/dang-nhap-nhanh rơi về Trang chủ công khai.
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/01a2515f-d0b0-7bde-be49-3890f8cb0169
+- extendedWaitUntil:
+    visible: "Nông hộ báo HTX kiểm tra lúc.*"
+    timeout: 30000
+- takeScreenshot: 04-man-duyet-cua-htx
