@@ -1,0 +1,20 @@
+# TC-MB-QL-LT08-13: Cán bộ kỹ thuật mở /quan-ly/tem/tao bị từ chối kèm câu EX07 (UC_LT_03 EX07).
+# Dự kiến Fail theo đặc tả mobile: app báo "Bạn không có quyền truy cập trang này." thay vì "Bạn không có quyền thực hiện thao tác này."
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/tao
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-ky-thuat-tao-dot-tem
+- assertNotVisible: "Chọn sản phẩm"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

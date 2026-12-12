@@ -1,0 +1,30 @@
+# TC-MB-QL-LT03-04: Lô đã tách (A-05 700 kg) và lô đã đóng gói (A-03 1.200 kg) không hủy được (UC_LT_01 EX06, BR08).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+# 1. Lô A-05 700 kg (Đã tách)
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/${output.loA05_700Id}?code=${output.loA05_700Code}
+- extendedWaitUntil:
+    visible: "Đã tách"
+    timeout: 25000
+- assertNotVisible: "Hủy lô"
+- takeScreenshot: 01-lo-da-tach-khong-huy
+# 2. Lô A-03 1.200 kg (Đã đóng gói)
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/${output.loA03_1200Id}?code=${output.loA03_1200Code}
+- extendedWaitUntil:
+    visible: "Đã đóng gói"
+    timeout: 25000
+- assertNotVisible: "Hủy lô"
+- takeScreenshot: 02-lo-da-dong-goi-khong-huy

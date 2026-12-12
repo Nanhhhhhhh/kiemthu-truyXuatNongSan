@@ -1,0 +1,43 @@
+# TC-MB-SX-08-02: Đang hiện CCCD ở chi tiết nông hộ, chuyển app ra nền rồi mở lại thì dải CCCD đã ẩn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho
+- extendedWaitUntil:
+    visible: "Tổng số nông hộ"
+    timeout: 30000
+- tapOn:
+    text: "Tìm họ tên, thửa"
+    index: 1
+- inputText: "Lê Văn Hùng"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Chi tiết nông hộ"
+    timeout: 20000
+- tapOn: "Chi tiết nông hộ"
+- extendedWaitUntil:
+    visible: "Xem CCCD"
+    timeout: 20000
+- tapOn: "Xem CCCD"
+- extendedWaitUntil:
+    visible: "079 200 000 004"
+    timeout: 20000
+- takeScreenshot: 01-dang-hien-cccd
+# Tắt rồi bật màn hình bằng phím Power (lockscreen.disabled=1 trên AVD) để đưa ExperienceActivity ra nền (AppState -> background)
+# rồi quay đúng màn Chi tiết nông hộ mà không bị Expo Go launchApp mở HomeActivity.
+- pressKey: Power
+- pressKey: Power
+- extendedWaitUntil:
+    visible: "Chi tiết nông hộ"
+    timeout: 20000
+- takeScreenshot: 02-sau-khi-mo-lai
+- assertNotVisible: "079 200 000 004"
+- assertNotVisible: "Lượt xem này đã được ghi vào audit log."

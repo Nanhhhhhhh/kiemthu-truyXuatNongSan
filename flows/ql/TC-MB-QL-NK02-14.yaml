@@ -1,0 +1,72 @@
+# TC-MB-QL-NK02-14: Điều chỉnh lượng phân thành số thập phân có dấu phẩy "1,5" (UC_NK_03 EX05, BR08, CH-QL-05).
+# onFlowComplete khôi phục lượng phân về 35 để các lần chạy sau bắt đầu đúng trạng thái seed/demo.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-tim-nhat-ky
+        TAB: APPROVED
+        BUOC: fertilizing
+        THUA: A-03
+        DA_DIEU_CHINH: "true"
+        DAT_LUONG_35: "true"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: APPROVED
+      BUOC: fertilizing
+      THUA: A-03
+      DA_DIEU_CHINH: "true"
+      DAT_LUONG_35: "true"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Điều chỉnh"
+- extendedWaitUntil:
+    visible: "Điều chỉnh nhật ký"
+    timeout: 10000
+- tapOn: "Thời gian thực hiện"
+- extendedWaitUntil:
+    visible: "Lượng bón.*"
+    timeout: 10000
+- tapOn: "Lượng bón.*"
+- tapOn: "Giá trị mới.*"
+- inputText: "1,5"
+- hideKeyboard
+- tapOn: "Lý do điều chỉnh"
+- inputText: "Nông hộ báo nhầm đơn vị"
+- hideKeyboard
+- takeScreenshot: 01-nhap-so-dau-phay
+- tapOn: "Lưu điều chỉnh"
+- extendedWaitUntil:
+    visible: "Đã lưu điều chỉnh."
+    timeout: 20000
+- takeScreenshot: 02-da-luu-1-phay-5
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Lịch sử điều chỉnh"
+    centerElement: true
+    timeout: 15000
+- scrollUntilVisible:
+    element: ".*1,5.*"
+    centerElement: true
+    timeout: 15000
+- assertVisible: ".*1,5.*"
+- assertVisible: "Nông hộ báo nhầm đơn vị"
+- takeScreenshot: 03-lich-su-dieu-chinh-1-phay-5

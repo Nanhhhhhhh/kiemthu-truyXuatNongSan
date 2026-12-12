@@ -1,0 +1,77 @@
+# TC-MB-QL-NK04-06: "Lưu và nhập tiếp" giữ nông hộ, thửa B-11, công việc Tưới, lý do nhập hộ; xóa trường biểu mẫu, ghi chú, cam kết (UC_NK_04 AF02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+# Trần Văn Hộ Khác (NH-002), vụ thửa B-11, bước Tưới (ID cố định trong R__seed_dev_nhat_ky.sql)
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/00000000-0000-7000-8010-000000000002/00000000-0000-7000-8013-000000000003/irrigating
+- extendedWaitUntil:
+    visible: "Nhập hộ · Tưới"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Nguồn nước"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Nguồn nước"
+- extendedWaitUntil:
+    visible: "Kênh mương"
+    timeout: 10000
+- tapOn: "Kênh mương"
+- scrollUntilVisible:
+    element: "Lượng nước.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lượng nước.*"
+- inputText: "6"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lý do nhập hộ"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lý do nhập hộ"
+- extendedWaitUntil:
+    visible: "Nông hộ báo qua điện thoại"
+    timeout: 10000
+- tapOn: "Nông hộ báo qua điện thoại"
+- scrollUntilVisible:
+    element: "Ghi chú"
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "Ghi chú"
+    index: 1
+- inputText: "Nhập từ sổ ghi chép"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tôi xác nhận thông tin.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tôi xác nhận thông tin.*"
+- takeScreenshot: 01-truoc-luu-va-nhap-tiep
+- tapOn: "Lưu và nhập tiếp"
+- extendedWaitUntil:
+    visible: "Đã lưu nhật ký nhập hộ. Chờ duyệt."
+    timeout: 20000
+- assertVisible: ".*Chờ duyệt.*"
+- takeScreenshot: 02-da-luu
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "B-11.*"
+    direction: UP
+    timeout: 15000
+- assertVisible: ".*Tưới.*"
+- assertVisible: ".*B-11.*"
+- assertNotVisible: "Kênh mương"
+- scrollUntilVisible:
+    element: "Nông hộ báo qua điện thoại"
+    centerElement: true
+    timeout: 15000
+- assertNotVisible: "Nhập từ sổ ghi chép"
+- takeScreenshot: 03-sau-luu-va-nhap-tiep

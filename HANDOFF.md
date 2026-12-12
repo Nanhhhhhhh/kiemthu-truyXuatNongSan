@@ -1,29 +1,29 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-09 (cuối phiên 3).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-12 (phiên 4).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (chạy ca)
+## Bắt đầu phiên mới: làm tiếp bước 5 (chạy 3 khu còn lại: QL, QT-NT, CHUNG)
 
-**Cập nhật 2026-12-09 (phiên 3).** Nhánh `buoc-1-4`, đã commit, **chưa push**.
+**Cập nhật 2026-12-12 (phiên 4).** Nhánh `buoc-1-4`, đã commit, **chưa push**.
 
 ### Tình hình bước 5
 
-| Khu | Ca `tu-dong` | Đã chạy | Pass | Fail | Trạng thái |
-|---|---|---|---|---|---|
-| CK-XT | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
-| NH | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
-| SX | 42 | 0 | — | — | **chưa làm** |
-| QL | 77 | 0 | — | — | **chưa làm** |
-| QT-NT | 48 | 0 | — | — | **chưa làm** |
-| CHUNG | 14 | 0 | — | — | **chưa làm** |
+| Khu | Ca `tu-dong` | Flow đã viết | Đã chạy | Pass | Fail | Trạng thái |
+|---|---|---|---|---|---|---|
+| CK-XT | 66 | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
+| NH | 14 | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
+| SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42) |
+| QL | 77 | 77 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
+| QT-NT | 48 | 48 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
+| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
 
-Tổng đang có: **80/261 ca `tu-dong` đã chạy thật — 60 Pass, 20 Fail**. Ca `tay` (104 ca) và `khong-chay` (22 ca) **chưa đụng tới**.
+Tổng đang có: **122/261 ca `tu-dong` đã chạy thật — 95 Pass, 27 Fail**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint**. Ca `tay` (108 ca — bản ghi cũ viết nhầm 104) **chưa đụng tới**.
 
-Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → phải ra `0 flow sai, 0 lỗi kết quả` (hiện đúng như vậy).
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → phải ra `261 flow, 144 ca có kết quả {'Blocked': 0, 'Fail': 27, 'Not Executed': 22, 'Pass': 95}, 0 flow sai, 0 lỗi kết quả`.
 
 ### Môi trường
 
-Run `20261208-135311` **vẫn đang chạy** (emulator `Pixel_API_30`, Metro, backend, Postgres/S3; `demo-data.mjs` đã nạp lúc 23:39). Đừng tắt nếu còn làm tiếp. Kiểm trước khi chạy ca:
+Run `20261212-121240` **đang chạy** (emulator `Pixel_API_30`, Metro `58081`, backend `54000`, Postgres/S3; đã chạy `TC-MB-SX-15-02` trước `demo-data.mjs`, sau đó nạp `demo-data.mjs` và chạy xong khu SX). Runner `automation/chay_ca.py` đã sửa để tự xóa `device-logcat*.txt` ở ca Pass (giữ logcat cho ca Fail và giữ ảnh cho mọi ca). Kiểm trước khi chạy tiếp:
 
 ```bash
 cd /Users/macos/Projects/kiemthu-truyXuatNongSan
@@ -33,34 +33,40 @@ node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có
 
 Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
 
-### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..20)
+### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..26)
 
-Mức = Priority = Severity. `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
+Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` (không chép từ bảng tóm tắt). `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
 
 | Mã | Mức | Tóm tắt | Ca Fail |
 |---|---|---|---|
-| BUG-01 | High | Mở app khi chưa đăng nhập vào màn Đăng nhập, khách không có lối về Trang chủ | CK-01-01 |
-| BUG-02 | Low | Màn quét tem / nhập mã thiếu nút "Xem ví dụ kết quả tem không hợp lệ" | CK-02-09 |
-| BUG-03 | Low | Màn nhập mã tem không có "Báo tem nghi giả" ở chân màn | CK-03-15 |
-| BUG-04 | Low | Màn Đăng nhập thiếu liên kết "Đăng ký thí điểm" | XT-01-13 |
-| BUG-05 | Low | Đăng xuất (nông hộ, mục "Tôi") về Trang chủ thay vì màn Đăng nhập | XT-01-29 |
-| BUG-06 | Low | Form đăng ký thí điểm nhận MST 13 số, SRS chỉ cho 10 — **chờ nhóm chốt** | CK-10-06 |
-| BUG-07 | Medium | Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì im lặng về Trang chủ | XT-03-11 |
-| BUG-08 | Low | Màn kích hoạt gặp liên kết mời sai thì chỉ còn banner lỗi, không có lối thử lại | XT-04-07 |
-| BUG-09 | Low | Liên kết đặt lại hết hạn thiếu link "Gửi lại hướng dẫn" | XT-03-07 |
-| BUG-10 | Low | Đặt lại mật khẩu hai ô không khớp thì không xóa ô "Nhập lại mật khẩu" | XT-03-08 |
-| BUG-11 | Low | Trang chủ không có ô mã truy xuất và nút kiểm tra ở khối đầu | CK-01-09 |
-| BUG-12 | Low | Trang tem không hợp lệ thiếu nút "Về trang chủ" | CK-05-05 |
-| BUG-13 | Low | Báo tem giả vượt giới hạn báo câu chung thay câu vượt giới hạn | CK-07-21 |
-| BUG-14 | High | Hồ sơ hành trình hiện "Tem chính hãng" trước khi kiểm chữ ký | CK-04-06 |
-| BUG-15 | Low | Hồ sơ hành trình không có nút "Thu gọn kết quả" | CK-04-08 |
-| BUG-16 | Low | Dòng "Lịch sử quét" bất thường không kèm link "Báo tem nghi giả" | CK-04-13 |
+| BUG-01 | High | Mở app khi chưa đăng nhập vào màn Đăng nhập, khách không có lối về Trang chủ | TC-MB-CK-01-01 |
+| BUG-02 | Low | Màn quét tem / nhập mã thiếu nút "Xem ví dụ kết quả tem không hợp lệ" | TC-MB-CK-02-09 |
+| BUG-03 | Low | Màn nhập mã tem không có "Báo tem nghi giả" ở chân màn | TC-MB-CK-03-15 |
+| BUG-04 | Low | Màn Đăng nhập thiếu liên kết "Đăng ký thí điểm" | TC-MB-XT-01-29 |
+| BUG-05 | Low | Đăng xuất (nông hộ, mục "Tôi") về Trang chủ thay vì màn Đăng nhập | TC-MB-CK-01-22 |
+| BUG-06 | Low | Form đăng ký thí điểm nhận MST 13 số, SRS chỉ cho 10 — **chờ nhóm chốt** | TC-MB-CK-10-10 |
+| BUG-07 | Medium | Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì im lặng về Trang chủ | TC-MB-XT-03-11 |
+| BUG-08 | Low | Màn kích hoạt gặp liên kết mời sai thì chỉ còn banner lỗi, không có lối thử lại | TC-MB-XT-04-07 |
+| BUG-09 | Low | Liên kết đặt lại hết hạn thiếu link "Gửi lại hướng dẫn" | TC-MB-XT-03-04 |
+| BUG-10 | Low | Đặt lại mật khẩu hai ô không khớp thì không xóa ô "Nhập lại mật khẩu" | TC-MB-XT-03-08 |
+| BUG-11 | Low | Trang chủ không có ô mã truy xuất và nút kiểm tra ở khối đầu | TC-MB-CK-01-04 |
+| BUG-12 | Low | Trang tem không hợp lệ thiếu nút "Về trang chủ" | TC-MB-CK-05-06 |
+| BUG-13 | Low | Báo tem giả vượt giới hạn báo câu chung thay câu vượt giới hạn | TC-MB-CK-07-21 |
+| BUG-14 | High | Hồ sơ hành trình hiện "Tem chính hãng" trước khi kiểm chữ ký | TC-MB-CK-04-06, TC-MB-CK-04-07 |
+| BUG-15 | Low | Hồ sơ hành trình không có nút "Thu gọn kết quả" | TC-MB-CK-04-08 |
+| BUG-16 | Low | Dòng "Lịch sử quét" bất thường không kèm link "Báo tem nghi giả" | TC-MB-CK-04-13 |
 | BUG-17 | High | Khu NH: mọi dải cảnh báo có chèn dữ liệu không hiện chữ, thay bằng lỗi "Text strings must be rendered within a `<Text>` component." | `ca: []` |
 | BUG-18 | Low | Nhãn mục "Thửa" ở thanh dưới đổi thành "Thửa của tôi" sau khi mở tab | `ca: []` |
-| BUG-19 | Low | Vai trò khác mở route khu NH thì về Trang chủ công khai, thiếu câu EX10/EX06 | NH-01-18, NH-03-21 |
-| BUG-20 | Medium | Ô "Liều lượng" bước Phun thuốc không áp EX07 (nhận 0 và chữ) | NH-02-11 |
+| BUG-19 | Low | Vai trò khác mở route khu NH thì về Trang chủ công khai, thiếu câu EX10/EX06 | TC-MB-NH-01-18, TC-MB-NH-03-21 |
+| BUG-20 | Medium | Ô "Liều lượng" bước Phun thuốc không áp EX07 (nhận 0 và chữ) | TC-MB-NH-02-11 |
+| BUG-21 | Low | Màn Sản phẩm khi đơn vị chưa có sản phẩm hiện "Chưa có sản phẩm phù hợp." và thiếu hướng dẫn thêm | TC-MB-SX-15-02 |
+| BUG-22 | Low | Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS | TC-MB-SX-10-05, TC-MB-SX-13-08 |
+| BUG-23 | Low | Trường "Chứng nhận" ở chi tiết vùng trồng hiện mã "VIETGAP" thay vì tên "VietGAP" | TC-MB-SX-03-02 |
+| BUG-24 | Medium | Sửa thửa đã có vụ bắt buộc nhập "Vụ hiện tại", không cho xóa trắng vụ | TC-MB-SX-06-08 |
+| BUG-25 | Medium | Đổi loại vật tư từ Thuốc BVTV sang Phân bón vẫn gửi và lưu nhóm cũ "Trừ sâu" | TC-MB-SX-12-11 |
+| BUG-26 | Low | Lưu sản phẩm mới xong quay về danh sách thay vì mở khóa thêm chứng nhận, kiểm nghiệm ngay | TC-MB-SX-17-03 |
 
-**Bug chưa được người thứ hai xem ảnh:** BUG-07, BUG-08. Mọi bug còn lại (BUG-01..06, BUG-09..20) đã được xem ảnh và đối chiếu SRS.
+**Tất cả BUG-01..20 đã được xem ảnh (gồm cả BUG-07, BUG-08 đã xem chéo ngày 2026-12-12).** BUG-21 đã xem ảnh trực tiếp; BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
 
 **Cần nhóm chốt (không tự quyết):**
 - BUG-06: MST 13 số — đội phát triển ghi "nhận 10 hoặc 13 số", SRS UC_NT_04 BR02 ghi 10.
@@ -68,12 +74,16 @@ Mức = Priority = Severity. `ca: []` nghĩa là bug tìm được lúc chạy n
 
 ### Việc tiếp theo (đúng thứ tự)
 
-1. **Khu SX (42 ca `tu-dong`)**, rồi **QL (77)**, **QT-NT (48)**, **CHUNG (14)**. Một subagent một khu, viết flow vào `flows/<khu>/`; **chạy tuần tự**, emulator là tài nguyên dùng chung duy nhất (xem "Bẫy đã gặp" bên dưới).
-2. **Ca `tay` (104 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
-3. **Ca `khong-chay` (22 ca)**: ghi `Not Executed` kèm lý do bằng `chay_ca.py --ghi <mã> --trang-thai "Not Executed" --ghi-chu "<lý do>"`.
-4. **Xem lại BUG-07, BUG-08** (người thứ hai xem ảnh).
-5. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
-6. **Bước 7**: dashboard + báo cáo Markdown.
+1. **Bổ sung helper chung trước khi chạy 3 khu còn lại:**
+   - Thêm nhánh đăng xuất khu `/nen-tang` (`platform@agri.local`) vào `flows/_chung/dang-xuat-sach.yaml` (đợi thêm `|Duyệt HTX.*`, vào tab `Tôi` → `Đăng xuất` → xác nhận `Đăng xuất`).
+   - Thêm các helper `VIEC` vào `flows/_chung/api.js` (và thêm hỗ trợ `DELETE` trong `goi()`):
+     - QL (13): `ql-ngay`, `ql-lay-du-lieu`, `ql-vu-rong`, `ql-tim-nhat-ky`, `ql-thua-khong-tuoi`, `ql-tao-lo`, `ql-huy-lo`, `ql-huy-lo-moi-nhat`, `ql-dam-bao-lo-a05-300`, `ql-gan-co-lo-a05`, `ql-tra-ngay-phun-a05`, `ql-dam-bao-dot-tem`, `ql-tao-dot-tem-cho-lt09-03`.
+     - QT-NT (5): `mo-khoa-tai-khoan`, `dat-ten-tai-khoan`, `ghi-sua-ho-so`, `ghi-doi-vai-tro`, `bat-vat-tu-chung`.
+     - CHUNG (4): `phun-cho-duyet`, `tra-ho-so-gln`, `bai-viet-mau`, `xoa-bai-viet-mau`.
+2. **Chạy tuần tự 3 khu còn lại trên emulator (`QL` 77, `QT-NT` 48, `CHUNG` 14)**: flow đã có sẵn 100% trong `flows/{ql,qt-nt,chung}/`. Lưu ý thứ tự: `TC-MB-NT-01-01` trước `TC-MB-NT-02-07`; `TC-CHUNG-NGHIEPVU-04` và `TC-CHUNG-DEMO-01` xếp cuối cùng.
+3. **Ca `tay` (108 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
+4. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
+5. **Bước 7**: dashboard + báo cáo Markdown.
 
 ### Runner `automation/chay_ca.py`
 

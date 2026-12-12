@@ -1,0 +1,63 @@
+# TC-MB-NT-06-01: chi tiết quy trình mẫu chuẩn hiện Cây trồng, Tiêu chuẩn, Phiên bản, số bước, từng bước và
+# đủ 7 kiểu trường tiếng Việt ("Chữ", "Số", "Ngày", "Chọn một", "Ảnh", "Vật tư", "Vị trí GPS"), chỉ xem.
+# Quy trình chuẩn seed "Quy trình VietGAP bưởi (chuẩn dùng chung)" có đủ cả 7 kiểu trường trong 5 bước.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Danh mục"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Quy trình mẫu chuẩn"
+    timeout: 15000
+- tapOn: "Quy trình mẫu chuẩn"
+- extendedWaitUntil:
+    visible: "Quy trình VietGAP bưởi.*"
+    timeout: 20000
+- tapOn: "Quy trình VietGAP bưởi.*"
+- extendedWaitUntil:
+    visible: "Cây trồng"
+    timeout: 20000
+- assertVisible: "Cây trồng"
+- assertVisible: "Tiêu chuẩn"
+- assertVisible: "Phiên bản"
+- assertVisible: ".*bước"
+- takeScreenshot: 01-dau-chi-tiet-quy-trinh
+- scrollUntilVisible:
+    element: "Vật tư.*"
+    timeout: 15000
+- assertVisible: "Vật tư.*"
+- assertVisible: "Số.*"
+- scrollUntilVisible:
+    element: "Ngày.*"
+    timeout: 15000
+- assertVisible: "Ngày.*"
+- scrollUntilVisible:
+    element: "Chọn một.*"
+    timeout: 15000
+- assertVisible: "Chọn một.*"
+- takeScreenshot: 02-buoc-giua
+- scrollUntilVisible:
+    element: "Vị trí GPS.*"
+    timeout: 15000
+- assertVisible: "Vị trí GPS.*"
+- scrollUntilVisible:
+    element: "Ảnh.*"
+    timeout: 15000
+- assertVisible: "Ảnh.*"
+- scrollUntilVisible:
+    element: "Chữ.*"
+    timeout: 15000
+- assertVisible: "Chữ.*"
+- assertNotVisible: "Lưu"
+- assertNotVisible: "Lưu quy trình"
+- takeScreenshot: 03-buoc-cuoi

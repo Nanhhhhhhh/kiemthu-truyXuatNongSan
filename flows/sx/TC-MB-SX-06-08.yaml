@@ -1,0 +1,51 @@
+# TC-MB-SX-06-08: Sửa thửa T-01 đã có vụ, xóa trắng Vụ hiện tại phải lưu được theo SRS MH02 STT 6 (CH-SX-08).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: dam-bao-vung-kt
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dam-bao-vung-kt
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/${output.vungId}/thua/${output.thuaId}
+- extendedWaitUntil:
+    visible: "Sửa thửa / ranh giới"
+    timeout: 30000
+- tapOn: "Sửa thửa / ranh giới"
+- extendedWaitUntil:
+    visible: "Mã thửa"
+    timeout: 20000
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Vụ hiện tại"
+    timeout: 15000
+- tapOn:
+    text: "Vụ hiện tại"
+    index: 1
+- eraseText: 30
+- hideKeyboard
+- swipe:
+    start: "2%,85%"
+    end: "2%,25%"
+- extendedWaitUntil:
+    visible: "Lưu thửa"
+    timeout: 15000
+- tapOn: "Lưu thửa"
+- takeScreenshot: 01-sau-khi-bam-luu-thua
+- assertVisible: "Đã lưu thửa."

@@ -1,0 +1,65 @@
+# TC-MB-QT-06-11: đổi ô Từ ngày trên Audit log nhưng không bấm "Áp dụng" rồi kéo xuống làm mới -> danh sách vẫn
+# theo khoảng ngày cũ (SRS AF01). Trên mobile chưa có bộ chọn ngày và nút "Huỷ" (kiểm phần giao diện trên ảnh 01-02).
+# Chạy sau khi đã có ít nhất một dòng audit trong tháng hiện tại (hoặc sau TC-MB-QT-05-10 / 06-21 / 06-22).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Áp dụng"
+    timeout: 30000
+- takeScreenshot: 01-truoc-khi-doi-ngay
+- longPressOn:
+    text: "Từ ngày"
+    index: 1
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 15
+- inputText: "01/01/2020"
+- hideKeyboard
+- longPressOn:
+    text: "Đến ngày"
+    index: 1
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 15
+- inputText: "02/01/2020"
+- hideKeyboard
+- takeScreenshot: 02-da-sua-khong-ap-dung
+# Kéo xuống làm mới mà không bấm "Áp dụng": bộ lọc vẫn giữ khoảng ngày cũ nên không rơi sang trạng thái rỗng
+- swipe:
+    start: "50%,40%"
+    end: "50%,80%"
+- extendedWaitUntil:
+    visible: "Áp dụng"
+    timeout: 15000
+- assertNotVisible: "Không có thao tác nào trong khoảng thời gian này."
+- takeScreenshot: 03-sau-lam-moi

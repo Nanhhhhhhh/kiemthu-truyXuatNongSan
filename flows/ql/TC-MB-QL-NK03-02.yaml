@@ -1,0 +1,38 @@
+# TC-MB-QL-NK03-02: Nông hộ chưa có thửa đang canh tác thì báo lỗi EX01 và không hiện ô thửa/công việc (UC_NK_04 EX01).
+# Dùng lại helper chuyen-thua / tra-thua đã có trong api.js để tạm chuyển hết thửa của Hoàng Văn Nông Hộ rồi trả lại.
+# Dự kiến Fail theo đặc tả mobile: app hiện "Nông hộ chưa có thửa đang canh tác." (thiếu chữ "này").
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: tra-thua
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: chuyen-thua
+- assertTrue: ${output.soThuaNH001 == 0}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Hoàng Văn Nông Hộ"
+    timeout: 15000
+- tapOn: "Hoàng Văn Nông Hộ"
+- extendedWaitUntil:
+    visible: ".*chưa có thửa đang canh tác.*"
+    timeout: 15000
+- takeScreenshot: 01-nong-ho-khong-co-thua
+- assertNotVisible: "Công việc"
+- assertVisible: "Nông hộ này chưa có thửa đang canh tác."

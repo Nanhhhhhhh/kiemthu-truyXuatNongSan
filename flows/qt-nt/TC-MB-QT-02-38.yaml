@@ -1,0 +1,22 @@
+# TC-MB-QT-02-38: vai trò Chỉ xem mở deep link /quan-ly/ho-so không thấy hồ sơ (kể cả chế độ chỉ xem)
+# và phải hiện câu EX01 của SRS ("Bạn không có quyền thực hiện thao tác này.").
+# App hiện khối Empty "Bạn không có quyền truy cập trang này." (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "chixem@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/ho-so
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-chi-xem-bi-chan
+- assertNotVisible: "Thông tin pháp lý"
+- assertNotVisible: "Tên đơn vị.*"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

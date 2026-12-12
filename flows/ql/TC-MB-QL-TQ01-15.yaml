@@ -1,0 +1,25 @@
+# TC-MB-QL-TQ01-15: Khối tỷ lệ hộ ghi đủ nhật ký có liên kết "nhập hộ" mở màn "Nhập hộ nhật ký" (UC_CK_05 AF05, BR07).
+# Dự kiến Fail theo đặc tả mobile: chỉ có dòng đếm hộ chưa đủ, không có liên kết "nhập hộ".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Tỷ lệ hộ ghi đủ nhật ký"
+    centerElement: true
+    timeout: 25000
+- takeScreenshot: 01-khoi-ty-le-ghi-du
+- assertVisible: ".*hộ còn thiếu nhật ký — nhập hộ.*"
+- tapOn: ".*nhập hộ.*"
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- assertVisible: "Nhập hộ nhật ký"
+- takeScreenshot: 02-man-nhap-ho

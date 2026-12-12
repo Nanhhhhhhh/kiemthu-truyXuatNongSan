@@ -1,0 +1,46 @@
+# TC-MB-QL-NK02-07: Bấm Hủy hộp Yêu cầu bổ sung không đổi trạng thái nhật ký Tưới · Thửa S-01 (UC_NK_03 AF03).
+# Nên chạy TRƯỚC TC-MB-QL-NK02-03.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: PENDING
+      BUOC: irrigating
+      THUA: S-01
+      TAO_NEU_THIEU: "true"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Yêu cầu bổ sung"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Yêu cầu bổ sung"
+- extendedWaitUntil:
+    visible: "Gửi yêu cầu"
+    timeout: 10000
+- tapOn: "Lý do yêu cầu bổ sung"
+- inputText: "Nhập thử rồi hủy"
+- hideKeyboard
+- takeScreenshot: 01-hop-yeu-cau-bo-sung
+- tapOn: "Hủy"
+- assertNotVisible: "Gửi yêu cầu"
+- scrollUntilVisible:
+    element: "Chờ duyệt"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Chờ duyệt"
+- assertNotVisible: "Lý do yêu cầu bổ sung"
+- takeScreenshot: 02-van-cho-duyet

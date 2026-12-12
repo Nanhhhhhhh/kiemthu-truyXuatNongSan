@@ -1,0 +1,43 @@
+# TC-MB-QT-03-07: thêm vai trò riêng trùng tên ("Chỉ xem") thì báo "Tên vai trò đã tồn tại." (SRS EX05).
+# Đặc tả mobile chưa có MF04 "+ Thêm vai trò" (ghi_chu: dự kiến Fail ở bước tìm nút).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Ma trận phân quyền"
+    timeout: 30000
+- tapOn: "Ma trận phân quyền"
+- extendedWaitUntil:
+    visible: "Quản trị HTX"
+    timeout: 15000
+- takeScreenshot: 01-ma-tran-phan-quyen
+- scrollUntilVisible:
+    element: "\\+ Thêm vai trò"
+    timeout: 10000
+- tapOn: "\\+ Thêm vai trò"
+- tapOn: "Tên vai trò"
+- inputText: "Chỉ xem"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Quản lý danh mục, quy trình"
+    timeout: 10000
+- tapOn: "Quản lý danh mục, quy trình"
+- tapOn: "Lưu vai trò"
+- extendedWaitUntil:
+    visible: "Tên vai trò đã tồn tại."
+    timeout: 15000
+- assertVisible: "Tên vai trò đã tồn tại."
+- takeScreenshot: 02-trung-ten-vai-tro

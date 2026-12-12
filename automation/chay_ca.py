@@ -113,6 +113,9 @@ def chay_dot(cac_ma, ca, run, st, mb):
     for ma in cac_ma:
         r = bao_cao.get(ma, {"sec": 0, "hong": "Maestro không báo kết quả ca này, xem maestro.txt của đợt"})
         thu_muc = next(out.glob(f"*/{ma}"), out)
+        if r["hong"] is None and thu_muc != out:
+            for logcat in thu_muc.rglob("device-logcat*.txt"):
+                logcat.unlink(missing_ok=True)
         kq[ma] = {"rc": 0 if r["hong"] is None else 1, "sec": r["sec"], "luc": luc.isoformat(timespec="seconds"),
                   "runId": st["runId"], "commit": st.get("gitRev"), "evidence": str(thu_muc.relative_to(ROOT)),
                   "hong": r["hong"]}

@@ -1,0 +1,44 @@
+# TC-MB-QT-03-02: danh sách tài khoản sắp theo Họ tên A->Z:
+# Lê Văn Đóng Gói -> Nguyễn Văn Quản Trị -> Phạm Thị Chỉ Xem -> Trần Thị Kỹ Thuật.
+# Kiểm thứ tự tương đối từng cặp liền kề bằng thuộc tính `below` và ảnh chụp màn hình.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Lê Văn Đóng Gói"
+    timeout: 30000
+- assertVisible: "Lê Văn Đóng Gói"
+- scrollUntilVisible:
+    element: "Nguyễn Văn Quản Trị"
+    timeout: 15000
+- assertVisible:
+    text: "Nguyễn Văn Quản Trị"
+    below: "Lê Văn Đóng Gói"
+- takeScreenshot: 01-thu-tu-1-2
+- scrollUntilVisible:
+    element: "Phạm Thị Chỉ Xem"
+    timeout: 15000
+- assertVisible:
+    text: "Phạm Thị Chỉ Xem"
+    below: "Nguyễn Văn Quản Trị"
+- takeScreenshot: 02-thu-tu-2-3
+- scrollUntilVisible:
+    element: "Trần Thị Kỹ Thuật"
+    timeout: 15000
+- assertVisible:
+    text: "Trần Thị Kỹ Thuật"
+    below: "Phạm Thị Chỉ Xem"
+- takeScreenshot: 03-thu-tu-3-4

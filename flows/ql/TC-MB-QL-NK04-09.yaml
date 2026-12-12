@@ -1,0 +1,52 @@
+# TC-MB-QL-NK04-09: Nhập hộ thu hoạch thửa A-06 đã hết cách ly lưu Chờ duyệt, KHÔNG tự tạo lô thu hoạch (UC_NK_04 AF04).
+# PHẢI chạy TRƯỚC TC-MB-QL-NK04-08 (để A-06 còn ở trạng thái hết cách ly) và TRƯỚC TC-MB-QL-LT02-01.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/${output.farmerA06}/${output.seasonA06}/harvesting
+- extendedWaitUntil:
+    visible: "Sản lượng.*"
+    timeout: 25000
+- tapOn: "Sản lượng.*"
+- inputText: "500"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tôi xác nhận thông tin.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tôi xác nhận thông tin.*"
+- takeScreenshot: 01-nhap-ho-thu-hoach-a06
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu nhật ký nhập hộ. Chờ duyệt."
+    timeout: 20000
+- assertVisible: ".*Chờ duyệt.*"
+- takeScreenshot: 02-da-luu-cho-duyet
+- tapOn: "OK"
+# Cán bộ kỹ thuật không có quyền Lô → đổi sang quản trị HTX để xác nhận không sinh lô mới của A-06
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- assertNotVisible: "Thửa A-06 · 500 kg"
+- takeScreenshot: 03-khong-co-lo-moi-a06

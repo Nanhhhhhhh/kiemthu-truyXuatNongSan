@@ -1,0 +1,27 @@
+# TC-MB-SX-03-04: Chi tiết Kho lạnh Thí điểm có thẻ thông tin và mục Bản đồ, không có Thửa của vùng trồng hay Thêm thửa.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/00000000-0000-7000-8011-000000000003
+- extendedWaitUntil:
+    visible: "Kho lạnh Thí điểm"
+    timeout: 30000
+- takeScreenshot: 01-chi-tiet-kho-tren
+- swipe:
+    start: "2%,85%"
+    end: "2%,20%"
+- extendedWaitUntil:
+    visible: "Bản đồ"
+    timeout: 15000
+- takeScreenshot: 02-chi-tiet-kho-ban-do
+- assertVisible: "Bản đồ"
+- assertNotVisible: "Thửa của vùng trồng"
+- assertNotVisible: "Thêm thửa"

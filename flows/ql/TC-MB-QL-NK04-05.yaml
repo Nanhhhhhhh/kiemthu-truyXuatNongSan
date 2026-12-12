@@ -1,0 +1,56 @@
+# TC-MB-QL-NK04-05: Chọn công việc Bón phân hiện biểu mẫu bón phân, không có banner ngày bị chặn thu hoạch (UC_NK_04 AF01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Trần Văn Hộ Khác"
+    timeout: 15000
+- tapOn: "Trần Văn Hộ Khác"
+- extendedWaitUntil:
+    visible: "Thửa – vụ"
+    timeout: 15000
+- tapOn: "Thửa – vụ"
+- extendedWaitUntil:
+    visible: "B-11.*"
+    timeout: 15000
+- tapOn: "B-11.*"
+- scrollUntilVisible:
+    element: "Bón phân"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Bón phân"
+- extendedWaitUntil:
+    visible: "Nhập hộ · .*"
+    timeout: 20000
+- assertVisible: "Nhập hộ · .*"
+- scrollUntilVisible:
+    element: "Phân bón"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Phân bón"
+- extendedWaitUntil:
+    visible: ".*Phân bón A.*"
+    timeout: 10000
+- tapOn: ".*Phân bón A.*"
+- scrollUntilVisible:
+    element: "Lượng bón.*"
+    centerElement: true
+    timeout: 10000
+- tapOn: "Lượng bón.*"
+- inputText: "25"
+- hideKeyboard
+- assertNotVisible: "Sau khi lưu: thửa.*bị chặn thu hoạch.*"
+- takeScreenshot: 01-bieu-mau-bon-phan

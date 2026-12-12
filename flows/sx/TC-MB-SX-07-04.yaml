@@ -1,0 +1,70 @@
+# TC-MB-SX-07-04: Đang hiện CCCD hộ A (Lê Văn Hùng), bấm Xem CCCD hộ B (Phạm Thị Mai) thì dải đổi sang hộ B và ghi thêm audit.
+# App hiển thị CCCD có khoảng trắng từng cụm 3 số ("079 200 000 004" / "079 200 000 005").
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dem-audit-cccd
+      DOI_TUONG: "Phạm Thị Mai"
+- evalScript: ${output.truoc = output.soAudit}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho
+- extendedWaitUntil:
+    visible: "Tổng số nông hộ"
+    timeout: 30000
+- tapOn:
+    text: "Tìm họ tên, thửa"
+    index: 1
+- inputText: "Lê Văn Hùng"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Xem CCCD"
+    timeout: 20000
+- tapOn: "Xem CCCD"
+- extendedWaitUntil:
+    visible: "079 200 000 004"
+    timeout: 20000
+- takeScreenshot: 01-dang-hien-cccd-le-van-hung
+- tapOn:
+    text: "Tìm họ tên, thửa"
+    index: 1
+- eraseText: 25
+- inputText: "Phạm Thị Mai"
+- hideKeyboard
+# Dải CCCD Lê Văn Hùng chiếm giữa màn hình (ngoài FlatList), nên vuốt ở vùng danh sách dưới đáy (y=95% -> 75%).
+- swipe:
+    start: "50%,95%"
+    end: "50%,75%"
+- swipe:
+    start: "50%,95%"
+    end: "50%,75%"
+- swipe:
+    start: "50%,95%"
+    end: "50%,75%"
+- extendedWaitUntil:
+    visible: "Xem CCCD"
+    timeout: 15000
+- tapOn: "Xem CCCD"
+- extendedWaitUntil:
+    visible: "079 200 000 005"
+    timeout: 20000
+- takeScreenshot: 02-doi-sang-cccd-pham-thi-mai
+- assertVisible: "CCCD của Phạm Thị Mai"
+- assertVisible: "079.*200.*000.*005"
+- assertNotVisible: "079 200 000 004"
+- assertNotVisible: "CCCD của Lê Văn Hùng"
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dem-audit-cccd
+      DOI_TUONG: "Phạm Thị Mai"
+- assertTrue: ${output.soAudit == output.truoc + 1}

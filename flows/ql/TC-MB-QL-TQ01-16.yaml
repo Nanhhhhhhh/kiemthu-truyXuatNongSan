@@ -1,0 +1,31 @@
+# TC-MB-QL-TQ01-16: Mở /quan-ly khi chưa đăng nhập thì chuyển màn Đăng nhập, đăng nhập xong vào lại "Tổng quan" (UC_CK_05 EX01).
+# Đăng nhập thật bằng form (không dùng đăng nhập nhanh); onFlowComplete tự đăng xuất sạch.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "quan-ly"
+- extendedWaitUntil:
+    visible: "Vào bảng điều khiển"
+    timeout: 60000
+- assertNotVisible: "Lô đang mở"
+- assertVisible: "đăng nhập"
+- takeScreenshot: 01-chuyen-dang-nhap
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-demo.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Vào bảng điều khiển"
+    timeout: 10000
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- assertVisible: "Tổng quan"
+- takeScreenshot: 02-vao-lai-tong-quan

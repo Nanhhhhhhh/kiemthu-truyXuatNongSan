@@ -1,0 +1,23 @@
+# TC-MB-QL-NK01-01: Mở tab Nhật ký mặc định mục Chờ duyệt, có số đếm, danh sách mới nhất trước (UC_NK_03 MF01, BR01, BR02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky
+- extendedWaitUntil:
+    visible: "Nhật ký canh tác"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*Thửa.*"
+    timeout: 20000
+- assertVisible: "Nhật ký canh tác"
+- assertVisible: "Chờ duyệt.*"
+- assertVisible: "Cần bổ sung.*"
+- takeScreenshot: 01-nhat-ky-cho-duyet

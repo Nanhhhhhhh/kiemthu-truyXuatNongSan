@@ -508,3 +508,168 @@ BUG-20:
     - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11   # ảnh 01-da-nhap-lieu-0, 02-sau-khi-luu
     - runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-02-11   # lần 2, cùng kết quả
   jira: null
+
+BUG-21:
+  tom_tat: Màn Sản phẩm & chứng nhận khi đơn vị chưa có sản phẩm hiện "Chưa có sản phẩm phù hợp." và thiếu câu hướng dẫn bấm Thêm sản phẩm
+  priority: Low
+  man: [MB-SX-15]
+  uc: UC_SX_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); CSDL vừa seed (trước demo-data.mjs)
+  buoc_tai_hien:
+    - Đăng nhập quản trị HTX B (admin@htx-b.local, đơn vị chưa có sản phẩm nào).
+    - Mở màn Sản phẩm & chứng nhận (deep link /quan-ly/san-pham), không nhập từ khóa tìm kiếm, giữ bộ lọc "Tất cả".
+  thuc_te: >-
+    Màn hiện nút "Thêm sản phẩm" và câu trống "Chưa có sản phẩm phù hợp.", không phân biệt đơn vị chưa có sản phẩm
+    với trường hợp lọc không ra kết quả và không có câu hướng dẫn bấm Thêm sản phẩm để bắt đầu. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_SX_05 MH01 STT 3: khi đơn vị chưa có sản phẩm, hiện "Chưa có sản phẩm." kèm hướng dẫn bấm Thêm sản phẩm để bắt đầu.
+  anh_huong: >-
+    Nút "Thêm sản phẩm" vẫn nằm rõ ở đầu màn nên người dùng không bị chặn thao tác; lệch thông điệp trạng thái rỗng theo SRS (CH-SX-06).
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/features/san-xuat/san-pham.tsx:125` luôn truyền `emptyTitle="Chưa có sản phẩm phù hợp."` cho `List`, không phân nhánh theo `ds.length === 0`.
+  ca: [TC-MB-SX-15-02]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-191406/2026-12-12_191417/TC-MB-SX-15-02   # lần 1, ảnh 01-danh-sach-rong.png
+    - runs/20261212-121240/evidence/ca/dot-191458/2026-12-12_191510/TC-MB-SX-15-02   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-22:
+  tom_tat: Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS "Bạn không có quyền thực hiện thao tác này."
+  priority: Low
+  man: [MB-SX-10, MB-SX-13]
+  uc: UC_SX_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local).
+    - Mở thẳng deep link /quan-ly/vat-tu (TC-MB-SX-10-05) hoặc /quan-ly/quy-trinh (TC-MB-SX-13-08).
+  thuc_te: >-
+    Cả hai màn đều chặn đúng (không hiện danh mục vật tư, nút "Thêm vật tư" hay danh sách quy trình), nhưng hiển thị câu
+    "Bạn không có quyền truy cập trang này." thay vì câu SRS "Bạn không có quyền thực hiện thao tác này.". Ngoài ra thanh
+    tiêu đề hiện tên route thô ("vat-tu/index", "quy-trinh/index"). Tái hiện 2/2 lần cho mỗi ca.
+  mong_doi: >-
+    Theo SRS UC_SX_03 EX06 và UC_SX_04 EX08: màn từ chối hiện đúng thông báo "Bạn không có quyền thực hiện thao tác này."
+    và không hiển thị dữ liệu hay thao tác.
+  anh_huong: >-
+    Không lộ dữ liệu nên không phải lỗ hổng bảo mật; chỉ lệch câu thông báo phân quyền so với SRS (CH-SX-01) và lộ tên
+    route kỹ thuật trên thanh tiêu đề. Gom chung mọi ca lệch câu chữ này theo quy ước nhóm.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/auth/RequirePermission.tsx:9` đặt mặc định `message = FORBIDDEN_MSG.page`
+    ("Bạn không có quyền truy cập trang này.") và trả `<Empty title={message} />` trước khi `<Screen title=...>` mount nên
+    Expo Router dùng tên route làm tiêu đề.
+  ca: [TC-MB-SX-10-05, TC-MB-SX-13-08]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-05   # lần 1, ảnh 01-tu-choi-vat-tu.png
+    - runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-10-05   # lần 2, tái hiện 2/2
+    - runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-13-08   # lần 1, ảnh 01-tu-choi-quy-trinh.png
+    - runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-13-08   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-23:
+  tom_tat: Trường "Chứng nhận" ở chi tiết vùng trồng hiện mã nội bộ viết hoa ("VIETGAP") thay vì tên loại chứng nhận ("VietGAP")
+  priority: Low
+  man: [MB-SX-03]
+  uc: UC_SX_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local).
+    - Mở chi tiết "Vùng bưởi Thí điểm" (/quan-ly/vung-trong/00000000-0000-7000-8011-000000000001).
+    - Đọc giá trị ở dòng "Chứng nhận".
+  thuc_te: >-
+    Dòng "Chứng nhận" hiển thị mã nội bộ viết hoa "VIETGAP" (xác nhận cả bằng mắt trên ảnh lẫn copyTextFrom trong Maestro)
+    thay vì tên hiển thị "VietGAP". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_SX_01 MH01 STT 4, 18 (CH-SX-11): trường "Chứng nhận" hiển thị tên loại chứng nhận "VietGAP" như danh mục
+    loại chứng nhận, không hiện mã nội bộ viết hoa.
+  anh_huong: >-
+    Hiển thị mã kỹ thuật thô thay vì tên thân thiện (tương tự nếu vùng có mã DANG_CHUYEN_DOI hay HUU_CO); không chặn thao tác.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/features/san-xuat/vung-trong.tsx:136` truyền thẳng `value={f.certType}`
+    cho `<Field label="Chứng nhận" />` mà không ánh xạ qua danh mục `CERT_TYPE` (khác với form sửa ở dòng 291 ánh xạ code -> name).
+  ca: [TC-MB-SX-03-02]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-03-02   # lần 1, ảnh 01-chi-tiet-vung-buoi-chung-nhan.png
+    - runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-03-02   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-24:
+  tom_tat: Sửa thửa đã có vụ thì bắt buộc nhập "Vụ hiện tại", không cho xóa trắng vụ dù SRS khai trường này không bắt buộc (MH02 STT 6)
+  priority: Medium
+  man: [MB-SX-06]
+  uc: UC_SX_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở chi tiết thửa T-01 đang có "Vụ Thu 2026" (thuộc Vùng xoài Kiểm thử).
+    - Bấm "Sửa thửa / ranh giới", xóa trắng ô "Vụ hiện tại", bấm "Lưu thửa".
+  thuc_te: >-
+    Form chặn lưu và hiện chữ đỏ "Vui lòng nhập Vụ hiện tại." dưới ô; không thể lưu thửa ở trạng thái chưa có vụ hiện tại.
+    Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_SX_01 MF03 và MH02 STT 6 (CH-SX-08): trường "Vụ hiện tại" không bắt buộc, xóa trắng rồi lưu phải thành công
+    ("Đã lưu thửa.") và chi tiết thửa hiện "Vụ hiện tại" trống (—).
+  anh_huong: >-
+    Quản trị HTX không thể gỡ hoặc kết thúc vụ hiện tại khỏi một thửa trên mobile khi thửa hết vụ; chặn nghiệp vụ sửa thửa.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/features/san-xuat/vung-trong.tsx:413-414` trong `FormThua` cố tình thêm
+    ràng buộc `if (thua?.seasonId && !v.seasonName.trim())` báo lỗi "Vui lòng nhập Vụ hiện tại.".
+  ca: [TC-MB-SX-06-08]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-08   # lần 1, ảnh 01-sau-khi-bam-luu-thua.png
+    - runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-06-08   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-25:
+  tom_tat: Thêm vật tư chọn nhóm của Thuốc BVTV ("Trừ sâu") rồi đổi loại sang Phân bón vẫn gửi và lưu nhóm cũ "Trừ sâu" cho phân bón
+  priority: Medium
+  man: [MB-SX-12, MB-SX-11]
+  uc: UC_SX_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở "Thêm vật tư" ở nhóm Thuốc BVTV.
+    - Chọn Nhóm = "Trừ sâu".
+    - Đổi Loại vật tư sang "Phân bón" (ô Nhóm hiển thị placeholder "Chọn…").
+    - Nhập Tên thương mại = "Phân Kiểm thử", bấm "Lưu", sau đó mở chi tiết "Phân Kiểm thử" trong nhóm Phân bón.
+  thuc_te: >-
+    Dù sau khi đổi loại sang "Phân bón" ô "Nhóm" hiện "Chọn…" như thể đã trống, khi lưu hệ thống vẫn gửi giá trị cũ "Trừ sâu"
+    của Thuốc BVTV lên máy chủ; màn Chi tiết vật tư hiển thị Loại "Phân bón" nhưng Nhóm là "Trừ sâu". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo UC_SX_03 MF02 (CH-SX-04): khi đổi Loại vật tư sang Phân bón, giá trị Nhóm cũ của Thuốc BVTV phải được xóa; bản ghi
+    "Phân Kiểm thử" lưu với trường "Nhóm" trống (—) hoặc giá trị thuộc danh mục Phân bón, không lưu "Trừ sâu".
+  anh_huong: >-
+    Gây sai lệch dữ liệu danh mục vật tư mà người dùng không hay biết vì giao diện form đang hiển thị "Chọn…" (trống).
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/features/san-xuat/vat-tu.tsx:302-309` đổi `type` chỉ thay đổi mảng
+    `options` (`nhom[type]`) của `OChon name="category"` mà không gọi `form.setValue('category', '')`; component `Select`
+    không tìm thấy `"Trừ sâu"` trong `nhom['FERTILIZER']` nên vẽ placeholder `"Chọn…"` nhưng giá trị form vẫn là `"Trừ sâu"`.
+  ca: [TC-MB-SX-12-11]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-12-11   # lần 1, ảnh 01-sau-khi-doi-sang-phan-bon.png, 02-chi-tiet-phan-kiem-thu.png
+    - runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-12-11   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-26:
+  tom_tat: Lưu sản phẩm mới xong quay về danh sách sản phẩm thay vì mở khóa thêm chứng nhận và kết quả kiểm nghiệm ngay cho sản phẩm vừa tạo
+  priority: Low
+  man: [MB-SX-17]
+  uc: UC_SX_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở "Sản phẩm & chứng nhận" → bấm "Thêm sản phẩm".
+    - Nhập Tên sản phẩm = "Bưởi Lưu Xong", GTIN = "96385074", bấm "Lưu sản phẩm".
+    - Đóng hộp thoại "Đã lưu sản phẩm." (bấm OK) và quan sát màn hình hiện ra.
+  thuc_te: >-
+    Sau khi bấm OK, app quay lại màn danh sách "Sản phẩm & chứng nhận" (đầu danh sách là "Bưởi da xanh"), không tự mở chi tiết
+    "Bưởi Lưu Xong" hay mở khóa khối "Chứng nhận", "Kết quả kiểm nghiệm". Người dùng phải tự tìm và chạm lại sản phẩm mới tạo.
+    Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_SX_05 MF02, AF02 (CH-SX-12): sau khi lưu sản phẩm mới, sản phẩm vừa tạo được chọn sẵn và khối "Chứng nhận",
+    "Kết quả kiểm nghiệm" mở khóa để thêm ngay (AF02 chỉ khóa khi sản phẩm chưa lưu).
+  anh_huong: >-
+    Gây thêm thao tác tìm lại sản phẩm vừa tạo trước khi gắn chứng nhận/kiểm nghiệm; không chặn được chức năng nên mức thấp.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/features/san-xuat/san-pham.tsx:302-305` sau `them.mutateAsync` chỉ gọi
+    `Alert.alert('Đã lưu sản phẩm.')` rồi `ve()` (`router.back()`), không thay thế route sang chi tiết sản phẩm vừa tạo.
+  ca: [TC-MB-SX-17-03]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-03   # lần 1, ảnh 01-hop-thoai-da-luu.png, 02-man-sau-khi-luu.png
+    - runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-17-03   # lần 2, tái hiện 2/2
+  jira: null

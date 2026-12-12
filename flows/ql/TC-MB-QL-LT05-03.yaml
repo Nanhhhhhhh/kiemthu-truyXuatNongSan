@@ -1,0 +1,38 @@
+# TC-MB-QL-LT05-03: Mở /quan-ly/dong-goi/tach chưa chọn lô cần tách thì báo EX02 dưới ô chọn lô (UC_LT_02 EX02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/tach
+- extendedWaitUntil:
+    visible: "Lô con 1.*"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Lô con 1.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lô con 1.*"
+- inputText: "10"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lô con 2.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lô con 2.*"
+- inputText: "10"
+- hideKeyboard
+- tapOn: "Tách lô"
+- scrollUntilVisible:
+    element: "Vui lòng chọn lô cần tách."
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng chọn lô cần tách."
+- assertNotVisible: "Đã tách lô"
+- takeScreenshot: 01-loi-chua-chon-lo-tach

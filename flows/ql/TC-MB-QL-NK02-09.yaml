@@ -1,0 +1,72 @@
+# TC-MB-QL-NK02-09: Tạo sự kiện điều chỉnh lượng phân Bón phân · Thửa A-03 từ 35 → 40, giữ nhật ký gốc (UC_NK_03 MF03, BR08, BR10).
+# Dự kiến Fail theo đặc tả mobile: app báo "Đã lưu điều chỉnh." thay vì câu SRS "Đã lưu sự kiện điều chỉnh."
+# onFlowComplete trả lại lượng phân 35 (qua sự kiện điều chỉnh) để TC-MB-QL-NK02-14 và các lần chạy sau giữ đúng tiền điều kiện.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-tim-nhat-ky
+        TAB: APPROVED
+        BUOC: fertilizing
+        THUA: A-03
+        DA_DIEU_CHINH: "true"
+        DAT_LUONG_35: "true"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: APPROVED
+      BUOC: fertilizing
+      THUA: A-03
+      DA_DIEU_CHINH: "true"
+      DAT_LUONG_35: "true"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Điều chỉnh"
+- extendedWaitUntil:
+    visible: "Điều chỉnh nhật ký"
+    timeout: 10000
+# Mặc định đang chọn "Thời gian thực hiện" → chạm giá trị đang hiện để đổi sang "Lượng bón"
+- tapOn: "Thời gian thực hiện"
+- extendedWaitUntil:
+    visible: "Lượng bón.*"
+    timeout: 10000
+- tapOn: "Lượng bón.*"
+- tapOn: "Giá trị mới.*"
+- inputText: "40"
+- hideKeyboard
+- tapOn: "Lý do điều chỉnh"
+- inputText: "Cân lại thực tế bón 40 kg."
+- hideKeyboard
+- takeScreenshot: 01-nhap-dieu-chinh
+- tapOn: "Lưu điều chỉnh"
+- extendedWaitUntil:
+    visible: "Đã lưu.*"
+    timeout: 20000
+- takeScreenshot: 02-thong-bao-luu
+- assertVisible: "Đã lưu sự kiện điều chỉnh."
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Lịch sử điều chỉnh"
+    centerElement: true
+    timeout: 15000
+- assertVisible: "Lịch sử điều chỉnh"
+- assertVisible: ".*35.*→.*40.*"
+- assertVisible: "Cân lại thực tế bón 40 kg."
+- takeScreenshot: 03-lich-su-dieu-chinh

@@ -1,0 +1,47 @@
+# TC-MB-QL-LT08-01: Tạo đợt tem GTIN + serial (01 + 21) gồm 2.000 tem cho Bưởi da xanh (UC_LT_03 MF01, BR03, BR04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo?muc=batches
+- extendedWaitUntil:
+    visible: "Tạo đợt tem"
+    timeout: 25000
+- takeScreenshot: 01-the-da-tao-truoc
+- tapOn: "Tạo đợt tem"
+- extendedWaitUntil:
+    visible: "Chọn sản phẩm"
+    timeout: 20000
+# Chạm vào placeholder "Chọn sản phẩm" của ô Sản phẩm (GTIN) để tránh ký tự regex "(" trong nhãn
+- tapOn: "Chọn sản phẩm"
+- extendedWaitUntil:
+    visible: "Bưởi da xanh · 8931234560010"
+    timeout: 15000
+- tapOn: "Bưởi da xanh · 8931234560010"
+- scrollUntilVisible:
+    element: "Số lượng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số lượng"
+- inputText: "2000"
+- hideKeyboard
+- takeScreenshot: 02-nhap-tao-dot-tem
+- tapOn: "Tạo đợt tem"
+- extendedWaitUntil:
+    visible: "Đã tạo đợt tem.*"
+    timeout: 25000
+- assertVisible: "Đã tạo đợt tem .* gồm .*2.000.* tem."
+- takeScreenshot: 03-thong-bao-tao-dot
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Đã tạo"
+    timeout: 20000
+- assertVisible: "Đã tạo"
+- takeScreenshot: 04-chi-tiet-dot-moi

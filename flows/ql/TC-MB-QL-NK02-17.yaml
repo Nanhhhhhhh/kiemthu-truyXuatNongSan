@@ -1,0 +1,69 @@
+# TC-MB-QL-NK02-17: Điều chỉnh ngày phun A-05 lùi về (hôm nay − 35 ngày) làm lô 300 kg bị cảnh báo cách ly (UC_NK_03 AF04, BR09).
+# AdjustDialog chọn sẵn trường đầu tiên là "Thời gian thực hiện" (kind=datetime, định dạng yyyy-mm-ddThh:mm theo ReviewService).
+# onFlowComplete gọi ql-tra-ngay-phun-a05 trả ngày phun A-05 về hôm nay − 45 và gỡ cờ cảnh báo lô A-05 300 kg.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-tra-ngay-phun-a05
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-ngay
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: APPROVED
+      BUOC: spraying
+      THUA: A-05
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Điều chỉnh"
+- extendedWaitUntil:
+    visible: "Điều chỉnh nhật ký"
+    timeout: 10000
+- tapOn: "yyyy-mm-ddThh:mm"
+- inputText: "${output.tru35DateTime}"
+- hideKeyboard
+- tapOn: "Lý do điều chỉnh"
+- inputText: "Nông hộ báo sai ngày phun"
+- hideKeyboard
+- takeScreenshot: 01-nhap-ngay-phun-lui
+- tapOn: "Lưu điều chỉnh"
+- extendedWaitUntil:
+    visible: "Đã lưu điều chỉnh."
+    timeout: 20000
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: ".*bị đánh dấu cảnh báo cách ly.*"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Lô .* bị đánh dấu cảnh báo cách ly."
+- takeScreenshot: 02-banner-canh-bao-cach-ly
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Cảnh báo cách ly"
+    centerElement: true
+    timeout: 20000
+- assertVisible: "Cảnh báo cách ly"
+- takeScreenshot: 03-lo-a05-nhan-canh-bao

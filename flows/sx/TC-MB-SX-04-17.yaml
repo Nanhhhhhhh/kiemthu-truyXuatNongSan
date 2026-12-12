@@ -1,0 +1,84 @@
+# TC-MB-SX-04-17: Đổi loại một vùng trồng đang có thửa (Vùng xoài Kiểm thử, có T-01) sang Kho phải bị chặn (BR07).
+# Backend chặn với "Không đổi được loại của vùng đã có thửa."; đóng hộp thoại, bấm Hủy -> Bỏ thay đổi để kiểm chi tiết còn nguyên.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: dam-bao-vung-kt
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dam-bao-vung-kt
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/${output.vungId}
+- extendedWaitUntil:
+    visible: "Sửa thông tin / ranh giới"
+    timeout: 30000
+- tapOn: "Sửa thông tin / ranh giới"
+- extendedWaitUntil:
+    visible: "Vùng trồng"
+    timeout: 20000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Kho"
+    timeout: 10000
+- tapOn: "Kho"
+- takeScreenshot: 01-chon-kho-khi-sua
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Không thực hiện được"
+    timeout: 20000
+- takeScreenshot: 02-bi-chan-doi-loai
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Hủy"
+    timeout: 15000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Bỏ thay đổi"
+    timeout: 15000
+- tapOn: "Bỏ thay đổi"
+- extendedWaitUntil:
+    visible: "Sửa thông tin / ranh giới"
+    timeout: 20000
+- takeScreenshot: 03-chi-tiet-con-la-vung-trong
+- assertVisible: "Vùng trồng"
+- swipe:
+    start: "2%,85%"
+    end: "2%,50%"
+- extendedWaitUntil:
+    visible: "Thửa của vùng trồng"
+    timeout: 15000
+- assertVisible: "Thửa của vùng trồng"
+- swipe:
+    start: "2%,85%"
+    end: "2%,20%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,20%"
+- extendedWaitUntil:
+    visible: "T-01"
+    timeout: 15000
+- takeScreenshot: 04-thua-t01-con-nguyen
+- assertVisible: "T-01"

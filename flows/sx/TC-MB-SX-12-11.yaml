@@ -1,0 +1,82 @@
+# TC-MB-SX-12-11: Chọn nhóm của Thuốc BVTV ("Trừ sâu") rồi đổi loại sang Phân bón thì không lưu nhóm cũ.
+# Dọn vật tư "Phân Kiểm thử" ở đầu ca và trong onFlowComplete để không làm bẩn CSDL seed.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: xoa-vat-tu-ten
+        TEN: "Phân Kiểm thử"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: xoa-vat-tu-ten
+      TEN: "Phân Kiểm thử"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu
+- extendedWaitUntil:
+    visible: "Thêm vật tư"
+    timeout: 30000
+- tapOn: "Thêm vật tư"
+- extendedWaitUntil:
+    visible: "Loại vật tư"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Chưa chọn"
+    timeout: 15000
+- tapOn:
+    text: "Chưa chọn"
+    index: 0
+- extendedWaitUntil:
+    visible: "Trừ sâu"
+    timeout: 10000
+- tapOn: "Trừ sâu"
+- scrollUntilVisible:
+    element: "Thuốc BVTV"
+    direction: UP
+    timeout: 15000
+- tapOn: "Thuốc BVTV"
+- extendedWaitUntil:
+    visible: "Phân bón"
+    timeout: 10000
+- tapOn: "Phân bón"
+- takeScreenshot: 01-sau-khi-doi-sang-phan-bon
+- tapOn:
+    text: "Tên thương mại"
+    index: 1
+- inputText: "Phân Kiểm thử"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu vật tư."
+    timeout: 20000
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV.*"
+    timeout: 20000
+- tapOn: "Thuốc BVTV.*"
+- extendedWaitUntil:
+    visible: "Phân bón.*"
+    timeout: 10000
+- tapOn: "Phân bón.*"
+- scrollUntilVisible:
+    element: "Phân Kiểm thử"
+    timeout: 20000
+- tapOn: "Phân Kiểm thử"
+- extendedWaitUntil:
+    visible: "Tên thương mại"
+    timeout: 20000
+- takeScreenshot: 02-chi-tiet-phan-kiem-thu
+- assertVisible: "Phân Kiểm thử"
+- assertNotVisible: "Trừ sâu"

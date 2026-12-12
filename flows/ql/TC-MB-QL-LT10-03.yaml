@@ -1,0 +1,39 @@
+# TC-MB-QL-LT10-03: Nhập URL tem thùng SSCC (AI 00) ở tab "Quét" phải nhận ra tem của đơn vị, không báo sai dạng (UC_LT_03 BR01, AF01, CH-QL-07).
+# Dự kiến Fail theo đặc tả mobile: parseTypedCode chỉ nhận AI 10 và 21, từ chối tem SSCC (00) với "Mã không đúng dạng…".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Quét"
+- extendedWaitUntil:
+    visible: "URL trên tem hoặc GTIN-số lô"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "URL trên tem hoặc GTIN-số lô"
+    centerElement: true
+    timeout: 15000
+- tapOn: "URL trên tem hoặc GTIN-số lô"
+- inputText: "${output.urlTemSscc}"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tra mã"
+    centerElement: true
+    timeout: 10000
+- tapOn: "Tra mã"
+- extendedWaitUntil:
+    visible: "Kết quả quét|Mã không đúng dạng.*"
+    timeout: 15000
+- takeScreenshot: 01-ket-qua-tra-ma-sscc
+- assertNotVisible: "Mã không đúng dạng.*"
+- assertVisible: ".*SSCC.*"

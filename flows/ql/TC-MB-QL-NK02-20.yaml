@@ -1,0 +1,44 @@
+# TC-MB-QL-NK02-20: Đóng yêu cầu kiểm tra ngày phun A-04 với kết quả 3 ký tự ("Đạt") bị từ chối (UC_NK_03 EX03, MF04).
+# Dự kiến Fail theo đặc tả mobile: app báo "Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự)." thay vì câu SRS
+# "Vui lòng nhập lý do (tối thiểu 5 ký tự)."
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: APPROVED
+      BUOC: spraying
+      THUA: A-04
+      CO_YEU_CAU_KT: "true"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Đóng yêu cầu kiểm tra"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Đóng yêu cầu kiểm tra"
+- extendedWaitUntil:
+    visible: "Đóng yêu cầu"
+    timeout: 10000
+- tapOn: "Kết quả kiểm tra"
+- inputText: "Đạt"
+- hideKeyboard
+- tapOn: "Đóng yêu cầu"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập.*"
+    timeout: 10000
+- takeScreenshot: 01-loi-ket-qua-ngan
+- assertVisible: "Vui lòng nhập lý do .*tối thiểu 5 ký tự.*"
+- assertNotVisible: "Đã đóng yêu cầu kiểm tra."

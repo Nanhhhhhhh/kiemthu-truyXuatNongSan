@@ -1,0 +1,43 @@
+# TC-MB-QT-04-08: nhập Email sai định dạng (ketoan@htx) ở màn Mời người dùng thì bị từ chối và giữ dữ liệu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "\\+ Mời người dùng"
+    timeout: 30000
+- tapOn: "\\+ Mời người dùng"
+- extendedWaitUntil:
+    visible: "Gửi lời mời"
+    timeout: 15000
+- tapOn: "Họ tên"
+- inputText: "Ke Toan Thu"
+- hideKeyboard
+- tapOn: "Email"
+- inputText: "ketoan@htx"
+- hideKeyboard
+- tapOn: "Chọn vai trò"
+- extendedWaitUntil:
+    visible: "Chỉ xem"
+    timeout: 10000
+- tapOn: "Chỉ xem"
+- tapOn: "Gửi lời mời"
+- extendedWaitUntil:
+    visible: "Email không đúng định dạng."
+    timeout: 15000
+- assertVisible: "Email không đúng định dạng."
+- assertVisible: "ketoan@htx"
+- assertNotVisible: "Đã gửi lời mời.*"
+- takeScreenshot: 01-email-sai-dinh-dang

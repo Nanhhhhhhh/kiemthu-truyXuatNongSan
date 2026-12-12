@@ -1,0 +1,20 @@
+# TC-MB-QL-CB01-04: Dòng cảnh báo "Mới" phải có nút "Bỏ qua" và "Thu hồi tem" để xử lý ngay trên dòng (UC_LT_04 AF01).
+# Dự kiến Fail theo đặc tả mobile: trên dòng danh sách không có nút, phải chạm vào chi tiết.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao
+- extendedWaitUntil:
+    visible: "Mới"
+    timeout: 25000
+- takeScreenshot: 01-dong-canh-bao-moi
+- assertVisible: "Bỏ qua"
+- assertVisible: "Thu hồi tem"

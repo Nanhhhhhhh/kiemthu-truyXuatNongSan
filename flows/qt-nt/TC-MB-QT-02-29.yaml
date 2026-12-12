@@ -1,0 +1,23 @@
+# TC-MB-QT-02-29: đơn vị chưa có logo (HTX B trong seed) thì ô logo hiện chữ "Logo đơn vị" và nút "Tải logo lên".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-b.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- assertVisible: "Logo đơn vị"
+- assertVisible: "Tải logo lên"
+- takeScreenshot: 01-chua-co-logo

@@ -1,0 +1,56 @@
+# TC-MB-QL-LT06-08: Đóng gói nhưng không chọn sản phẩm thì báo EX04 "Vui lòng chọn sản phẩm." dưới trường (UC_LT_02 EX04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-dam-bao-lo-a05-300
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/goi
+- extendedWaitUntil:
+    visible: "Lô thu hoạch nguồn"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "${output.lotA05Code}.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "${output.lotA05Code}.*"
+- scrollUntilVisible:
+    element: "Cơ sở đóng gói"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Cơ sở đóng gói"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói Thí điểm"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói Thí điểm"
+- scrollUntilVisible:
+    element: "Số thùng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số thùng"
+- inputText: "3"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Số đơn vị / thùng.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số đơn vị / thùng.*"
+- inputText: "100"
+- hideKeyboard
+- tapOn: "Đóng gói"
+- scrollUntilVisible:
+    element: "Vui lòng chọn sản phẩm."
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng chọn sản phẩm."
+- assertNotVisible: "Đã đóng gói"
+- takeScreenshot: 01-loi-thieu-san-pham

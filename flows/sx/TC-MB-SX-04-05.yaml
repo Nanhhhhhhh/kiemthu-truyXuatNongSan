@@ -1,0 +1,52 @@
+# TC-MB-SX-04-05: Lưu vùng trồng chưa vẽ ranh thì báo cần vẽ ranh và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Tên vùng / cơ sở"
+    timeout: 30000
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "Vùng chưa ranh"
+- hideKeyboard
+- tapOn:
+    text: "Mã số vùng trồng.*"
+    index: 1
+- inputText: "VT-KT-02"
+- hideKeyboard
+- tapOn:
+    text: "Cây trồng"
+    index: 1
+- extendedWaitUntil:
+    visible: "Lúa"
+    timeout: 10000
+- tapOn: "Lúa"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Vui lòng vẽ ranh giới vùng trồng trước khi lưu."
+    timeout: 15000
+- takeScreenshot: 01-loi-chua-ve-ranh
+- assertVisible: "Vui lòng vẽ ranh giới vùng trồng trước khi lưu."
+- assertNotVisible: "Đã lưu vùng / cơ sở."

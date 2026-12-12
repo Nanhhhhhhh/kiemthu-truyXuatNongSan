@@ -1,0 +1,33 @@
+# TC-MB-QL-TQ01-10: Bấm "Điều tra" ở dòng cảnh báo tem trong "Cần xử lý" mở chi tiết cảnh báo (UC_CK_05 AF01).
+# Chạy trước TC-MB-QL-CB02-07 (ca thu hồi tem từ cảnh báo). Chữ "cảnh báo tem" và "serial" lấy theo mong_doi
+# (Maestro không phân biệt hoa thường nên khớp "Cảnh báo tem" và "Serial …").
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Cảnh báo tem"
+    centerElement: true
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Điều tra"
+    centerElement: true
+    timeout: 15000
+- takeScreenshot: 01-can-xu-ly-canh-bao
+- tapOn:
+    text: "Điều tra"
+    index: 0
+- extendedWaitUntil:
+    visible: "Loại cảnh báo"
+    timeout: 20000
+- assertNotVisible: "Cần xử lý"
+- assertVisible: ".*cảnh báo tem.*"
+- assertVisible: ".*serial.*"
+- takeScreenshot: 02-chi-tiet-canh-bao

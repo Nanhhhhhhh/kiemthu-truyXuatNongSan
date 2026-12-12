@@ -192,6 +192,120 @@ if (viec === 'tam-ngung-htx-b') {
   var cua001 = 0;
   for (var k = 0; k < sau.length; k++) if (sau[k].farmerId === NH_001) cua001++;
   output.soThuaNH001 = cua001; // 0 sau 'chuyen-thua', 2 sau 'tra-thua'
+} else if (viec === 'xoa-vat-tu-ten') {
+  // Dọn vật tư riêng do ca SX tạo (TC-MB-SX-12-03, TC-MB-SX-12-11) theo đúng tên thương mại TEN.
+  var pVt = dangNhap('admin@htx-demo.local');
+  var loaiVt = ['PESTICIDE', 'FERTILIZER', 'SEED', 'OTHER'];
+  var daXoa = 0;
+  for (var li = 0; li < loaiVt.length; li++) {
+    var dsVt = docJson(goi(pVt, 'GET', '/catalog/materials?type=' + loaiVt[li] + '&page=1&pageSize=100'));
+    var itemsVt = dsVt.items || dsVt || [];
+    for (var vi = 0; vi < itemsVt.length; vi++) {
+      var mVt = itemsVt[vi];
+      if (!mVt.shared && mVt.name === TEN) {
+        var rDel = http.delete(GOC + '/catalog/materials/' + mVt.id, {
+          headers: { 'Cookie': 'XSRF-TOKEN=' + XSRF + '; agri_at=' + pVt, 'X-XSRF-TOKEN': XSRF },
+        });
+        if (rDel.status >= 400) throw new Error('DELETE /catalog/materials/' + mVt.id + ' → ' + rDel.status + ': ' + rDel.body);
+        daXoa++;
+      }
+    }
+  }
+  output.daXoa = daXoa;
+} else if (viec === 'dem-audit-cccd') {
+  // Đếm số bản ghi audit log `nong_ho.xem_cccd` cho nông hộ có họ tên DOI_TUONG (dùng cho TC-MB-SX-07-04).
+  var pAu = dangNhap('admin@htx-demo.local');
+  var dsNh = docJson(goi(pAu, 'GET', '/farmer/farmers'));
+  var itemsNh = dsNh.items || dsNh || [];
+  var targetId = '';
+  for (var ni = 0; ni < itemsNh.length; ni++) {
+    if (itemsNh[ni].fullName === DOI_TUONG) { targetId = itemsNh[ni].id; break; }
+  }
+  if (!targetId) throw new Error('Không tìm thấy nông hộ ' + DOI_TUONG);
+  var au = docJson(goi(pAu, 'GET', '/auditlog/entries?size=100'));
+  var rowsAu = au.items || au || [];
+  var demAu = 0;
+  for (var ai = 0; ai < rowsAu.length; ai++) {
+    var rowAu = rowsAu[ai];
+    if (rowAu.action === 'nong_ho.xem_cccd' && rowAu.entityId === targetId) demAu++;
+  }
+  output.soAudit = demAu;
+} else if (viec === 'dam-bao-vung-kt') {
+  // Dựng tiền điều kiện idempotent cho khu SX: "Vùng xoài Kiểm thử" (MSVT VT-KT-XOAI, GROWING_AREA)
+  // kèm thửa "T-01" (Vụ Thu 2026, Quy trình VietGAP bưởi (mẫu)). Nếu TC-MB-SX-04-17 đổi sang WAREHOUSE thì trả về GROWING_AREA.
+  var pVg = dangNhap('admin@htx-demo.local');
+  var ranhVung = [[106.35, 10.22], [106.37, 10.22], [106.37, 10.24], [106.35, 10.24]];
+  var ranhThua = [[106.355, 10.225], [106.365, 10.225], [106.365, 10.235], [106.355, 10.235]];
+  var dsF = docJson(goi(pVg, 'GET', '/farmarea/facilities')) || [];
+  var vung = null;
+  for (var fi = 0; fi < dsF.length; fi++) {
+    if (dsF[fi].name === 'Vùng xoài Kiểm thử') { vung = dsF[fi]; break; }
+  }
+  if (!vung) {
+    vung = docJson(goi(pVg, 'POST', '/farmarea/facilities', {
+      type: 'GROWING_AREA', name: 'Vùng xoài Kiểm thử', msvt: 'VT-KT-XOAI', crop: 'Xoài', boundary: ranhVung,
+    }));
+  } else if (vung.type !== 'GROWING_AREA') {
+    vung = docJson(goi(pVg, 'PUT', '/farmarea/facilities/' + vung.id, {
+      type: 'GROWING_AREA', name: 'Vùng xoài Kiểm thử', msvt: 'VT-KT-XOAI', crop: 'Xoài', boundary: vung.boundary && vung.boundary.length >= 3 ? vung.boundary : ranhVung,
+    }));
+  }
+  var dsP = docJson(goi(pVg, 'GET', '/farmarea/facilities/' + vung.id + '/plots')) || [];
+  var thuaKt = null;
+  for (var pi = 0; pi < dsP.length; pi++) {
+    if (dsP[pi].code === 'T-01') { thuaKt = dsP[pi]; break; }
+  }
+  if (!thuaKt) {
+    thuaKt = docJson(goi(pVg, 'POST', '/farmarea/facilities/' + vung.id + '/plots', {
+      code: 'T-01', seasonName: 'Vụ Thu 2026', templateId: '00000000-0000-7000-8014-000000000001', boundary: ranhThua,
+    }));
+  } else if (!thuaKt.seasonName) {
+    thuaKt = docJson(goi(pVg, 'PUT', '/farmarea/plots/' + thuaKt.id, {
+      code: 'T-01', farmerId: thuaKt.farmerId || undefined, seasonName: 'Vụ Thu 2026',
+      templateId: '00000000-0000-7000-8014-000000000001', boundary: thuaKt.boundary,
+    }));
+  }
+  output.vungId = vung.id;
+  output.thuaId = thuaKt.id;
+} else if (viec === 'dam-bao-sp-kt') {
+  // Dựng sản phẩm "Bưởi Kiểm thử" chưa có lô (tiền điều kiện TC-MB-SX-19-06), idempotent.
+  var pSp = dangNhap('admin@htx-demo.local');
+  var dsSp = docJson(goi(pSp, 'GET', '/product/products')) || [];
+  var spKt = null;
+  for (var si = 0; si < dsSp.length; si++) {
+    if (dsSp[si].name === 'Bưởi Kiểm thử') { spKt = dsSp[si]; break; }
+  }
+  if (!spKt) {
+    spKt = docJson(goi(pSp, 'POST', '/product/products', {
+      name: 'Bưởi Kiểm thử', gtin: '8931234560997', facilityIds: [],
+    }));
+  }
+  output.spId = spKt.id;
+} else if (viec === 'giai-phong-gtin') {
+  // Nếu đã có sản phẩm mang GTIN (ví dụ 96385074 của TC-MB-SX-17-03 sau lần chạy trước), đổi GTIN của nó sang
+  // một GTIN-13 hợp lệ mới để ca chạy lại không bị chặn trùng GTIN.
+  var pG = dangNhap('admin@htx-demo.local');
+  var dsG = docJson(goi(pG, 'GET', '/product/products')) || [];
+  var trung = null;
+  for (var gi = 0; gi < dsG.length; gi++) {
+    if (dsG[gi].gtin === GTIN) { trung = dsG[gi]; break; }
+  }
+  if (trung) {
+    var ctG = docJson(goi(pG, 'GET', '/product/products/' + trung.id));
+    var base12 = '893999' + String(Date.now()).slice(-6);
+    var sumG = 0;
+    for (var d = 0; d < 12; d++) sumG += Number(base12.charAt(d)) * (d % 2 === 0 ? 1 : 3);
+    var chk = (10 - (sumG % 10)) % 10;
+    var gtinMoi = base12 + String(chk);
+    goi(pG, 'PUT', '/product/products/' + trung.id, {
+      name: ctG.name, gtin: gtinMoi, packaging: ctG.packaging || undefined,
+      shelfLifeDays: ctG.shelfLifeDays || undefined, templateId: ctG.templateId || undefined,
+      facilityIds: ctG.facilityIds || [], imageId: ctG.imageId || undefined,
+    });
+    output.daDoi = gtinMoi;
+  } else {
+    output.daDoi = '';
+  }
 } else {
   throw new Error('VIEC lạ: ' + viec);
 }

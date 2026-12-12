@@ -1,0 +1,26 @@
+# TC-MB-QL-TQ01-12: Mục Nhật ký chờ duyệt có nút "Xem tất cả" mở Nhật ký canh tác lọc Chờ duyệt (UC_CK_05 AF02).
+# Dự kiến Fail theo đặc tả mobile: app chạm cả thẻ để mở, không có nút "Xem tất cả".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Nhật ký chờ duyệt"
+    centerElement: true
+    timeout: 25000
+- takeScreenshot: 01-muc-nhat-ky-cho-duyet
+- assertVisible: "Xem tất cả"
+- tapOn: "Xem tất cả"
+- extendedWaitUntil:
+    visible: "Nhật ký canh tác"
+    timeout: 20000
+- assertVisible: "Nhật ký canh tác"
+- assertVisible: "Chờ duyệt.*"
+- takeScreenshot: 02-man-nhat-ky-cho-duyet

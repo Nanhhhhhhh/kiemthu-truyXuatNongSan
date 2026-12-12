@@ -1,0 +1,16 @@
+# TC-MB-QT-01-06: vai trò Chỉ xem không thấy tab "Nhật ký" và "Lô & tem" ở thanh tab khu quản lý (SRS BR01).
+# App hiện hiển thị đủ 5 tab cho mọi vai trò khu quan-ly (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "chixem@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- takeScreenshot: 01-thanh-tab-chi-xem
+- assertNotVisible: "Nhật ký"
+- assertNotVisible: "Lô & tem"

@@ -1,0 +1,47 @@
+# TC-MB-QL-LT09-03: Kích hoạt đợt 100 tem theo lô gắn lô sản phẩm A-05 khi lô nguồn A-05 bị cảnh báo cách ly (UC_LT_03 EX03, BR05).
+# Helper ql-tao-dot-tem-cho-lt09-03 tạo đợt LOT 100 tem gắn lô sản phẩm A-05 rồi điều chỉnh ngày phun A-05 về hôm nay − 35.
+# onFlowComplete gọi ql-tra-ngay-phun-a05 trả ngày phun A-05 về hôm nay − 45 và gỡ cờ cảnh báo lô A-05.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-tra-ngay-phun-a05
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tao-dot-tem-cho-lt09-03
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/${output.batchId}?code=${output.batchCode}
+- extendedWaitUntil:
+    visible: "Đã tạo"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Kích hoạt tem"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Kích hoạt tem"
+- extendedWaitUntil:
+    visible: "Kích hoạt"
+    timeout: 10000
+- tapOn: "Kích hoạt"
+- extendedWaitUntil:
+    visible: "Không kích hoạt được|Đã kích hoạt tem."
+    timeout: 20000
+- takeScreenshot: 01-ket-qua-kich-hoat-lo-canh-bao
+- assertVisible: "Lô .* đang bị cảnh báo cách ly. Không thể kích hoạt tem tới khi Quản trị HTX xử lý."
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Đã tạo"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Đã tạo"
+- takeScreenshot: 02-van-giu-da-tao

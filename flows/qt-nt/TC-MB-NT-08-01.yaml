@@ -1,0 +1,36 @@
+# TC-MB-NT-08-01: chi tiết bài viết đã đăng hiện tiêu đề màn "Bài viết", ảnh bìa tỉ lệ 16:9, nhãn "Đã đăng" và
+# "Nổi bật", tiêu đề bài, dòng ngày đăng kèm slug, tóm tắt chữ đậm, thân bài tách đoạn.
+# Dùng bài mẫu đầu tiên của ArticleDemoSeed: "Nhật ký đồng ruộng số: từ luống rau đến kệ hàng" (published=true,
+# featured=true, có ảnh bìa). "ảnh bìa" viết thường để khớp nguyên văn `mong_doi` (Maestro không phân biệt hoa thường).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Bài viết"
+- extendedWaitUntil:
+    visible: "Nhật ký đồng ruộng số.*"
+    timeout: 20000
+- takeScreenshot: 01-danh-sach-bai-viet
+- tapOn: "Nhật ký đồng ruộng số.*"
+- extendedWaitUntil:
+    visible: "Nổi bật"
+    timeout: 20000
+- assertVisible: "Bài viết"
+- assertVisible: "ảnh bìa"
+- assertVisible: "Đã đăng"
+- assertVisible: "Nổi bật"
+- extendedWaitUntil:
+    visible: ".*nhat-ky-dong-ruong-so-tu-luong-rau-den-ke-hang.*"
+    timeout: 10000
+- takeScreenshot: 02-chi-tiet-bai-viet-tren
+- scrollUntilVisible:
+    element: ".*Trước đây, nhật ký sản xuất.*"
+    timeout: 15000
+- takeScreenshot: 03-chi-tiet-bai-viet-than-bai

@@ -1,0 +1,24 @@
+# TC-MB-QL-CB02-11: Quản trị HTX Thí điểm mở deep link cảnh báo của HTX B thì không lộ dữ liệu và báo "Không tìm thấy cảnh báo." (UC_LT_04 EX01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao/${output.cbHtxBId}
+- extendedWaitUntil:
+    visible: "Không tìm thấy.*|Thử lại"
+    timeout: 25000
+- takeScreenshot: 01-mo-canh-bao-don-vi-khac
+- assertNotVisible: "Bưởi Năm Roi"
+- assertNotVisible: "Lý do chữ ký sai"
+- assertVisible: "Không tìm thấy cảnh báo."

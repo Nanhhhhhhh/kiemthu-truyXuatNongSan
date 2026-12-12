@@ -1,0 +1,44 @@
+# TC-MB-QL-NK03-01: Chọn nông hộ Trần Văn Hộ Khác, thửa B-11 rồi hiện các thẻ công việc theo quy trình (UC_NK_04 MF01, BR01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+# Select bắt buộc có nhãn chữ "Nông hộ *" và nút trợ năng "Nông hộ" → chạm đúng ô chọn
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Trần Văn Hộ Khác"
+    timeout: 15000
+- takeScreenshot: 01-danh-sach-nong-ho
+- tapOn: "Trần Văn Hộ Khác"
+- extendedWaitUntil:
+    visible: "Thửa – vụ"
+    timeout: 15000
+- tapOn: "Thửa – vụ"
+- extendedWaitUntil:
+    visible: "B-11.*"
+    timeout: 15000
+- takeScreenshot: 02-danh-sach-thua
+- tapOn: "B-11.*"
+- scrollUntilVisible:
+    element: "Công việc"
+    centerElement: true
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Phun thuốc.*"
+    centerElement: true
+    timeout: 15000
+- assertVisible: ".*B-11.*"
+- assertVisible: "Công việc"
+- assertVisible: "Phun thuốc.*"
+- takeScreenshot: 03-cac-the-cong-viec

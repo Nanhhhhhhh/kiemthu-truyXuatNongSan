@@ -1,0 +1,60 @@
+# TC-MB-QT-06-07: nhập Từ ngày (20/11/2026) sau Đến ngày (10/11/2026) ở Audit log rồi bấm "Áp dụng"
+# -> báo "Khoảng ngày không hợp lệ. Vui lòng chọn lại." và không lọc.
+# Hai ô "Từ ngày", "Đến ngày" không bắt buộc nên index 1 là TextInput.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Áp dụng"
+    timeout: 30000
+- longPressOn:
+    text: "Từ ngày"
+    index: 1
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 15
+- inputText: "20/11/2026"
+- hideKeyboard
+- longPressOn:
+    text: "Đến ngày"
+    index: 1
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 15
+- inputText: "10/11/2026"
+- hideKeyboard
+- tapOn: "Áp dụng"
+- extendedWaitUntil:
+    visible: "Khoảng ngày không hợp lệ. Vui lòng chọn lại."
+    timeout: 10000
+- assertVisible: "Khoảng ngày không hợp lệ. Vui lòng chọn lại."
+- takeScreenshot: 01-khoang-ngay-khong-hop-le

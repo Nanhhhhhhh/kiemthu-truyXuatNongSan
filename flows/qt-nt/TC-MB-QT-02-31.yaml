@@ -1,0 +1,38 @@
+# TC-MB-QT-02-31: rời màn Hồ sơ đơn vị khi còn thay đổi chưa lưu thì hỏi "Bạn có thay đổi chưa lưu. Rời trang?",
+# chọn "Ở lại" thì giữ dữ liệu vừa sửa (SRS AF01).
+# Đặc tả mobile ghi AF01 chưa làm, bấm quay lại thoát thẳng (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Địa chỉ trụ sở"
+    timeout: 20000
+- tapOn:
+    text: "Địa chỉ trụ sở"
+    index: 1
+- inputText: " moi"
+- hideKeyboard
+- takeScreenshot: 01-da-sua-chua-luu
+- tapOn: "Navigate up"
+- takeScreenshot: 02-sau-bam-quay-lai
+- assertVisible: "Bạn có thay đổi chưa lưu. Rời trang.*"
+- assertVisible: "Rời trang"
+- assertVisible: "Ở lại"
+- tapOn: "Ở lại"
+- takeScreenshot: 03-o-lai

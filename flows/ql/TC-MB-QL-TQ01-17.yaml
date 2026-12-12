@@ -1,0 +1,22 @@
+# TC-MB-QL-TQ01-17: Nông hộ mở deep link /quan-ly không xem được số liệu Tổng quan đơn vị (UC_CK_05 EX02, BR01).
+# Đăng nhập nhanh nongho@htx-demo.local để dựng tiền điều kiện. Ghi lại hành vi thật trên ảnh 01.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly
+- extendedWaitUntil:
+    visible: "Thửa đang ghi|Biết rõ nông sản.*|Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-nong-ho-mo-quan-ly
+- assertNotVisible: "Lô đang mở"
+- assertNotVisible: "Cảnh báo tem nghi giả"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."
+- takeScreenshot: 02-tu-choi-quyen

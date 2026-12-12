@@ -1,0 +1,41 @@
+# TC-MB-SX-17-10: GTIN đã dùng cho sản phẩm khác của đơn vị thì báo trùng, không lưu và giữ form.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
+- extendedWaitUntil:
+    visible: "Tên sản phẩm"
+    timeout: 30000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- inputText: "Bưởi trùng GTIN"
+- hideKeyboard
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: "8931234560010"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 20000
+- tapOn: "Lưu sản phẩm"
+- extendedWaitUntil:
+    visible: "Không thực hiện được"
+    timeout: 20000
+- takeScreenshot: 01-loi-trung-gtin
+- assertVisible: "Không thực hiện được"
+- assertVisible: "GTIN đã được dùng cho sản phẩm khác."
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Lưu sản phẩm"
+    timeout: 10000
+- takeScreenshot: 02-van-o-form

@@ -1,0 +1,29 @@
+# TC-MB-SX-11-01: Mục dùng chung chỉ xem, không có nút Sửa vật tư hay Xóa vật tư.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 30000
+- tapOn: ".*Tên thuốc A.*"
+- extendedWaitUntil:
+    visible: "Dùng chung · Chỉ xem"
+    timeout: 20000
+- takeScreenshot: 01-chi-tiet-vat-tu-dung-chung
+- assertVisible: "Tên thương mại"
+- assertVisible: "Hoạt chất"
+- assertVisible: "Thời gian cách ly"
+- assertVisible: "Trạng thái"
+- assertVisible: "Nguồn"
+- assertVisible: "Dùng chung · Chỉ xem"
+- assertNotVisible: "Sửa vật tư"
+- assertNotVisible: "Xóa vật tư"

@@ -1,0 +1,36 @@
+# TC-MB-SX-02-04: Tìm vùng trồng với từ khóa không khớp hiện câu không tìm thấy; xóa từ khóa thì danh sách hiện lại.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong
+- extendedWaitUntil:
+    visible: "Vùng bưởi Thí điểm"
+    timeout: 30000
+- tapOn:
+    text: "Tìm theo tên hoặc MSVT"
+    index: 1
+- inputText: "xyz123"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Không tìm thấy vùng / cơ sở phù hợp."
+    timeout: 15000
+- takeScreenshot: 01-tu-khoa-khong-khop
+- assertVisible: "Không tìm thấy vùng / cơ sở phù hợp."
+- tapOn:
+    text: "Tìm theo tên hoặc MSVT"
+    index: 1
+- eraseText: 10
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Vùng bưởi Thí điểm"
+    timeout: 15000
+- takeScreenshot: 02-xoa-tu-khoa-hien-lai
+- assertNotVisible: "Không tìm thấy vùng / cơ sở phù hợp."

@@ -1,0 +1,66 @@
+# TC-MB-SX-06-03: Mã thửa A-03 đã có trong đơn vị (ở Vùng bưởi Thí điểm) thì báo trùng khi thêm ở Vùng xoài Kiểm thử.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dam-bao-vung-kt
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/${output.vungId}/thua/them
+- extendedWaitUntil:
+    visible: "Mã thửa"
+    timeout: 30000
+- tapOn:
+    text: "Mã thửa"
+    index: 1
+- inputText: "A-03"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "0 đỉnh.*"
+    timeout: 15000
+# 3 đỉnh nằm gọn trong tâm vùng xanh (ranhCha)
+- tapOn:
+    point: "42%,48%"
+- extendedWaitUntil:
+    visible: "1 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "58%,48%"
+- extendedWaitUntil:
+    visible: "2 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "50%,58%"
+- extendedWaitUntil:
+    visible: "3 đỉnh.*"
+    timeout: 10000
+- takeScreenshot: 01-da-ve-3-dinh-trong-vung
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu thửa"
+    timeout: 15000
+- tapOn: "Lưu thửa"
+- extendedWaitUntil:
+    visible: "Không thực hiện được"
+    timeout: 20000
+- takeScreenshot: 02-loi-trung-ma-thua
+- assertVisible: "Không thực hiện được"
+- assertVisible: "Mã thửa đã tồn tại trong đơn vị."
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Lưu thửa"
+    timeout: 10000
+- takeScreenshot: 03-van-o-form

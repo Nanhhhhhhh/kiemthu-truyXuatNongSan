@@ -1,0 +1,21 @@
+# TC-MB-NT-03-09: Quản trị HTX mở thẳng /nen-tang/danh-muc bị chặn và hiện câu EX01 của SRS.
+# App dùng Stack.Protected đưa về màn hợp lệ thay vì hiện câu EX01 (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/nen-tang/danh-muc
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*|Biết rõ nông sản.*|Tổng quan"
+    timeout: 20000
+- takeScreenshot: 01-qt-htx-mo-nen-tang
+- assertNotVisible: "Thuốc BVTV"
+- assertNotVisible: "Ngừng dùng"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

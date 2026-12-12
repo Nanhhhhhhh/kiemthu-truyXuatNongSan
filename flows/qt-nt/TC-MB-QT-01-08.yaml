@@ -1,0 +1,34 @@
+# TC-MB-QT-01-08: đăng xuất từ menu Thêm kết thúc phiên; bấm Back của Android không quay lại khu quản lý.
+# Khu quản lý (them.tsx) đăng xuất ngay không hỏi xác nhận, gọi router.replace('/').
+# onFlowComplete vẫn gọi dang-xuat-sach.yaml để đảm bảo sạch phiên nếu flow đỏ trước bước đăng xuất.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Đăng xuất"
+    timeout: 15000
+- takeScreenshot: 01-menu-them
+- tapOn: "Đăng xuất"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản.*|Chọn vai trò.*"
+    timeout: 20000
+- assertNotVisible: "Tổng quan"
+- assertNotVisible: "Hồ sơ đơn vị"
+- takeScreenshot: 02-sau-dang-xuat
+- pressKey: back
+- assertNotVisible: "Tổng quan"
+- assertNotVisible: "Hồ sơ đơn vị"
+- assertNotVisible: "Thêm"
+- takeScreenshot: 03-sau-bam-back

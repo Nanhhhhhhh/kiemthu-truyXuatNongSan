@@ -1,0 +1,29 @@
+# TC-MB-SX-10-04: Gõ nhanh "Hoạt chất D" vào ô tìm vật tư thì kết quả cuối chỉ có thuốc D.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 30000
+- tapOn:
+    text: "Tìm tên, hoạt chất"
+    index: 1
+- inputText: "Hoạt chất D"
+- hideKeyboard
+- extendedWaitUntil:
+    notVisible: ".*Tên thuốc A.*"
+    timeout: 15000
+- takeScreenshot: 01-ket-qua-tim-hoat-chat-d
+- assertVisible: ".*thuốc D.*"
+- assertNotVisible: ".*Tên thuốc A.*"
+- assertNotVisible: ".*Tên thuốc B.*"
+- assertNotVisible: ".*Tên thuốc C.*"

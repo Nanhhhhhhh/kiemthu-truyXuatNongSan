@@ -1,0 +1,27 @@
+# TC-MB-QL-TQ01-01: Tổng quan hiện đủ 4 thẻ chỉ số kèm dòng phụ theo SRS (UC_CK_05 MF01, BR03).
+# Dự kiến Fail theo đặc tả mobile: thẻ "Lô đang mở" thiếu dòng phụ số lô sẵn sàng, thẻ "Tem đã kích hoạt"
+# hiện "a / b" thay vì "trên N tem đã tạo", thẻ "Cảnh báo tem nghi giả" thiếu "Điều tra ngay →".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly
+- extendedWaitUntil:
+    visible: "Cảnh báo tem nghi giả"
+    timeout: 30000
+- takeScreenshot: 01-bon-the-chi-so
+- assertVisible: "Lô đang mở"
+- assertVisible: "Tem đã kích hoạt"
+- assertVisible: "Lượt quét 30 ngày"
+- assertVisible: "Cảnh báo tem nghi giả"
+- assertVisible: ".*trên .* tem đã tạo.*"
+- assertVisible: ".*so với tháng trước.*"
+- assertVisible: "Điều tra ngay →"
+- takeScreenshot: 02-du-dong-phu

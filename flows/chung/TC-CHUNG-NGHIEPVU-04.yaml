@@ -1,0 +1,92 @@
+# TC-CHUNG-NGHIEPVU-04: lần phun đang chờ duyệt (chưa duyệt) vẫn chặn tạo lô ngay khi ghi (BR-C04).
+# chay-lai: khong
+# Ghi nhật ký phun thật lên A-04 là thao tác bất biến (BR-C05): sau ca này A-04 bị cách ly 7 ngày, nên cần xếp
+# chạy sau các ca cần A-04 ở trạng thái "Sẵn sàng".
+# Ghi chú helper: biểu mẫu nông hộ bắt buộc chụp ảnh trực tiếp bằng camera + lấy GPS thật (không ổn định trong
+# Maestro headless), nên sau khi mở biểu mẫu Phun thuốc trên app để kiểm chọn thuốc cách ly 7 ngày ([Tên thuốc A])
+# và cảnh báo xem trước, ca gọi flows/_chung/api.js (VIEC: phun-cho-duyet) để gửi bản ghi phun PENDING thật cho
+# vụ A-04 (00000000-0000-7000-8013-000000000002), rồi đăng nhập kỹ thuật kiểm tra bản ghi còn Chờ duyệt và bị chặn
+# khi Tạo lô thu hoạch.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Nông hộ mở biểu mẫu Phun thuốc cho thửa A-04 (đang hết cách ly), chọn [Tên thuốc A] (cách ly 7 ngày)
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 15000
+- tapOn: "Phun thuốc"
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 30000
+- tapOn: "Thuốc sử dụng"
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 15000
+- tapOn: ".*Tên thuốc A.*"
+- scrollUntilVisible:
+    element: "Sau khi lưu, thửa A-04 chưa được thu hoạch đến.*"
+    timeout: 15000
+- takeScreenshot: 01-nong-ho-chon-thuoc-7-ngay
+
+# Gửi bản ghi phun PENDING thật cho vụ A-04 qua API nông hộ (tái dùng fileId ảnh hợp lệ sẵn có của vụ)
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: phun-cho-duyet
+      SEASON: "00000000-0000-7000-8013-000000000002"
+      THUOC_ID: "00000000-0000-7000-8001-000000000001"
+- assertTrue: ${output.trangThai == 'PENDING'}
+
+# 2. Đăng xuất nông hộ, đăng nhập Cán bộ kỹ thuật (KHÔNG duyệt nhật ký phun)
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+
+# Xác nhận nhật ký phun A-04 vẫn đang ở tab "Chờ duyệt"
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Phun thuốc.*Thửa A-04"
+    timeout: 20000
+- takeScreenshot: 02-nhat-ky-con-cho-duyet
+
+# 3. Mở Tạo lô thu hoạch, chọn Thửa A-04 → bị chặn theo ngày được thu hoạch mới (hôm nay + 7)
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Thửa A-04"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ".*cách ly 7 ngày"
+    timeout: 15000
+- assertVisible: ".*cách ly 7 ngày"
+- tapOn: "Thửa A-04"
+- scrollUntilVisible:
+    element: "Sản lượng \\(kg\\)"
+    timeout: 15000
+- tapOn: "Sản lượng \\(kg\\)"
+- inputText: "100"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Thửa còn cách ly"
+    timeout: 15000
+- assertVisible: ".*7 ngày.*được thu hoạch.*"
+- tapOn: "Tạo lô"
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- takeScreenshot: 03-tao-lo-bi-chan-cho-duyet

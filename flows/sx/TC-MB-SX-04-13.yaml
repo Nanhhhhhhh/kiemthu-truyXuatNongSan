@@ -1,0 +1,52 @@
+# TC-MB-SX-04-13: GLN đã dùng cho cơ sở khác của đơn vị thì báo trùng, không lưu và vẫn ở form.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Vùng trồng"
+    timeout: 30000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Kho"
+    timeout: 10000
+- tapOn: "Kho"
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "Kho trùng GLN"
+- hideKeyboard
+- tapOn:
+    text: "GLN"
+    index: 1
+- inputText: "8938500000027"
+- hideKeyboard
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Không thực hiện được"
+    timeout: 20000
+- takeScreenshot: 01-loi-trung-gln
+- assertVisible: "Không thực hiện được"
+- assertVisible: "GLN đã được dùng cho vùng hoặc cơ sở khác."
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 10000
+- takeScreenshot: 02-van-o-form

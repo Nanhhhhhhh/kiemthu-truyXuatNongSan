@@ -1,0 +1,141 @@
+# TC-CHUNG-NGHIEPVU-05: nhật ký đã lưu không sửa/xóa được ở cả khu Nông hộ (MB-NH-05) và khu Quản lý (MB-QL-NK02);
+# sửa sai chỉ bằng sự kiện điều chỉnh, giữ giá trị gốc + có "Mã kiểm chứng", và Audit log tab "Sự kiện điều chỉnh"
+# có dòng ghi giá trị cũ → mới và lý do.
+# Lưu ý phát hiện từ mã nguồn SUT: backend ghi khóa `cu`/`moi`/`lyDo` trong audit_log.data, nhưng mobile
+# `describeDetail` (features/quan-tri/labels.ts) chỉ đọc `reason`/`note`/`before`/`after`, nên trên Audit log có
+# thể thiếu nội dung "cũ → mới" và lý do (nếu flow đỏ ở bước cuối là lỗi sản phẩm cần log bug).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Khu Nông hộ: mở một nhật ký đã duyệt (Tưới · A-04), kiểm không có nút sửa/xóa
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Trạng thái"
+    timeout: 20000
+- tapOn: "Tất cả"
+- extendedWaitUntil:
+    visible: "Đã duyệt"
+    timeout: 10000
+- tapOn: "Đã duyệt"
+- extendedWaitUntil:
+    visible: "Tưới.*"
+    timeout: 20000
+- tapOn: "Tưới.*"
+- extendedWaitUntil:
+    visible: "Thời gian thực hiện"
+    timeout: 20000
+- assertNotVisible: "Sửa.*"
+- assertNotVisible: "Xóa.*"
+- scrollUntilVisible:
+    element: "Ảnh.*"
+    timeout: 15000
+- assertNotVisible: "Sửa.*"
+- assertNotVisible: "Xóa.*"
+- takeScreenshot: 01-nong-ho-khong-sua-xoa
+
+# 2. Khu Quản lý (admin): mở đúng nhật ký Tưới · Thửa A-04, kiểm không có nút sửa/xóa, có "Mã kiểm chứng",
+# rồi tạo sự kiện điều chỉnh trường "Lượng nước" (tự đổi 6 ↔ 7 để chạy lại được nếu đã từng điều chỉnh).
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Đã duyệt"
+    timeout: 20000
+- tapOn: "Đã duyệt"
+- tapOn: "Tất cả"
+- extendedWaitUntil:
+    visible: "Tưới"
+    timeout: 10000
+- tapOn: "Tưới"
+- scrollUntilVisible:
+    element: "Tưới · Thửa A-04"
+    timeout: 20000
+- tapOn: "Tưới · Thửa A-04"
+- extendedWaitUntil:
+    visible: "Mã kiểm chứng"
+    timeout: 20000
+- assertVisible: "Mã kiểm chứng"
+- assertNotVisible: "Sửa.*"
+- assertNotVisible: "Xóa.*"
+- takeScreenshot: 02-quan-ly-khong-sua-xoa
+
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    timeout: 20000
+- tapOn: "Điều chỉnh"
+- extendedWaitUntil:
+    visible: "Điều chỉnh nhật ký"
+    timeout: 15000
+- tapOn: "Thời điểm thực hiện"
+- extendedWaitUntil:
+    visible: "Lượng nước"
+    timeout: 10000
+- tapOn: "Lượng nước"
+- extendedWaitUntil:
+    visible: "Giá trị hiện tại:.*"
+    timeout: 10000
+- evalScript: ${output.giaTriMoi = '6'}
+- runFlow:
+    when:
+      visible: "Giá trị hiện tại: 6.*"
+    commands:
+      - evalScript: ${output.giaTriMoi = '7'}
+- tapOn: "Giá trị mới.*"
+- inputText: ${output.giaTriMoi}
+- hideKeyboard
+- tapOn: "Lý do điều chỉnh"
+- inputText: "KT-MB-điều chỉnh thử lượng nước"
+- hideKeyboard
+- tapOn: "Lưu điều chỉnh"
+- extendedWaitUntil:
+    visible: "Đã lưu điều chỉnh."
+    timeout: 20000
+- tapOn: "OK"
+
+# 3. Kiểm lại chi tiết nhật ký: có "Mã kiểm chứng" và lịch sử điều chỉnh có dấu cũ → mới
+- scrollUntilVisible:
+    element: "Mã kiểm chứng"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Mã kiểm chứng"
+- scrollUntilVisible:
+    element: "Lịch sử điều chỉnh"
+    timeout: 20000
+- assertVisible: ".*→.*"
+- takeScreenshot: 03-chi-tiet-co-lich-su-dieu-chinh
+
+# 4. Mở Audit log, tab "Sự kiện điều chỉnh" → kiểm dòng "Sự kiện điều chỉnh" ghi giá trị cũ → mới và lý do
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/audit-log
+- extendedWaitUntil:
+    visible: "Ghi lại các thao tác nhạy cảm.*"
+    timeout: 20000
+- repeat:
+    times: 6
+    while:
+      notVisible: "Sự kiện điều chỉnh"
+    commands:
+      - swipe:
+          from:
+            text: "Tất cả|Xem CCCD|Ghi đè chặn thu hoạch|Thu hồi tem|Phân quyền"
+          direction: LEFT
+- tapOn: "Sự kiện điều chỉnh"
+- extendedWaitUntil:
+    visible: "Sự kiện điều chỉnh"
+    timeout: 20000
+- takeScreenshot: 04-audit-log-dieu-chinh
+- assertVisible: "Sự kiện điều chỉnh"
+- assertVisible: ".*→.*"

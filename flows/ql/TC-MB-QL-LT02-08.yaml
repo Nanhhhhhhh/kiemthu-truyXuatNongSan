@@ -1,0 +1,71 @@
+# TC-MB-QL-LT02-08: Quản trị HTX tích ghi đè có lý do thì tạo được lô B-11 · 200 kg và ghi audit log (UC_LT_01 AF02, BR04).
+# onFlowComplete hủy lô B-11 200 kg vừa tạo để không rác dữ liệu dùng chung.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-huy-lo-moi-nhat
+        THUA: B-11
+        SAN_LUONG: "200"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Thửa B-11"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Thửa B-11"
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "200"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Ghi đè chặn thu hoạch.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Ghi đè chặn thu hoạch.*"
+- scrollUntilVisible:
+    element: "Lý do ghi đè"
+    centerElement: true
+    timeout: 10000
+- tapOn: "Lý do ghi đè"
+- inputText: "Có kết quả kiểm nghiệm dư lượng đạt, cho thu sớm."
+- hideKeyboard
+- takeScreenshot: 01-nhap-ghi-de
+- tapOn: "Tạo lô"
+- extendedWaitUntil:
+    visible: "Đã tạo lô thu hoạch"
+    timeout: 20000
+- takeScreenshot: 02-da-tao-lo-ghi-de
+- tapOn: "OK"
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo
+- extendedWaitUntil:
+    visible: "Thửa B-11 · 200 kg"
+    timeout: 20000
+- assertVisible: "Thửa B-11 · 200 kg"
+- takeScreenshot: 03-lo-b11-trong-danh-sach
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/audit-log
+- extendedWaitUntil:
+    visible: "Ghi đè chặn thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Có kết quả kiểm nghiệm dư lượng đạt, cho thu sớm."
+    centerElement: true
+    timeout: 15000
+- assertVisible: "Ghi đè chặn thu hoạch"
+- assertVisible: "Có kết quả kiểm nghiệm dư lượng đạt, cho thu sớm."
+- takeScreenshot: 04-audit-log-ghi-de

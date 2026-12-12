@@ -1,0 +1,26 @@
+# TC-MB-SX-01-02: Cán bộ kỹ thuật vào tab Thêm thấy đủ 4 mục nhóm Sản xuất và không thấy Sản phẩm & chứng nhận.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Sản xuất"
+    timeout: 20000
+- takeScreenshot: 01-menu-them-ky-thuat
+- assertVisible: "Vùng trồng"
+- assertVisible: "Nông hộ"
+- assertVisible: "Danh mục vật tư"
+- assertVisible: "Quy trình mẫu"
+- scrollUntilVisible:
+    element: "Đăng xuất"
+    timeout: 15000
+- takeScreenshot: 02-menu-them-cuon-xuong
+- assertNotVisible: "Sản phẩm & chứng nhận"

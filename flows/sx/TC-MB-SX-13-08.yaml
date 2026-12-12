@@ -1,0 +1,19 @@
+# TC-MB-SX-13-08: Cán bộ đóng gói mở thẳng màn quy trình bị từ chối với câu SRS.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/quy-trinh
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 30000
+- takeScreenshot: 01-tu-choi-quy-trinh
+- assertNotVisible: "Chỉ xem quy trình, các bước và biểu mẫu."
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

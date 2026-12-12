@@ -1,0 +1,110 @@
+# TC-CHUNG-DEMO-01: OTP (0912345678), thư đặt lại mật khẩu (kythuat@htx-demo.local) và thư mời
+# (kt-mb-moi@htx-demo.local) đều gửi giả lập vào Hộp thư giả lập, mỗi tin ghi kênh, người nhận và nội dung.
+# chay-lai: khong
+# Lưu ý: ca chạm giới hạn tần suất OTP (3 lần/15 phút), cooldown 60 giây đặt lại mật khẩu, và email mời
+# kt-mb-moi@htx-demo.local chỉ mời mới được 1 lần trên cùng CSDL. Mở Hộp thư giả lập bằng tài khoản quản trị
+# nền tảng (tab Tôi › Hộp thư giả lập) để đọc được cả ở chế độ demo lẫn dev.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Ở Đăng nhập tab "Nông hộ", yêu cầu OTP cho 0912345678
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "Nông hộ"
+- tapOn: "09xx xxx xxx"
+- inputText: "0912345678"
+- hideKeyboard
+- tapOn: "Nhận mã OTP"
+- extendedWaitUntil:
+    visible: "Mã 6 số đã gửi tới.*"
+    timeout: 20000
+- takeScreenshot: 01-da-gui-otp
+
+# 2. Ở Quên mật khẩu, gửi yêu cầu cho kythuat@htx-demo.local
+- openLink: exp://127.0.0.1:${METRO}/--/quen-mat-khau
+- extendedWaitUntil:
+    visible: "Quên mật khẩu"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "kythuat@htx-demo.local"
+- hideKeyboard
+- tapOn: "Gửi hướng dẫn"
+- extendedWaitUntil:
+    visible: "Nếu email đã đăng ký, hướng dẫn đặt lại mật khẩu đã được gửi tới hộp thư."
+    timeout: 20000
+- takeScreenshot: 02-da-gui-dat-lai-mk
+
+# 3. Đăng nhập admin@htx-demo.local, mời người dùng kt-mb-moi@htx-demo.local
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tai-khoan/moi
+- extendedWaitUntil:
+    visible: "Mời người dùng"
+    timeout: 20000
+- tapOn: "Họ tên"
+- inputText: "Người Dùng Mời Thử"
+- hideKeyboard
+- tapOn: "Email"
+- inputText: "kt-mb-moi@htx-demo.local"
+- hideKeyboard
+- tapOn: "Chọn vai trò"
+- extendedWaitUntil:
+    visible: "Cán bộ kỹ thuật"
+    timeout: 10000
+- tapOn: "Cán bộ kỹ thuật"
+- tapOn: "Gửi lời mời"
+- extendedWaitUntil:
+    visible: "Đã gửi lời mời tới kt-mb-moi@htx-demo.local."
+    timeout: 20000
+- takeScreenshot: 03-da-gui-loi-moi
+- tapOn: "OK"
+
+# 4. Đăng xuất, đăng nhập Quản trị nền tảng → tab "Tôi" › "Hộp thư giả lập" → kiểm đủ 3 tin mới
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 60000
+- tapOn: "Tôi"
+- extendedWaitUntil:
+    visible: "Hộp thư giả lập"
+    timeout: 15000
+- tapOn: "Hộp thư giả lập"
+- extendedWaitUntil:
+    visible: "Hộp thư giả lập"
+    timeout: 15000
+
+# Tin 1 (mới nhất): thư mời gửi tới kt-mb-moi@htx-demo.local
+- extendedWaitUntil:
+    visible: ".*kt-mb-moi@htx-demo\\.local.*"
+    timeout: 45000
+- assertVisible: ".*kt-mb-moi@htx-demo.local.*"
+- takeScreenshot: 04-hop-thu-thu-moi
+
+# Tin 2: thư đặt lại mật khẩu gửi tới kythuat@htx-demo.local
+- scrollUntilVisible:
+    element: ".*kythuat@htx-demo\\.local.*"
+    timeout: 30000
+- assertVisible: ".*kythuat@htx-demo.local.*"
+- takeScreenshot: 05-hop-thu-dat-lai-mk
+
+# Tin 3: tin SMS OTP gửi tới số 0912345678 (hiện 0912345678 hoặc +84912345678)
+- scrollUntilVisible:
+    element: ".*912345678.*"
+    timeout: 30000
+- assertVisible: ".*912345678.*"
+- takeScreenshot: 06-hop-thu-otp

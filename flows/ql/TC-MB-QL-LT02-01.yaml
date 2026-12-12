@@ -1,0 +1,55 @@
+# TC-MB-QL-LT02-01: Tạo lô thu hoạch 500 kg từ thửa A-06 đã đủ cách ly (UC_LT_01 MF01, BR05).
+# Dự kiến Fail theo đặc tả mobile: hộp thông báo ghi "Đã tạo lô thu hoạch" + mã, khác mẫu SRS "Đã tạo lô [mã lô]."
+# PHẢI chạy TRƯỚC TC-MB-QL-NK04-08 (để A-06 đang Sẵn sàng). onFlowComplete hủy lô A-06 500 kg vừa tạo.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-huy-lo-moi-nhat
+        THUA: A-06
+        SAN_LUONG: "500"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Lô & tem"
+- extendedWaitUntil:
+    visible: "Tạo lô"
+    timeout: 20000
+- tapOn: "Tạo lô"
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Thửa A-06"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Thửa A-06"
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "500"
+- hideKeyboard
+- takeScreenshot: 01-nhap-tao-lo-a06
+- tapOn: "Tạo lô"
+- extendedWaitUntil:
+    visible: "Đã tạo lô.*"
+    timeout: 20000
+- takeScreenshot: 02-thong-bao-tao-lo
+- assertVisible: "Đã tạo lô .*"
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Thửa A-06 · 500 kg"
+    timeout: 20000
+- assertVisible: "Thửa A-06 · 500 kg"
+- assertVisible: "Chưa đóng gói"
+- takeScreenshot: 03-lo-moi-trong-danh-sach

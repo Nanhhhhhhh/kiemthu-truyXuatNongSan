@@ -1,0 +1,36 @@
+# TC-MB-QL-LT02-10: Chưa chọn thửa khi tạo lô thì báo EX02, giữ nguyên sản lượng 300 đã nhập (UC_LT_01 EX02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "300"
+- hideKeyboard
+- tapOn: "Tạo lô"
+- scrollUntilVisible:
+    element: "Vui lòng chọn thửa."
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng chọn thửa."
+- scrollUntilVisible:
+    element: "300"
+    centerElement: true
+    timeout: 15000
+- assertVisible: "300"
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- takeScreenshot: 01-loi-chua-chon-thua

@@ -1,0 +1,29 @@
+# TC-MB-SX-09-03: Bỏ trống họ tên, số điện thoại, CCCD ở màn Thêm nông hộ thì báo lỗi từng ô và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho/them
+- extendedWaitUntil:
+    visible: "Họ và tên"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Lưu nông hộ"
+    timeout: 20000
+- tapOn: "Lưu nông hộ"
+- scrollUntilVisible:
+    element: "Vui lòng nhập Họ và tên."
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 01-loi-bo-trong-nong-ho
+- assertVisible: "Vui lòng nhập Họ và tên."
+- assertVisible: "Vui lòng nhập Số điện thoại."
+- assertVisible: "Vui lòng nhập Số CCCD."
+- assertNotVisible: "Đã lưu nông hộ."

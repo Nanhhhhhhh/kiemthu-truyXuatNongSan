@@ -1,0 +1,44 @@
+# TC-MB-QT-04-12: bấm quay lại khi đang nhập ở màn Mời người dùng thì về danh sách và không tạo tài khoản.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "\\+ Mời người dùng"
+    timeout: 30000
+- tapOn: "\\+ Mời người dùng"
+- extendedWaitUntil:
+    visible: "Gửi lời mời"
+    timeout: 15000
+- tapOn: "Họ tên"
+- inputText: "Huy Bo"
+- hideKeyboard
+- tapOn: "Email"
+- inputText: "huybo@htx-demo.local"
+- hideKeyboard
+- tapOn: "Chọn vai trò"
+- extendedWaitUntil:
+    visible: "Chỉ xem"
+    timeout: 10000
+- tapOn: "Chỉ xem"
+- takeScreenshot: 01-truoc-quay-lai
+- tapOn: "Navigate up"
+- extendedWaitUntil:
+    visible: "Tài khoản & phân quyền"
+    timeout: 15000
+- assertVisible: "Tài khoản & phân quyền"
+- assertNotVisible: ".*huybo@htx-demo.local.*"
+- assertNotVisible: "Huy Bo"
+- takeScreenshot: 02-ve-danh-sach

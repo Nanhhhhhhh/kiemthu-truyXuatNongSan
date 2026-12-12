@@ -1,0 +1,49 @@
+# TC-MB-QT-02-07: MST 9 chữ số bị từ chối với câu lỗi của SRS ("Mã số thuế phải gồm 10 chữ số.").
+# App hiện kiểm 10 hoặc 13 chữ số và báo "Mã số thuế phải gồm 10 hoặc 13 chữ số." (ghi_chu: dự kiến Fail).
+# Ô "Mã số thuế (MST)" có required=true; thoát dấu ngoặc đơn khi tìm bằng regex.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Mã số thuế \\(MST\\)"
+    timeout: 15000
+- longPressOn: "Mã số thuế \\(MST\\)"
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 20
+- inputText: "012345678"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Số giấy ĐKKD"
+    timeout: 10000
+- tapOn: "Số giấy ĐKKD"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- takeScreenshot: 01-loi-mst-9-so
+- assertNotVisible: ".*Đúng định dạng.*"
+- assertNotVisible: "Đã lưu hồ sơ đơn vị."
+- assertVisible: "Mã số thuế phải gồm 10 chữ số."

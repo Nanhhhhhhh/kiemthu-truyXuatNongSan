@@ -1,0 +1,39 @@
+# TC-MB-QT-03-08: thêm vai trò riêng không chọn quyền nào thì báo "Vui lòng chọn ít nhất một quyền." (SRS EX07).
+# Đặc tả mobile chưa có MF04 "+ Thêm vai trò" (ghi_chu: dự kiến Fail ở bước tìm nút).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Ma trận phân quyền"
+    timeout: 30000
+- tapOn: "Ma trận phân quyền"
+- extendedWaitUntil:
+    visible: "Quản trị HTX"
+    timeout: 15000
+- takeScreenshot: 01-ma-tran-phan-quyen
+- scrollUntilVisible:
+    element: "\\+ Thêm vai trò"
+    timeout: 10000
+- tapOn: "\\+ Thêm vai trò"
+- tapOn: "Tên vai trò"
+- inputText: "Vai tro rong"
+- hideKeyboard
+- tapOn: "Lưu vai trò"
+- extendedWaitUntil:
+    visible: "Vui lòng chọn ít nhất một quyền."
+    timeout: 15000
+- assertVisible: "Vui lòng chọn ít nhất một quyền."
+- takeScreenshot: 02-khong-chon-quyen

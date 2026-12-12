@@ -1,0 +1,45 @@
+# TC-MB-SX-12-09: Vật tư trùng nhóm, tên thương mại, hoạt chất với mục dùng chung (khác hoa thường) thì không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu/them?loai=PESTICIDE
+- extendedWaitUntil:
+    visible: "Tên thương mại"
+    timeout: 30000
+- tapOn:
+    text: "Tên thương mại"
+    index: 1
+- inputText: "[tên thuốc a]"
+- hideKeyboard
+- tapOn:
+    text: "Hoạt chất"
+    index: 1
+- inputText: "[hoạt chất a]"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Thời gian cách ly.*ngày.*"
+    timeout: 15000
+- tapOn:
+    text: "Thời gian cách ly.*ngày.*"
+    index: 1
+- inputText: "7"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Không thực hiện được"
+    timeout: 20000
+- takeScreenshot: 01-loi-trung-vat-tu
+- assertVisible: "Không thực hiện được"
+- assertVisible: "Vật tư này đã có trong danh mục."
+- tapOn: "OK"

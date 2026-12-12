@@ -1,0 +1,50 @@
+# TC-MB-QL-NK02-11: Lý do điều chỉnh 4 ký tự ("sửa1") bị từ chối với câu EX04 (UC_NK_03 EX04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tim-nhat-ky
+      TAB: APPROVED
+      BUOC: fertilizing
+      THUA: A-03
+      DA_DIEU_CHINH: "true"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhat-ky/${output.entryId}
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Điều chỉnh"
+- extendedWaitUntil:
+    visible: "Điều chỉnh nhật ký"
+    timeout: 10000
+- tapOn: "Thời gian thực hiện"
+- extendedWaitUntil:
+    visible: "Lượng bón.*"
+    timeout: 10000
+- tapOn: "Lượng bón.*"
+- tapOn: "Giá trị mới.*"
+- inputText: "41"
+- hideKeyboard
+- tapOn: "Lý do điều chỉnh"
+- inputText: "sửa1"
+- hideKeyboard
+- tapOn: "Lưu điều chỉnh"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập lý do điều chỉnh.*"
+    timeout: 10000
+- assertVisible: "Vui lòng nhập lý do điều chỉnh .*tối thiểu 5 ký tự.*"
+- assertNotVisible: "Đã lưu điều chỉnh."
+- takeScreenshot: 01-loi-ly-do-4-ky-tu

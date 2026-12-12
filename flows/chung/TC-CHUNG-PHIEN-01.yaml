@@ -1,0 +1,88 @@
+# TC-CHUNG-PHIEN-01: tắt hẳn app rồi mở lại vẫn còn phiên cho cả 3 khu (Quản lý, Nông hộ, Nền tảng);
+# Trang chủ hiện thẻ "Đang đăng nhập · <vai trò>", bấm "Vào khu làm việc" vào đúng khu và tải được dữ liệu.
+# Lưu ý: đăng nhập nhanh chỉ dùng để dựng phiên, không thay cho ca kiểm chức năng đăng nhập.
+# Đặc tả Điều hướng và phiên ghi app mở lại dừng ở Trang chủ (không tự chuyển vào khu), ảnh 01/03/05 ghi nhận
+# trạng thái mở lại của từng vai trò.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Khu Quản lý (admin@htx-demo.local)
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}
+- extendedWaitUntil:
+    visible: "Đang đăng nhập.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Vào khu làm việc"
+    timeout: 20000
+- assertVisible: "Đang đăng nhập.*"
+- assertVisible: "Vào khu làm việc"
+- takeScreenshot: 01-mo-lai-quan-ly
+- tapOn: "Vào khu làm việc"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 30000
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- takeScreenshot: 02-vao-khu-quan-ly
+
+# 2. Khu Nông hộ (nongho@htx-demo.local)
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}
+- extendedWaitUntil:
+    visible: "Đang đăng nhập.*Nông hộ"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Vào khu làm việc"
+    timeout: 20000
+- assertVisible: "Đang đăng nhập.*Nông hộ"
+- assertVisible: "Vào khu làm việc"
+- takeScreenshot: 03-mo-lai-nong-ho
+- tapOn: "Vào khu làm việc"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 30000
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- takeScreenshot: 04-vao-khu-nong-ho
+
+# 3. Khu Nền tảng (platform@agri.local)
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 60000
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}
+- extendedWaitUntil:
+    visible: "Đang đăng nhập.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Vào khu làm việc"
+    timeout: 20000
+- assertVisible: "Đang đăng nhập.*"
+- assertVisible: "Vào khu làm việc"
+- takeScreenshot: 05-mo-lai-nen-tang
+- tapOn: "Vào khu làm việc"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 30000
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- takeScreenshot: 06-vao-khu-nen-tang

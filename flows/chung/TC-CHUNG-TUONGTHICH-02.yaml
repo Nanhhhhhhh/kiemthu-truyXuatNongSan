@@ -1,0 +1,132 @@
+# TC-CHUNG-TUONGTHICH-02: mở toàn bộ 8 màn khu Nông hộ (MB-NH-01..08) trên emulator 320×640, vuốt ngang ở giữa
+# màn và cuộn dọc hết màn, chụp ảnh từng màn để kiểm không cuộn ngang, 3 ô công việc mỗi hàng ở Trang chính đủ
+# nhãn không chồng chữ, biểu mẫu Ghi nhật ký và ảnh chụp vừa bề ngang.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+
+# 1. MB-NH-01: Trang chính (6 ô công việc 3×2: Gieo trồng, Bón phân, Phun thuốc, Tưới, Thu hoạch, Khác)
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- assertVisible: "Trang chính"
+- scrollUntilVisible:
+    element: "Ghi nhật ký hôm nay"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Gieo trồng"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Bón phân"
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Phun thuốc"
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Tưới"
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Thu hoạch"
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "Khác"
+    timeout: 5000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 01-mb-nh-01-trang-chinh-o-cong-viec
+- scrollUntilVisible:
+    element: "Đã ghi gần đây"
+    timeout: 15000
+- takeScreenshot: 01b-mb-nh-01-trang-chinh-cuoi
+
+# 2. MB-NH-02: Ghi nhật ký (Phun thuốc trên vụ A-04)
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/ghi/00000000-0000-7000-8013-000000000002/spraying
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 30000
+- assertVisible: "Ghi nhật ký"
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 02-mb-nh-02-ghi-nhat-ky-dau
+- scrollUntilVisible:
+    element: "Lưu nhật ký"
+    timeout: 20000
+- takeScreenshot: 02b-mb-nh-02-ghi-nhat-ky-cuoi
+
+# 3. MB-NH-03: Kiểm tra cách ly trước khi ghi thu hoạch (vụ A-03)
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/ghi/00000000-0000-7000-8013-000000000001/harvesting
+- extendedWaitUntil:
+    visible: "Sản lượng.*|Chưa được thu hoạch.*|Ghi sai ngày phun.*"
+    timeout: 30000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 03-mb-nh-03-thu-hoach
+
+# 4. MB-NH-04: Nhật ký
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/nhat-ky
+- extendedWaitUntil:
+    visible: "Trạng thái"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Bón phân.*|Tưới.*|Thu hoạch.*|Gieo trồng.*|Phun thuốc.*"
+    timeout: 20000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 04-mb-nh-04-nhat-ky
+
+# 5. MB-NH-05: Chi tiết nhật ký (mở thẻ nhật ký đầu tiên để kiểm cả khối ảnh)
+- tapOn: "Bón phân.*|Tưới.*|Thu hoạch.*|Gieo trồng.*|Phun thuốc.*"
+- extendedWaitUntil:
+    visible: "Thời gian thực hiện"
+    timeout: 20000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 05-mb-nh-05-chi-tiet-nhat-ky-dau
+- scrollUntilVisible:
+    element: "Ảnh.*"
+    timeout: 15000
+- takeScreenshot: 05b-mb-nh-05-chi-tiet-nhat-ky-anh
+
+# 6. MB-NH-06: Thửa của tôi
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/thua
+- extendedWaitUntil:
+    visible: "Xem vụ và đặt nhắc thu hoạch"
+    timeout: 20000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 06-mb-nh-06-thua
+
+# 7. MB-NH-07: Chi tiết vụ (vụ A-03)
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/thua/00000000-0000-7000-8013-000000000001
+- extendedWaitUntil:
+    visible: "Cách ly và nhắc thu hoạch"
+    timeout: 20000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 07-mb-nh-07-chi-tiet-vu-dau
+- scrollUntilVisible:
+    element: "Xem nhật ký của vụ"
+    timeout: 20000
+- takeScreenshot: 07b-mb-nh-07-chi-tiet-vu-cuoi
+
+# 8. MB-NH-08: Tôi
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/toi
+- extendedWaitUntil:
+    visible: "Họ tên"
+    timeout: 20000
+- swipe:
+    start: "85%,50%"
+    end: "15%,50%"
+- takeScreenshot: 08-mb-nh-08-toi

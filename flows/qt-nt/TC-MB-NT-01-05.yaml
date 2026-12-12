@@ -1,0 +1,38 @@
+# TC-MB-NT-01-05: tab "Đang hoạt động" hiện HTX Thí điểm và HTX B; chi tiết HTX Thí điểm không có nút
+# "Duyệt", "Từ chối" (ghi nhận nút "Tạm ngừng" trên ảnh 02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- repeat:
+    while:
+      notVisible: "Đang hoạt động.*"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Đang hoạt động.*"
+- extendedWaitUntil:
+    visible: "HTX Thí điểm.*"
+    timeout: 20000
+- assertVisible: "HTX Thí điểm.*"
+- assertVisible: "HTX B.*"
+- takeScreenshot: 01-dang-hoat-dong
+- tapOn: "HTX Thí điểm.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Tạm ngừng"
+    timeout: 15000
+- assertNotVisible: "Duyệt"
+- assertNotVisible: "Từ chối"
+- takeScreenshot: 02-chi-tiet-htx-thi-diem

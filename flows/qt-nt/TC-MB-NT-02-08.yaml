@@ -1,0 +1,44 @@
+# TC-MB-NT-02-08: nhập lý do từ chối dưới 10 ký tự ("Thieu") -> báo lỗi EX02, hộp vẫn mở, lý do giữ nguyên,
+# HTX A vẫn ở "Chờ duyệt".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- scrollUntilVisible:
+    element: "HTX A.*"
+    timeout: 15000
+- tapOn: "HTX A.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Từ chối"
+    timeout: 15000
+- tapOn: "Từ chối"
+- extendedWaitUntil:
+    visible: "Xác nhận từ chối"
+    timeout: 10000
+- tapOn: "Lý do từ chối"
+- inputText: "Thieu"
+- hideKeyboard
+- tapOn: "Xác nhận từ chối"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập lý do từ chối.*"
+    timeout: 10000
+- assertVisible: "Vui lòng nhập lý do từ chối .*ít nhất 10 ký tự.*"
+- assertVisible: "Thieu"
+- takeScreenshot: 01-ly-do-ngan
+- tapOn: "Huỷ"
+- scrollUntilVisible:
+    element: "Chờ duyệt"
+    direction: UP
+    timeout: 10000
+- assertVisible: "Chờ duyệt"
+- takeScreenshot: 02-van-cho-duyet

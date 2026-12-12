@@ -1,4 +1,34 @@
 {
+ "TC-CHUNG-BAOMAT-11": {
+  "bug": null,
+  "comment": "Yêu cầu về hạ tầng máy chủ, không quan sát được từ app mobile. Bản cô lập chạy trên máy cá nhân, không phải máy chủ triển khai thật.",
+  "evidence": null,
+  "ghi_chu": "Yêu cầu về hạ tầng máy chủ, không quan sát được từ app mobile. Bản cô lập chạy trên máy cá nhân, không phải máy chủ triển khai thật.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-CHUNG-TUONGTHICH-05": {
+  "bug": null,
+  "comment": "NFR02 chỉ áp dụng cho web quản trị trên màn máy tính; app mobile không có màn 1280px hay bảng nhiều cột. Ngoài phạm vi kiểm thử app mobile.",
+  "evidence": null,
+  "ghi_chu": "NFR02 chỉ áp dụng cho web quản trị trên màn máy tính; app mobile không có màn 1280px hay bảng nhiều cột. Ngoài phạm vi kiểm thử app mobile.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-CHUNG-TUONGTHICH-06": {
+  "bug": null,
+  "comment": "NFR03 là bố cục web. Trên mobile menu trái được thay bằng thanh tab và lưới ô menu Thêm (đặc tả 05, MB-QT-01), không có thanh đầu trang như web.",
+  "evidence": null,
+  "ghi_chu": "NFR03 là bố cục web. Trên mobile menu trái được thay bằng thanh tab và lưới ô menu Thêm (đặc tả 05, MB-QT-01), không có thanh đầu trang như web.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
  "TC-MB-CK-01-01": {
   "bug": "BUG-01",
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Biết rõ nông sản bạn mua đến từ đâu\" is visible Lỗi sản phẩm, tái hiện 3/3 lần: deep link / khi chưa đăng nhập mở màn Đăng nhập, không phải Trang chủ (ảnh step-016). Các mục còn lại của Trang chủ chưa kiểm được do chặn ở bước đầu.",
@@ -415,6 +445,16 @@
   "sec": 5,
   "status": "Pass"
  },
+ "TC-MB-CK-01-13": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-CK-01-13, TC-MB-CK-01-14.",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-CK-01-13, TC-MB-CK-01-14.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
  "TC-MB-CK-01-22": {
   "bug": "BUG-05",
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: false is true Lỗi sản phẩm, tái hiện 3/3 lần: sau khi xác nhận đăng xuất ở mục Tôi, app về Trang chủ công khai chứ không về màn Đăng nhập (ảnh 02). Phần phiên kết thúc đạt: deep link /nong-dan sau đó ra màn Đăng nhập, không vào lại khu nông dân (ảnh 03). Tiền điều kiện đăng nhập bằng đăng nhập nhanh như ca ghi.",
@@ -470,6 +510,26 @@
   "phan_loai": true,
   "sec": 33,
   "status": "Fail"
+ },
+ "TC-MB-CK-02-01": {
+  "bug": null,
+  "comment": "Cần thiết bị thật có camera và tem QR in thật; emulator không quét được tem in (HUONG-DAN-VIET: camera quét tem in thật).",
+  "evidence": null,
+  "ghi_chu": "Cần thiết bị thật có camera và tem QR in thật; emulator không quét được tem in (HUONG-DAN-VIET: camera quét tem in thật).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-CK-02-07": {
+  "bug": null,
+  "comment": "Cần thiết bị thật có camera và tem QR in thật; emulator không quét được tem in (HUONG-DAN-VIET: camera quét tem in thật).",
+  "evidence": null,
+  "ghi_chu": "Cần thiết bị thật có camera và tem QR in thật; emulator không quét được tem in (HUONG-DAN-VIET: camera quét tem in thật).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
  },
  "TC-MB-CK-02-08": {
   "bug": null,
@@ -932,6 +992,16 @@
   "sec": 29,
   "status": "Fail"
  },
+ "TC-MB-CK-04-09": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF03 Quét tem khác: dùng nút quay lại).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF03 Quét tem khác: dùng nút quay lại).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
  "TC-MB-CK-04-10": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
@@ -1043,6 +1113,16 @@
   "phan_loai": true,
   "sec": 28,
   "status": "Fail"
+ },
+ "TC-MB-CK-04-22": {
+  "bug": null,
+  "comment": "Cần máy thật, camera thật và bản build có App Links/Universal Links; Expo Go trên emulator không đăng ký intent filter tsng.hopphu.vn.",
+  "evidence": null,
+  "ghi_chu": "Cần máy thật, camera thật và bản build có App Links/Universal Links; Expo Go trên emulator không đăng ký intent filter tsng.hopphu.vn.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
  },
  "TC-MB-CK-05-01": {
   "bug": null,
@@ -2311,6 +2391,26 @@
   "sec": 36,
   "status": "Pass"
  },
+ "TC-MB-NH-03-19": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ: Phía máy chủ, không có màn mobile).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ: Phía máy chủ, không có màn mobile).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-NH-03-20": {
+  "bug": null,
+  "comment": "Phải làm hỏng kênh gửi tin phía máy chủ (thao tác phá hủy ngoài phạm vi app mobile); mobile không có màn cho trạng thái lịch nhắc.",
+  "evidence": null,
+  "ghi_chu": "Phải làm hỏng kênh gửi tin phía máy chủ (thao tác phá hủy ngoài phạm vi app mobile); mobile không có màn cho trạng thái lịch nhắc.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
  "TC-MB-NH-03-21": {
   "bug": "BUG-19",
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible Lỗi sản phẩm, tái hiện 2/2 lần: cán bộ đóng gói mở /--/nong-dan/ghi/<vụ A-03>/harvesting thì app đưa về Trang chủ công khai (thẻ \"Đang đăng nhập · Cán bộ đóng gói\"), không hiện câu EX06. Không lộ dữ liệu cách ly hay biểu mẫu. Đã tự xem ảnh 01-man-thuc-te.",
@@ -2393,6 +2493,1265 @@
   "phan_loai": true,
   "sec": 41,
   "status": "Fail"
+ },
+ "TC-MB-NT-01-10": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_05 AF04: Bỏ theo phạm vi đã duyệt).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_05 AF04: Bỏ theo phạm vi đã duyệt).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-NT-04-11": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-NT-04-11, TC-MB-NT-04-12, TC-MB-NT-04-13, TC-MB-NT-04-14.",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-NT-04-11, TC-MB-NT-04-12, TC-MB-NT-04-13, TC-MB-NT-04-14.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-QL-TQ01-22": {
+  "bug": null,
+  "comment": "Cần tiêm lỗi riêng một khối số liệu ở backend (failedSections); bản cô lập không có công cụ gây lỗi từng khối, tắt mạng làm lỗi cả màn.",
+  "evidence": null,
+  "ghi_chu": "Cần tiêm lỗi riêng một khối số liệu ở backend (failedSections); bản cô lập không có công cụ gây lỗi từng khối, tắt mạng làm lỗi cả màn.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-QT-06-23": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-QT-06-24": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-QT-06-25": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-SX-01-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-01-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-01-02",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 25
+   }
+  ],
+  "phan_loai": true,
+  "sec": 25,
+  "status": "Pass"
+ },
+ "TC-MB-SX-01-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-01-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-01-03",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 27
+   }
+  ],
+  "phan_loai": true,
+  "sec": 27,
+  "status": "Pass"
+ },
+ "TC-MB-SX-02-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-02-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-02-04",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-SX-03-02": {
+  "bug": "BUG-23",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: false is true Tái hiện 2/2: dòng Chứng nhận hiện mã nội bộ viết hoa 'VIETGAP' thay vì tên loại 'VietGAP' (xác nhận cả bằng mắt trên ảnh 01 và copyTextFrom, CH-SX-11).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-03-02",
+  "ghi_chu": "Tái hiện 2/2: dòng Chứng nhận hiện mã nội bộ viết hoa 'VIETGAP' thay vì tên loại 'VietGAP' (xác nhận cả bằng mắt trên ảnh 01 và copyTextFrom, CH-SX-11).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-03-02",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 22
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-03-02",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 22
+   }
+  ],
+  "phan_loai": true,
+  "sec": 22,
+  "status": "Fail"
+ },
+ "TC-MB-SX-03-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-03-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-03-04",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 22
+   }
+  ],
+  "phan_loai": true,
+  "sec": 22,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-04",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-05": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-04-05",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-05",
+    "hong": "Assertion is false: \"Lưu\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 60
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-04-05",
+    "hong": null,
+    "luc": "2026-12-12T19:59:19",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 44
+   }
+  ],
+  "phan_loai": true,
+  "sec": 44,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-09",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-09",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 42
+   }
+  ],
+  "phan_loai": true,
+  "sec": 42,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-MB-SX-04-12",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-12",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-04-12",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-04-12",
+    "hong": "Assertion is false: \"3 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:17:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 53
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-MB-SX-04-12",
+    "hong": null,
+    "luc": "2026-12-12T20:23:28",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 55
+   }
+  ],
+  "phan_loai": true,
+  "sec": 55,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-13": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-13",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-13",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 43
+   }
+  ],
+  "phan_loai": true,
+  "sec": 43,
+  "status": "Pass"
+ },
+ "TC-MB-SX-04-17": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Trả lời CH-SX-05: ô Loại không khóa nhưng backend chặn lưu bằng 'Không đổi được loại của vùng đã có thửa.'; hủy thay đổi giữ nguyên Vùng trồng và thửa T-01.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-MB-SX-04-17",
+  "ghi_chu": "Trả lời CH-SX-05: ô Loại không khóa nhưng backend chặn lưu bằng 'Không đổi được loại của vùng đã có thửa.'; hủy thay đổi giữ nguyên Vùng trồng và thửa T-01.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-04-17",
+    "hong": "Assertion is false: \"Vùng xoài Kiểm thử\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-04-17",
+    "hong": "Assertion is false: \"Vùng xoài Kiểm thử\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-04-17",
+    "hong": "Assertion is false: \"Thửa của vùng trồng\" is visible",
+    "luc": "2026-12-12T20:17:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-MB-SX-04-17",
+    "hong": "Assertion is false: \"Thửa của vùng trồng\" is visible",
+    "luc": "2026-12-12T20:23:28",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-MB-SX-04-17",
+    "hong": null,
+    "luc": "2026-12-12T20:30:08",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 45
+   }
+  ],
+  "phan_loai": true,
+  "sec": 45,
+  "status": "Pass"
+ },
+ "TC-MB-SX-06-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-06-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-02",
+    "hong": "Assertion is false: \"Thửa phải nằm trọn trong ranh giới vùng.\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 51
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-06-02",
+    "hong": "Assertion is false: \"Thửa phải nằm trọn trong ranh giới vùng.\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-06-02",
+    "hong": null,
+    "luc": "2026-12-12T20:17:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 35
+   }
+  ],
+  "phan_loai": true,
+  "sec": 35,
+  "status": "Pass"
+ },
+ "TC-MB-SX-06-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-03",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 36
+   }
+  ],
+  "phan_loai": true,
+  "sec": 36,
+  "status": "Pass"
+ },
+ "TC-MB-SX-06-08": {
+  "bug": "BUG-24",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Đã lưu thửa.\" is visible Tái hiện 2/2: xóa trắng Vụ hiện tại ở thửa T-01 đã có vụ bị chặn với 'Vui lòng nhập Vụ hiện tại.' dù SRS MH02 STT 6 khai không bắt buộc (CH-SX-08).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-06-08",
+  "ghi_chu": "Tái hiện 2/2: xóa trắng Vụ hiện tại ở thửa T-01 đã có vụ bị chặn với 'Vui lòng nhập Vụ hiện tại.' dù SRS MH02 STT 6 khai không bắt buộc (CH-SX-08).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-08",
+    "hong": "Assertion is false: \"Đã lưu thửa.\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 50
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-06-08",
+    "hong": "Assertion is false: \"Đã lưu thửa.\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 51
+   }
+  ],
+  "phan_loai": true,
+  "sec": 51,
+  "status": "Fail"
+ },
+ "TC-MB-SX-06-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-09",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-09",
+    "hong": null,
+    "luc": "2026-12-12T19:48:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 33
+   }
+  ],
+  "phan_loai": true,
+  "sec": 33,
+  "status": "Pass"
+ },
+ "TC-MB-SX-07-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-203640/2026-12-12_203652/TC-MB-SX-07-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-07-04",
+    "hong": "Element not found: Text matching regex: Xem CCCD, Below: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:35:09",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 47
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194339/2026-12-12_194351/TC-MB-SX-07-04",
+    "hong": "Element not found: Text matching regex: Xem CCCD, Below: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:43:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 48
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-07-04",
+    "hong": "Assertion is false: \"079200000004\" is visible",
+    "luc": "2026-12-12T20:06:14",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 51
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-07-04",
+    "hong": "Assertion is false: \"079200000004\" is visible",
+    "luc": "2026-12-12T20:12:31",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 51
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-07-04",
+    "hong": "No visible element found: \"Xem CCCD\"",
+    "luc": "2026-12-12T20:17:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 60
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-MB-SX-07-04",
+    "hong": "No visible element found: \"Xem CCCD\"",
+    "luc": "2026-12-12T20:23:28",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 61
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-MB-SX-07-04",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-12T20:30:08",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 49
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203338/2026-12-12_203351/TC-MB-SX-07-04",
+    "hong": "Assertion is false: false is true",
+    "luc": "2026-12-12T20:33:38",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 48
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203640/2026-12-12_203652/TC-MB-SX-07-04",
+    "hong": null,
+    "luc": "2026-12-12T20:36:40",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 48
+   }
+  ],
+  "phan_loai": true,
+  "sec": 48,
+  "status": "Pass"
+ },
+ "TC-MB-SX-07-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-07-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-07-08",
+    "hong": "No visible element found: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:35:09",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 42
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194339/2026-12-12_194351/TC-MB-SX-07-08",
+    "hong": "No visible element found: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:43:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 42
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-07-08",
+    "hong": null,
+    "luc": "2026-12-12T20:06:14",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 31
+   }
+  ],
+  "phan_loai": true,
+  "sec": 31,
+  "status": "Pass"
+ },
+ "TC-MB-SX-07-11": {
+  "bug": null,
+  "comment": "Cần làm hỏng việc ghi bảng audit log ở backend (khóa bảng hoặc dừng CSDL giữa chừng), là thao tác phá hủy ngoài phạm vi app; bản cô lập không có công cụ tiêm lỗi này.",
+  "evidence": null,
+  "ghi_chu": "Cần làm hỏng việc ghi bảng audit log ở backend (khóa bảng hoặc dừng CSDL giữa chừng), là thao tác phá hủy ngoài phạm vi app; bản cô lập không có công cụ tiêm lỗi này.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-SX-08-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Đưa app ra nền rồi mở lại bằng phím Power tắt/bật màn (AVD lockscreen.disabled=1, kích hoạt cùng AppState 'background' -> 'active' như phím Home, tránh Expo Go launchApp mở HomeActivity); dải CCCD ẩn sạch.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-MB-SX-08-02",
+  "ghi_chu": "Đưa app ra nền rồi mở lại bằng phím Power tắt/bật màn (AVD lockscreen.disabled=1, kích hoạt cùng AppState 'background' -> 'active' như phím Home, tránh Expo Go launchApp mở HomeActivity); dải CCCD ẩn sạch.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-08-02",
+    "hong": "Element not found: Text matching regex: Chi tiết nông hộ, Below: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:35:09",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 48
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194339/2026-12-12_194351/TC-MB-SX-08-02",
+    "hong": "Element not found: Text matching regex: Chi tiết nông hộ, Below: \"Lê Văn Hùng\"",
+    "luc": "2026-12-12T19:43:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 47
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-08-02",
+    "hong": "No visible element found: \"079200000004\"",
+    "luc": "2026-12-12T20:06:14",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 53
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-08-02",
+    "hong": "No visible element found: \"079200000004\"",
+    "luc": "2026-12-12T20:12:31",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 54
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-MB-SX-08-02",
+    "hong": "Assertion is false: \"Chi tiết nông hộ\" is visible",
+    "luc": "2026-12-12T20:17:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-MB-SX-08-02",
+    "hong": "Assertion is false: \"Chi tiết nông hộ\" is visible",
+    "luc": "2026-12-12T20:23:28",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-MB-SX-08-02",
+    "hong": null,
+    "luc": "2026-12-12T20:30:08",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 36
+   }
+  ],
+  "phan_loai": true,
+  "sec": 36,
+  "status": "Pass"
+ },
+ "TC-MB-SX-09-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-03",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 23
+   }
+  ],
+  "phan_loai": true,
+  "sec": 23,
+  "status": "Pass"
+ },
+ "TC-MB-SX-09-11": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-11",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-11",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Pass"
+ },
+ "TC-MB-SX-09-14": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-14",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-09-14",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 36
+   }
+  ],
+  "phan_loai": true,
+  "sec": 36,
+  "status": "Pass"
+ },
+ "TC-MB-SX-10-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-04",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 28
+   }
+  ],
+  "phan_loai": true,
+  "sec": 28,
+  "status": "Pass"
+ },
+ "TC-MB-SX-10-05": {
+  "bug": "BUG-22",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible Tái hiện 2/2: màn từ chối hiện 'Bạn không có quyền truy cập trang này.' thay câu SRS 'Bạn không có quyền thực hiện thao tác này.' (CH-SX-01); dữ liệu và nút Thêm vật tư bị ẩn đúng.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-10-05",
+  "ghi_chu": "Tái hiện 2/2: màn từ chối hiện 'Bạn không có quyền truy cập trang này.' thay câu SRS 'Bạn không có quyền thực hiện thao tác này.' (CH-SX-01); dữ liệu và nút Thêm vật tư bị ẩn đúng.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-05",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-12T19:21:56",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 39
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-10-05",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-12T19:31:03",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 39
+   }
+  ],
+  "phan_loai": true,
+  "sec": 39,
+  "status": "Fail"
+ },
+ "TC-MB-SX-10-07": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-10-07, TC-MB-SX-10-08, TC-MB-SX-10-09, TC-MB-SX-10-10.",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-10-07, TC-MB-SX-10-08, TC-MB-SX-10-09, TC-MB-SX-10-10.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-SX-11-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-11-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-11-01",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 24
+   }
+  ],
+  "phan_loai": true,
+  "sec": 24,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-12-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-03",
+    "hong": "Assertion is false: \"Cấm sử dụng\" is visible",
+    "luc": "2026-12-12T19:21:56",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 70
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-12-03",
+    "hong": "Assertion is false: \"Cấm sử dụng\" is visible",
+    "luc": "2026-12-12T19:31:03",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 70
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-12-03",
+    "hong": null,
+    "luc": "2026-12-12T20:06:14",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 54
+   }
+  ],
+  "phan_loai": true,
+  "sec": 54,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-04",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 42
+   }
+  ],
+  "phan_loai": true,
+  "sec": 42,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-06",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-06",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 40
+   }
+  ],
+  "phan_loai": true,
+  "sec": 40,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-09",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-09",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-10",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 40
+   }
+  ],
+  "phan_loai": true,
+  "sec": 40,
+  "status": "Pass"
+ },
+ "TC-MB-SX-12-11": {
+  "bug": "BUG-25",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Trừ sâu\" is not visible Tái hiện 2/2: chọn Nhóm 'Trừ sâu' rồi đổi Loại sang Phân bón, ô Nhóm hiện 'Chọn…' nhưng khi lưu vẫn gửi và lưu Nhóm='Trừ sâu' trên chi tiết Phân Kiểm thử (CH-SX-04).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-12-11",
+  "ghi_chu": "Tái hiện 2/2: chọn Nhóm 'Trừ sâu' rồi đổi Loại sang Phân bón, ô Nhóm hiện 'Chọn…' nhưng khi lưu vẫn gửi và lưu Nhóm='Trừ sâu' trên chi tiết Phân Kiểm thử (CH-SX-04).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-12-11",
+    "hong": "Assertion is false: \"Phân Kiểm thử\" is visible",
+    "luc": "2026-12-12T19:21:56",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 66
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-12-11",
+    "hong": "Assertion is false: \"Phân Kiểm thử\" is visible",
+    "luc": "2026-12-12T19:31:03",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 66
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-12-11",
+    "hong": "Assertion is false: \"Trừ sâu\" is not visible",
+    "luc": "2026-12-12T20:06:14",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 67
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-12-11",
+    "hong": "Assertion is false: \"Trừ sâu\" is not visible",
+    "luc": "2026-12-12T20:12:31",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 68
+   }
+  ],
+  "phan_loai": true,
+  "sec": 68,
+  "status": "Fail"
+ },
+ "TC-MB-SX-13-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). CSDL đã nạp demo-data nên có 3 quy trình (gồm 2 quy trình của HTX và 1 quy trình chuẩn dùng chung); đủ 2 quy trình mẫu bưởi theo mong đợi.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-13-01",
+  "ghi_chu": "CSDL đã nạp demo-data nên có 3 quy trình (gồm 2 quy trình của HTX và 1 quy trình chuẩn dùng chung); đủ 2 quy trình mẫu bưởi theo mong đợi.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-13-01",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 24
+   }
+  ],
+  "phan_loai": true,
+  "sec": 24,
+  "status": "Pass"
+ },
+ "TC-MB-SX-13-04": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-13-04, TC-MB-SX-13-05, TC-MB-SX-13-06, TC-MB-SX-13-07, TC-MB-SX-14-05, TC-MB-SX-14-06, TC-MB-SX-14-07, TC-MB-SX-14-08, TC-MB-SX-14-09, TC-MB-SX-14-10, TC-MB-SX-14-11, TC-MB-SX-14-12, TC-MB-SX-14-13.",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-13-04, TC-MB-SX-13-05, TC-MB-SX-13-06, TC-MB-SX-13-07, TC-MB-SX-14-05, TC-MB-SX-14-06, TC-MB-SX-14-07, TC-MB-SX-14-08, TC-MB-SX-14-09, TC-MB-SX-14-10, TC-MB-SX-14-11, TC-MB-SX-14-12, TC-MB-SX-14-13.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-MB-SX-13-08": {
+  "bug": "BUG-22",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible Tái hiện 2/2: màn từ chối hiện 'Bạn không có quyền truy cập trang này.' thay câu SRS 'Bạn không có quyền thực hiện thao tác này.' (CH-SX-01); danh sách quy trình bị ẩn đúng.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-13-08",
+  "ghi_chu": "Tái hiện 2/2: màn từ chối hiện 'Bạn không có quyền truy cập trang này.' thay câu SRS 'Bạn không có quyền thực hiện thao tác này.' (CH-SX-01); danh sách quy trình bị ẩn đúng.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-13-08",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-12T19:21:56",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 40
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-13-08",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-12T19:31:03",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Fail"
+ },
+ "TC-MB-SX-14-03": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-14-03",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-14-03",
+    "hong": null,
+    "luc": "2026-12-12T19:21:56",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 26
+   }
+  ],
+  "phan_loai": true,
+  "sec": 26,
+  "status": "Pass"
+ },
+ "TC-MB-SX-15-02": {
+  "bug": "BUG-21",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Chưa có sản phẩm.\" is visible Chạy trước demo-data.mjs trên HTX B (0 sản phẩm); ảnh 01-danh-sach-rong.png hiện 'Chưa có sản phẩm phù hợp.' thay vì 'Chưa có sản phẩm.' kèm hướng dẫn thêm sản phẩm (BUG-21, CH-SX-06). Tái hiện 2/2.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-191458/2026-12-12_191510/TC-MB-SX-15-02",
+  "ghi_chu": "Chạy trước demo-data.mjs trên HTX B (0 sản phẩm); ảnh 01-danh-sach-rong.png hiện 'Chưa có sản phẩm phù hợp.' thay vì 'Chưa có sản phẩm.' kèm hướng dẫn thêm sản phẩm (BUG-21, CH-SX-06). Tái hiện 2/2.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-191406/2026-12-12_191417/TC-MB-SX-15-02",
+    "hong": "Assertion is false: \"Chưa có sản phẩm.\" is visible",
+    "luc": "2026-12-12T19:14:06",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 39
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-191458/2026-12-12_191510/TC-MB-SX-15-02",
+    "hong": "Assertion is false: \"Chưa có sản phẩm.\" is visible",
+    "luc": "2026-12-12T19:14:58",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 38
+   }
+  ],
+  "phan_loai": true,
+  "sec": 38,
+  "status": "Fail"
+ },
+ "TC-MB-SX-17-03": {
+  "bug": "BUG-26",
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Kết quả kiểm nghiệm\" is visible Tái hiện 2/2: lưu sản phẩm mới xong app quay về màn danh sách 'Sản phẩm & chứng nhận' thay vì mở khóa thêm Chứng nhận và Kết quả kiểm nghiệm ngay (CH-SX-12).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-17-03",
+  "ghi_chu": "Tái hiện 2/2: lưu sản phẩm mới xong app quay về màn danh sách 'Sản phẩm & chứng nhận' thay vì mở khóa thêm Chứng nhận và Kết quả kiểm nghiệm ngay (CH-SX-12).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-03",
+    "hong": "Assertion is false: \"Bưởi Lưu Xong\" is visible",
+    "luc": "2026-12-12T19:35:09",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 63
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194339/2026-12-12_194351/TC-MB-SX-17-03",
+    "hong": "Assertion is false: \"Bưởi Lưu Xong\" is visible",
+    "luc": "2026-12-12T19:43:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 63
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-03",
+    "hong": "Assertion is false: \"Kết quả kiểm nghiệm\" is visible",
+    "luc": "2026-12-12T20:06:14",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 62
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-17-03",
+    "hong": "Assertion is false: \"Kết quả kiểm nghiệm\" is visible",
+    "luc": "2026-12-12T20:12:31",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 62
+   }
+  ],
+  "phan_loai": true,
+  "sec": 62,
+  "status": "Fail"
+ },
+ "TC-MB-SX-17-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-04",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 29
+   }
+  ],
+  "phan_loai": true,
+  "sec": 29,
+  "status": "Pass"
+ },
+ "TC-MB-SX-17-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-07",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-07",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Pass"
+ },
+ "TC-MB-SX-17-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-10",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 41
+   }
+  ],
+  "phan_loai": true,
+  "sec": 41,
+  "status": "Pass"
+ },
+ "TC-MB-SX-17-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-12",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-17-12",
+    "hong": "Assertion is false: \"Sửa sản phẩm\" is visible",
+    "luc": "2026-12-12T19:35:09",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194339/2026-12-12_194351/TC-MB-SX-17-12",
+    "hong": "Assertion is false: \"Sửa sản phẩm\" is visible",
+    "luc": "2026-12-12T19:43:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 53
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-12",
+    "hong": null,
+    "luc": "2026-12-12T20:06:14",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 44
+   }
+  ],
+  "phan_loai": true,
+  "sec": 44,
+  "status": "Pass"
+ },
+ "TC-MB-SX-19-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Kiểm bằng mắt trên ảnh 02-nut-luu-bi-khoa.png: nút 'Lưu kết quả kiểm nghiệm' mờ/khóa đúng mong đợi (RN bỏ nút trợ năng khi disabled).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-19-06",
+  "ghi_chu": "Kiểm bằng mắt trên ảnh 02-nut-luu-bi-khoa.png: nút 'Lưu kết quả kiểm nghiệm' mờ/khóa đúng mong đợi (RN bỏ nút trợ năng khi disabled).",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-193509/2026-12-12_193524/TC-MB-SX-19-06",
+    "hong": null,
+    "luc": "2026-12-12T19:35:09",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 30
+   }
+  ],
+  "phan_loai": true,
+  "sec": 30,
+  "status": "Pass"
  },
  "TC-MB-XT-01-02": {
   "bug": null,
@@ -2780,6 +4139,16 @@
   "sec": 14,
   "status": "Fail"
  },
+ "TC-MB-XT-01-30": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF05 Trang chủ từ Login: dùng nút quay lại).",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ, AF05 Trang chủ từ Login: dùng nút quay lại).",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
  "TC-MB-XT-02-05": {
   "bug": null,
   "comment": "Tự động (Maestro), run 20261208-135311, SUT 0f65843 (checkout 5f8e135).",
@@ -3011,5 +4380,164 @@
   "phan_loai": true,
   "sec": 35,
   "status": "Fail"
+ },
+ "TC-MB-XT-05-03": {
+  "bug": null,
+  "comment": "Bản cô lập chạy app bằng Expo Go ở chế độ dev nên liên kết luôn hiện; cần bản build phát hành riêng.",
+  "evidence": null,
+  "ghi_chu": "Bản cô lập chạy app bằng Expo Go ở chế độ dev nên liên kết luôn hiện; cần bản build phát hành riêng.",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
+ },
+ "TC-TP-BĐ-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-204053/2026-12-12_204105/TC-TP-BĐ-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-191958/2026-12-12_192011/TC-TP-BĐ-02",
+    "hong": "No visible element found: \"Lưu\"",
+    "luc": "2026-12-12T19:19:58",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 64
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:17:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-202328/2026-12-12_202341/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:23:28",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203008/2026-12-12_203021/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"2 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:30:08",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 64
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203338/2026-12-12_203351/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"2 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:33:38",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 65
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203640/2026-12-12_203652/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:36:40",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-203839/2026-12-12_203854/TC-TP-BĐ-02",
+    "hong": "Assertion is false: \"0 đỉnh.*\" is visible",
+    "luc": "2026-12-12T20:38:39",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 57
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-204053/2026-12-12_204105/TC-TP-BĐ-02",
+    "hong": null,
+    "luc": "2026-12-12T20:40:53",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 55
+   }
+  ],
+  "phan_loai": true,
+  "sec": 55,
+  "status": "Pass"
+ },
+ "TC-TP-BĐ-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Xác nhận CH-SX-13: nút 'Xóa ranh' xóa hết đỉnh ngay không hỏi xác nhận; bấm Hủy hỏi bỏ thay đổi và giữ nguyên ranh cũ 4 đỉnh của Vùng bưởi Thí điểm.",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-TP-BĐ-06",
+  "ghi_chu": "Xác nhận CH-SX-13: nút 'Xóa ranh' xóa hết đỉnh ngay không hỏi xác nhận; bấm Hủy hỏi bỏ thay đổi và giữ nguyên ranh cũ 4 đỉnh của Vùng bưởi Thí điểm.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-TP-BĐ-06",
+    "hong": "Assertion is false: \"4 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:48:21",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-TP-BĐ-06",
+    "hong": "Assertion is false: \"4 đỉnh.*\" is visible",
+    "luc": "2026-12-12T19:59:19",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 52
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-201721/2026-12-12_201733/TC-TP-BĐ-06",
+    "hong": null,
+    "luc": "2026-12-12T20:17:21",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 36
+   }
+  ],
+  "phan_loai": true,
+  "sec": 36,
+  "status": "Pass"
+ },
+ "TC-TP-BĐ-15": {
+  "bug": null,
+  "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ, dùng cử chỉ chụm ngón thay nút \"+\" / \"−\").",
+  "evidence": null,
+  "ghi_chu": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ, dùng cử chỉ chụm ngón thay nút \"+\" / \"−\").",
+  "lan": [],
+  "phan_loai": true,
+  "sec": 0,
+  "status": "Not Executed"
  }
 }

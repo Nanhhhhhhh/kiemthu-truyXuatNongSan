@@ -1,0 +1,46 @@
+# TC-MB-SX-17-12: Bấm Hủy khi đã sửa sản phẩm thì hỏi bỏ thay đổi; chọn Bỏ thay đổi về chi tiết, tên không đổi.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/00000000-0000-7000-8016-000000000001
+- extendedWaitUntil:
+    visible: "Bưởi da xanh"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Sửa sản phẩm"
+    timeout: 20000
+- tapOn: "Sửa sản phẩm"
+- extendedWaitUntil:
+    visible: "Tên sản phẩm"
+    timeout: 20000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- eraseText: 30
+- inputText: "Bưởi đổi tên"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Hủy"
+    timeout: 20000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Bỏ thay đổi"
+    timeout: 15000
+- takeScreenshot: 01-hoi-bo-thay-doi
+- assertVisible: "Bạn có thay đổi chưa lưu. Bỏ thay đổi.*"
+- assertVisible: "Ở lại"
+- assertVisible: "Bỏ thay đổi"
+- tapOn: "Bỏ thay đổi"
+- extendedWaitUntil:
+    visible: "Bưởi da xanh"
+    timeout: 20000
+- takeScreenshot: 02-ve-chi-tiet-buoi-da-xanh
+- assertVisible: "Bưởi da xanh"

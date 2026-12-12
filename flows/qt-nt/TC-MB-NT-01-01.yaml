@@ -1,0 +1,40 @@
+# TC-MB-NT-01-01: Quản trị nền tảng đăng nhập bằng form thật -> vào thẳng tab "Doanh nghiệp" / "Chờ duyệt",
+# có 3 đơn vị theo thứ tự mới nhất trước: HTX C, Công ty B, HTX A.
+# PHẢI CHẠY TRƯỚC TC-MB-NT-02-07 (vì 02-07 từ chối Công ty B, thao tác một chiều không có API hoàn tác).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 30000
+- tapOn: "email@don-vi.vn"
+- inputText: "platform@agri.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- assertVisible: "Doanh nghiệp"
+- assertVisible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+- assertVisible: "Chờ duyệt.*"
+- assertVisible: "HTX C.*"
+- assertVisible:
+    text: "Công ty B.*"
+    below: "HTX C.*"
+- assertVisible: "MST.*"
+- takeScreenshot: 01-cho-duyet-tren
+- scrollUntilVisible:
+    element: "HTX A.*"
+    timeout: 15000
+- assertVisible:
+    text: "HTX A.*"
+    below: "Công ty B.*"
+- takeScreenshot: 02-cho-duyet-duoi

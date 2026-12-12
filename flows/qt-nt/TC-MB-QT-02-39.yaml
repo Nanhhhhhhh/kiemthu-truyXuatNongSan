@@ -1,0 +1,19 @@
+# TC-MB-QT-02-39: màn bị chặn quyền (RequirePermission) không hiện tên route kỹ thuật "ho-so/index" ở thanh tiêu đề.
+# RequirePermission trả thẳng <Empty> không bọc <Screen title="..."> nên Expo Router có thể hiển thị "ho-so/index".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/ho-so
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-tieu-de-man-chan-quyen
+- assertNotVisible: "ho-so/index"

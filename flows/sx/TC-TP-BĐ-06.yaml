@@ -1,0 +1,58 @@
+# TC-TP-BĐ-06: Xóa ranh khi sửa Vùng bưởi Thí điểm rồi Hủy -> hỏi bỏ thay đổi; chọn Bỏ thay đổi thì giữ ranh cũ.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/00000000-0000-7000-8011-000000000001
+- extendedWaitUntil:
+    visible: "Sửa thông tin / ranh giới"
+    timeout: 30000
+- tapOn: "Sửa thông tin / ranh giới"
+- extendedWaitUntil:
+    visible: "Tên vùng / cơ sở"
+    timeout: 20000
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Xóa ranh"
+    timeout: 15000
+- tapOn: "Xóa ranh"
+- takeScreenshot: 01-sau-khi-xoa-ranh
+- swipe:
+    start: "2%,85%"
+    end: "2%,25%"
+- extendedWaitUntil:
+    visible: "Hủy"
+    timeout: 15000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Bỏ thay đổi"
+    timeout: 15000
+- takeScreenshot: 02-hoi-bo-thay-doi
+- assertVisible: "Bạn có thay đổi chưa lưu. Bỏ thay đổi.*"
+- tapOn: "Bỏ thay đổi"
+- extendedWaitUntil:
+    visible: "Sửa thông tin / ranh giới"
+    timeout: 20000
+- assertVisible: "Vùng bưởi Thí điểm"
+- swipe:
+    start: "2%,85%"
+    end: "2%,20%"
+- extendedWaitUntil:
+    visible: "4 đỉnh.*"
+    timeout: 15000
+- takeScreenshot: 03-giu-nguyen-ranh-cu

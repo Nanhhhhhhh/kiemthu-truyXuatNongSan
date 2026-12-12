@@ -1,0 +1,75 @@
+# TC-CHUNG-BAOMAT-08: với vai trò Cán bộ kỹ thuật (kythuat@htx-demo.local, không có quyền nong_ho.xem_cccd),
+# CCCD nông hộ chỉ hiện dạng che 079•••••••xxx ở Nông hộ (MB-SX-07), Chi tiết nông hộ (MB-SX-08) và không lộ
+# CCCD hay nút "Xem CCCD" ở Nhập hộ nhật ký (MB-QL-NK03).
+# Tiền điều kiện: đã chạy scripts/demo-data.mjs (có nông hộ Nguyễn Thị Lan với CCCD 079200000003).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+
+# 1. Nông hộ (MB-SX-07): lọc Nguyễn Thị Lan (có CCCD), kiểm dạng che 079•••••••003 và không có nút "Xem CCCD"
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Nông hộ"
+    timeout: 15000
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Tổng số nông hộ"
+    timeout: 20000
+- tapOn:
+    text: "Tìm họ tên, thửa"
+    index: 1
+- inputText: "Nguyễn Thị Lan"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "079•••••••.*"
+    timeout: 15000
+- assertVisible: "CCCD"
+- assertVisible: "079•••••••.*"
+- assertNotVisible: "Xem CCCD"
+- assertNotVisible: ".*079200000003.*"
+- assertNotVisible: ".*\\d{12}.*"
+- takeScreenshot: 01-danh-sach-nong-ho
+
+# 2. Chi tiết nông hộ (MB-SX-08)
+- scrollUntilVisible:
+    element: "Chi tiết nông hộ"
+    timeout: 15000
+- tapOn: "Chi tiết nông hộ"
+- extendedWaitUntil:
+    visible: "Chi tiết nông hộ"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "079•••••••.*"
+    timeout: 15000
+- assertVisible: "CCCD"
+- assertVisible: "079•••••••.*"
+- assertNotVisible: "Xem CCCD"
+- assertNotVisible: ".*079200000003.*"
+- assertNotVisible: ".*\\d{12}.*"
+- takeScreenshot: 02-chi-tiet-nong-ho
+
+# 3. Nhập hộ nhật ký (MB-QL-NK03): mở ô chọn nông hộ
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- tapOn: "Chọn…"
+- extendedWaitUntil:
+    visible: "Đóng"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Nguyễn Thị Lan"
+    timeout: 10000
+- assertNotVisible: "Xem CCCD"
+- assertNotVisible: ".*079200000003.*"
+- assertNotVisible: ".*\\d{12}.*"
+- takeScreenshot: 03-nhap-ho-chon-nong-ho
+- tapOn: "Đóng"

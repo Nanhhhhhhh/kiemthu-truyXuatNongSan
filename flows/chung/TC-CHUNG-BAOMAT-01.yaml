@@ -1,0 +1,169 @@
+# TC-CHUNG-BAOMAT-01: Quản trị HTX B (admin@htx-b.local) không thấy dữ liệu của HTX Thí điểm ở bất kỳ danh sách
+# nào trong 12 màn của khu Quản lý (Tổng quan, Nhật ký, Lô & tem, Vùng trồng, Nông hộ, Danh mục vật tư, Quy trình
+# mẫu, Sản phẩm & chứng nhận, Tài khoản & phân quyền, Audit log, Cảnh báo tem, Báo tem giả).
+# Danh mục vật tư và Quy trình mẫu vẫn hiện mục dùng chung (shared), chỉ không được lộ mục riêng của HTX Thí điểm
+# ([Tên thuốc C], [Tên thuốc F], Quy trình VietGAP bưởi (mẫu)).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-b.local"
+
+# 1. Tổng quan (MB-QL-TQ01)
+- extendedWaitUntil:
+    visible: "HTX B.*"
+    timeout: 60000
+- assertVisible: "Tổng quan"
+- assertVisible: "HTX B.*"
+- assertNotVisible: ".*HTX Thí điểm.*"
+- takeScreenshot: 01-tong-quan
+
+# 2. Tab Nhật ký (MB-QL-NK01)
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: ".*nhật ký|Không có nhật ký"
+    timeout: 20000
+- assertNotVisible: ".*Hoàng Văn Nông Hộ.*"
+- assertNotVisible: ".*Nguyễn Thị Lan.*"
+- assertNotVisible: ".*Thửa A-03.*"
+- tapOn: "Đã duyệt"
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertNotVisible: ".*Hoàng Văn Nông Hộ.*"
+- assertNotVisible: ".*Thửa A-03.*"
+- takeScreenshot: 02-nhat-ky
+
+# 3. Tab Lô & tem (MB-QL-LT01)
+- tapOn: "Lô & tem"
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ".*B-01.*|.*B-02.*|Chưa có lô thu hoạch"
+    timeout: 20000
+- assertNotVisible: ".*Thửa A-03.*"
+- assertNotVisible: ".*Thửa A-04.*"
+- assertNotVisible: ".*Bưởi da xanh.*"
+- takeScreenshot: 03-lo-tem
+
+# 4. Menu Thêm → Vùng trồng (MB-SX-02)
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Vùng trồng"
+    timeout: 15000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Vùng bưởi Năm Roi HTX B|Không tìm thấy vùng / cơ sở phù hợp."
+    timeout: 20000
+- assertNotVisible: ".*Vùng bưởi Thí điểm.*"
+- assertNotVisible: ".*Vùng sầu riêng Thí điểm.*"
+- assertNotVisible: ".*Cơ sở đóng gói Thí điểm.*"
+- takeScreenshot: 04-vung-trong
+- back
+
+# 5. Nông hộ (MB-SX-07)
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Tổng số nông hộ"
+    timeout: 20000
+- assertNotVisible: ".*Hoàng Văn Nông Hộ.*"
+- assertNotVisible: ".*Nguyễn Thị Lan.*"
+- assertNotVisible: ".*Lê Văn Hùng.*"
+- takeScreenshot: 05-nong-ho
+- back
+
+# 6. Danh mục vật tư (MB-SX-10): chỉ có mục dùng chung + HTX B, không có [Tên thuốc C]/[Tên thuốc F] của HTX Thí điểm
+- scrollUntilVisible:
+    element: "Danh mục vật tư"
+    timeout: 15000
+- tapOn: "Danh mục vật tư"
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 20000
+- assertVisible: "Danh mục vật tư"
+- assertNotVisible: ".*Tên thuốc C.*"
+- assertNotVisible: ".*Tên thuốc F.*"
+- takeScreenshot: 06-vat-tu
+- back
+
+# 7. Quy trình mẫu (MB-SX-13): không có quy trình riêng "Quy trình VietGAP bưởi (mẫu)" của HTX Thí điểm
+- scrollUntilVisible:
+    element: "Quy trình mẫu"
+    timeout: 15000
+- tapOn: "Quy trình mẫu"
+- extendedWaitUntil:
+    visible: "Quy trình VietGAP.*"
+    timeout: 20000
+- assertNotVisible: ".*Quy trình VietGAP bưởi \\(mẫu\\).*"
+- takeScreenshot: 07-quy-trinh
+- back
+
+# 8. Sản phẩm & chứng nhận (MB-SX-15)
+- scrollUntilVisible:
+    element: "Sản phẩm & chứng nhận"
+    timeout: 15000
+- tapOn: "Sản phẩm & chứng nhận"
+- extendedWaitUntil:
+    visible: "Bưởi Năm Roi|Chưa có sản phẩm phù hợp."
+    timeout: 20000
+- assertNotVisible: ".*Bưởi da xanh.*"
+- assertNotVisible: ".*Sầu riêng Ri6.*"
+- takeScreenshot: 08-san-pham
+- back
+
+# 9. Tài khoản & phân quyền (MB-QT-03)
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "admin@htx-b.local.*"
+    timeout: 20000
+- assertVisible: "admin@htx-b.local.*"
+- assertNotVisible: ".*@htx-demo\\.local.*"
+- takeScreenshot: 09-tai-khoan
+- back
+
+# 10. Audit log (MB-QT-06)
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Ghi lại các thao tác nhạy cảm.*"
+    timeout: 20000
+- assertVisible: "Audit log"
+- assertNotVisible: ".*Nguyễn Văn Quản Trị.*"
+- assertNotVisible: ".*Trần Thị Kỹ Thuật.*"
+- assertNotVisible: ".*Thửa B-11.*"
+- takeScreenshot: 10-audit-log
+- back
+
+# 11. Cảnh báo tem (MB-QL-CB01)
+- scrollUntilVisible:
+    element: "Cảnh báo tem"
+    direction: UP
+    timeout: 15000
+- tapOn: "Cảnh báo tem"
+- extendedWaitUntil:
+    visible: ".*cảnh báo đang mở|Không có cảnh báo tem"
+    timeout: 20000
+- assertNotVisible: ".*Bưởi da xanh.*"
+- assertNotVisible: ".*Sầu riêng Ri6.*"
+- takeScreenshot: 11-canh-bao
+- back
+
+# 12. Báo tem giả (MB-QL-CB04)
+- scrollUntilVisible:
+    element: "Báo tem giả"
+    timeout: 15000
+- tapOn: "Báo tem giả"
+- extendedWaitUntil:
+    visible: ".*Chợ Bình Minh.*|Chưa có báo cáo tem nghi giả"
+    timeout: 20000
+- assertNotVisible: ".*Chợ Cao Lãnh.*"
+- assertNotVisible: ".*Siêu thị mini Phường 1.*"
+- takeScreenshot: 12-bao-tem-gia

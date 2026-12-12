@@ -1,0 +1,45 @@
+# TC-MB-SX-12-04: Thuốc Hạn chế (hữu cơ) bỏ trống cách ly thì báo bắt buộc.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu/them?loai=PESTICIDE
+- extendedWaitUntil:
+    visible: "Tên thương mại"
+    timeout: 30000
+- tapOn:
+    text: "Tên thương mại"
+    index: 1
+- inputText: "Thuốc Hữu cơ KT"
+- hideKeyboard
+- tapOn:
+    text: "Hoạt chất"
+    index: 1
+- inputText: "Dầu neem"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Được phép sử dụng"
+    timeout: 15000
+- tapOn: "Được phép sử dụng"
+- extendedWaitUntil:
+    visible: "Hạn chế.*hữu cơ.*"
+    timeout: 10000
+- tapOn: "Hạn chế.*hữu cơ.*"
+- scrollUntilVisible:
+    element: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- scrollUntilVisible:
+    element: "Vui lòng nhập Thời gian cách ly.*ngày.*"
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 01-loi-thieu-cach-ly
+- assertVisible: "Vui lòng nhập Thời gian cách ly .*ngày.*"
+- assertNotVisible: "Đã lưu vật tư."

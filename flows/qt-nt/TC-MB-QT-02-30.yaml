@@ -1,0 +1,32 @@
+# TC-MB-QT-02-30: đơn vị chưa có bản scan ĐKKD (HTX B trong seed) thì hiện "Chưa có tệp", nút "Tải tệp lên",
+# không có nút "Thay tệp" hay "Xem tệp".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-b.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Bản scan giấy ĐKKD"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Tải tệp lên"
+    timeout: 10000
+- assertVisible: "Chưa có tệp"
+- assertVisible: "Tải tệp lên"
+- assertNotVisible: "Thay tệp"
+- assertNotVisible: "Xem tệp"
+- takeScreenshot: 01-chua-co-dkkd

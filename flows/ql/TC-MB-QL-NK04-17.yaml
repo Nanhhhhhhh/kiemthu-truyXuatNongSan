@@ -1,0 +1,36 @@
+# TC-MB-QL-NK04-17: Bỏ trống liều lượng và lượng nước ở biểu mẫu Phun thuốc báo lỗi dưới trường và không lưu (UC_NK_04 EX05).
+# Lưu ý (ghi_chu): app không tự đưa con trỏ về trường lỗi đầu tiên (dự kiến Fail kiểm bằng ảnh 01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/00000000-0000-7000-8010-000000000002/00000000-0000-7000-8013-000000000003/spraying
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 25000
+- tapOn: "Thuốc sử dụng"
+- extendedWaitUntil:
+    visible: ".*cách ly 7 ngày.*"
+    timeout: 15000
+- tapOn: ".*cách ly 7 ngày.*"
+- scrollUntilVisible:
+    element: "Tôi xác nhận thông tin.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tôi xác nhận thông tin.*"
+- tapOn: "Lưu"
+- takeScreenshot: 01-ngay-sau-bam-luu
+- scrollUntilVisible:
+    element: "Vui lòng nhập.*"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng nhập .*"
+- assertNotVisible: "Đã lưu nhật ký nhập hộ. Chờ duyệt."
+- takeScreenshot: 02-loi-duoi-truong-bat-buoc

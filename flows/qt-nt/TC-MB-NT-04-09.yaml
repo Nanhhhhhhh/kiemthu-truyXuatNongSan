@@ -1,0 +1,41 @@
+# TC-MB-NT-04-09: thêm thuốc BVTV dùng chung (SRS UC_NT_06 MF01).
+# Đặc tả mobile ghi thêm/sửa mục danh mục dùng chung chưa làm trên mobile, chỉ có trên web (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Danh mục"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV"
+    timeout: 20000
+- tapOn: "Thuốc BVTV"
+- extendedWaitUntil:
+    visible: "Tìm theo tên hoặc hoạt chất"
+    timeout: 20000
+- takeScreenshot: 01-danh-sach-thuoc-khong-co-them
+- scrollUntilVisible:
+    element: "\\+ Thêm"
+    timeout: 10000
+- tapOn: "\\+ Thêm"
+- tapOn: "Tên thương mại"
+- inputText: "Thuoc Thu 01"
+- hideKeyboard
+- tapOn: "Hoạt chất"
+- inputText: "Abamectin"
+- hideKeyboard
+- tapOn: "Thời gian cách ly"
+- inputText: "7"
+- hideKeyboard
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu."
+    timeout: 15000
+- assertVisible: "Đã lưu."
+- takeScreenshot: 02-da-luu-thuoc
