@@ -2524,6 +2524,406 @@
   "sec": 0,
   "status": "Not Executed"
  },
+ "TC-MB-QT-01-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Nhật ký\" is not visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-06",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-06",
+    "hong": "Assertion is false: \"Nhật ký\" is not visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 39
+   }
+  ],
+  "phan_loai": false,
+  "sec": 39,
+  "status": "Fail"
+ },
+ "TC-MB-QT-01-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Hồ sơ đơn vị\" is visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-08",
+    "hong": "Assertion is false: \"Hồ sơ đơn vị\" is visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 42
+   }
+  ],
+  "phan_loai": false,
+  "sec": 42,
+  "status": "Fail"
+ },
+ "TC-MB-QT-02-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-01",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 38
+   }
+  ],
+  "phan_loai": true,
+  "sec": 38,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-04",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 48
+   }
+  ],
+  "phan_loai": true,
+  "sec": 48,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Mã số thuế phải gồm 10 chữ số.\" is visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-07",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-07",
+    "hong": "Assertion is false: \"Mã số thuế phải gồm 10 chữ số.\" is visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 71
+   }
+  ],
+  "phan_loai": false,
+  "sec": 71,
+  "status": "Fail"
+ },
+ "TC-MB-QT-02-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-10",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 50
+   }
+  ],
+  "phan_loai": true,
+  "sec": 50,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-11": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-11",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-11",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 67
+   }
+  ],
+  "phan_loai": true,
+  "sec": 67,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-15": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-15",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-15",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 43
+   }
+  ],
+  "phan_loai": true,
+  "sec": 43,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-28": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-28",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-28",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 43
+   }
+  ],
+  "phan_loai": true,
+  "sec": 43,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-29": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-29",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-29",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 29
+   }
+  ],
+  "phan_loai": true,
+  "sec": 29,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-30": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-30",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-30",
+    "hong": null,
+    "luc": "2026-12-12T20:55:52",
+    "rc": 0,
+    "runId": "20261212-121240",
+    "sec": 34
+   }
+  ],
+  "phan_loai": true,
+  "sec": 34,
+  "status": "Pass"
+ },
+ "TC-MB-QT-02-31": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn có thay đổi chưa lưu. Rời trang.*\" is visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-31",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-31",
+    "hong": "Assertion is false: \"Bạn có thay đổi chưa lưu. Rời trang.*\" is visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 57
+   }
+  ],
+  "phan_loai": false,
+  "sec": 57,
+  "status": "Fail"
+ },
+ "TC-MB-QT-02-38": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-38",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-38",
+    "hong": "Assertion is false: \"Bạn không có quyền thực hiện thao tác này.\" is visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 40
+   }
+  ],
+  "phan_loai": false,
+  "sec": 40,
+  "status": "Fail"
+ },
+ "TC-MB-QT-02-39": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \"ho-so/index\" is not visible",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-39",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-39",
+    "hong": "Assertion is false: \"ho-so/index\" is not visible",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 37
+   }
+  ],
+  "phan_loai": false,
+  "sec": 37,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: maestro.android.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5584 (43ms since last byte, connection age 674017ms): StatusRuntimeException: UNAVAILABLE: End of stream or IOException\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-01",
+    "hong": "maestro.android.DeviceServerDiedException: Device server died during 'viewHierarchy' on emulator-5584 (43ms since last byte, connection age 674017ms): StatusRuntimeException: UNAVAILABLE: End of stream or IOException\n\tat maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 35
+   }
+  ],
+  "phan_loai": false,
+  "sec": 35,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Unknown error",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-02",
+    "hong": "Unknown error",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 0
+   }
+  ],
+  "phan_loai": false,
+  "sec": 0,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-06": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Unknown error",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-06",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-06",
+    "hong": "Unknown error",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 0
+   }
+  ],
+  "phan_loai": false,
+  "sec": 0,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Unknown error",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-07",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-07",
+    "hong": "Unknown error",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 0
+   }
+  ],
+  "phan_loai": false,
+  "sec": 0,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Unknown error",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-08",
+    "hong": "Unknown error",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 0
+   }
+  ],
+  "phan_loai": false,
+  "sec": 0,
+  "status": "Fail"
+ },
+ "TC-MB-QT-03-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261212-121240, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Unknown error",
+  "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-03-10",
+    "hong": "Unknown error",
+    "luc": "2026-12-12T20:55:52",
+    "rc": 1,
+    "runId": "20261212-121240",
+    "sec": 0
+   }
+  ],
+  "phan_loai": false,
+  "sec": 0,
+  "status": "Fail"
+ },
  "TC-MB-QT-06-23": {
   "bug": null,
   "comment": "Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).",

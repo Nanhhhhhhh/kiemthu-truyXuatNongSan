@@ -25,14 +25,15 @@ var THUOC = [
 function goi(phien, method, path, body) {
   var headers = { 'Cookie': 'XSRF-TOKEN=' + XSRF + (phien ? '; agri_at=' + phien : ''), 'X-XSRF-TOKEN': XSRF };
   var opts = { headers: headers };
-  if (method !== 'GET') {
+  if (method !== 'GET' && method !== 'DELETE') {
     // http.post của Maestro bắt buộc có thân; lệnh không cần thân (mở lại đơn vị) gửi {}
     headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(body === undefined ? {} : body);
   }
   var r = method === 'GET' ? http.get(GOC + path, opts)
     : method === 'PUT' ? http.put(GOC + path, opts)
-      : http.post(GOC + path, opts);
+      : method === 'DELETE' ? http.delete(GOC + path, opts)
+        : http.post(GOC + path, opts);
   if (r.status >= 400) throw new Error(method + ' ' + path + ' → ' + r.status + ': ' + r.body);
   return r;
 }
@@ -74,6 +75,36 @@ function tinMoi(nguoiNhan, tu, mau) {
 
 function linkApp(duongDan) {
   return 'exp://127.0.0.1:' + METRO + '/--' + duongDan;
+}
+
+function congNgayIso(iso, delta) {
+  var p = iso.split('-');
+  var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta));
+  var mm = String(d.getUTCMonth() + 1); if (mm.length < 2) mm = '0' + mm;
+  var dd = String(d.getUTCDate()); if (dd.length < 2) dd = '0' + dd;
+  return d.getUTCFullYear() + '-' + mm + '-' + dd;
+}
+
+function isoSangVn(iso) {
+  var p = iso.split('-');
+  return p[2] + '/' + p[1] + '/' + p[0];
+}
+
+function hoSoPayload(p, overrides) {
+  var body = {
+    name: p.name, entityType: p.entityType, taxCode: p.taxCode,
+    businessRegNo: p.businessRegNo || undefined,
+    businessRegIssuedOn: p.businessRegIssuedOn || undefined,
+    representative: p.representative || undefined,
+    phone: p.phone || undefined, email: p.email || undefined,
+    address: p.address || undefined,
+    gs1CompanyPrefix: p.gs1CompanyPrefix || undefined,
+    gln: p.gln || undefined,
+    logoFileId: p.logo ? p.logo.id : undefined,
+    businessRegFileId: p.businessRegFile ? p.businessRegFile.id : undefined,
+  };
+  if (overrides) for (var k in overrides) body[k] = overrides[k];
+  return body;
 }
 
 var viec = VIEC;
@@ -306,6 +337,427 @@ if (viec === 'tam-ngung-htx-b') {
   } else {
     output.daDoi = '';
   }
+} else if (viec === 'mo-khoa-tai-khoan') {
+  var pMk = dangNhap('admin@htx-demo.local');
+  var dsMk = docJson(goi(pMk, 'GET', '/iam/users')) || [];
+  var stMk = '';
+  for (var mki = 0; mki < dsMk.length; mki++) {
+    if (dsMk[mki].email === EMAIL) {
+      if (dsMk[mki].status === 'LOCKED') goi(pMk, 'POST', '/iam/users/' + dsMk[mki].id + '/unlock', {});
+      stMk = 'ACTIVE';
+      break;
+    }
+  }
+  output.trangThai = stMk;
+} else if (viec === 'dat-ten-tai-khoan') {
+  var pDt = dangNhap('admin@htx-demo.local');
+  var dsDt = docJson(goi(pDt, 'GET', '/iam/users')) || [];
+  for (var dti = 0; dti < dsDt.length; dti++) {
+    var uDt = dsDt[dti];
+    if (uDt.email === EMAIL) {
+      if (uDt.fullName !== TEN || uDt.roleKey !== VAI_TRO) {
+        goi(pDt, 'PUT', '/iam/users/' + uDt.id, { fullName: TEN, roleKey: VAI_TRO });
+      }
+      break;
+    }
+  }
+  output.ten = TEN;
+} else if (viec === 'ghi-sua-ho-so') {
+  var pHs = dangNhap('admin@htx-demo.local');
+  var curHs = docJson(goi(pHs, 'GET', '/tenant/profile'));
+  var origAddr = curHs.address || 'Bến Tre';
+  goi(pHs, 'PUT', '/tenant/profile', hoSoPayload(curHs, { address: origAddr + ' (kt)' }));
+  var curHs2 = docJson(goi(pHs, 'GET', '/tenant/profile'));
+  goi(pHs, 'PUT', '/tenant/profile', hoSoPayload(curHs2, { address: origAddr }));
+  output.daGhi = true;
+} else if (viec === 'ghi-doi-vai-tro') {
+  var pDv = dangNhap('admin@htx-demo.local');
+  var dsDv = docJson(goi(pDv, 'GET', '/iam/users')) || [];
+  for (var dvi = 0; dvi < dsDv.length; dvi++) {
+    var uDv = dsDv[dvi];
+    if (uDv.email === EMAIL) {
+      goi(pDv, 'PUT', '/iam/users/' + uDv.id, { fullName: uDv.fullName, roleKey: VAI_TRO_TAM });
+      goi(pDv, 'PUT', '/iam/users/' + uDv.id, { fullName: uDv.fullName, roleKey: VAI_TRO_GOC });
+      break;
+    }
+  }
+  output.daGhi = true;
+} else if (viec === 'bat-vat-tu-chung') {
+  var pBv = dangNhap('platform@agri.local');
+  goi(pBv, 'PUT', '/nen-tang/catalog/materials/' + VAT_TU + '/active', { active: true });
+  output.active = true;
+} else if (viec === 'phun-cho-duyet') {
+  var pPc = dangNhap('nongho@htx-demo.local');
+  var dsPc = docJson(goi(pPc, 'GET', '/diary/farmer/seasons/' + SEASON + '/entries')) || [];
+  var itemsPc = dsPc.items || dsPc;
+  var fileIdPc = '';
+  for (var pci = 0; pci < itemsPc.length && !fileIdPc; pci++) {
+    var ctPc = docJson(goi(pPc, 'GET', '/diary/farmer/entries/' + itemsPc[pci].id));
+    if (ctPc && ctPc.photos && ctPc.photos.length) fileIdPc = ctPc.photos[0].fileId || ctPc.photos[0].id;
+  }
+  if (!fileIdPc) throw new Error('Không tìm thấy fileId ảnh mẫu trong vụ ' + SEASON);
+  var nowIso = new Date().toISOString();
+  var resPc = docJson(goi(pPc, 'POST', '/diary/farmer/seasons/' + SEASON + '/entries', {
+    bizStep: 'spraying',
+    clientId: 'kt-phun-' + Date.now(),
+    startedAt: nowIso,
+    sentAt: nowIso,
+    values: { thuoc: THUOC_ID, lieu: '25 ml/bình 16 lít', nuoc: 16 },
+    photos: [{ fileId: fileIdPc, lat: 10.2405, lng: 106.3767, takenAt: nowIso }],
+  }));
+  output.trangThai = resPc.status;
+} else if (viec === 'tra-ho-so-gln') {
+  var pTg = dangNhap('admin@htx-demo.local');
+  var curTg = docJson(goi(pTg, 'GET', '/tenant/profile'));
+  if (curTg.gln !== '8931234560003') {
+    goi(pTg, 'PUT', '/tenant/profile', hoSoPayload(curTg, { gln: '8931234560003' }));
+  }
+  output.gln = '8931234560003';
+} else if (viec === 'bai-viet-mau') {
+  var dsBv = docJson(goi(null, 'GET', '/public/articles?limit=1')) || [];
+  var itemsBv = dsBv.items || dsBv;
+  if (itemsBv.length > 0) {
+    output.baiVietSlug = itemsBv[0].slug;
+  } else {
+    var pBvm = dangNhap('platform@agri.local');
+    var taoBv = docJson(goi(pBvm, 'POST', '/nen-tang/articles', {
+      title: 'Bài viết mẫu kiểm tương thích',
+      summary: 'Tóm tắt kiểm bố cục 320px.',
+      body: 'Nội dung kiểm tra hiển thị chi tiết bài viết trên màn hình nhỏ 320x640.',
+      published: true,
+      featured: false,
+    }));
+    output.baiVietSlug = taoBv.slug;
+  }
+} else if (viec === 'xoa-bai-viet-mau') {
+  var pXb = dangNhap('platform@agri.local');
+  var dsXb = docJson(goi(pXb, 'GET', '/nen-tang/articles')) || [];
+  var itemsXb = dsXb.items || dsXb;
+  for (var xbi = 0; xbi < itemsXb.length; xbi++) {
+    if (itemsXb[xbi].title === 'Bài viết mẫu kiểm tương thích') {
+      goi(pXb, 'DELETE', '/nen-tang/articles/' + itemsXb[xbi].id);
+    }
+  }
+  output.daXoa = true;
+} else if (viec === 'ql-ngay') {
+  var clk = docJson(goi(null, 'GET', '/dev/clock'));
+  var td = clk.today;
+  output.ngayMaiVn = isoSangVn(congNgayIso(td, 1));
+  output.tru2Vn = isoSangVn(congNgayIso(td, -2));
+  output.tru35DateTime = congNgayIso(td, -35) + 'T08:30';
+} else if (viec === 'ql-lay-du-lieu') {
+  var pQl = dangNhap('admin@htx-demo.local');
+  var pQlB = dangNhap('admin@htx-b.local');
+  var pf = docJson(goi(pQl, 'GET', '/diary/proxy/farmers')) || [];
+  for (var pfi = 0; pfi < pf.length; pfi++) {
+    if (pf[pfi].fullName === 'Lê Văn Hùng') {
+      output.farmerA06 = pf[pfi].id;
+      var pl = docJson(goi(pQl, 'GET', '/diary/proxy/farmers/' + pf[pfi].id + '/plots')) || [];
+      pl = pl.items || pl;
+      for (var pli = 0; pli < pl.length; pli++) {
+        if (pl[pli].plotCode === 'A-06') { output.seasonA06 = pl[pli].seasonId; break; }
+      }
+      break;
+    }
+  }
+  var lotsQl = (docJson(goi(pQl, 'GET', '/lot/lots?page=1&pageSize=100')) || {}).items || [];
+  if (lotsQl.length > 0) output.loDau = lotsQl[0].code;
+  if (lotsQl.length > 1) output.loKhacDau = lotsQl[1].code;
+  for (var lqi = 0; lqi < lotsQl.length; lqi++) {
+    var lq = lotsQl[lqi];
+    if (lq.plotCode === 'A-05' && Number(lq.quantityKg) === 700 && lq.status === 'SPLIT') {
+      output.loA05_700Id = lq.id; output.loA05_700Code = lq.code;
+    }
+    if (lq.plotCode === 'A-03' && Number(lq.quantityKg) === 1200 && lq.status === 'CLOSED') {
+      output.loA03_1200Id = lq.id; output.loA03_1200Code = lq.code;
+    }
+  }
+  var pkQl = (docJson(goi(pQl, 'GET', '/lot/lots/packed?page=1&pageSize=100')) || {}).items || [];
+  if (pkQl.length > 0) output.loSpDau = pkQl[0].code;
+  if (pkQl.length > 1) output.loSpKhacDau = pkQl[1].code;
+  for (var pki = 0; pki < pkQl.length; pki++) {
+    var pk = pkQl[pki];
+    if (pk.productName === 'Bưởi da xanh' && pk.sourceCodes && pk.sourceCodes.length === 2) {
+      output.loSp2LoId = pk.id;
+    }
+    if (pk.productName === 'Bưởi da xanh' && pk.sourceCodes && pk.sourceCodes.length === 1) {
+      output.loSpA05Id = pk.id; output.loSpA05Code = pk.code;
+    }
+  }
+  var btQl = (docJson(goi(pQl, 'GET', '/label/batches?page=1&pageSize=100')) || {}).items || [];
+  if (btQl.length > 0) output.dotDau = btQl[0].code;
+  if (btQl.length > 1) output.dotKhacDau = btQl[1].code;
+  for (var bti = 0; bti < btQl.length; bti++) {
+    var bt = btQl[bti];
+    if (bt.kind === 'LOT' && Number(bt.quantity) === 1800) { output.dot1800Id = bt.id; output.dot1800Code = bt.code; }
+    if (bt.kind === 'SERIAL' && Number(bt.quantity) === 40 && bt.status === 'ASSIGNED') { output.dot40Id = bt.id; output.dot40Code = bt.code; }
+    if (Number(bt.quantity) === 10 && bt.status === 'REVOKED') { output.dot10ThuHoiId = bt.id; output.dot10ThuHoiCode = bt.code; }
+    if (bt.kind === 'SSCC' && !output.urlTemSscc) {
+      output.urlTemSscc = docJson(goi(pQl, 'GET', '/label/batches/' + bt.id + '/preview')).url;
+    }
+  }
+  var alA = (docJson(goi(pQl, 'GET', '/label/alerts')) || {}).items || [];
+  for (var ali = 0; ali < alA.length; ali++) {
+    var al = alA[ali];
+    if (al.kind === 'FREQUENT_SCAN' && al.productName === 'Bưởi da xanh' && !output.cbSerialId) {
+      output.cbSerialId = al.id;
+      if (al.lastUrl) output.urlTemCbSerial = al.lastUrl;
+    }
+    if (al.status === 'INVESTIGATING' && !output.cbDangDieuTraId) output.cbDangDieuTraId = al.id;
+  }
+  if (!output.urlTemCbSerial && output.dot40Id) {
+    output.urlTemCbSerial = docJson(goi(pQl, 'GET', '/label/batches/' + output.dot40Id + '/preview')).url;
+  }
+  var alB = (docJson(goi(pQlB, 'GET', '/label/alerts')) || {}).items || [];
+  for (var bi = 0; bi < alB.length; bi++) {
+    if (alB[bi].kind === 'BAD_SIGNATURE') { output.cbHtxBId = alB[bi].id; break; }
+  }
+} else if (viec === 'ql-vu-rong') {
+  var pVr = dangNhap('admin@htx-demo.local');
+  var plotsVr = docJson(goi(pVr, 'GET', '/farmarea/facilities/' + VUNG_BUOI + '/plots')) || [];
+  var foundVr = false;
+  for (var vri = 0; vri < plotsVr.length; vri++) if (plotsVr[vri].code === 'KT-TQ19') foundVr = true;
+  if (!foundVr) {
+    goi(pVr, 'POST', '/farmarea/facilities/' + VUNG_BUOI + '/plots', {
+      code: 'KT-TQ19', farmerId: NH_002, seasonName: 'Vụ rỗng KT 2026',
+      templateId: '00000000-0000-7000-8014-000000000001',
+      boundary: [[106.3750, 10.2411], [106.3755, 10.2411], [106.3755, 10.2414], [106.3750, 10.2414]],
+    });
+  }
+  output.tenVu = 'Vụ rỗng KT 2026';
+} else if (viec === 'ql-tim-nhat-ky') {
+  var pNk = dangNhap('admin@htx-demo.local');
+  var daDc = (typeof DA_DIEU_CHINH !== 'undefined' && String(DA_DIEU_CHINH) === 'true');
+  var coYc = (typeof CO_YEU_CAU_KT !== 'undefined' && String(CO_YEU_CAU_KT) === 'true');
+  var dat35 = (typeof DAT_LUONG_35 !== 'undefined' && String(DAT_LUONG_35) === 'true');
+  var taoNeu = (typeof TAO_NEU_THIEU !== 'undefined' && String(TAO_NEU_THIEU) === 'true');
+  function timNk() {
+    var res = (docJson(goi(pNk, 'GET', '/diary/review/entries?tab=' + TAB + '&bizStep=' + BUOC + '&page=1&pageSize=100')) || {}).items || [];
+    for (var i = 0; i < res.length; i++) {
+      var it = res[i];
+      if (it.plotCode !== THUA) continue;
+      if (daDc && !it.corrected) continue;
+      if (coYc) {
+        var dtl = docJson(goi(pNk, 'GET', '/diary/review/entries/' + it.id));
+        if (!dtl || !dtl.checkRequest) continue;
+      }
+      return it.id;
+    }
+    return '';
+  }
+  var idNk = timNk();
+  if (!idNk && taoNeu && THUA === 'S-01' && BUOC === 'irrigating') {
+    var pf2 = docJson(goi(pNk, 'GET', '/diary/proxy/farmers')) || [];
+    for (var fi2 = 0; fi2 < pf2.length; fi2++) {
+      var pl2 = docJson(goi(pNk, 'GET', '/diary/proxy/farmers/' + pf2[fi2].id + '/plots')) || [];
+      pl2 = pl2.items || pl2;
+      for (var pi2 = 0; pi2 < pl2.length; pi2++) {
+        if (pl2[pi2].plotCode === 'S-01') {
+          var clkNk = docJson(goi(null, 'GET', '/dev/clock')).today;
+          goi(pNk, 'POST', '/diary/proxy/farmers/' + pf2[fi2].id + '/seasons/' + pl2[pi2].seasonId + '/entries', {
+            bizStep: 'irrigating', occurredAt: clkNk + 'T08:00:00Z',
+            values: { nguon_nuoc: 'Giếng khoan', luong_nuoc: 10 },
+          });
+          break;
+        }
+      }
+    }
+    idNk = timNk();
+  }
+  if (!idNk) throw new Error('Không tìm thấy nhật ký TAB=' + TAB + ' BUOC=' + BUOC + ' THUA=' + THUA);
+  if (dat35) {
+    var dtl35 = docJson(goi(pNk, 'GET', '/diary/review/entries/' + idNk));
+    if (dtl35 && dtl35.values && String(dtl35.values.luong) !== '35') {
+      goi(pNk, 'POST', '/diary/review/entries/' + idNk + '/adjustments', {
+        field: 'luong', value: '35', reason: 'Khôi phục tiền điều kiện kiểm thử 35 kg.',
+      });
+    }
+  }
+  output.entryId = idNk;
+} else if (viec === 'ql-thua-khong-tuoi') {
+  var pKt = dangNhap('admin@htx-demo.local');
+  var facsKt = docJson(goi(pKt, 'GET', '/farmarea/facilities')) || [];
+  var areaKt = null;
+  for (var fki = 0; fki < facsKt.length; fki++) if (facsKt[fki].name === 'Vùng cà phê KT') { areaKt = facsKt[fki]; break; }
+  var seasonKt = '';
+  if (areaKt) {
+    var plsKt = docJson(goi(pKt, 'GET', '/farmarea/facilities/' + areaKt.id + '/plots')) || [];
+    for (var pki2 = 0; pki2 < plsKt.length; pki2++) if (plsKt[pki2].code === 'KT-NT01') { seasonKt = plsKt[pki2].seasonId; break; }
+  }
+  if (!seasonKt) {
+    var procs = docJson(goi(pKt, 'GET', '/catalog/procedures')) || [];
+    var proc = null;
+    for (var pri = 0; pri < procs.length; pri++) if (!procs[pri].shared && procs[pri].crop === 'Cà phê') { proc = procs[pri]; break; }
+    if (!proc) {
+      proc = docJson(goi(pKt, 'POST', '/catalog/procedures', {
+        standard: 'VIETGAP', crop: 'Cà phê', sourceId: '00000000-0000-7000-8014-000000000002',
+      }));
+      var ctPr = docJson(goi(pKt, 'GET', '/catalog/procedures/' + proc.id));
+      var stepsPr = (ctPr.steps || []).filter(function (s) { return s.bizStep !== 'irrigating'; });
+      goi(pKt, 'PUT', '/catalog/procedures/' + proc.id, { name: ctPr.name, steps: stepsPr });
+    }
+    if (!areaKt) {
+      areaKt = docJson(goi(pKt, 'POST', '/farmarea/facilities', {
+        type: 'GROWING_AREA', name: 'Vùng cà phê KT', msvt: 'VT-KT-01', crop: 'Cà phê', certType: 'VIETGAP',
+        boundary: [[106.31, 10.20], [106.32, 10.20], [106.32, 10.21], [106.31, 10.21]],
+      }));
+    }
+    var newPl = docJson(goi(pKt, 'POST', '/farmarea/facilities/' + areaKt.id + '/plots', {
+      code: 'KT-NT01', farmerId: NH_002, seasonName: 'Vụ KT Cà phê 2026', templateId: proc.id,
+      boundary: [[106.312, 10.202], [106.318, 10.202], [106.318, 10.208], [106.312, 10.208]],
+    }));
+    seasonKt = newPl.seasonId;
+  }
+  output.farmerId = NH_002;
+  output.seasonId = seasonKt;
+} else if (viec === 'ql-tao-lo') {
+  var pTl = dangNhap('donggoi@htx-demo.local');
+  var ngayTl = (typeof NGAY !== 'undefined' && NGAY) ? NGAY : docJson(goi(null, 'GET', '/dev/clock')).today;
+  var slTl = (typeof SAN_LUONG !== 'undefined' && SAN_LUONG) ? Number(SAN_LUONG) : 500;
+  var resTl = docJson(goi(pTl, 'POST', '/lot/lots', { seasonId: SEASON_ID, harvestedOn: ngayTl, quantityKg: slTl }));
+  output.lotId = resTl.id;
+  output.lotCode = resTl.code;
+} else if (viec === 'ql-huy-lo') {
+  var pHl = dangNhap('admin@htx-demo.local');
+  try { goi(pHl, 'POST', '/lot/lots/' + LOT_ID + '/cancel', {}); } catch (e) { /* bỏ qua nếu đã hủy */ }
+} else if (viec === 'ql-huy-lo-moi-nhat') {
+  var pHm = dangNhap('admin@htx-demo.local');
+  var lotsHm = (docJson(goi(pHm, 'GET', '/lot/lots?page=1&pageSize=20')) || {}).items || [];
+  for (var hmi = 0; hmi < lotsHm.length; hmi++) {
+    var lm = lotsHm[hmi];
+    if (lm.status === 'OPEN' && lm.plotCode === THUA && Number(lm.quantityKg) === Number(SAN_LUONG)) {
+      goi(pHm, 'POST', '/lot/lots/' + lm.id + '/cancel', {});
+      break;
+    }
+  }
+} else if (viec === 'ql-dam-bao-lo-a05-300') {
+  var pDa = dangNhap('donggoi@htx-demo.local');
+  var srcs = docJson(goi(pDa, 'GET', '/lot/sources')) || [];
+  var loA = null;
+  for (var sai = 0; sai < srcs.length; sai++) {
+    var sc = srcs[sai];
+    if (sc.plotCode === 'A-05' && Number(sc.quantityKg) === 300 && sc.packable && sc.splittable && !sc.onHold) { loA = sc; break; }
+  }
+  if (!loA) {
+    var pAdm = dangNhap('admin@htx-demo.local');
+    var plsB = docJson(goi(pAdm, 'GET', '/farmarea/facilities/' + VUNG_BUOI + '/plots')) || [];
+    var sA05 = '';
+    for (var bi2 = 0; bi2 < plsB.length; bi2++) if (plsB[bi2].code === 'A-05') { sA05 = plsB[bi2].seasonId; break; }
+    var tdA = docJson(goi(null, 'GET', '/dev/clock')).today;
+    loA = docJson(goi(pDa, 'POST', '/lot/lots', { seasonId: sA05, harvestedOn: tdA, quantityKg: 300 }));
+  }
+  output.lotId = loA.id;
+  output.lotA05Code = loA.code;
+} else if (viec === 'ql-gan-co-lo-a05') {
+  var pGc = dangNhap('admin@htx-demo.local');
+  var lotsGc = (docJson(goi(pGc, 'GET', '/lot/lots?page=1&pageSize=100')) || {}).items || [];
+  var loHold = null;
+  for (var gi2 = 0; gi2 < lotsGc.length; gi2++) {
+    if (lotsGc[gi2].plotCode === 'A-05' && Number(lotsGc[gi2].quantityKg) === 300 && lotsGc[gi2].onHold) { loHold = lotsGc[gi2]; break; }
+  }
+  if (!loHold) {
+    var nksGc = (docJson(goi(pGc, 'GET', '/diary/review/entries?tab=APPROVED&bizStep=spraying&page=1&pageSize=100')) || {}).items || [];
+    var tdGc = docJson(goi(null, 'GET', '/dev/clock')).today;
+    for (var ni2 = 0; ni2 < nksGc.length; ni2++) {
+      if (nksGc[ni2].plotCode === 'A-05') {
+        goi(pGc, 'POST', '/diary/review/entries/' + nksGc[ni2].id + '/adjustments', {
+          field: 'occurredAt', value: congNgayIso(tdGc, -35) + 'T08:30', reason: 'Gắn cờ cách ly A-05 cho kiểm thử.',
+        });
+        break;
+      }
+    }
+    lotsGc = (docJson(goi(pGc, 'GET', '/lot/lots?page=1&pageSize=100')) || {}).items || [];
+    for (var gi3 = 0; gi3 < lotsGc.length; gi3++) {
+      if (lotsGc[gi3].plotCode === 'A-05' && Number(lotsGc[gi3].quantityKg) === 300 && lotsGc[gi3].onHold) { loHold = lotsGc[gi3]; break; }
+    }
+  }
+  if (!loHold) throw new Error('Không gắn được cờ cách ly cho lô A-05 300 kg');
+  output.lotId = loHold.id;
+  output.lotCode = loHold.code;
+} else if (viec === 'ql-tra-ngay-phun-a05') {
+  var pTn = dangNhap('admin@htx-demo.local');
+  var tdTn = docJson(goi(null, 'GET', '/dev/clock')).today;
+  var nksTn = (docJson(goi(pTn, 'GET', '/diary/review/entries?tab=APPROVED&bizStep=spraying&page=1&pageSize=100')) || {}).items || [];
+  var targetIso = congNgayIso(tdTn, -45) + 'T08:30';
+  for (var tni = 0; tni < nksTn.length; tni++) {
+    if (nksTn[tni].plotCode === 'A-05') {
+      if ((nksTn[tni].occurredAt || '').indexOf(congNgayIso(tdTn, -45)) < 0) {
+        goi(pTn, 'POST', '/diary/review/entries/' + nksTn[tni].id + '/adjustments', {
+          field: 'occurredAt', value: targetIso, reason: 'Trả ngày phun A-05 về 45 ngày trước sau kiểm thử.',
+        });
+      }
+      break;
+    }
+  }
+  var lotsTn = (docJson(goi(pTn, 'GET', '/lot/lots?page=1&pageSize=100')) || {}).items || [];
+  for (var lti = 0; lti < lotsTn.length; lti++) {
+    if (lotsTn[lti].plotCode === 'A-05' && lotsTn[lti].onHold) {
+      goi(pTn, 'POST', '/lot/lots/' + lotsTn[lti].id + '/release', { reason: 'Dọn tiền điều kiện kiểm thử.' });
+    }
+  }
+} else if (viec === 'ql-dam-bao-dot-tem') {
+  var pBt = dangNhap('admin@htx-demo.local');
+  var bts = (docJson(goi(pBt, 'GET', '/label/batches?page=1&pageSize=100')) || {}).items || [];
+  var foundBt = null;
+  for (var bfi = 0; bfi < bts.length; bfi++) {
+    if (bts[bfi].kind === LOAI && Number(bts[bfi].quantity) === Number(SO_LUONG) && bts[bfi].status === TRANG_THAI) {
+      foundBt = bts[bfi]; break;
+    }
+  }
+  if (!foundBt) {
+    var bodyBt = { kind: LOAI, productId: '00000000-0000-7000-8016-000000000001', quantity: Number(SO_LUONG) };
+    if (LOAI === 'LOT') {
+      var pksBt = (docJson(goi(pBt, 'GET', '/lot/lots/packed?page=1&pageSize=100')) || {}).items || [];
+      for (var pbi = 0; pbi < pksBt.length; pbi++) {
+        if (pksBt[pbi].productName === 'Bưởi da xanh' && pksBt[pbi].sourceCodes && pksBt[pbi].sourceCodes.length === 2) {
+          bodyBt.lotId = pksBt[pbi].id; break;
+        }
+      }
+    }
+    foundBt = docJson(goi(pBt, 'POST', '/label/batches', bodyBt));
+    if (TRANG_THAI === 'ACTIVATED') {
+      goi(pBt, 'POST', '/label/batches/' + foundBt.id + '/activate', {});
+    }
+  }
+  output.batchId = foundBt.id;
+  output.batchCode = foundBt.code;
+} else if (viec === 'ql-tao-dot-tem-cho-lt09-03') {
+  var pL9 = dangNhap('admin@htx-demo.local');
+  var tdL9 = docJson(goi(null, 'GET', '/dev/clock')).today;
+  var lotsL9 = (docJson(goi(pL9, 'GET', '/lot/lots?page=1&pageSize=100')) || {}).items || [];
+  for (var l9i = 0; l9i < lotsL9.length; l9i++) {
+    if (lotsL9[l9i].plotCode === 'A-05' && lotsL9[l9i].onHold) {
+      goi(pL9, 'POST', '/lot/lots/' + lotsL9[l9i].id + '/release', { reason: 'Dọn cờ trước khi tạo đợt tem LT09-03.' });
+    }
+  }
+  var pksL9 = (docJson(goi(pL9, 'GET', '/lot/lots/packed?page=1&pageSize=100')) || {}).items || [];
+  var spA05Id = '';
+  for (var pk9 = 0; pk9 < pksL9.length; pk9++) {
+    if (pksL9[pk9].productName === 'Bưởi da xanh' && pksL9[pk9].sourceCodes && pksL9[pk9].sourceCodes.length === 1) {
+      spA05Id = pksL9[pk9].id; break;
+    }
+  }
+  var btsL9 = (docJson(goi(pL9, 'GET', '/label/batches?page=1&pageSize=100')) || {}).items || [];
+  var btL9 = null;
+  for (var b9i = 0; b9i < btsL9.length; b9i++) {
+    if (btsL9[b9i].kind === 'LOT' && btsL9[b9i].lotId === spA05Id && btsL9[b9i].status === 'CREATED') { btL9 = btsL9[b9i]; break; }
+  }
+  if (!btL9) {
+    btL9 = docJson(goi(pL9, 'POST', '/label/batches', {
+      kind: 'LOT', productId: '00000000-0000-7000-8016-000000000001', lotId: spA05Id, quantity: 100,
+    }));
+  }
+  var nksL9 = (docJson(goi(pL9, 'GET', '/diary/review/entries?tab=APPROVED&bizStep=spraying&page=1&pageSize=100')) || {}).items || [];
+  for (var n9i = 0; n9i < nksL9.length; n9i++) {
+    if (nksL9[n9i].plotCode === 'A-05') {
+      goi(pL9, 'POST', '/diary/review/entries/' + nksL9[n9i].id + '/adjustments', {
+        field: 'occurredAt', value: congNgayIso(tdL9, -35) + 'T08:30', reason: 'Gắn cờ cách ly A-05 cho kiểm thử LT09-03.',
+      });
+      break;
+    }
+  }
+  output.batchId = btL9.id;
+  output.batchCode = btL9.code;
 } else {
   throw new Error('VIEC lạ: ' + viec);
 }

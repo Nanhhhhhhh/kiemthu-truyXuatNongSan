@@ -6,7 +6,7 @@ appId: host.exp.exponent
 - stopApp
 - openLink: exp://127.0.0.1:${METRO}
 - extendedWaitUntil:
-    visible: "Biết rõ nông sản.*|Chọn vai trò.*|Tổng quan"
+    visible: "Biết rõ nông sản.*|Chọn vai trò.*|Tổng quan|Duyệt HTX.*"
     timeout: 90000
 - runFlow:
     when:
@@ -15,6 +15,18 @@ appId: host.exp.exponent
       - tapOn: "Thêm"
       - scrollUntilVisible:
           element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
+- runFlow:
+    when:
+      visible: "Duyệt HTX.*"
+    commands:
+      - tapOn: "Tôi"
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
+      - extendedWaitUntil:
+          visible: "Bạn muốn đăng xuất khỏi ứng dụng.*"
+          timeout: 10000
       - tapOn: "Đăng xuất"
 - runFlow:
     when:

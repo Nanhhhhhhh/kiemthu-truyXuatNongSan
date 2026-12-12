@@ -1,10 +1,10 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-12 (phiên 4).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-12 21:10 (tạm dừng giữa khu QT-NT).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (chạy 3 khu còn lại: QL, QT-NT, CHUNG)
+## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt QT-NT, QL, CHUNG)
 
-**Cập nhật 2026-12-12 (phiên 4).** Nhánh `buoc-1-4`, đã commit, **chưa push**.
+**Cập nhật 2026-12-12 21:10 (cuối phiên 4, tạm dừng an toàn).** Nhánh `buoc-1-4`, đã commit `wip`, **chưa push**.
 
 ### Tình hình bước 5
 
@@ -12,18 +12,40 @@
 |---|---|---|---|---|---|---|
 | CK-XT | 66 | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
 | NH | 14 | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
-| SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42) |
-| QL | 77 | 77 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
-| QT-NT | 48 | 48 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
-| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow (0 lỗi lint), chưa chạy** |
+| SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42, commit `cc06822`) |
+| QT-NT | 48 | 48 | 20 (đang dở) | 8 | 12 (chưa phân loại) | **dừng giữa chừng** (xem chi tiết bên dưới) |
+| QL | 77 | 77 | 0 | — | — | **đã viết flow + helper `api.js`, chưa chạy** |
+| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow + helper `api.js`, chưa chạy** |
 
-Tổng đang có: **122/261 ca `tu-dong` đã chạy thật — 95 Pass, 27 Fail**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint**. Ca `tay` (108 ca — bản ghi cũ viết nhầm 104) **chưa đụng tới**.
+Tổng đang có trên `results/vong1_execution.json`: **142/261 ca `tu-dong` có bản ghi (103 Pass, 39 Fail — gồm 12 Fail QT-NT chưa phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca — bản ghi cũ viết nhầm 104) **chưa đụng tới**.
 
-Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → phải ra `261 flow, 144 ca có kết quả {'Blocked': 0, 'Fail': 27, 'Not Executed': 22, 'Pass': 95}, 0 flow sai, 0 lỗi kết quả`.
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 164 ca có kết quả {'Blocked': 0, 'Fail': 39, 'Not Executed': 22, 'Pass': 103}, 0 flow sai, 12 lỗi kết quả` (đúng 12 ca Fail QT-NT chưa phân loại).
+
+### Trạng thái dừng dở khu QT-NT (đọc kỹ trước khi chạy tiếp)
+
+Subagent QT-NT vừa chạy xong đợt 1 (20 ca `QT-01..03`) thì được dừng theo yêu cầu người dùng; tiến trình `maestro` và `chay_ca.py` đã dừng sạch (`ps aux` trống):
+- **8 ca đã Pass (không cần chạy lại):** `TC-MB-QT-02-01`, `02-04`, `02-10`, `02-11`, `02-15`, `02-28`, `02-29`, `02-30`.
+- **6 ca Fail thật cần xem ảnh & phân loại (bằng chứng ở `runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/`):**
+  - `TC-MB-QT-01-06` (`"Nhật ký" is not visible`)
+  - `TC-MB-QT-01-08` (`"Hồ sơ đơn vị" is visible`)
+  - `TC-MB-QT-02-07` (`"Mã số thuế phải gồm 10 chữ số."` — nghi trùng vấn đề MST 10/13 của BUG-06)
+  - `TC-MB-QT-02-31` (`"Bạn có thay đổi chưa lưu. Rời trang.*"`)
+  - `TC-MB-QT-02-38` (`"Bạn không có quyền thực hiện thao tác này."` — nghi gom vào BUG-22)
+  - `TC-MB-QT-02-39` (`"ho-so/index" is not visible`)
+- **6 ca Fail giả do `DeviceServerDiedException` giữa đợt (CẦN CHẠY LẠI):** `TC-MB-QT-03-01`, `03-02`, `03-06`, `03-07`, `03-08`, `03-10`.
+- **28 ca QT-NT chưa chạy:**
+  - Đợt 2 (13 ca `QT-04..06`, giữ `06-21` và `06-22` trước `06-11`): `TC-MB-QT-04-02`, `04-08`, `04-09`, `04-12`, `05-07`, `05-10`, `05-14`, `06-21`, `06-22`, `06-07`, `06-11`, `06-12`, `06-16`.
+  - Đợt 3 (15 ca `NT`, **BẮT BUỘC `NT-01-01` trước `NT-02-07`**, `NT-02-22` và `NT-04-02` cuối): `TC-MB-NT-01-01`, `01-05`, `01-09`, `02-06`, `02-07`, `02-08`, `02-16`, `03-05`, `03-06`, `03-09`, `04-09`, `06-01`, `08-01`, `02-22`, `04-02`.
+- Đợt 1 chỉ đọc/kiểm nhập nên không làm hỏng dữ liệu dùng chung (HTX B, `[Tên thuốc A]`, `chixem`, `admin`, `Công ty B` còn nguyên).
 
 ### Môi trường
 
-Run `20261212-121240` **đang chạy** (emulator `Pixel_API_30`, Metro `58081`, backend `54000`, Postgres/S3; đã chạy `TC-MB-SX-15-02` trước `demo-data.mjs`, sau đó nạp `demo-data.mjs` và chạy xong khu SX). Runner `automation/chay_ca.py` đã sửa để tự xóa `device-logcat*.txt` ở ca Pass (giữ logcat cho ca Fail và giữ ảnh cho mọi ca). Kiểm trước khi chạy tiếp:
+Run `20261212-121240` đang ở trạng thái chạy lúc tạm dừng (emulator `Pixel_API_30`, Metro `58081`, backend `54000`, Postgres/S3; đã nạp `demo-data.mjs`). Nếu sang hôm sau máy ngủ/tắt làm `doctor` báo FAIL, dọn và dựng lại bản mới (giữ nguyên `runs/20261212-121240/evidence/`):
+- `node .claude/skills/verify-agritrace/scripts/mobile.mjs down && node .claude/skills/verify-agritrace/scripts/verify.mjs down`
+- `open -a Docker` (nếu Docker tắt), rồi `V up && M up`, rồi `node /Users/macos/Downloads/truyXuatNongsan/scripts/demo-data.mjs http://localhost:54000/api`.
+- Lưu ý: nếu `DeviceServerDiedException` tái diễn khi chạy đợt dài (20+ ca), chia đợt chạy nhỏ hơn (8–12 ca mỗi lần gọi `chay_ca.py`) để tránh device server của Maestro quá tải trên emulator.
+- Nếu dừng giữa chừng còn phiên đăng nhập cũ trên Expo Go, chạy trước 1 lần `~/.maestro/bin/maestro --device emulator-5584 test -e METRO=58081 flows/_chung/dang-xuat-sach.yaml` (hoặc restart `M down && M up`).
+Runner `automation/chay_ca.py` đã sửa để tự xóa `device-logcat*.txt` ở ca Pass (giữ logcat cho ca Fail và giữ ảnh cho mọi ca). Kiểm trước khi chạy tiếp:
 
 ```bash
 cd /Users/macos/Projects/kiemthu-truyXuatNongSan
@@ -74,16 +96,16 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 
 ### Việc tiếp theo (đúng thứ tự)
 
-1. **Bổ sung helper chung trước khi chạy 3 khu còn lại:**
-   - Thêm nhánh đăng xuất khu `/nen-tang` (`platform@agri.local`) vào `flows/_chung/dang-xuat-sach.yaml` (đợi thêm `|Duyệt HTX.*`, vào tab `Tôi` → `Đăng xuất` → xác nhận `Đăng xuất`).
-   - Thêm các helper `VIEC` vào `flows/_chung/api.js` (và thêm hỗ trợ `DELETE` trong `goi()`):
-     - QL (13): `ql-ngay`, `ql-lay-du-lieu`, `ql-vu-rong`, `ql-tim-nhat-ky`, `ql-thua-khong-tuoi`, `ql-tao-lo`, `ql-huy-lo`, `ql-huy-lo-moi-nhat`, `ql-dam-bao-lo-a05-300`, `ql-gan-co-lo-a05`, `ql-tra-ngay-phun-a05`, `ql-dam-bao-dot-tem`, `ql-tao-dot-tem-cho-lt09-03`.
-     - QT-NT (5): `mo-khoa-tai-khoan`, `dat-ten-tai-khoan`, `ghi-sua-ho-so`, `ghi-doi-vai-tro`, `bat-vat-tu-chung`.
-     - CHUNG (4): `phun-cho-duyet`, `tra-ho-so-gln`, `bai-viet-mau`, `xoa-bai-viet-mau`.
-2. **Chạy tuần tự 3 khu còn lại trên emulator (`QL` 77, `QT-NT` 48, `CHUNG` 14)**: flow đã có sẵn 100% trong `flows/{ql,qt-nt,chung}/`. Lưu ý thứ tự: `TC-MB-NT-01-01` trước `TC-MB-NT-02-07`; `TC-CHUNG-NGHIEPVU-04` và `TC-CHUNG-DEMO-01` xếp cuối cùng.
-3. **Ca `tay` (108 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
-4. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
-5. **Bước 7**: dashboard + báo cáo Markdown.
+1. **Helper chung đã xong (không cần làm lại):**
+   - `flows/_chung/dang-xuat-sach.yaml` đã thêm nhánh đăng xuất khu `/nen-tang` (`platform@agri.local`).
+   - `flows/_chung/api.js` đã thêm `DELETE` trong `goi()` và đủ 22 helper `VIEC` mới cho QL (13), QT-NT (5), CHUNG (4) (`node --check flows/_chung/api.js` đạt 0 lỗi).
+2. **Hoàn tất khu QT-NT (34 ca cần chạy + 6 ca Fail đợt 1 cần xem ảnh & phân loại):**
+   - Kiểm tra môi trường (`mobile.mjs doctor` 7/7 OK; nếu chết thì dựng lại `V up && M up` + `demo-data.mjs`), chạy lại 6 ca `QT-03-*`, rồi chạy 28 ca còn lại theo đợt nhỏ 8–12 ca (`QT-04..06`, rồi `NT-*` với `NT-01-01` trước `NT-02-07`), phân loại toàn bộ ca đỏ (gom lỗi câu phân quyền vào `BUG-22`, bug mới từ `BUG-27`), commit trên `buoc-1-4`.
+3. **Chạy khu QL (77 ca `tu-dong`) theo đợt nhỏ 8–12 ca** (tránh `DeviceServerDiedException`): nhóm chỉ đọc trước → nhóm có dọn → nhóm tạo mới → nhóm tiêu thụ dữ liệu demo cuối cùng (`NK02-03`, `LT06-01/02`, `LT05-01`, `LT09-01/05`, `CB02-07`, cuối cùng là `NK04-08`). Commit trên `buoc-1-4`.
+4. **Chạy khu CHUNG (14 ca `tu-dong`)** sau cùng (`TC-CHUNG-NGHIEPVU-04` phun lên A-04 và `TC-CHUNG-DEMO-01` chạm giới hạn OTP xếp cuối cùng). Lưu ý `TC-CHUNG-NGHIEPVU-05` nghi lỗi sản phẩm thật ở `describeDetail`. Commit trên `buoc-1-4`.
+5. **Ca `tay` (108 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
+6. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
+7. **Bước 7**: dashboard + báo cáo Markdown.
 
 ### Runner `automation/chay_ca.py`
 
