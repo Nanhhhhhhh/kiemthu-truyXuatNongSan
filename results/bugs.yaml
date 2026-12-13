@@ -28,7 +28,7 @@ BUG-01:
   bang_chung:
     - runs/20261208-133745/evidence/ca/TC-MB-CK-01-01/lan1   # ảnh lúc hỏng screenshots/step-016-*.png, tái hiện 3/3 lần (lan1..lan3)
     - runs/20261208-133745/evidence/mobile/actions.log       # dò tay bằng M text/scroll/back: không có lối về Trang chủ, Back ra launcher
-  jira: null
+  jira: TXNS-27
 BUG-02:
   tom_tat: Màn quét tem và màn nhập mã thiếu nút "Xem ví dụ kết quả tem không hợp lệ" (UC_CK_02 AF04)
   priority: Low
@@ -49,7 +49,7 @@ BUG-02:
   ca: [TC-MB-CK-02-09]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-02-09   # ảnh 01-man-quet, 02-man-nhap-ma, ảnh lúc hỏng step-013; tái hiện 2/2 lần
-  jira: null
+  jira: TXNS-28
 BUG-03:
   tom_tat: Màn nhập mã tem không có nút "Báo tem nghi giả" ở chân màn (UC_CK_02 AF05)
   priority: Low
@@ -68,7 +68,7 @@ BUG-03:
   ca: [TC-MB-CK-03-15]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-CK-03-15   # ảnh 01-man-nhap-ma, ảnh lúc hỏng step-010; tái hiện 2/2 lần
-  jira: null
+  jira: TXNS-29
 BUG-04:
   tom_tat: Màn Đăng nhập thiếu liên kết "Đăng ký thí điểm" (UC_NT_01 AF04)
   priority: Low
@@ -88,7 +88,7 @@ BUG-04:
   ca: [TC-MB-XT-01-29]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-211144/2026-12-08_211156/TC-MB-XT-01-29   # ảnh 01-man-dang-nhap, ảnh lúc hỏng step-010; tái hiện 2/2 lần
-  jira: null
+  jira: TXNS-30
 BUG-05:
   tom_tat: Đăng xuất (nông hộ, mục "Tôi") đưa về Trang chủ thay vì màn Đăng nhập (UC_NT_01 MF03 bước 3)
   priority: Low
@@ -111,7 +111,7 @@ BUG-05:
   ca: [TC-MB-CK-01-22]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-CK-01-22   # ảnh 01-muc-toi, 02-sau-dang-xuat, 03-mo-lai-nong-dan; tái hiện 3/3 lần (2 lần trước ở dot-212613, dot-212729)
-  jira: null
+  jira: TXNS-31
 BUG-06:
   tom_tat: Kiểm tra Mã số thuế cho phép 10 hoặc 13 chữ số (đăng ký thí điểm nhận MST 13 số; hồ sơ đơn vị báo câu 10 hoặc 13 chữ số), SRS chỉ cho 10 chữ số
   priority: Low
@@ -136,7 +136,7 @@ BUG-06:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10   # ảnh 01-da-dien, 02-sau-khi-gui; chạy 1 lần (ca chạm giới hạn đăng ký 5/giờ, không chạy lại); dòng tenant MST 0312345678001 (V psql)
     - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-07   # ảnh 01-loi-mst-9-so.png: hiện "Mã số thuế phải gồm 10 hoặc 13 chữ số."
-  jira: null
+  jira: TXNS-32
 BUG-07:
   tom_tat: Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì app im lặng về Trang chủ, không mở màn đặt lại cũng không báo phải đăng xuất
   priority: Medium
@@ -161,7 +161,7 @@ BUG-07:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-11   # ảnh 01-da-dang-nhap, 02-sau-khi-mo-lien-ket, ảnh lúc hỏng step-017
     - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-11   # lần 2 (23:36), tái hiện 2/2
-  jira: null
+  jira: TXNS-33
 BUG-08:
   tom_tat: Màn kích hoạt tài khoản gặp liên kết mời sai thì chỉ còn banner lỗi, không có ô dán liên kết khác hay nút thử lại
   priority: Low
@@ -186,7 +186,7 @@ BUG-08:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-04-07   # ảnh 01-chuoi-rac, ảnh lúc hỏng step-015
     - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-04-07   # lần 2 (23:34), tái hiện 2/2
-  jira: null
+  jira: TXNS-34
 BUG-09:
   tom_tat: Liên kết đặt lại mật khẩu đã dùng hoặc hết hạn chỉ báo lỗi, thiếu link "Gửi lại hướng dẫn" (UC_NT_01 EX12)
   priority: Low
@@ -207,7 +207,7 @@ BUG-09:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-233240/2026-12-08_233252/TC-MB-XT-03-04   # ảnh 01-lien-ket-da-dung, ảnh lúc hỏng step-024; liên kết đã dùng sao chép ở hộp thư giả lập, dán bằng menu Paste; db-reset-token.txt
     - runs/20261208-135311/evidence/ca/dot-231608/2026-12-08_231620/TC-MB-XT-03-04   # lần 1 (23:19), cùng kết quả nhưng dán bằng pasteText (token cụt); tái hiện 2/2
-  jira: null
+  jira: TXNS-35
 BUG-10:
   tom_tat: Đặt lại mật khẩu với hai ô không khớp thì báo lỗi nhưng không xóa ô "Nhập lại mật khẩu" (UC_NT_01 EX14)
   priority: Low
@@ -231,7 +231,7 @@ BUG-10:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-232407/2026-12-08_232420/TC-MB-XT-03-08   # ảnh 01-da-nhap, 02-khong-khop, ảnh lúc hỏng step-022
     - runs/20261208-135311/evidence/ca/dot-232558/2026-12-08_232610/TC-MB-XT-03-08   # lần chạy lại, tái hiện 2/2 (thêm lần 23:20 flow cũ xanh, M text thấy ô còn 15 chấm)
-  jira: null
+  jira: TXNS-36
 BUG-11:
   tom_tat: Trang chủ không có ô mã truy xuất và nút kiểm tra ở khối đầu (UC_CK_01 MF02, MH01 STT 9–10)
   priority: Low
@@ -253,7 +253,7 @@ BUG-11:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-01-04   # ảnh 01-khoi-dau, ảnh lúc hỏng step-010
     - runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-01-04   # lần chạy lại, tái hiện 2/2
-  jira: null
+  jira: TXNS-37
 BUG-12:
   tom_tat: Trang tem không hợp lệ thiếu nút "Về trang chủ" (UC_CK_03 AF07, MH02 STT 10)
   priority: Low
@@ -274,7 +274,7 @@ BUG-12:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-234032/2026-12-08_234045/TC-MB-CK-05-06   # ảnh 01-tem-khong-hop-le, ảnh lúc hỏng step-012
     - runs/20261208-135311/evidence/ca/dot-234652/2026-12-08_234707/TC-MB-CK-05-06   # lần chạy lại, tái hiện 2/2
-  jira: null
+  jira: TXNS-38
 BUG-13:
   tom_tat: Báo tem nghi giả vượt giới hạn của thiết bị thì app báo chung "Chưa gửi được báo cáo. Vui lòng thử lại." thay câu vượt giới hạn
   priority: Low
@@ -300,7 +300,7 @@ BUG-13:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-235211/2026-12-08_235226/TC-MB-CK-07-21   # ảnh 01-sau-khi-gui, ảnh lúc hỏng step-022; db-fake_report.txt
     - runs/20261208-135311/evidence/ca/dot-235506/2026-12-08_235520/TC-MB-CK-07-21   # lần 2 (23:55), tái hiện 2/2
-  jira: null
+  jira: TXNS-39
 BUG-14:
   tom_tat: Hồ sơ hành trình hiện khối "Tem chính hãng" trước khi kiểm chữ ký, kể cả khi mở bằng mã gõ tay (không có chữ ký để kiểm)
   priority: High
@@ -329,7 +329,7 @@ BUG-14:
     - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-06   # lần 2, ảnh lúc hỏng step-013 (khối "Tem chính hãng" + nút "Tự kiểm chứng")
     - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-07
     - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-07
-  jira: null
+  jira: TXNS-40
 BUG-15:
   tom_tat: Hồ sơ hành trình không có nút "Thu gọn kết quả" sau khi tự kiểm chứng
   priority: Low
@@ -346,7 +346,7 @@ BUG-15:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-08
     - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-08   # tái hiện 2/2, không tìm thấy "Thu gọn kết quả"
-  jira: null
+  jira: TXNS-41
 BUG-16:
   tom_tat: Dòng "Lịch sử quét" báo quét bất thường nhưng không kèm link "Báo tem nghi giả"
   priority: Low
@@ -365,7 +365,7 @@ BUG-16:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-000756/2026-12-09_000811/TC-MB-CK-04-13
     - runs/20261208-135311/evidence/ca/dot-001259/2026-12-09_001311/TC-MB-CK-04-13   # ảnh lúc hỏng step-017: "! Lần thứ 39 · bất thường", không có link
-  jira: null
+  jira: TXNS-42
 BUG-17:
   tom_tat: Khu Nông hộ - mọi banner có chèn dữ liệu không hiện chữ, thay bằng lỗi "Text strings must be rendered within a <Text> component."
   priority: High
@@ -413,7 +413,7 @@ BUG-17:
     - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16                 # ảnh 02-thua: thẻ A-03 có dải đỏ RỖNG, thẻ A-04 (hết cách ly) vẫn hiện đủ chữ
     - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11                 # ảnh 02-sau-khi-luu: dải vàng xem trước ngày thu hoạch cũng RỖNG
     - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-03-09                 # ảnh lúc hỏng step-019: dải đỏ RỖNG đầu màn chặn thu hoạch
-  jira: null
+  jira: TXNS-43
 BUG-18:
   tom_tat: Nhãn mục "Thửa" trên thanh điều hướng dưới đổi thành "Thửa của tôi" sau khi mở tab, không về lại
   priority: Low
@@ -444,7 +444,7 @@ BUG-18:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-025547/2026-12-09_025600/TC-MB-NH-01-16   # ảnh step-027: thanh dưới ghi "Thửa của tôi"; assertVisible "Thửa" đỏ 2/2 lần
     - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16   # ảnh 01-nhat-ky (còn ghi "Thửa") rồi 03-toi, 04-trang-chinh (đã thành "Thửa của tôi")
-  jira: null
+  jira: TXNS-44
 BUG-19:
   tom_tat: Vai trò khác mở đường dẫn khu không thuộc quyền (Nông hộ, Nền tảng, Quản lý) thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
   priority: Low
@@ -477,7 +477,7 @@ BUG-19:
     - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-03-21   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ đóng gói"
     - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-03-09   # tái hiện 2/2, ảnh 01-qt-htx-mo-nen-tang.png: Trang chủ công khai, thẻ "Quản trị HTX"
     - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-17 # tái hiện 2/2, ảnh 01-nong-ho-mo-quan-ly.png: Trang chủ công khai, thẻ "Nông hộ"
-  jira: null
+  jira: TXNS-45
 BUG-20:
   tom_tat: Ô "Liều lượng" của bước Phun thuốc nhận số 0 và chữ bất kỳ, không áp quy tắc "phải là số lớn hơn 0" (EX07)
   priority: Medium
@@ -511,7 +511,7 @@ BUG-20:
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-030834/2026-12-09_030846/TC-MB-NH-02-11   # ảnh 01-da-nhap-lieu-0, 02-sau-khi-luu
     - runs/20261208-135311/evidence/ca/dot-031247/2026-12-09_031303/TC-MB-NH-02-11   # lần 2, cùng kết quả
-  jira: null
+  jira: TXNS-46
 
 BUG-21:
   tom_tat: Màn Sản phẩm & chứng nhận khi đơn vị chưa có sản phẩm hiện "Chưa có sản phẩm phù hợp." và thiếu câu hướng dẫn bấm Thêm sản phẩm
@@ -535,7 +535,7 @@ BUG-21:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-191406/2026-12-12_191417/TC-MB-SX-15-02   # lần 1, ảnh 01-danh-sach-rong.png
     - runs/20261212-121240/evidence/ca/dot-191458/2026-12-12_191510/TC-MB-SX-15-02   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-47
 
 BUG-22:
   tom_tat: Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS và lộ tên route thô trên thanh tiêu đề
@@ -573,7 +573,7 @@ BUG-22:
     - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB01-06 # tái hiện 2/2, ảnh 01-dong-goi-mo-canh-bao.png: tiêu đề "canh-bao/index"
     - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK03-07 # tái hiện 2/2, ảnh 01..04 (dong-goi/tach, canh-bao/index, bao-tem-gia, nhap-ho/index)
     - runs/20261213-015915/evidence/ca/dot-102708/2026-12-13_102721/TC-MB-QL-LT08-13 # tái hiện 2/2, ảnh 01-ky-thuat-tao-dot-tem.png: tiêu đề "tem/tao"
-  jira: null
+  jira: TXNS-48
 
 BUG-23:
   tom_tat: Trường "Chứng nhận" ở chi tiết vùng trồng hiện mã nội bộ viết hoa ("VIETGAP") thay vì tên loại chứng nhận ("VietGAP")
@@ -600,7 +600,7 @@ BUG-23:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-03-02   # lần 1, ảnh 01-chi-tiet-vung-buoi-chung-nhan.png
     - runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-03-02   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-49
 
 BUG-24:
   tom_tat: Sửa thửa đã có vụ thì bắt buộc nhập "Vụ hiện tại", không cho xóa trắng vụ dù SRS khai trường này không bắt buộc (MH02 STT 6)
@@ -626,7 +626,7 @@ BUG-24:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-194821/2026-12-12_194833/TC-MB-SX-06-08   # lần 1, ảnh 01-sau-khi-bam-luu-thua.png
     - runs/20261212-121240/evidence/ca/dot-195919/2026-12-12_195931/TC-MB-SX-06-08   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-50
 
 BUG-25:
   tom_tat: Thêm vật tư chọn nhóm của Thuốc BVTV ("Trừ sâu") rồi đổi loại sang Phân bón vẫn gửi và lưu nhóm cũ "Trừ sâu" cho phân bón
@@ -655,7 +655,7 @@ BUG-25:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-12-11   # lần 1, ảnh 01-sau-khi-doi-sang-phan-bon.png, 02-chi-tiet-phan-kiem-thu.png
     - runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-12-11   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-51
 
 BUG-26:
   tom_tat: Lưu sản phẩm mới xong quay về danh sách sản phẩm thay vì mở khóa thêm chứng nhận và kết quả kiểm nghiệm ngay cho sản phẩm vừa tạo
@@ -683,7 +683,7 @@ BUG-26:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-03   # lần 1, ảnh 01-hop-thoai-da-luu.png, 02-man-sau-khi-luu.png
     - runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-17-03   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-52
 
 BUG-27:
   tom_tat: Thanh tab dưới khu Quản lý không ẩn tab theo quyền, vai trò Chỉ xem vẫn thấy tab "Nhật ký" và "Lô & tem"
@@ -708,7 +708,7 @@ BUG-27:
   ca: [TC-MB-QT-01-06]
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-06   # ảnh 01-thanh-tab-chi-xem.png: đủ 5 tab trên thanh dưới
-  jira: null
+  jira: TXNS-53
 
 BUG-28:
   tom_tat: Rời màn Hồ sơ đơn vị khi có thay đổi chưa lưu không hiện hộp thoại hỏi xác nhận, làm mất dữ liệu vừa sửa (UC_NT_03 AF01)
@@ -733,7 +733,7 @@ BUG-28:
   ca: [TC-MB-QT-02-31]
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-31   # ảnh 01-da-sua-chua-luu.png, 02-sau-bam-quay-lai.png (thoát thẳng về Thêm)
-  jira: null
+  jira: TXNS-54
 
 BUG-29:
   tom_tat: Màn Ma trận phân quyền không có chức năng "+ Thêm vai trò" riêng trên mobile (UC_NT_02 MF04)
@@ -757,7 +757,7 @@ BUG-29:
     - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-06   # tái hiện 2/2, ảnh 01-ma-tran-phan-quyen.png và ảnh cuối trang step-019
     - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-07   # tái hiện 2/2
     - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-08   # tái hiện 2/2
-  jira: null
+  jira: TXNS-55
 
 BUG-30:
   tom_tat: Mở chi tiết đơn vị đã có người xử lý (sau khi từ chối hoặc duyệt) bị lỗi 500 trên máy chủ, màn hình chỉ hiện "Có lỗi xảy ra, vui lòng thử lại"
@@ -788,7 +788,7 @@ BUG-30:
   bang_chung:
     - runs/20261213-011751/evidence/ca/dot-084452/2026-12-13_084506/TC-MB-NT-02-07   # ảnh 02-da-tu-choi.png, 03-tab-bi-tu-choi.png, step-037 ("Có lỗi xảy ra, vui lòng thử lại")
     - runs/20261213-011751/logs/api.log                                              # stack trace IllegalStateException lúc 08:47:53.154
-  jira: null
+  jira: TXNS-56
 
 BUG-31:
   tom_tat: Duyệt đơn vị khi không tạo được tài khoản quản trị (trùng email liên hệ) hiện câu lỗi chi tiết của máy chủ thay cho câu EX04 của SRS
@@ -810,7 +810,7 @@ BUG-31:
   ca: [TC-MB-NT-02-16]
   bang_chung:
     - runs/20261213-011751/evidence/ca/dot-085001/2026-12-13_085016/TC-MB-NT-02-16   # tái hiện 2/2, ảnh 01-loi-duyet-don-vi.png
-  jira: null
+  jira: TXNS-57
 
 BUG-32:
   tom_tat: Danh mục dùng chung (Thuốc BVTV) khu Nền tảng không có nút "+ Thêm" để thêm mục mới trên mobile (UC_NT_06 MF01)
@@ -831,7 +831,7 @@ BUG-32:
   ca: [TC-MB-NT-04-09]
   bang_chung:
     - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-04-09   # tái hiện 2/2, ảnh 01-danh-sach-thuoc-khong-co-them.png và step-017
-  jira: null
+  jira: TXNS-58
 
 BUG-33:
   tom_tat: Ngừng dùng mục danh mục dùng chung hiện "Đã lưu." thay cho thông báo "Đã ngừng dùng [tên mục]." theo SRS (UC_NT_06 MF02)
@@ -853,7 +853,7 @@ BUG-33:
   ca: [TC-MB-NT-04-02]
   bang_chung:
     - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-04-02   # tái hiện 2/2, ảnh 01-hop-xac-nhan-ngung-dung.png, 02-thong-bao-sau-ngung-dung.png
-  jira: null
+  jira: TXNS-59
 
 BUG-34:
   tom_tat: Màn Tổng quan thiếu dòng phụ trên 4 thẻ chỉ số theo SRS ("trên N tem đã tạo", "% so với tháng trước", "Điều tra ngay →")
@@ -876,7 +876,7 @@ BUG-34:
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-01   # lần 1, ảnh 01-bon-the-chi-so.png
     - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-01   # lần 2, tái hiện 2/2
-  jira: null
+  jira: TXNS-60
 
 BUG-35:
   tom_tat: Khối Cần xử lý và Tỷ lệ hộ ghi đủ nhật ký trên màn Tổng quan thiếu nút "Xem tất cả", "Chi tiết" và liên kết "nhập hộ" (UC_CK_05 AF02, AF03, AF05)
@@ -900,7 +900,7 @@ BUG-35:
     - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-13   # lần 1, ảnh step-012 thấy rõ khối Cần xử lý và Tỷ lệ hộ ghi đủ
     - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-15   # lần 1, ảnh 01-khoi-ty-le-ghi-du.png
     - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-12   # tái hiện 2/2
-  jira: null
+  jira: TXNS-61
 
 BUG-36:
   tom_tat: Chọn vụ chưa có dữ liệu trên Tổng quan vẫn giữ số liệu toàn đơn vị, không hiện hướng dẫn EX03 và không khóa nút "Xuất Excel"
@@ -923,7 +923,7 @@ BUG-36:
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-19   # lần 1
     - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-19   # tái hiện 2/2, ảnh 01-vu-chua-co-du-lieu.png
-  jira: null
+  jira: TXNS-62
 
 BUG-37:
   tom_tat: Danh sách Cảnh báo tem thiếu nút "Bỏ qua" và "Thu hồi tem" ngay trên dòng cảnh báo "Mới" (UC_LT_04 AF01)
@@ -944,7 +944,7 @@ BUG-37:
   ca: [TC-MB-QL-CB01-04]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB01-04   # tái hiện 2/2, ảnh 01-dong-canh-bao-moi.png
-  jira: null
+  jira: TXNS-63
 
 BUG-38:
   tom_tat: Mở chi tiết cảnh báo trạng thái "Mới" không tự động chuyển sang "Đang điều tra" theo SRS (UC_LT_04 MF02)
@@ -965,7 +965,7 @@ BUG-38:
   ca: [TC-MB-QL-CB02-02]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB02-02   # tái hiện 2/2, ảnh 01-chi-tiet-khong-bam-dieu-tra.png
-  jira: null
+  jira: TXNS-64
 
 BUG-39:
   tom_tat: Danh sách Nhật ký canh tác khi rỗng hiện "Không có nhật ký" thay cho câu SRS "Không có nhật ký nào trong mục này." (UC_NK_03 EX01)
@@ -986,7 +986,7 @@ BUG-39:
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-092032/2026-12-13_092047/TC-MB-QL-NK01-04   # lần 1, ảnh 01-trang-thai-rong.png
     - runs/20261213-015915/evidence/ca/dot-092851/2026-12-13_092903/TC-MB-QL-NK01-04   # tái hiện 2/2
-  jira: null
+  jira: TXNS-65
 
 BUG-40:
   tom_tat: Lưu sự kiện điều chỉnh nhật ký hiện thông báo "Đã lưu điều chỉnh." thay cho câu SRS "Đã lưu sự kiện điều chỉnh." (UC_NK_03 MF03)
@@ -1006,7 +1006,7 @@ BUG-40:
   ca: [TC-MB-QL-NK02-09]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-092032/2026-12-13_092047/TC-MB-QL-NK02-09   # ảnh 01-nhap-dieu-chinh.png, 02-thong-bao-luu.png ("Đã lưu điều chỉnh.")
-  jira: null
+  jira: TXNS-66
 
 BUG-41:
   tom_tat: Đóng yêu cầu kiểm tra ngày phun với kết quả ngắn hơn 5 ký tự hiện "Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự)." thay câu SRS
@@ -1027,7 +1027,7 @@ BUG-41:
   ca: [TC-MB-QL-NK02-20]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK02-20   # tái hiện 2/2, ảnh 01-loi-ket-qua-ngan.png
-  jira: null
+  jira: TXNS-67
 
 BUG-42:
   tom_tat: Màn Nhập hộ nhật ký khi chọn nông hộ chưa có thửa hiện "Nông hộ chưa có thửa đang canh tác." (thiếu chữ "này" so với SRS)
@@ -1048,7 +1048,7 @@ BUG-42:
   ca: [TC-MB-QL-NK03-02]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK03-02   # tái hiện 2/2, ảnh 01-nong-ho-khong-co-thua.png
-  jira: null
+  jira: TXNS-68
 
 BUG-43:
   tom_tat: Tạo lô thu hoạch thành công hiện hộp thoại "Đã tạo lô thu hoạch" + mã thay cho câu SRS "Đã tạo lô [mã lô]." (UC_LT_01 MF01)
@@ -1069,7 +1069,7 @@ BUG-43:
   ca: [TC-MB-QL-LT02-01]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-095436/2026-12-13_095448/TC-MB-QL-LT02-01   # tái hiện 2/2, ảnh 01-nhap-tao-lo-a06.png, 02-thong-bao-tao-lo.png
-  jira: null
+  jira: TXNS-69
 
 BUG-44:
   tom_tat: Form Tạo lô thu hoạch không có nút "Huỷ" để đóng form theo SRS (UC_LT_01 AF03)
@@ -1089,7 +1089,7 @@ BUG-44:
   ca: [TC-MB-QL-LT02-16]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-100558/2026-12-13_100613/TC-MB-QL-LT02-16   # tái hiện 2/2, ảnh 01-form-tao-lo-khong-nut-huy.png
-  jira: null
+  jira: TXNS-70
 
 BUG-45:
   tom_tat: Ô tìm kiếm ở màn Lô & tem (Đợt tem, Lô thu hoạch, Lô sản phẩm) không lọc danh sách do backend bỏ qua tham số q
@@ -1114,7 +1114,7 @@ BUG-45:
   ca: [TC-MB-QL-LT01-06]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT01-06   # tái hiện 2/2, ảnh 01-loc-dot-tem.png (ô tìm #T-0006 nhưng #T-0005 vẫn hiện đầu danh sách)
-  jira: null
+  jira: TXNS-71
 
 BUG-46:
   tom_tat: Đồ thị lô sản phẩm thiếu nút "Tem sản phẩm" trong cây và nhãn cách ly không nêu số lô nguồn ("Đủ cách ly cả 2 lô nguồn") theo SRS
@@ -1136,7 +1136,7 @@ BUG-46:
   ca: [TC-MB-QL-LT07-01]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT07-01   # tái hiện 2/2, ảnh 01-the-dau-do-thi.png, 02-lo-nguon.png, 03-thung-sscc.png
-  jira: null
+  jira: TXNS-72
 
 BUG-47:
   tom_tat: Đồ thị lô sản phẩm có nhiều thùng hiển thị toàn bộ danh sách thùng, không thu gọn thành 2 thùng đầu kèm nút "+ N thùng khác" (UC_LT_02 AF02)
@@ -1157,7 +1157,7 @@ BUG-47:
   ca: [TC-MB-QL-LT07-02]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT07-02   # tái hiện 2/2, ảnh 01-thung-trong-do-thi.png
-  jira: null
+  jira: TXNS-73
 
 BUG-48:
   tom_tat: Kích hoạt đợt tem gắn lô sản phẩm (P-2026-0002) từ thửa bị điều chỉnh lùi ngày phun (cảnh báo cách ly) vẫn thành công "Đã kích hoạt tem."
@@ -1182,7 +1182,7 @@ BUG-48:
   ca: [TC-MB-QL-LT09-03]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-102708/2026-12-13_102721/TC-MB-QL-LT09-03   # lần 1, ảnh 01-ket-qua-kich-hoat-lo-canh-bao.png ("Đã kích hoạt tem." trên #T-0010 gắn P-2026-0002)
-  jira: null
+  jira: TXNS-74
 
 BUG-49:
   tom_tat: Khối xem trước tem thiếu câu giải thích tham số chữ ký s dưới URL và không ghép mẫu "Lô [mã] · HSD [ngày]" theo SRS (UC_LT_03 MF04)
@@ -1203,7 +1203,7 @@ BUG-49:
   ca: [TC-MB-QL-LT09-12]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104021/2026-12-13_104036/TC-MB-QL-LT09-12   # tái hiện 2/2, ảnh 01-xem-truoc-tem.png
-  jira: null
+  jira: TXNS-75
 
 BUG-50:
   tom_tat: Màn Quét tem nội bộ từ chối URL tem thùng SSCC (AI 00) hợp lệ của chính đơn vị với lỗi "Mã không đúng dạng tem GS1 Digital Link"
@@ -1224,7 +1224,7 @@ BUG-50:
   ca: [TC-MB-QL-LT10-03]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104021/2026-12-13_104036/TC-MB-QL-LT10-03   # tái hiện 2/2, ảnh 01-ket-qua-tra-ma-sscc.png
-  jira: null
+  jira: TXNS-76
 
 BUG-51:
   tom_tat: Đóng gói lô sản phẩm thành công hiện hộp "Đã đóng gói" + "Lô sản phẩm [mã]" thay cho mẫu SRS "Đã đóng gói lô [mã], sinh [N] mã SSCC."
@@ -1246,7 +1246,7 @@ BUG-51:
   ca: [TC-MB-QL-LT06-01]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT06-01   # lần 1, ảnh 01-nhap-gop-dong-goi.png, 02-thong-bao-dong-goi.png
-  jira: null
+  jira: TXNS-77
 
 BUG-52:
   tom_tat: Lô sản phẩm đóng gói từ 1 lô nguồn không hiển thị chữ "Gộp từ 1 lô" ở danh sách Lô sản phẩm
@@ -1267,7 +1267,7 @@ BUG-52:
   ca: [TC-MB-QL-LT06-02]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT06-02   # tái hiện 2/2, ảnh 04-muc-lo-san-pham.png
-  jira: null
+  jira: TXNS-78
 
 BUG-53:
   tom_tat: Tách lô thành công hiện hộp "Đã tách lô" + "cha → con 1, con 2" thay cho câu SRS "Đã tách lô [cha] thành [con 1], [con 2]."
@@ -1288,7 +1288,7 @@ BUG-53:
   ca: [TC-MB-QL-LT05-01]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT05-01   # tái hiện 2/2, ảnh 02-thong-bao-tach-lo.png
-  jira: null
+  jira: TXNS-79
 
 BUG-54:
   tom_tat: Hộp thoại Thu hồi đợt tem thiếu câu cảnh báo "Tem đã thu hồi không thể khôi phục." và thông báo sau thu hồi thiếu số lượng tem (UC_LT_03 AF02)
@@ -1310,7 +1310,7 @@ BUG-54:
   ca: [TC-MB-QL-LT09-05]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT09-05   # tái hiện 2/2, ảnh 01-hop-thu-hoi-dot-tem.png
-  jira: null
+  jira: TXNS-80
 
 BUG-55:
   tom_tat: Thu hồi một tem serial từ chi tiết cảnh báo không làm tăng số đếm thẻ "Đã thu hồi" ở màn Vòng đời tem (vẫn giữ 10)
@@ -1333,7 +1333,7 @@ BUG-55:
   ca: [TC-MB-QL-CB02-07]
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-CB02-07   # ảnh 01-the-da-thu-hoi-truoc.png (10), 03-thong-bao-da-thu-hoi.png, 04-the-da-thu-hoi-sau.png (vẫn 10), step-041 ("Tem đã bị thu hồi")
-  jira: null
+  jira: TXNS-81
 
 BUG-56:
   tom_tat: Dòng "Sự kiện điều chỉnh" trên màn Audit log thiếu hoàn toàn giá trị cũ → mới và lý do điều chỉnh
@@ -1360,4 +1360,4 @@ BUG-56:
   bang_chung:
     - runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-05   # lần 1, ảnh 03-chi-tiet-co-lich-su-dieu-chinh.png, 04-audit-log-dieu-chinh.png
     - runs/20261213-035700/evidence/ca/dot-113639/2026-12-13_113651/TC-CHUNG-NGHIEPVU-05   # tái hiện 2/2
-  jira: null
+  jira: TXNS-82

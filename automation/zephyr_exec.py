@@ -29,8 +29,10 @@ from datetime import datetime, timedelta, timezone
 
 from atl import CFG, ROOT, HTTPError, zephyr, zephyr_all
 from testcase import load_cases
+from zephyr_import import estimate_ms
 
 KEY = CFG["project"]["key"]
+PLAN_NAME = "Kế hoạch kiểm thử app mobile truyXuatNongSan – Vòng 1"
 CYCLE_NAME = "Vòng 1 - Kiểm thử app mobile (2026-12-08..13)"
 CYCLE_OWNER = "Nam Anh"
 CYCLE_START = "2026-12-08T01:00:00Z"  # 08:00 giờ Việt Nam, ngày bắt đầu chạy
@@ -48,6 +50,7 @@ class Dich:
     tc_key: str
     status: str
     owner_id: str
+    est_ms: int
     ms: int | None
     end: str | None
     comment: str
@@ -67,34 +70,59 @@ def dich() -> dict[str, Dich]:
     kq: dict[str, dict] = json.loads((ROOT / "results/vong1_execution.json").read_text())
     out: dict[str, Dich] = {}
     for _, _, c in load_cases():
-        ma, owner = c["ma"], CFG["accounts"][c["owner"]]
+        ma, owner, est = c["ma"], CFG["accounts"][c["owner"]], estimate_ms(c)
         r = kq.get(ma)
         if c["thuc_thi"] == "tay":
             if r is not None:
                 sys.exit(f"{ma}: ca tay đã có kết quả, cần cập nhật quy tắc trong zephyr_exec.py")
-            out[ma] = Dich(ma, keys[ma], "Not Executed", owner, None, None, h(f"Chưa thực thi: {LY_DO_TAY}"), None)
+            out[ma] = Dich(ma, keys[ma], "Not Executed", owner, est, None, None, h(f"Chưa thực thi: {LY_DO_TAY}"), None)
             continue
         if r is None:
             sys.exit(f"{ma}: ca {c['thuc_thi']} chưa có kết quả trong results/vong1_execution.json")
         if r["status"] == "Not Executed":
-            out[ma] = Dich(ma, keys[ma], "Not Executed", owner, None, None, h(f"Chưa thực thi: {r['comment']}"), None)
+            out[ma] = Dich(ma, keys[ma], "Not Executed", owner, est, None, None, h(f"Chưa thực thi: {r['comment']}"),
+                           None)
             continue
         text = f"{r['status']}. {r['comment']}\nBằng chứng (máy chạy, ngoài git): {r['evidence']}"
         if r["bug"]:
             text += f"\nBug: {r['bug']} (results/bugs.yaml)"
-        out[ma] = Dich(ma, keys[ma], r["status"], owner, int(r["sec"]) * 1000, utc(r["lan"][-1]["luc"]), h(text),
+        out[ma] = Dich(ma, keys[ma], r["status"], owner, est, int(r["sec"]) * 1000, utc(r["lan"][-1]["luc"]), h(text),
                        r["bug"])
     return out
 
 
-def ensure_cycle(write: bool) -> str | None:
+def ensure_plan(cycle_key: str, cycle_id: int, write: bool) -> tuple[str | None, list[str]]:
+    found = [p for p in zephyr_all(f"/testplans?projectKey={KEY}") if p["name"] == PLAN_NAME]
+    if len(found) > 1:
+        sys.exit(f"Có {len(found)} Test Plan trùng tên '{PLAN_NAME}': {[p['key'] for p in found]}")
+    if not found:
+        if not write:
+            return None, [f"Chưa có Test Plan '{PLAN_NAME}'"]
+        r = zephyr("POST", "/testplans", {
+            "projectKey": KEY, "name": PLAN_NAME, "ownerId": CFG["accounts"][CYCLE_OWNER], "statusName": "Approved",
+            "labels": ["vong-1", "mobile"],
+            "objective": h("Kiểm thử toàn bộ app mobile truyXuatNongSan (SUT commit 0f65843) gồm 391 test case "
+                           "phủ 25 UC + nhóm chung/phi chức năng. Vòng 1 thực thi 261 ca tự động bằng Maestro; "
+                           "22 ca không chạy và 108 ca tay ghi Not Executed kèm lý do.")})
+        zephyr("POST", f"/testplans/{r['key']}/links/testcycles", {"testCycleIdOrKey": cycle_key})
+        return r["key"], []
+    p = found[0]
+    linked = {c["testCycleId"] for c in p.get("links", {}).get("testCycles", [])}
+    if cycle_id not in linked:
+        if not write:
+            return p["key"], [f"Test Plan {p['key']} chưa liên kết cycle {cycle_key}"]
+        zephyr("POST", f"/testplans/{p['key']}/links/testcycles", {"testCycleIdOrKey": cycle_key})
+    return p["key"], []
+
+
+def ensure_cycle(write: bool) -> tuple[str | None, int | None]:
     found = [c for c in zephyr_all(f"/testcycles?projectKey={KEY}") if c["name"] == CYCLE_NAME]
     if len(found) > 1:
         sys.exit(f"Có {len(found)} cycle trùng tên '{CYCLE_NAME}': {[c['key'] for c in found]}")
     if found:
-        return found[0]["key"]
+        return found[0]["key"], found[0]["id"]
     if not write:
-        return None
+        return None, None
     r = zephyr("POST", "/testcycles", {
         "projectKey": KEY, "name": CYCLE_NAME, "ownerId": CFG["accounts"][CYCLE_OWNER],
         "plannedStartDate": CYCLE_START, "plannedEndDate": CYCLE_END,
@@ -103,7 +131,7 @@ def ensure_cycle(write: bool) -> str | None:
                          "được và 108 ca tay ghi Not Executed kèm lý do. Kết quả nguồn: results/vong1_execution.json; "
                          "bằng chứng: runs/<runId>/evidence/. Máy chạy tự động dùng một tài khoản; executedById "
                          "ghi theo owner của ca.")})
-    return r["key"]
+    return r["key"], r["id"]
 
 
 def tc_key_of(e: dict) -> str:
@@ -130,9 +158,11 @@ def kiem(cycle: str | None, want: dict[str, Dich], st_name: dict[int, str], ids:
             continue
         e = es[0]
         got = {"trạng thái": st_name[e["testExecutionStatus"]["id"]], "assignedTo": e["assignedToId"],
-               "executedBy": e["executedById"], "có estimate": e.get("estimatedTime") is not None}
+               "executedBy": e["executedById"], "estimate": e.get("estimatedTime"),
+               "thời gian chạy": e.get("executionTime")}
         exp = {"trạng thái": d.status, "assignedTo": d.owner_id,
-               "executedBy": d.owner_id if d.status != "Not Executed" else None, "có estimate": True}
+               "executedBy": d.owner_id if d.status != "Not Executed" else None, "estimate": d.est_ms,
+               "thời gian chạy": d.ms}
         errs += [f"{d.ma} ({e['key']}): {k} = {got[k]!r}, cần {exp[k]!r}" for k in exp if got[k] != exp[k]]
         links = sorted(i["issueId"] for i in e["links"]["issues"])
         need = [ids[d.bug]] if d.bug and d.bug in ids else []
@@ -204,15 +234,16 @@ def main() -> None:
     want = dich()
     st_name = {s["id"]: s["name"] for s in zephyr_all(f"/statuses?projectKey={KEY}&statusType=TEST_EXECUTION")}
     ids = jira_ids()
-    cycle = ensure_cycle(write=not a.kiem)
+    cycle, cycle_id = ensure_cycle(write=not a.kiem)
+    plan, plan_errs = ensure_plan(cycle, cycle_id, write=not a.kiem) if cycle and cycle_id else (None, [])
     if not a.kiem:
-        print(f"Cycle {cycle}: {dict(ghi(cycle, want, st_name, ids))}")
-    errs = kiem(cycle, want, st_name, ids)
+        print(f"Cycle {cycle} (Plan {plan}): {dict(ghi(cycle, want, st_name, ids))}")
+    errs = plan_errs + kiem(cycle, want, st_name, ids)
     for e in errs[:60]:
         print("LỆCH", e)
     n = Counter(d.status for d in want.values())
     fails = sum(1 for d in want.values() if d.bug)
-    print(f"Cycle {cycle}: {len(want)} ca đích {dict(n)}, {fails} ca Fail cần link bug, "
+    print(f"Cycle {cycle} (Plan {plan}): {len(want)} ca đích {dict(n)}, {fails} ca Fail cần link bug, "
           f"{len(ids)} bug có issue Jira, {len(errs)} chỗ lệch.")
     sys.exit(1 if errs else 0)
 

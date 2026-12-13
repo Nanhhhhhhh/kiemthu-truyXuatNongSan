@@ -20,6 +20,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -184,9 +185,9 @@ def converge(s: BugSpec, cur: dict | None) -> tuple[str, str, str]:
         did.append("sửa")
     have = {a["filename"] for a in cur["fields"]["attachment"]}
     up = [(f, n) for f, n in s.files if n not in have]
-    for f, n in up:
-        jira_attach(cur["key"], f, n)
     if up:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(lambda fn: jira_attach(cur["key"], fn[0], fn[1]), up))
         did.append(f"{len(up)} tệp")
     if s.story not in linked_keys(cur):
         jira("POST", "/rest/api/3/issueLink", {"type": {"name": LINK_TYPE}, "inwardIssue": {"key": cur["key"]},
@@ -218,10 +219,12 @@ def kiem(want: dict[str, BugSpec]) -> list[str]:
             errs.append(f"{m}: chưa có issue Jira")
             continue
         f = i["fields"]
-        got = {"priority": f["priority"]["name"], "assignee": (f["assignee"] or {}).get("accountId"),
+        got = {"summary": f["summary"], "priority": f["priority"]["name"],
+               "assignee": (f["assignee"] or {}).get("accountId"),
                "nhãn": sorted(f["labels"]), "khóa trong bugs.yaml": in_yaml.get(m),
                "bugs_jira.json": saved.get(m), "link Story": s.story in linked_keys(i)}
-        exp = {"priority": s.fields["priority"]["name"], "assignee": s.fields["assignee"]["accountId"],
+        exp = {"summary": s.fields["summary"], "priority": s.fields["priority"]["name"],
+               "assignee": s.fields["assignee"]["accountId"],
                "nhãn": s.fields["labels"], "khóa trong bugs.yaml": i["key"],
                "bugs_jira.json": {"key": i["key"], "id": i["id"]}, "link Story": True}
         errs += [f"{m} ({i['key']}): {k} = {got[k]!r}, cần {exp[k]!r}" for k in exp if got[k] != exp[k]]

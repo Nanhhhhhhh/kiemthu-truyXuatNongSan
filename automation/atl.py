@@ -4,6 +4,7 @@ Không in, không ghi token. Email đăng nhập Jira lấy từ automation/conf
 """
 import base64
 import json
+import mimetypes
 import os
 import time
 import urllib.error
@@ -46,25 +47,31 @@ def _req(method, url, headers, body=None, retries=4):
 
 def jira(method, path, body=None):
     auth = base64.b64encode(f"{CFG['email']}:{_tok('jira_token.txt')}".encode()).decode()
-    return _req(method, f"{SITE}{path}", {"Authorization": f"Basic {auth}"}, body)
+    return _req(method, f"{SITE}{path}", {"Authorization": f"Basic {auth}", "X-Atlassian-Token": "no-check"}, body)
 
 
-def jira_attach(issue_key, file_path, name):
+def jira_attach(issue_key, file_path, name, retries=4):
     """Đính kèm một tệp vào issue (multipart/form-data, tên tệp `name`). Trả về danh sách attachment Jira."""
     auth = base64.b64encode(f"{CFG['email']}:{_tok('jira_token.txt')}".encode()).decode()
+    ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
     boundary = f"----kiemthu{time.time_ns()}"
     data = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n"
-            f"Content-Type: application/octet-stream\r\n\r\n").encode() + Path(file_path).read_bytes() + \
+            f"Content-Type: {ctype}\r\n\r\n").encode() + Path(file_path).read_bytes() + \
         f"\r\n--{boundary}--\r\n".encode()
-    r = urllib.request.Request(f"{SITE}/rest/api/3/issue/{issue_key}/attachments", data=data, method="POST",
-                               headers={"Authorization": f"Basic {auth}", "Accept": "application/json",
-                                        "X-Atlassian-Token": "no-check",
-                                        "Content-Type": f"multipart/form-data; boundary={boundary}"})
-    try:
-        with urllib.request.urlopen(r, timeout=120) as resp:
-            return json.loads(resp.read().decode())
-    except urllib.error.HTTPError as e:
-        raise HTTPError(e.code, e.read().decode(errors="replace"), "POST", r.full_url) from None
+    url = f"{SITE}/rest/api/3/issue/{issue_key}/attachments"
+    headers = {"Authorization": f"Basic {auth}", "Accept": "application/json", "X-Atlassian-Token": "no-check",
+               "Content-Type": f"multipart/form-data; boundary={boundary}"}
+    for attempt in range(retries):
+        r = urllib.request.Request(url, data=data, method="POST", headers=headers)
+        try:
+            with urllib.request.urlopen(r, timeout=120) as resp:
+                return json.loads(resp.read().decode())
+        except urllib.error.HTTPError as e:
+            text = e.read().decode(errors="replace")
+            if e.code == 429 and attempt < retries - 1:
+                time.sleep(int(e.headers.get("Retry-After", 5)))
+                continue
+            raise HTTPError(e.code, text, "POST", url) from None
 
 
 def zephyr(method, path, body=None):
