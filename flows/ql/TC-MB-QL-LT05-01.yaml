@@ -36,7 +36,9 @@ onFlowComplete:
 - inputText: "120"
 - hideKeyboard
 - takeScreenshot: 01-nhap-tach-lo
-- tapOn: "Tách lô"
+- tapOn:
+    text: "Tách lô"
+    index: 1
 - extendedWaitUntil:
     visible: "Đã tách lô.*"
     timeout: 20000

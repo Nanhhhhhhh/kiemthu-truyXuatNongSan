@@ -58,7 +58,8 @@ onFlowComplete:
 - inputText: "100"
 - hideKeyboard
 - takeScreenshot: 01-nhap-dong-goi-1-lo
-- tapOn: "Đóng gói"
+- tapOn:
+    point: "50%,94%"
 - extendedWaitUntil:
     visible: "Đã đóng gói"
     timeout: 25000

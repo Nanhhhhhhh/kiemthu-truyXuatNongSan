@@ -16,7 +16,10 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Nông hộ"
 - extendedWaitUntil:
-    visible: "Trần Văn Hộ Khác"
+    visible: "Đóng"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trần Văn Hộ Khác"
     timeout: 15000
 - tapOn: "Trần Văn Hộ Khác"
 - extendedWaitUntil:

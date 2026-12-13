@@ -28,7 +28,6 @@ onFlowComplete:
 - tapOn: "Tìm mã đợt, lô…"
 - inputText: "${output.dotKhacDau}"
 - pressKey: Enter
-- hideKeyboard
 - extendedWaitUntil:
     visible: "${output.dotKhacDau}"
     timeout: 15000
@@ -46,7 +45,6 @@ onFlowComplete:
 - tapOn: "Tìm mã lô, thửa…"
 - inputText: "${output.loKhacDau}"
 - pressKey: Enter
-- hideKeyboard
 - extendedWaitUntil:
     visible: "${output.loKhacDau}"
     timeout: 15000
@@ -64,7 +62,6 @@ onFlowComplete:
 - tapOn: "Tìm mã lô sản phẩm…"
 - inputText: "${output.loSpKhacDau}"
 - pressKey: Enter
-- hideKeyboard
 - extendedWaitUntil:
     visible: "${output.loSpKhacDau}"
     timeout: 15000

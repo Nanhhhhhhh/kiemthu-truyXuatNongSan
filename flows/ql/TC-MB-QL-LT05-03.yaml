@@ -28,7 +28,9 @@ onFlowComplete:
 - tapOn: "Lô con 2.*"
 - inputText: "10"
 - hideKeyboard
-- tapOn: "Tách lô"
+- tapOn:
+    text: "Tách lô"
+    index: 1
 - scrollUntilVisible:
     element: "Vui lòng chọn lô cần tách."
     direction: UP

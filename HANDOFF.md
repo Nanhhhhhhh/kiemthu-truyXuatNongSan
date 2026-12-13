@@ -1,10 +1,10 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 09:00 (xong khu QT-NT 48/48 ca, chuẩn bị chạy khu QL và CHUNG).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 10:58 (xong khu QL 77/77 ca, chuẩn bị chạy khu CHUNG 14 ca cuối).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt QL, CHUNG)
+## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt CHUNG)
 
-**Cập nhật 2026-12-13 09:00.** Nhánh `buoc-1-4`, đã xong khu QT-NT 48/48 ca (33 Pass, 15 Fail, BUG-27..33), **chưa push**.
+**Cập nhật 2026-12-13 10:58.** Nhánh `buoc-1-4`, đã xong 5/6 khu `tu-dong` (CK-XT, NH, SX, QT-NT, QL; còn CHUNG 14 ca), **chưa push**.
 
 ### Tình hình bước 5
 
@@ -13,13 +13,13 @@
 | CK-XT | 66 | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
 | NH | 14 | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
 | SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42, commit `cc06822`) |
-| QT-NT | 48 | 48 | 48 | 33 | 15 | xong (2026-12-13 09:00, BUG-27..33) |
-| QL | 77 | 77 | 0 | — | — | **đã viết flow + helper `api.js`, chuẩn bị chạy** |
+| QT-NT | 48 | 48 | 48 | 33 | 15 | xong (2026-12-13 09:00, commit `217132d`, BUG-27..33) |
+| QL | 77 | 77 | 77 | 49 | 28 | xong (2026-12-13 10:58, BUG-34..55) |
 | CHUNG | 14 | 14 | 0 | — | — | **đã viết flow + helper `api.js`, chuẩn bị chạy** |
 
-Tổng đang có trên `results/vong1_execution.json`: **170/261 ca `tu-dong` có bản ghi (128 Pass, 42 Fail — toàn bộ đã phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca) **chưa đụng tới**.
+Tổng đang có trên `results/vong1_execution.json`: **247/261 ca `tu-dong` có bản ghi (177 Pass, 70 Fail — toàn bộ đã phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca) **chưa đụng tới**.
 
-Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 192 ca có kết quả {'Blocked': 0, 'Fail': 42, 'Not Executed': 22, 'Pass': 128}, 0 flow sai, 0 lỗi kết quả`.
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 269 ca có kết quả {'Blocked': 0, 'Fail': 70, 'Not Executed': 22, 'Pass': 177}, 0 flow sai, 0 lỗi kết quả`.
 
 ### Khu QT-NT — chi tiết (xong 2026-12-13)
 
@@ -52,7 +52,7 @@ node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có
 
 Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
 
-### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..33)
+### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..55)
 
 Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` (không chép từ bảng tóm tắt). `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
 
@@ -91,6 +91,28 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 | BUG-31 | Low | Duyệt đơn vị trùng email liên hệ hiện lỗi 409 trực tiếp thay câu EX04 của SRS | TC-MB-NT-02-16 |
 | BUG-32 | Low | Danh mục Thuốc BVTV dùng chung khu Nền tảng thiếu nút "+ Thêm" trên mobile | TC-MB-NT-04-09 |
 | BUG-33 | Low | Ngừng dùng mục danh mục dùng chung hiện "Đã lưu." thay cho "Đã ngừng dùng [tên mục]." | TC-MB-NT-04-02 |
+| BUG-34 | Low | Tổng quan thiếu dòng phụ trên 4 thẻ chỉ số theo SRS | TC-MB-QL-TQ01-01 |
+| BUG-35 | Low | Khối Cần xử lý và Tỷ lệ ghi đủ nhật ký thiếu nút "Xem tất cả", "Chi tiết" và liên kết "nhập hộ" | TC-MB-QL-TQ01-12, 13, 15 |
+| BUG-36 | Medium | Chọn vụ rỗng trên Tổng quan vẫn giữ số liệu toàn đơn vị, không khóa Xuất Excel, thiếu câu EX03 | TC-MB-QL-TQ01-19 |
+| BUG-37 | Low | Danh sách Cảnh báo tem thiếu nút "Bỏ qua" và "Thu hồi tem" ngay trên dòng "Mới" | TC-MB-QL-CB01-04 |
+| BUG-38 | Low | Mở chi tiết cảnh báo "Mới" không tự chuyển sang "Đang điều tra" | TC-MB-QL-CB02-02 |
+| BUG-39 | Low | Nhật ký canh tác rỗng hiện "Không có nhật ký" thay câu SRS | TC-MB-QL-NK01-04 |
+| BUG-40 | Low | Điều chỉnh nhật ký hiện "Đã lưu điều chỉnh." thay "Đã lưu sự kiện điều chỉnh." | TC-MB-QL-NK02-09 |
+| BUG-41 | Low | Đóng yêu cầu kiểm tra ngắn hơn 5 ký tự hiện câu "kết quả kiểm tra" thay "lý do" | TC-MB-QL-NK02-20 |
+| BUG-42 | Low | Nhập hộ nông hộ chưa có thửa hiện thiếu chữ "này" so với SRS | TC-MB-QL-NK03-02 |
+| BUG-43 | Low | Tạo lô thành công hiện "Đã tạo lô thu hoạch" + mã thay "Đã tạo lô [mã]." | TC-MB-QL-LT02-01 |
+| BUG-44 | Low | Form Tạo lô thu hoạch thiếu nút "Huỷ" | TC-MB-QL-LT02-16 |
+| BUG-45 | Medium | Ô tìm kiếm Lô & tem không lọc danh sách do backend bỏ qua tham số `q` | TC-MB-QL-LT01-06 |
+| BUG-46 | Low | Đồ thị lô thiếu nút "Tem sản phẩm" trong cây và nhãn cách ly không nêu số lô nguồn | TC-MB-QL-LT07-01 |
+| BUG-47 | Low | Đồ thị lô nhiều thùng không thu gọn 2 thùng đầu kèm "+ N thùng khác" | TC-MB-QL-LT07-02 |
+| BUG-48 | High | Kích hoạt đợt tem gắn lô sản phẩm từ thửa có cảnh báo cách ly vẫn thành công "Đã kích hoạt tem." | TC-MB-QL-LT09-03 |
+| BUG-49 | Low | Xem trước tem thiếu câu giải thích tham số s dưới URL và tách 2 dòng Lô/HSD | TC-MB-QL-LT09-12 |
+| BUG-50 | Medium | Màn Quét tem nội bộ từ chối URL tem thùng SSCC (AI 00) hợp lệ | TC-MB-QL-LT10-03 |
+| BUG-51 | Low | Đóng gói xong hiện "Đã đóng gói" + mã thay "Đã đóng gói lô [mã], sinh [N] mã SSCC." | TC-MB-QL-LT06-01 |
+| BUG-52 | Low | Lô sản phẩm đóng gói từ 1 lô nguồn không hiện "Gộp từ 1 lô" ở danh sách | TC-MB-QL-LT06-02 |
+| BUG-53 | Low | Tách lô xong hiện "Đã tách lô" + "cha → con" thay mẫu SRS | TC-MB-QL-LT05-01 |
+| BUG-54 | Low | Hộp thoại Thu hồi đợt tem thiếu câu cảnh báo không thể khôi phục | TC-MB-QL-LT09-05 |
+| BUG-55 | Medium | Thu hồi 1 tem serial từ cảnh báo không làm tăng thẻ "Đã thu hồi" (giữ nguyên 10) | TC-MB-QL-CB02-07 |
 
 **Tất cả BUG-01..20 đã được xem ảnh (gồm cả BUG-07, BUG-08 đã xem chéo ngày 2026-12-12).** BUG-21 đã xem ảnh trực tiếp; BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
 

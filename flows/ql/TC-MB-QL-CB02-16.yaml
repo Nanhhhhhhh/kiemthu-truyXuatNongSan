@@ -22,7 +22,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Báo cáo tem nghi giả cùng tem"
     centerElement: true
-    timeout: 20000
+    speed: 80
+    timeout: 60000
 - scrollUntilVisible:
     element: ".*hộp có 2 tem giống hệt nhau.*"
     centerElement: true

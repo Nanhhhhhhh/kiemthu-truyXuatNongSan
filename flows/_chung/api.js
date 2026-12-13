@@ -582,7 +582,7 @@ if (viec === 'tam-ngung-htx-b') {
   var seasonKt = '';
   if (areaKt) {
     var plsKt = docJson(goi(pKt, 'GET', '/farmarea/facilities/' + areaKt.id + '/plots')) || [];
-    for (var pki2 = 0; pki2 < plsKt.length; pki2++) if (plsKt[pki2].code === 'KT-NT01') { seasonKt = plsKt[pki2].seasonId; break; }
+    for (var pki2 = 0; pki2 < plsKt.length; pki2++) if (plsKt[pki2].code === 'KT-NT02') { seasonKt = plsKt[pki2].seasonId; break; }
   }
   if (!seasonKt) {
     var procs = docJson(goi(pKt, 'GET', '/catalog/procedures')) || [];
@@ -592,9 +592,14 @@ if (viec === 'tam-ngung-htx-b') {
       proc = docJson(goi(pKt, 'POST', '/catalog/procedures', {
         standard: 'VIETGAP', crop: 'Cà phê', sourceId: '00000000-0000-7000-8014-000000000002',
       }));
-      var ctPr = docJson(goi(pKt, 'GET', '/catalog/procedures/' + proc.id));
-      var stepsPr = (ctPr.steps || []).filter(function (s) { return s.bizStep !== 'irrigating'; });
-      goi(pKt, 'PUT', '/catalog/procedures/' + proc.id, { name: ctPr.name, steps: stepsPr });
+    }
+    var ctPr = docJson(goi(pKt, 'GET', '/catalog/procedures/' + proc.id));
+    var hasIrr = (ctPr.steps || []).some(function (s) { return s.workType === 'irrigating'; });
+    var procId = proc.id;
+    if (hasIrr) {
+      var stepsPr = (ctPr.steps || []).filter(function (s) { return s.workType !== 'irrigating'; });
+      var savedPr = docJson(goi(pKt, 'PUT', '/catalog/procedures/' + proc.id, { version: ctPr.version, steps: stepsPr }));
+      if (savedPr && savedPr.procedure && savedPr.procedure.id) procId = savedPr.procedure.id;
     }
     if (!areaKt) {
       areaKt = docJson(goi(pKt, 'POST', '/farmarea/facilities', {
@@ -603,7 +608,7 @@ if (viec === 'tam-ngung-htx-b') {
       }));
     }
     var newPl = docJson(goi(pKt, 'POST', '/farmarea/facilities/' + areaKt.id + '/plots', {
-      code: 'KT-NT01', farmerId: NH_002, seasonName: 'Vụ KT Cà phê 2026', templateId: proc.id,
+      code: 'KT-NT02', farmerId: NH_002, seasonName: 'Vụ KT Cà phê Không Tưới 2026', templateId: procId,
       boundary: [[106.312, 10.202], [106.318, 10.202], [106.318, 10.208], [106.312, 10.208]],
     }));
     seasonKt = newPl.seasonId;

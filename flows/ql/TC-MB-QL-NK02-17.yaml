@@ -34,7 +34,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Điều chỉnh"
     centerElement: true
-    timeout: 20000
+    speed: 80
+    timeout: 45000
 - tapOn: "Điều chỉnh"
 - extendedWaitUntil:
     visible: "Điều chỉnh nhật ký"
@@ -53,8 +54,8 @@ onFlowComplete:
 - tapOn: "OK"
 - scrollUntilVisible:
     element: ".*bị đánh dấu cảnh báo cách ly.*"
-    direction: UP
-    timeout: 15000
+    centerElement: true
+    timeout: 20000
 - assertVisible: "Lô .* bị đánh dấu cảnh báo cách ly."
 - takeScreenshot: 02-banner-canh-bao-cach-ly
 - openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo

@@ -20,7 +20,10 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Nông hộ"
 - extendedWaitUntil:
-    visible: "Trần Văn Hộ Khác"
+    visible: "Đóng"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trần Văn Hộ Khác"
     timeout: 15000
 - tapOn: "Trần Văn Hộ Khác"
 - extendedWaitUntil:
@@ -64,6 +67,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Nhật ký canh tác"
     timeout: 15000
+- repeat:
+    while:
+      notVisible: "HTX nhập hộ"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,19%"
+          end: "15%,19%"
 - tapOn: "HTX nhập hộ"
 - extendedWaitUntil:
     visible: ".*nhật ký"

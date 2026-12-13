@@ -32,7 +32,9 @@ onFlowComplete:
 - tapOn: "Lô con 2.*"
 - inputText: "100"
 - hideKeyboard
-- tapOn: "Tách lô"
+- tapOn:
+    text: "Tách lô"
+    index: 1
 - scrollUntilVisible:
     element: "Tổng khối lượng các lô con.*"
     centerElement: true

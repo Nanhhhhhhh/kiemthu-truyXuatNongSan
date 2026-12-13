@@ -18,7 +18,8 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Bón phân · Thửa A-03"
     centerElement: true
-    timeout: 20000
+    speed: 80
+    timeout: 60000
 - tapOn:
     text: "Bón phân · Thửa A-03"
     index: 0

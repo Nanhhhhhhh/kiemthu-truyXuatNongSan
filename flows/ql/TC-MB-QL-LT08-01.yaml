@@ -33,7 +33,9 @@ onFlowComplete:
 - inputText: "2000"
 - hideKeyboard
 - takeScreenshot: 02-nhap-tao-dot-tem
-- tapOn: "Tạo đợt tem"
+- tapOn:
+    text: "Tạo đợt tem"
+    index: 1
 - extendedWaitUntil:
     visible: "Đã tạo đợt tem.*"
     timeout: 25000

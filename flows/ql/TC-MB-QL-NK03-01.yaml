@@ -17,7 +17,10 @@ onFlowComplete:
 # Select bắt buộc có nhãn chữ "Nông hộ *" và nút trợ năng "Nông hộ" → chạm đúng ô chọn
 - tapOn: "Nông hộ"
 - extendedWaitUntil:
-    visible: "Trần Văn Hộ Khác"
+    visible: "Đóng"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trần Văn Hộ Khác"
     timeout: 15000
 - takeScreenshot: 01-danh-sach-nong-ho
 - tapOn: "Trần Văn Hộ Khác"

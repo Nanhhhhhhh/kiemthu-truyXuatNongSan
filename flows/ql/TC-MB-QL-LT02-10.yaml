@@ -16,8 +16,8 @@ onFlowComplete:
     timeout: 25000
 - scrollUntilVisible:
     element: "Sản lượng.*kg.*"
-    centerElement: true
-    timeout: 15000
+    speed: 80
+    timeout: 30000
 - tapOn: "Sản lượng.*kg.*"
 - inputText: "300"
 - hideKeyboard

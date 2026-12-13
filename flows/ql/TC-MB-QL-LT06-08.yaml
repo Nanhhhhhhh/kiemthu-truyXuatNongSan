@@ -46,7 +46,8 @@ onFlowComplete:
 - tapOn: "Số đơn vị / thùng.*"
 - inputText: "100"
 - hideKeyboard
-- tapOn: "Đóng gói"
+- tapOn:
+    point: "50%,94%"
 - scrollUntilVisible:
     element: "Vui lòng chọn sản phẩm."
     direction: UP

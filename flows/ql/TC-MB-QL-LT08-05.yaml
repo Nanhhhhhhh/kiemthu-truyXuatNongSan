@@ -21,7 +21,9 @@ onFlowComplete:
 - tapOn: "Số lượng"
 - inputText: "10"
 - hideKeyboard
-- tapOn: "Tạo đợt tem"
+- tapOn:
+    text: "Tạo đợt tem"
+    index: 1
 - scrollUntilVisible:
     element: "Vui lòng chọn sản phẩm."
     direction: UP

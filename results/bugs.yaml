@@ -443,35 +443,37 @@ BUG-18:
     - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16   # ảnh 01-nhat-ky (còn ghi "Thửa") rồi 03-toi, 04-trang-chinh (đã thành "Thửa của tôi")
   jira: null
 BUG-19:
-  tom_tat: Vai trò khác mở đường dẫn khu Nông hộ hoặc khu Nền tảng thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
+  tom_tat: Vai trò khác mở đường dẫn khu không thuộc quyền (Nông hộ, Nền tảng, Quản lý) thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
   priority: Low
-  man: [MB-NH-01, MB-NH-03, MB-NT-03]
+  man: [MB-NH-01, MB-NH-03, MB-NT-03, MB-QL-TQ01]
   uc: UC_NK_01
   moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
   buoc_tai_hien:
     - Đăng nhập cán bộ kỹ thuật (kythuat@htx-demo.local), đợi màn "Tổng quan" của khu Quản lý, mở deep link /nong-dan (TC-MB-NH-01-18).
     - Hoặc đăng nhập cán bộ đóng gói (donggoi@htx-demo.local), mở deep link /nong-dan/ghi/<seasonId A-03>/harvesting (TC-MB-NH-03-21).
     - Hoặc đăng nhập Quản trị HTX (admin@htx-demo.local), mở deep link /nen-tang/danh-muc (TC-MB-NT-03-09).
+    - Hoặc đăng nhập Nông hộ (nongho@htx-demo.local), mở deep link /quan-ly (TC-MB-QL-TQ01-17).
   thuc_te: >-
-    Cả ba lần app chuyển về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập · ...").
+    Cả bốn lần app chuyển về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập · ...").
     Không có câu "Bạn không có quyền thực hiện thao tác này.". Dữ liệu của khu bị chặn đều không hiện (phần chặn dữ liệu của SRS là đúng).
   mong_doi: >-
-    Theo SRS UC_NK_01 EX10, UC_NK_02 EX06 và UC_NT_06 EX01: hiện "Bạn không có quyền thực hiện thao tác này." và không hiển thị dữ liệu.
+    Theo SRS UC_NK_01 EX10, UC_NK_02 EX06, UC_NT_06 EX01 và UC_CK_05 EX02: hiện "Bạn không có quyền thực hiện thao tác này." và không hiển thị dữ liệu.
   anh_huong: >-
     Không lộ dữ liệu nên không phải lỗ hổng bảo mật; nhưng người dùng bị đẩy về Trang chủ mà không biết vì sao,
     khó báo lỗi khi bị cấp nhầm đường dẫn.
   nguyen_nhan_nghi_ngo: >-
-    Suy đoán từ mã nguồn ở commit ghim: `src/app/_layout.tsx` bọc nhóm `nong-dan` và `nen-tang` trong
+    Suy đoán từ mã nguồn ở commit ghim: `src/app/_layout.tsx` bọc nhóm `nong-dan`, `nen-tang` và `quan-ly` trong
     `<Stack.Protected guard={area === ...}>`, nên với vai trò khác route không được đăng ký và expo-router
     rơi về màn neo `(cong-khai)/index` thay vì hiện màn báo thiếu quyền.
   ghi_chu: >-
     Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 136 và 149) ghi EX10 và EX06 là "Đủ" với lý do
     "Không vào được nhóm route nếu sai vai trò"; quan sát thật cho thấy phần thông báo của SRS thì chưa có.
-  ca: [TC-MB-NH-01-18, TC-MB-NH-03-21, TC-MB-NT-03-09]
+  ca: [TC-MB-NH-01-18, TC-MB-NH-03-21, TC-MB-NT-03-09, TC-MB-QL-TQ01-17]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-01-18   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ kỹ thuật"
     - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-03-21   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ đóng gói"
     - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-03-09   # tái hiện 2/2, ảnh 01-qt-htx-mo-nen-tang.png: Trang chủ công khai, thẻ "Quản trị HTX"
+    - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-17 # tái hiện 2/2, ảnh 01-nong-ho-mo-quan-ly.png: Trang chủ công khai, thẻ "Nông hộ"
   jira: null
 BUG-20:
   tom_tat: Ô "Liều lượng" của bước Phun thuốc nhận số 0 và chữ bất kỳ, không áp quy tắc "phải là số lớn hơn 0" (EX07)
@@ -535,7 +537,7 @@ BUG-21:
 BUG-22:
   tom_tat: Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS và lộ tên route thô trên thanh tiêu đề
   priority: Low
-  man: [MB-SX-10, MB-SX-13, MB-QT-02, MB-QT-03, MB-QT-06]
+  man: [MB-SX-10, MB-SX-13, MB-QT-02, MB-QT-03, MB-QT-06, MB-QL-CB01, MB-QL-NK03, MB-QL-LT08]
   uc: UC_SX_03
   moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
   buoc_tai_hien:
@@ -544,7 +546,7 @@ BUG-22:
   thuc_te: >-
     Các màn đều chặn đúng (không hiện dữ liệu hay nút thao tác), nhưng hiển thị câu
     "Bạn không có quyền truy cập trang này." (riêng Audit log hiện "Bạn không có quyền thực hiện chức năng này.") thay vì câu SRS "Bạn không có quyền thực hiện thao tác này.". Ngoài ra thanh
-    tiêu đề hiện tên route thô ("vat-tu/index", "quy-trinh/index", "ho-so/index", "tai-khoan/index", "audit-log/index").
+    tiêu đề hiện tên route thô ("vat-tu/index", "quy-trinh/index", "ho-so/index", "tai-khoan/index", "audit-log/index", "canh-bao/index", "nhap-ho/index", "tem/tao").
   mong_doi: >-
     Theo SRS UC_SX_03 EX06, UC_SX_04 EX08, UC_NT_03 EX01: màn từ chối hiện đúng thông báo "Bạn không có quyền thực hiện thao tác này.",
     không hiển thị dữ liệu hay thao tác, và thanh tiêu đề là tên tiếng Việt hoặc trống, không hiện tên route kỹ thuật.
@@ -555,7 +557,7 @@ BUG-22:
     Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/auth/RequirePermission.tsx:9` đặt mặc định `message = FORBIDDEN_MSG.page`
     ("Bạn không có quyền truy cập trang này.") và trả `<Empty title={message} />` trước khi `<Screen title=...>` mount nên
     Expo Router dùng tên route làm tiêu đề.
-  ca: [TC-MB-SX-10-05, TC-MB-SX-13-08, TC-MB-QT-02-38, TC-MB-QT-02-39, TC-MB-QT-03-10, TC-MB-QT-06-16]
+  ca: [TC-MB-SX-10-05, TC-MB-SX-13-08, TC-MB-QT-02-38, TC-MB-QT-02-39, TC-MB-QT-03-10, TC-MB-QT-06-16, TC-MB-QL-CB01-06, TC-MB-QL-NK03-07, TC-MB-QL-LT08-13]
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-05   # lần 1, ảnh 01-tu-choi-vat-tu.png
     - runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-10-05   # lần 2, tái hiện 2/2
@@ -565,6 +567,9 @@ BUG-22:
     - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-39   # ảnh 01-tieu-de-man-chan-quyen.png: tiêu đề "ho-so/index"
     - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-10   # tái hiện 2/2, ảnh 01-ky-thuat-bi-chan.png: tiêu đề "tai-khoan/index"
     - runs/20261213-011751/evidence/ca/dot-084345/2026-12-13_084400/TC-MB-QT-06-16   # tái hiện 2/2, ảnh 01-ky-thuat-bi-chan-audit.png: "Bạn không có quyền thực hiện chức năng này.", tiêu đề "audit-log/index"
+    - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB01-06 # tái hiện 2/2, ảnh 01-dong-goi-mo-canh-bao.png: tiêu đề "canh-bao/index"
+    - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK03-07 # tái hiện 2/2, ảnh 01..04 (dong-goi/tach, canh-bao/index, bao-tem-gia, nhap-ho/index)
+    - runs/20261213-015915/evidence/ca/dot-102708/2026-12-13_102721/TC-MB-QL-LT08-13 # tái hiện 2/2, ảnh 01-ky-thuat-tao-dot-tem.png: tiêu đề "tem/tao"
   jira: null
 
 BUG-23:
@@ -845,4 +850,484 @@ BUG-33:
   ca: [TC-MB-NT-04-02]
   bang_chung:
     - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-04-02   # tái hiện 2/2, ảnh 01-hop-xac-nhan-ngung-dung.png, 02-thong-bao-sau-ngung-dung.png
+  jira: null
+
+BUG-34:
+  tom_tat: Màn Tổng quan thiếu dòng phụ trên 4 thẻ chỉ số theo SRS ("trên N tem đã tạo", "% so với tháng trước", "Điều tra ngay →")
+  priority: Low
+  man: [MB-QL-TQ01]
+  uc: UC_CK_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), quan sát 4 thẻ chỉ số đầu màn Tổng quan.
+  thuc_te: >-
+    4 thẻ chỉ hiển thị con số chính ("Lô đang mở: 0", "Tem đã kích hoạt: 3.160 / 3.190", "Lượt quét 30 ngày: 130",
+    "Cảnh báo tem nghi giả: 3"), không có các dòng phụ theo SRS ("trên N tem đã tạo", "▲/▼ x% so với tháng trước",
+    "Điều tra ngay →", số lô sẵn sàng thu hoạch). Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_CK_05 MF01 và BR03: đủ 4 thẻ kèm dòng phụ chi tiết (số lô sẵn sàng, "trên N tem đã tạo",
+    so sánh tháng trước và liên kết "Điều tra ngay →").
+  anh_huong: >-
+    Thiếu thông tin ngữ cảnh nhanh trên dashboard; các số liệu chính vẫn hiển thị nên mức thấp.
+  ca: [TC-MB-QL-TQ01-01]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-01   # lần 1, ảnh 01-bon-the-chi-so.png
+    - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-01   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-35:
+  tom_tat: Khối Cần xử lý và Tỷ lệ hộ ghi đủ nhật ký trên màn Tổng quan thiếu nút "Xem tất cả", "Chi tiết" và liên kết "nhập hộ" (UC_CK_05 AF02, AF03, AF05)
+  priority: Low
+  man: [MB-QL-TQ01]
+  uc: UC_CK_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), cuộn xuống khối "Cần xử lý" và "TỶ LỆ HỘ GHI ĐỦ NHẬT KÝ" ở màn Tổng quan.
+  thuc_te: >-
+    Thẻ "Nhật ký chờ duyệt" chỉ cho chạm cả thẻ, không có nút "Xem tất cả"/"Duyệt" (TQ01-12); không có nút "Chi tiết" cho mục
+    "Đang cách ly" (TQ01-13); khối "TỶ LỆ HỘ GHI ĐỦ NHẬT KÝ" chỉ hiện "0 / 1 hộ ghi đủ · 1 hộ chưa đủ", thiếu dòng
+    "N hộ còn thiếu nhật ký — nhập hộ" kèm liên kết mở thẳng màn Nhập hộ nhật ký (TQ01-15). Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_CK_05 AF02, AF03, AF05: các mục trong "Cần xử lý" có nút "Xem tất cả", "Chi tiết", và khối tỷ lệ nhật ký
+    có liên kết "nhập hộ" mở thẳng màn tương ứng.
+  anh_huong: >-
+    Thiếu lối tắt trên dashboard (đặc tả mobile ghi AF02 Một phần, AF03/AF05 Chưa làm, không có duyệt bỏ); người dùng vẫn mở được qua thanh tab.
+  ca: [TC-MB-QL-TQ01-12, TC-MB-QL-TQ01-13, TC-MB-QL-TQ01-15]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-13   # lần 1, ảnh step-012 thấy rõ khối Cần xử lý và Tỷ lệ hộ ghi đủ
+    - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-15   # lần 1, ảnh 01-khoi-ty-le-ghi-du.png
+    - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-12   # tái hiện 2/2
+  jira: null
+
+BUG-36:
+  tom_tat: Chọn vụ chưa có dữ liệu trên Tổng quan vẫn giữ số liệu toàn đơn vị, không hiện hướng dẫn EX03 và không khóa nút "Xuất Excel"
+  priority: Medium
+  man: [MB-QL-TQ01]
+  uc: UC_CK_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Tạo vụ mới chưa có nhật ký/lô/tem ("Vụ rỗng KT 2026") cho HTX Thí điểm.
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), chọn "Vụ rỗng KT 2026" trên bộ chọn vụ màn Tổng quan.
+  thuc_te: >-
+    Chỉ thẻ "Lô đang mở" bằng 0; các thẻ "Tem đã kích hoạt" (3.160 / 3.190), "Lượt quét 30 ngày" (130), "Cảnh báo tem nghi giả" (3)
+    và biểu đồ vẫn giữ số liệu của toàn đơn vị; nút "Xuất Excel" vẫn sáng bấm được; không hiện câu hướng dẫn
+    "Vụ này chưa có dữ liệu. Hãy tạo vùng trồng và ghi nhật ký để bắt đầu.". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_CK_05 EX03: khi vụ chưa có dữ liệu, các thẻ chỉ số bằng 0, biểu đồ trống, hiện câu hướng dẫn và khóa nút "Xuất Excel".
+  anh_huong: >-
+    Người quản lý chọn vụ mới dễ hiểu nhầm số liệu tem/lượt quét/cảnh báo của vụ cũ là của vụ mới chọn.
+  ca: [TC-MB-QL-TQ01-19]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-090048/2026-12-13_090058/TC-MB-QL-TQ01-19   # lần 1
+    - runs/20261213-015915/evidence/ca/dot-090714/2026-12-13_090726/TC-MB-QL-TQ01-19   # tái hiện 2/2, ảnh 01-vu-chua-co-du-lieu.png
+  jira: null
+
+BUG-37:
+  tom_tat: Danh sách Cảnh báo tem thiếu nút "Bỏ qua" và "Thu hồi tem" ngay trên dòng cảnh báo "Mới" (UC_LT_04 AF01)
+  priority: Low
+  man: [MB-QL-CB01]
+  uc: UC_LT_04
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở màn Cảnh báo tem (/quan-ly/canh-bao).
+    - Quan sát dòng cảnh báo trạng thái "Mới" (Serial ...-0001 · P-2026-0001).
+  thuc_te: >-
+    Thẻ cảnh báo "Mới" chỉ hiện thông tin tóm tắt, không có nút "Bỏ qua" hay "Thu hồi tem" để xử lý nhanh ngay trên dòng;
+    người dùng phải mở chi tiết mới xử lý được. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_04 AF01: dòng cảnh báo "Mới" có nút "Bỏ qua" và "Thu hồi tem" cho phép xử lý trực tiếp không cần qua bước "Đang điều tra".
+  anh_huong: >-
+    Thêm một bước mở chi tiết khi xử lý cảnh báo (đặc tả mobile ghi AF01 Chưa làm, không có duyệt bỏ); không chặn nghiệp vụ.
+  ca: [TC-MB-QL-CB01-04]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB01-04   # tái hiện 2/2, ảnh 01-dong-canh-bao-moi.png
+  jira: null
+
+BUG-38:
+  tom_tat: Mở chi tiết cảnh báo trạng thái "Mới" không tự động chuyển sang "Đang điều tra" theo SRS (UC_LT_04 MF02)
+  priority: Low
+  man: [MB-QL-CB02]
+  uc: UC_LT_04
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở màn Cảnh báo tem (/quan-ly/canh-bao).
+    - Chạm mở chi tiết cảnh báo "Mới" (Serial ...-0001 · P-2026-0001), không bấm nút "Điều tra".
+  thuc_te: >-
+    Nhãn trạng thái ở chi tiết vẫn giữ nguyên "Mới", chỉ chuyển sang "Đang điều tra" nếu người dùng bấm thêm nút "Điều tra".
+    Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_04 MF02: ngay khi mở chi tiết cảnh báo "Mới", hệ thống tự động chuyển trạng thái sang "Đang điều tra".
+  anh_huong: >-
+    Lệch luồng trạng thái tự động của SRS (đặc tả mobile ghi phải bấm "Điều tra" thủ công, không có duyệt bỏ).
+  ca: [TC-MB-QL-CB02-02]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-091723/2026-12-13_091738/TC-MB-QL-CB02-02   # tái hiện 2/2, ảnh 01-chi-tiet-khong-bam-dieu-tra.png
+  jira: null
+
+BUG-39:
+  tom_tat: Danh sách Nhật ký canh tác khi rỗng hiện "Không có nhật ký" thay cho câu SRS "Không có nhật ký nào trong mục này." (UC_NK_03 EX01)
+  priority: Low
+  man: [MB-QL-NK01]
+  uc: UC_NK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ kỹ thuật (kythuat@htx-demo.local), mở tab "Nhật ký".
+    - Chọn mục "Cần bổ sung" và lọc Loại sự kiện "Thu hoạch" (0 bản ghi phù hợp).
+  thuc_te: >-
+    Màn hình hiển thị câu trống "Không có nhật ký" thay vì câu SRS "Không có nhật ký nào trong mục này.". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NK_03 EX01: khi mục hoặc bộ lọc không có nhật ký thì hiện "Không có nhật ký nào trong mục này.".
+  anh_huong: >-
+    Chỉ lệch câu thông báo trạng thái rỗng (đặc tả mobile ghi câu "Không có nhật ký"); không ảnh hưởng chức năng lọc.
+  ca: [TC-MB-QL-NK01-04]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-092032/2026-12-13_092047/TC-MB-QL-NK01-04   # lần 1, ảnh 01-trang-thai-rong.png
+    - runs/20261213-015915/evidence/ca/dot-092851/2026-12-13_092903/TC-MB-QL-NK01-04   # tái hiện 2/2
+  jira: null
+
+BUG-40:
+  tom_tat: Lưu sự kiện điều chỉnh nhật ký hiện thông báo "Đã lưu điều chỉnh." thay cho câu SRS "Đã lưu sự kiện điều chỉnh." (UC_NK_03 MF03)
+  priority: Low
+  man: [MB-QL-NK02]
+  uc: UC_NK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở chi tiết nhật ký Bón phân A-03 đã duyệt.
+    - Bấm "Điều chỉnh", đổi Lượng phân từ 35 sang 40 kèm lý do hợp lệ rồi bấm "Lưu điều chỉnh".
+  thuc_te: >-
+    Hộp thoại thông báo hiện "Đã lưu điều chỉnh." thay vì "Đã lưu sự kiện điều chỉnh.". Sự kiện điều chỉnh vẫn được lưu đúng.
+  mong_doi: >-
+    Theo SRS UC_NK_03 MF03: sau khi lưu điều chỉnh, hiện "Đã lưu sự kiện điều chỉnh." và ghi nhận vào lịch sử điều chỉnh + audit log.
+  anh_huong: >-
+    Chỉ lệch câu thông báo thành công (đặc tả mobile ghi rõ "Đã lưu điều chỉnh."); nghiệp vụ điều chỉnh hoạt động đúng.
+  ca: [TC-MB-QL-NK02-09]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-092032/2026-12-13_092047/TC-MB-QL-NK02-09   # ảnh 01-nhap-dieu-chinh.png, 02-thong-bao-luu.png ("Đã lưu điều chỉnh.")
+  jira: null
+
+BUG-41:
+  tom_tat: Đóng yêu cầu kiểm tra ngày phun với kết quả ngắn hơn 5 ký tự hiện "Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự)." thay câu SRS
+  priority: Low
+  man: [MB-QL-NK02]
+  uc: UC_NK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở chi tiết nhật ký Phun thuốc A-04 có yêu cầu kiểm tra đang mở.
+    - Bấm "Đóng yêu cầu kiểm tra", nhập "Đạt" (3 ký tự), bấm "Đóng yêu cầu".
+  thuc_te: >-
+    Hệ thống chặn đúng và giữ hộp thoại mở, nhưng báo "Vui lòng nhập kết quả kiểm tra (tối thiểu 5 ký tự)." thay vì câu SRS
+    "Vui lòng nhập lý do (tối thiểu 5 ký tự).". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NK_03 EX04: hiện "Vui lòng nhập lý do (tối thiểu 5 ký tự)." và giữ yêu cầu ở trạng thái mở.
+  anh_huong: >-
+    Chỉ lệch câu chữ thông báo kiểm tra độ dài (đặc tả mobile ghi riêng câu "kết quả kiểm tra"); nghiệp vụ chặn hoạt động đúng.
+  ca: [TC-MB-QL-NK02-20]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK02-20   # tái hiện 2/2, ảnh 01-loi-ket-qua-ngan.png
+  jira: null
+
+BUG-42:
+  tom_tat: Màn Nhập hộ nhật ký khi chọn nông hộ chưa có thửa hiện "Nông hộ chưa có thửa đang canh tác." (thiếu chữ "này" so với SRS)
+  priority: Low
+  man: [MB-QL-NK03]
+  uc: UC_NK_04
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Chuyển tạm toàn bộ thửa của Hoàng Văn Nông Hộ sang nông hộ khác.
+    - Đăng nhập Cán bộ kỹ thuật (kythuat@htx-demo.local), mở Nhập hộ nhật ký (/quan-ly/nhap-ho) và chọn Hoàng Văn Nông Hộ.
+  thuc_te: >-
+    Ô thửa và khối công việc bị ẩn đúng, nhưng dòng thông báo ghi "Nông hộ chưa có thửa đang canh tác." thay vì câu SRS
+    "Nông hộ này chưa có thửa đang canh tác.". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NK_04 EX01: hiện "Nông hộ này chưa có thửa đang canh tác.", tắt ô thửa và khối công việc.
+  anh_huong: >-
+    Chỉ thiếu một từ so với câu mẫu SRS (đặc tả mobile ghi thiếu chữ "này"); nghiệp vụ chặn hoạt động đúng.
+  ca: [TC-MB-QL-NK03-02]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-094122/2026-12-13_094134/TC-MB-QL-NK03-02   # tái hiện 2/2, ảnh 01-nong-ho-khong-co-thua.png
+  jira: null
+
+BUG-43:
+  tom_tat: Tạo lô thu hoạch thành công hiện hộp thoại "Đã tạo lô thu hoạch" + mã thay cho câu SRS "Đã tạo lô [mã lô]." (UC_LT_01 MF01)
+  priority: Low
+  man: [MB-QL-LT02]
+  uc: UC_LT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở Lô & tem → "Tạo lô".
+    - Chọn thửa A-06 (đã đủ cách ly), nhập sản lượng 500 kg rồi bấm "Tạo lô".
+  thuc_te: >-
+    Lô mới được tạo đúng nhưng hộp thoại hiển thị tiêu đề "Đã tạo lô thu hoạch" và nội dung mã lô (ví dụ "L-2026-0013")
+    thay vì câu SRS "Đã tạo lô [mã lô].". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_01 MF01: hiện thông báo theo mẫu "Đã tạo lô [mã lô].", lô mới đứng đầu danh sách với nhãn "Chưa đóng gói".
+  anh_huong: >-
+    Chỉ lệch câu thông báo tạo thành công (đặc tả mobile ghi hộp "Đã tạo lô thu hoạch" + mã); nghiệp vụ tạo lô hoạt động đúng.
+  ca: [TC-MB-QL-LT02-01]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-095436/2026-12-13_095448/TC-MB-QL-LT02-01   # tái hiện 2/2, ảnh 01-nhap-tao-lo-a06.png, 02-thong-bao-tao-lo.png
+  jira: null
+
+BUG-44:
+  tom_tat: Form Tạo lô thu hoạch không có nút "Huỷ" để đóng form theo SRS (UC_LT_01 AF03)
+  priority: Low
+  man: [MB-QL-LT02]
+  uc: UC_LT_01
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở Lô & tem → "Tạo lô".
+    - Chọn thửa A-06, nhập sản lượng 300 kg rồi tìm nút "Huỷ" trên form.
+  thuc_te: >-
+    Chân form chỉ có duy nhất nút "Tạo lô", không có nút "Huỷ" (chỉ có mũi tên quay lại trên thanh tiêu đề). Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_01 AF03: form Tạo lô thu hoạch có nút "Huỷ"; bấm thì đóng form và không lưu lô mới.
+  anh_huong: >-
+    Lệch nhỏ so với SRS (đặc tả mobile ghi dùng nút quay lại hệ thống, không có duyệt bỏ); người dùng vẫn quay lại được.
+  ca: [TC-MB-QL-LT02-16]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-100558/2026-12-13_100613/TC-MB-QL-LT02-16   # tái hiện 2/2, ảnh 01-form-tao-lo-khong-nut-huy.png
+  jira: null
+
+BUG-45:
+  tom_tat: Ô tìm kiếm ở màn Lô & tem (Đợt tem, Lô thu hoạch, Lô sản phẩm) không lọc danh sách do backend bỏ qua tham số q
+  priority: Medium
+  man: [MB-QL-LT01]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở Lô & tem → mục "Đợt tem".
+    - Nhập mã đợt "#T-0006" vào ô "Tìm mã đợt, lô…" rồi nhấn Enter / Tìm kiếm.
+  thuc_te: >-
+    Danh sách vẫn giữ nguyên toàn bộ các đợt tem ("#T-0005" vẫn đứng đầu trên "#T-0006"), không lọc theo từ khóa đã nhập.
+    Kiểm trực tiếp API `GET /api/label/batches?page=1&pageSize=20&q=%23T-0006` trả đủ cả 7 đợt (`#T-0005..#T-0001`) và
+    `GET /api/lot/lots?page=1&pageSize=20&q=L-2026-0002` trả đủ cả 13 lô. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_03 MH01 (CH-QL-01): ô tìm kiếm lọc đúng danh sách Đợt tem, Lô thu hoạch và Lô sản phẩm theo mã đã nhập.
+  anh_huong: >-
+    Cán bộ quản lý không tìm nhanh được đợt tem hoặc lô khi danh sách dài; tính năng tìm kiếm trên cả 3 tab không hoạt động.
+  nguyen_nhan_nghi_ngo: >-
+    Frontend (`apps/mobile/src/app/quan-ly/(tabs)/lo.tsx`) có truyền `q: s.q || undefined` vào `useListBatches` / `useListLots`,
+    nhưng backend bỏ qua tham số `q` và trả nguyên danh sách không lọc (đã xác nhận bằng gọi trực tiếp API).
+  ca: [TC-MB-QL-LT01-06]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT01-06   # tái hiện 2/2, ảnh 01-loc-dot-tem.png (ô tìm #T-0006 nhưng #T-0005 vẫn hiện đầu danh sách)
+  jira: null
+
+BUG-46:
+  tom_tat: Đồ thị lô sản phẩm thiếu nút "Tem sản phẩm" trong cây và nhãn cách ly không nêu số lô nguồn ("Đủ cách ly cả 2 lô nguồn") theo SRS
+  priority: Low
+  man: [MB-QL-LT07]
+  uc: UC_LT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở Đồ thị lô của lô sản phẩm gộp A-03 + A-04 (P-2026-0001) và P-2026-0002.
+    - Quan sát thẻ đầu và cây nguồn gốc.
+  thuc_te: >-
+    Trong cây đồ thị không có nút "Tem sản phẩm" (số lượng tem chỉ hiện ở thẻ tóm tắt đầu trang: "1.860 · SSCC"); nhãn cách ly
+    chỉ ghi "Đủ cách ly" (ở P-2026-0002) hoặc "Chưa đủ cách ly" (ở P-2026-0001), không có mẫu "Đủ cách ly cả N lô nguồn". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_02 MF03 và BR09: đồ thị hiển thị đủ lô nguồn, lô sản phẩm, thùng SSCC, nút "Tem sản phẩm" trong cây và nhãn
+    xác nhận đủ cách ly cả 2 lô nguồn.
+  anh_huong: >-
+    Lệch chi tiết hiển thị so với SRS (đặc tả mobile ghi rõ không có nút "Tem sản phẩm" trong cây và nhãn rút gọn); thông tin nguồn gốc vẫn xem được.
+  ca: [TC-MB-QL-LT07-01]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT07-01   # tái hiện 2/2, ảnh 01-the-dau-do-thi.png, 02-lo-nguon.png, 03-thung-sscc.png
+  jira: null
+
+BUG-47:
+  tom_tat: Đồ thị lô sản phẩm có nhiều thùng hiển thị toàn bộ danh sách thùng, không thu gọn thành 2 thùng đầu kèm nút "+ N thùng khác" (UC_LT_02 AF02)
+  priority: Low
+  man: [MB-QL-LT07]
+  uc: UC_LT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở Đồ thị lô của P-2026-0002 (A-05, 12 thùng).
+    - Cuộn xuống danh sách thùng trong cây đồ thị.
+  thuc_te: >-
+    Màn hình liệt kê toàn bộ danh sách thùng, không thu gọn thành 2 thùng đầu và không có nút "+ 10 thùng khác" để mở rộng.
+    Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_02 AF02: khi lô có nhiều thùng, đồ thị chỉ hiện 2 thùng đầu kèm nút "+ N thùng khác" (ví dụ "+ 10 thùng khác").
+  anh_huong: >-
+    Với lô 60 thùng danh sách kéo dài nhiều màn hình trên khổ nhỏ 320×640 (đặc tả mobile ghi AF02 chưa làm, không có duyệt bỏ).
+  ca: [TC-MB-QL-LT07-02]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-100820/2026-12-13_100832/TC-MB-QL-LT07-02   # tái hiện 2/2, ảnh 01-thung-trong-do-thi.png
+  jira: null
+
+BUG-48:
+  tom_tat: Kích hoạt đợt tem gắn lô sản phẩm (P-2026-0002) từ thửa bị điều chỉnh lùi ngày phun (cảnh báo cách ly) vẫn thành công "Đã kích hoạt tem."
+  priority: High
+  man: [MB-QL-LT09]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Điều chỉnh lùi ngày phun thuốc A-05 về hôm nay − 35 ngày (làm ngày được thu hoạch mới vượt ngày thu hoạch −33 ngày, kích hoạt cảnh báo cách ly trên thửa A-05).
+    - Tạo đợt tem theo lô gắn lô sản phẩm P-2026-0002 (đóng gói từ lô nguồn A-05 400 kg).
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở chi tiết đợt tem (#T-0010) và bấm "Kích hoạt tem".
+  thuc_te: >-
+    Hệ thống KHÔNG chặn kích hoạt mà báo thành công "Đã kích hoạt tem." (đợt #T-0010 chuyển sang Đã kích hoạt). Cờ cảnh báo
+    cách ly chỉ gắn lên lô thu hoạch chưa đóng gói của A-05 mà không lan sang lô sản phẩm đã đóng gói P-2026-0002 nên tem
+    vẫn kích hoạt và lưu hành được.
+  mong_doi: >-
+    Theo SRS UC_LT_03 EX04 (và UC_LT_01 TBD04): từ chối kích hoạt với thông báo "Lô [mã lô] đang bị cảnh báo cách ly. Không thể
+    kích hoạt tem tới khi Quản trị HTX xử lý.", giữ đợt tem ở trạng thái "Đã tạo".
+  anh_huong: >-
+    Vi phạm kiểm soát an toàn thực phẩm / cách ly thuốc BVTV: lô sản phẩm đã đóng gói từ thửa vi phạm thời gian cách ly vẫn
+    được kích hoạt tem QR đưa ra thị trường.
+  ca: [TC-MB-QL-LT09-03]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-102708/2026-12-13_102721/TC-MB-QL-LT09-03   # lần 1, ảnh 01-ket-qua-kich-hoat-lo-canh-bao.png ("Đã kích hoạt tem." trên #T-0010 gắn P-2026-0002)
+  jira: null
+
+BUG-49:
+  tom_tat: Khối xem trước tem thiếu câu giải thích tham số chữ ký s dưới URL và không ghép mẫu "Lô [mã] · HSD [ngày]" theo SRS (UC_LT_03 MF04)
+  priority: Low
+  man: [MB-QL-LT09]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở chi tiết đợt tem #T-0001 (1.800 tem).
+    - Xem khối xem trước tem QR và dòng URL phía dưới.
+  thuc_te: >-
+    Khối xem trước hiển thị mã QR, tên sản phẩm, GTIN, hai dòng tách riêng "Lô P-2026-0001" và "HSD 11/12/2026", mã lô và
+    URL có `?s=...&v=1`, nhưng hoàn toàn không có câu giải thích ý nghĩa tham số `s` dưới URL. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_03 MF04 và MH01 mục 15: hiện "Lô [mã lô] · HSD [ngày]" cùng câu giải thích tham số chữ ký `s` dưới URL.
+  anh_huong: >-
+    Thiếu nội dung hướng dẫn nhỏ trên bản xem trước tem (đặc tả mobile ghi chưa làm câu giải thích tham số s); mã QR và URL vẫn đúng.
+  ca: [TC-MB-QL-LT09-12]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104021/2026-12-13_104036/TC-MB-QL-LT09-12   # tái hiện 2/2, ảnh 01-xem-truoc-tem.png
+  jira: null
+
+BUG-50:
+  tom_tat: Màn Quét tem nội bộ từ chối URL tem thùng SSCC (AI 00) hợp lệ của chính đơn vị với lỗi "Mã không đúng dạng tem GS1 Digital Link"
+  priority: Medium
+  man: [MB-QL-LT10]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Lấy URL tem thùng SSCC từ preview đợt tem SSCC của HTX Thí điểm (`http://localhost:53000/00/089312345600000010?s=...&v=1`).
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở tab "Quét" (MB-QL-LT10), nhập URL trên vào ô nhập mã và bấm "Tra mã".
+  thuc_te: >-
+    Màn hình hiện banner đỏ "Mã không đúng dạng tem GS1 Digital Link: http://localhost:53000/00/089312345600000010?s=...&v=1",
+    không nhận ra tem thùng SSCC của chính đơn vị. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Màn Quét tem nội bộ nhận được cả tem thùng SSCC (AI 00) bên cạnh tem lô (AI 10) và serial (AI 21), hiển thị đúng thông tin tem.
+  anh_huong: >-
+    Cán bộ kho/đóng gói không thể quét hoặc tra cứu tem thùng SSCC đã in từ app mobile (đặc tả mobile ghi chỉ parse AI 10 và 21).
+  ca: [TC-MB-QL-LT10-03]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104021/2026-12-13_104036/TC-MB-QL-LT10-03   # tái hiện 2/2, ảnh 01-ket-qua-tra-ma-sscc.png
+  jira: null
+
+BUG-51:
+  tom_tat: Đóng gói lô sản phẩm thành công hiện hộp "Đã đóng gói" + "Lô sản phẩm [mã]" thay cho mẫu SRS "Đã đóng gói lô [mã], sinh [N] mã SSCC."
+  priority: Low
+  man: [MB-QL-LT06]
+  uc: UC_LT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở "Gộp và đóng gói".
+    - Chọn 2 lô nguồn đủ cách ly (A-05 300 kg + A-06 500 kg), chọn sản phẩm Bưởi da xanh, nhập 8 thùng × 100 đơn vị rồi bấm "Đóng gói".
+  thuc_te: >-
+    Hộp thoại thành công hiển thị "Đã đóng gói" và nội dung "Lô sản phẩm P-2026-0005", không nêu số mã SSCC vừa sinh
+    ("Đã đóng gói lô [mã], sinh 8 mã SSCC."); nút gửi cũng là "Đóng gói" thay cho "Đóng gói & sinh mã SSCC". Lô sản phẩm
+    vẫn tạo và gộp 2 lô nguồn đúng.
+  mong_doi: >-
+    Theo SRS UC_LT_02 MF02: báo theo mẫu "Đã đóng gói lô [mã lô sản phẩm], sinh [N] mã SSCC." với N = 8.
+  anh_huong: >-
+    Chỉ lệch câu thông báo và nhãn nút so với SRS (đặc tả mobile ghi rõ hộp "Đã đóng gói" + "Lô sản phẩm <mã>"); nghiệp vụ đóng gói hoạt động đúng.
+  ca: [TC-MB-QL-LT06-01]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT06-01   # lần 1, ảnh 01-nhap-gop-dong-goi.png, 02-thong-bao-dong-goi.png
+  jira: null
+
+BUG-52:
+  tom_tat: Lô sản phẩm đóng gói từ 1 lô nguồn không hiển thị chữ "Gộp từ 1 lô" ở danh sách Lô sản phẩm
+  priority: Low
+  man: [MB-QL-LT01, MB-QL-LT06]
+  uc: UC_LT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), đóng gói đúng 1 lô nguồn (A-05 300 kg) thành 3 thùng × 100 đơn vị.
+    - Mở danh sách "Lô sản phẩm" xem thẻ lô vừa tạo (P-2026-0006).
+  thuc_te: >-
+    Thẻ P-2026-0006 chỉ hiển thị "Bưởi da xanh · Chưa phát hành tem" và "nguồn L-2026-0015", không có cụm "Gộp từ 1 lô"
+    (khác với lô P-2026-0005 ngay bên dưới hiện "Gộp từ 2 lô"). Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo test case TC-MB-QL-LT06-02 (UC_LT_02 AF01): thẻ lô ở mục "Lô sản phẩm" ghi rõ "gộp từ 1 lô".
+  anh_huong: >-
+    Lệch hiển thị nhỏ, vẫn thấy rõ 1 mã lô nguồn bên dưới nên mức thấp.
+  ca: [TC-MB-QL-LT06-02]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT06-02   # tái hiện 2/2, ảnh 04-muc-lo-san-pham.png
+  jira: null
+
+BUG-53:
+  tom_tat: Tách lô thành công hiện hộp "Đã tách lô" + "cha → con 1, con 2" thay cho câu SRS "Đã tách lô [cha] thành [con 1], [con 2]."
+  priority: Low
+  man: [MB-QL-LT05]
+  uc: UC_LT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở "Tách lô".
+    - Chọn lô A-05 300 kg (L-2026-0016), nhập hai lô con 180 kg và 120 kg rồi bấm "Tách lô".
+  thuc_te: >-
+    Hộp thoại hiện tiêu đề "Đã tách lô" và nội dung "L-2026-0016 → L-2026-0017, L-2026-0018" thay vì mẫu SRS
+    "Đã tách lô [mã cha] thành [mã con 1], [mã con 2].". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_02 MF01: báo theo mẫu "Đã tách lô [mã lô cha] thành [mã lô con 1], [mã lô con 2].".
+  anh_huong: >-
+    Chỉ lệch câu chữ thông báo (đặc tả mobile ghi rõ dạng "cha → con"); nghiệp vụ tách lô hoạt động đúng.
+  ca: [TC-MB-QL-LT05-01]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT05-01   # tái hiện 2/2, ảnh 02-thong-bao-tach-lo.png
+  jira: null
+
+BUG-54:
+  tom_tat: Hộp thoại Thu hồi đợt tem thiếu câu cảnh báo "Tem đã thu hồi không thể khôi phục." và thông báo sau thu hồi thiếu số lượng tem (UC_LT_03 AF02)
+  priority: Low
+  man: [MB-QL-LT09]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở chi tiết đợt tem #T-0001 (1.800 tem).
+    - Bấm "Thu hồi đợt tem" và quan sát nội dung hộp thoại xác nhận.
+  thuc_te: >-
+    Hộp thoại chỉ có tiêu đề "Thu hồi đợt tem", ô "Lý do thu hồi *" và hai nút "Hủy"/"Thu hồi", hoàn toàn thiếu câu
+    cảnh báo không thể hoàn tác "Tem đã thu hồi không thể khôi phục.". Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_LT_03 AF02: hộp thoại hiện câu cảnh báo "Tem đã thu hồi không thể khôi phục." và sau khi thu hồi báo
+    "Đã thu hồi [N] tem." (thay vì "Đã thu hồi tem của đợt.").
+  anh_huong: >-
+    Thiếu cảnh báo trước thao tác không thể hoàn tác (đặc tả mobile ghi nhận thiếu câu cảnh báo và lệch thông báo sau thu hồi).
+  ca: [TC-MB-QL-LT09-05]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-LT09-05   # tái hiện 2/2, ảnh 01-hop-thu-hoi-dot-tem.png
+  jira: null
+
+BUG-55:
+  tom_tat: Thu hồi một tem serial từ chi tiết cảnh báo không làm tăng số đếm thẻ "Đã thu hồi" ở màn Vòng đời tem (vẫn giữ 10)
+  priority: Medium
+  man: [MB-QL-CB02, MB-QL-LT01]
+  uc: UC_LT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), ghi nhận thẻ "Đã thu hồi" ở Lô & tem → Đợt tem đang là 10.
+    - Mở chi tiết cảnh báo quét bất thường của serial S0000001 (Bưởi da xanh), bấm "Thu hồi tem", nhập lý do và xác nhận.
+    - Quay lại Lô & tem → Đợt tem kiểm tra thẻ "Đã thu hồi", đồng thời mở URL tem S0000001 để kiểm trạng thái.
+  thuc_te: >-
+    Tem S0000001 thật sự bị thu hồi (mở URL hiện "Tem đã bị thu hồi — Tem này đã bị đơn vị sản xuất thu hồi và không còn
+    hiệu lực."), nhưng thẻ "Đã thu hồi" ở Lô & tem → Đợt tem vẫn giữ nguyên 10 thay vì tăng lên 11.
+  mong_doi: >-
+    Theo SRS UC_LT_03 AF03 và BR08: sau khi thu hồi 1 tem serial từ cảnh báo, thẻ "Đã thu hồi" tăng thêm 1 (từ 10 lên 11)
+    và tra mã tem hiện trạng thái đã thu hồi.
+  anh_huong: >-
+    Số liệu thống kê vòng đời tem trên dashboard Lô & tem không phản ánh các tem serial bị thu hồi lẻ từ cảnh báo, gây sai lệch báo cáo.
+  ca: [TC-MB-QL-CB02-07]
+  bang_chung:
+    - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-CB02-07   # ảnh 01-the-da-thu-hoi-truoc.png (10), 03-thong-bao-da-thu-hoi.png, 04-the-da-thu-hoi-sau.png (vẫn 10), step-041 ("Tem đã bị thu hồi")
   jira: null
