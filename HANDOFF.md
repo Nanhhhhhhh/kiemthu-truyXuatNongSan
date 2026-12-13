@@ -1,15 +1,20 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-14 00:30 (bước 6 đang làm: xong Zephyr Cycle `TXNS-R1` + 391 execution; **chờ token Jira mới** để tạo 56 Bug và link 71 ca Fail).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-14 01:00 (**HOÀN TẤT BƯỚC 6 VÀ BƯỚC 7** — toàn bộ 7 bước vòng 1 đã xong và kiểm 0 lỗi).
 
-## Bước 6: trạng thái hiện tại (2026-12-14)
+## Trạng thái hoàn tất Vòng 1 (2026-12-14)
 
-- **Zephyr XONG:** `python3 automation/zephyr_exec.py` đã tạo Cycle **`TXNS-R1`** "Vòng 1 - Kiểm thử app mobile (2026-12-08..13)" và **391 execution** (190 Pass, 71 Fail, 130 Not Executed), executedById/assignedToId = owner của ca, executionTime = số giây đo thật, mọi execution có estimate (kế thừa từ test case). Chạy lại ra `{'đủ': 391}` (idempotent, đã kiểm).
-- **Jira BỊ CHẶN:** `~/jira_token.txt` trả **401** (`/rest/api/3/myself`: "Client must be authenticated"), nên `GET /project/TXNS` báo 404. Token Zephyr vẫn chạy. Cần người dùng tạo API token Jira mới (id.atlassian.com → Security → API tokens) và ghi đè `~/jira_token.txt` (`pbpaste > ~/jira_token.txt`).
-- **Có token rồi thì chạy đúng thứ tự:**
-  1. `python3 automation/jira_bugs.py` → tạo 56 Bug (nhãn `BUG-nn` + `bug-vong-1` + `severity-*` + UC, Priority = Severity, assignee = owner, link Relates tới Story, đính kèm 252 tệp bằng chứng), ghi khóa vào `jira:` của `results/bugs.yaml` và id số vào `automation/bugs_jira.json`. Cuối lượt tự chạy `--kiem`, phải ra `0 chỗ lệch`.
-  2. `python3 automation/zephyr_exec.py` → link 71 ca Fail tới Bug Jira; kết thúc phải ra `0 chỗ lệch` (hiện còn đúng 71 lệch, tất cả là "chưa có issue Jira").
-- `BUG-06` đã thêm `ghi_chu` "chờ nhóm chốt" vào `results/bugs.yaml` (giữ theo SRS tới khi chốt). Định dạng ngày `dd/mm` chưa phải bug, không tạo issue.
+- **Token Jira:** đã lưu dự phòng bản cũ hết hạn sang `~/jira_token.txt.expired` và chép `~/new_jira_token.txt` sang `~/jira_token.txt` (không in, không commit).
+- **Bước 6 XONG (commit `0e86a1c`):**
+  - **Jira (`TXNS`):** `python3 automation/jira_bugs.py` đã tạo đủ **56 Bug (`TXNS-27..82`, theo thứ tự `BUG-01..56`)**: 5 High, 9 Medium, 42 Low; nhãn `BUG-nn`, `bug-vong-1`, `severity-major|minor|trivial`, UC; assignee = owner; link `Relates` tới 26 Story; đính kèm đủ **252 tệp bằng chứng** (8,25 MB, đoán MIME type, retry 429). Khóa Jira đã ghi ngược về `results/bugs.yaml` và id số lưu ở `automation/bugs_jira.json`. `jira_bugs.py --kiem` → `0 chỗ lệch`.
+  - **Zephyr Scale (`TXNS`):** `python3 automation/zephyr_exec.py` đã tạo Test Plan **`TXNS-P1`** gắn Test Cycle **`TXNS-R1`** ("Vòng 1 - Kiểm thử app mobile (2026-12-08..13)") với đủ **391 execution** (190 Pass, 71 Fail, 130 Not Executed = 22 `khong-chay` + 108 `tay`), kế thừa đúng `estimatedTime`, `executionTime` = số giây đo thật, `executedById`/`assignedToId` = owner, và liên kết đủ **71/71 ca Fail** tới Bug Jira. `zephyr_exec.py --kiem` → `0 chỗ lệch`.
+- **Bước 7 XONG:**
+  - **Bộ lọc & Dashboard Jira:** `python3 automation/jira_dash.py` đã tạo 4 bộ lọc (`10039..10042`) và Dashboard riêng **`10034`** (`https://nanhyeager.atlassian.net/jira/dashboards/10034`) gồm **11 gadget** (6 Jira + 5 Zephyr đã cấu hình thẳng qua Dashboard Item Properties cho `TXNS`, không đụng dashboard `10001` của ORAN+UMED). `jira_dash.py --kiem` → `0 chỗ lệch`. Cấu hình lưu ở `automation/jira_dash.json`.
+  - **Báo cáo Markdown:** `python3 automation/bao_cao.py` sinh [BAO_CAO_KIEM_THU.md](BAO_CAO_KIEM_THU.md) (296 dòng) trực tiếp từ dữ liệu nguồn (Executive Summary, liên kết nộp bài, phân công 4 thành viên, effort ước lượng vs thực tế, ma trận truy vết 25 UC + CHUNG, phân tích 5 Bug High + 9 Bug Medium + bảng 56 Bug, phạm vi 130 ca Not Executed, điểm mở & cách tái lập).
+- **Việc tùy chọn còn lại cho người dùng:**
+  - Mở `https://nanhyeager.atlassian.net/jira/dashboards/10034` trên trình duyệt để soát hiển thị trực quan các gadget Zephyr (đã cấu hình tự động qua API).
+  - Quyết định 2 điểm mở với đội phát triển (`BUG-06` MST 10 vs 13 số, và định dạng ngày `dd/mm` vs `dd/MM/yyyy`).
+  - Push nhánh `buoc-1-4` lên remote khi sẵn sàng; hoặc chạy bổ sung 108 ca `tay` nếu muốn tăng độ phủ thực thi vòng 1.
 
 ## Bắt đầu phiên mới: vào thẳng bước 6 (Jira Bug + Zephyr Cycle & Execution)
 
@@ -372,8 +377,8 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
 5. ~~**Chạy (bước 5)**~~ **XONG PHẦN TỰ ĐỘNG 2026-12-13**: 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`), 22/22 ca `khong-chay` (`Not Executed`); 108 ca `tay` tạm bỏ qua theo quyết định người dùng.
-6. **Cycle + execution + bug (bước 6 — đang làm):** Zephyr xong (`TXNS-R1`, 391 execution, `automation/zephyr_exec.py`); Jira Bug chờ token mới (`automation/jira_bugs.py`), rồi chạy lại `zephyr_exec.py` để link 71 ca Fail. Xem mục "Bước 6: trạng thái hiện tại" ở đầu tệp.
-7. **Dashboard + báo cáo (bước 7).**
+6. ~~**Cycle + execution + bug (bước 6)**~~ **XONG 2026-12-14**: 56 Bug Jira (`TXNS-27..82`, 252 tệp đính kèm, 56 link Story), Test Plan `TXNS-P1`, Test Cycle `TXNS-R1` với 391 execution (190 Pass, 71 Fail link đủ Bug Jira, 130 Not Executed); `jira_bugs.py --kiem` và `zephyr_exec.py --kiem` đều `0 chỗ lệch`.
+7. ~~**Dashboard + báo cáo (bước 7)**~~ **XONG 2026-12-14**: 4 bộ lọc Jira (`10039..10042`), Dashboard `10034` (`https://nanhyeager.atlassian.net/jira/dashboards/10034`, 11 gadget, `jira_dash.py --kiem` → `0 chỗ lệch`), và `BAO_CAO_KIEM_THU.md` sinh tự động bởi `automation/bao_cao.py`.
 
 ## Maestro: điều đã học (bước 1)
 

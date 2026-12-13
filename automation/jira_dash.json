@@ -1,0 +1,91 @@
+{
+  "id": "10034",
+  "name": "TXNS – Dashboard Kiểm thử App Mobile truyXuatNongSan",
+  "url": "https://nanhyeager.atlassian.net/jira/dashboards/10034",
+  "project_id": "10003",
+  "filters": {
+    "TXNS - BUG Tất cả": "10039",
+    "TXNS - BUG Mức High (Major)": "10040",
+    "TXNS - BUG Mức High & Medium": "10041",
+    "TXNS - Story Yêu cầu (UC)": "10042"
+  },
+  "gadgets": [
+    {
+      "id": 10048,
+      "title": "Bug theo trạng thái (Status)",
+      "col": 0,
+      "row": 0,
+      "forge": false
+    },
+    {
+      "id": 10049,
+      "title": "Bug theo mức độ (Priority = Severity)",
+      "col": 1,
+      "row": 0,
+      "forge": false
+    },
+    {
+      "id": 10050,
+      "title": "Bug theo thành viên × mức độ",
+      "col": 0,
+      "row": 1,
+      "forge": false
+    },
+    {
+      "id": 10051,
+      "title": "Bug theo thành viên (Assignee)",
+      "col": 1,
+      "row": 1,
+      "forge": false
+    },
+    {
+      "id": 10052,
+      "title": "Zephyr – Kết quả thực thi tổng quan",
+      "col": 0,
+      "row": 2,
+      "forge": true
+    },
+    {
+      "id": 10053,
+      "title": "Zephyr – Kết quả thực thi theo Test Cycle",
+      "col": 1,
+      "row": 2,
+      "forge": true
+    },
+    {
+      "id": 10054,
+      "title": "Zephyr – Kết quả thực thi theo Tester",
+      "col": 0,
+      "row": 3,
+      "forge": true
+    },
+    {
+      "id": 10055,
+      "title": "Zephyr – Effort theo Tester (ước lượng vs thực tế)",
+      "col": 1,
+      "row": 3,
+      "forge": true
+    },
+    {
+      "id": 10056,
+      "title": "Zephyr – Effort tổng quan (ước lượng vs thực tế)",
+      "col": 0,
+      "row": 4,
+      "forge": true
+    },
+    {
+      "id": 10057,
+      "title": "Bug mức High (Major) cần ưu tiên",
+      "col": 1,
+      "row": 4,
+      "forge": false
+    },
+    {
+      "id": 10058,
+      "title": "Danh sách toàn bộ Bug Vòng 1",
+      "col": 0,
+      "row": 5,
+      "forge": false
+    }
+  ]
+}
