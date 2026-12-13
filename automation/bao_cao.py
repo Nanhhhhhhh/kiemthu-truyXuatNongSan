@@ -168,7 +168,7 @@ def render(d: dict) -> str:
         "",
         "| Hạng mục | Khóa / Số lượng | Liên kết |",
         "|---|---|---|",
-        f"| **Dashboard thống kê TXNS** | 11 gadget (6 Jira + 5 Zephyr) | {dash['url']} |",
+        f"| **Dashboard thống kê TXNS** | {len(dash['gadgets'])} gadget ({sum(not g['forge'] for g in dash['gadgets'])} Jira + {sum(g['forge'] for g in dash['gadgets'])} Zephyr) | {dash['url']} |",
         f"| Project Jira `{KEY}` | 26 Story + {len(bugs)} Bug | {SITE}/jira/software/c/projects/{KEY}/summary |",
         f"| Zephyr Test Plan | `{PLAN_KEY}` | {SITE}/projects/{KEY}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testPlan/{PLAN_KEY} |",
         f"| Zephyr Test Cycle | `{CYCLE_KEY}` ({n_tc} execution) | {SITE}/projects/{KEY}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCycle/{CYCLE_KEY} |",
@@ -389,7 +389,7 @@ def render(d: dict) -> str:
         "| Kiểm flow & kết quả chạy tự động | `python3 automation/chay_ca.py --kiem` | 261 flow, 190 Pass / 71 Fail / 22 Not Executed, 0 lỗi |",
         "| Tạo & đối chiếu 56 Bug Jira + 252 tệp | `python3 automation/jira_bugs.py --kiem` | 56 Bug, 252 tệp đính kèm, 56 link Story, 0 chỗ lệch |",
         "| Tạo & đối chiếu Cycle, Plan & 391 Execution | `python3 automation/zephyr_exec.py --kiem` | `TXNS-P1`, `TXNS-R1`, 391 execution, 71 link Bug, 0 chỗ lệch |",
-        "| Dựng & đối chiếu Bộ lọc & Dashboard | `python3 automation/jira_dash.py --kiem` | 4 filter, Dashboard 11 gadget, 0 chỗ lệch |",
+        f"| Dựng & đối chiếu Bộ lọc & Dashboard | `python3 automation/jira_dash.py --kiem` | {len(dash['filters'])} filter, Dashboard {len(dash['gadgets'])} gadget, 0 chỗ lệch |",
         "| Sinh báo cáo Markdown này | `python3 automation/bao_cao.py` | Sinh `BAO_CAO_KIEM_THU.md` trực tiếp từ dữ liệu nguồn |",
         "",
     ]

@@ -24,7 +24,7 @@ Toàn bộ dữ liệu nằm trên site `https://nanhyeager.atlassian.net`, proj
 
 | Hạng mục | Khóa / Số lượng | Liên kết |
 |---|---|---|
-| **Dashboard thống kê TXNS** | 11 gadget (6 Jira + 5 Zephyr) | https://nanhyeager.atlassian.net/jira/dashboards/10034 |
+| **Dashboard thống kê TXNS** | 14 gadget (5 Jira + 9 Zephyr) | https://nanhyeager.atlassian.net/jira/dashboards/10034 |
 | Project Jira `TXNS` | 26 Story + 56 Bug | https://nanhyeager.atlassian.net/jira/software/c/projects/TXNS/summary |
 | Zephyr Test Plan | `TXNS-P1` | https://nanhyeager.atlassian.net/projects/TXNS?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testPlan/TXNS-P1 |
 | Zephyr Test Cycle | `TXNS-R1` (391 execution) | https://nanhyeager.atlassian.net/projects/TXNS?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCycle/TXNS-R1 |
@@ -292,5 +292,5 @@ Các ca phủ mục SRS đã được đội phát triển ghi trạng thái **"
 | Kiểm flow & kết quả chạy tự động | `python3 automation/chay_ca.py --kiem` | 261 flow, 190 Pass / 71 Fail / 22 Not Executed, 0 lỗi |
 | Tạo & đối chiếu 56 Bug Jira + 252 tệp | `python3 automation/jira_bugs.py --kiem` | 56 Bug, 252 tệp đính kèm, 56 link Story, 0 chỗ lệch |
 | Tạo & đối chiếu Cycle, Plan & 391 Execution | `python3 automation/zephyr_exec.py --kiem` | `TXNS-P1`, `TXNS-R1`, 391 execution, 71 link Bug, 0 chỗ lệch |
-| Dựng & đối chiếu Bộ lọc & Dashboard | `python3 automation/jira_dash.py --kiem` | 4 filter, Dashboard 11 gadget, 0 chỗ lệch |
+| Dựng & đối chiếu Bộ lọc & Dashboard | `python3 automation/jira_dash.py --kiem` | 4 filter, Dashboard 14 gadget, 0 chỗ lệch |
 | Sinh báo cáo Markdown này | `python3 automation/bao_cao.py` | Sinh `BAO_CAO_KIEM_THU.md` trực tiếp từ dữ liệu nguồn |

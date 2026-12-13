@@ -11,80 +11,115 @@
   },
   "gadgets": [
     {
-      "id": 10048,
-      "title": "Bug theo trạng thái (Status)",
+      "id": 10059,
+      "title": "Zephyr – Tiến độ thực thi Vòng 1 (391 ca)",
       "col": 0,
       "row": 0,
-      "forge": false
+      "color": "purple",
+      "forge": true
     },
     {
-      "id": 10049,
-      "title": "Bug theo mức độ (Priority = Severity)",
+      "id": 10060,
+      "title": "Zephyr – Bảng điểm chất lượng Cycle TXNS-R1",
       "col": 1,
       "row": 0,
-      "forge": false
+      "color": "green",
+      "forge": true
     },
     {
-      "id": 10050,
-      "title": "Bug theo thành viên × mức độ",
+      "id": 10061,
+      "title": "5 Bug mức High (Major) chặn phát hành",
       "col": 0,
       "row": 1,
+      "color": "red",
       "forge": false
     },
     {
-      "id": 10051,
-      "title": "Bug theo thành viên (Assignee)",
+      "id": 10062,
+      "title": "Phân bổ 56 Bug theo Mức độ (Priority = Severity)",
       "col": 1,
       "row": 1,
+      "color": "red",
       "forge": false
     },
     {
-      "id": 10052,
-      "title": "Zephyr – Kết quả thực thi tổng quan",
+      "id": 10063,
+      "title": "Zephyr – Kết quả theo Độ phủ 25 UC + CHUNG",
       "col": 0,
       "row": 2,
+      "color": "cyan",
       "forge": true
     },
     {
-      "id": 10053,
-      "title": "Zephyr – Kết quả thực thi theo Test Cycle",
+      "id": 10064,
+      "title": "Zephyr – Tiến độ thực thi tích lũy theo ngày (08–13/12)",
       "col": 1,
       "row": 2,
+      "color": "blue",
       "forge": true
     },
     {
-      "id": 10054,
-      "title": "Zephyr – Kết quả thực thi theo Tester",
+      "id": 10065,
+      "title": "Zephyr – Kết quả theo Khu vực & Loại kiểm thử",
       "col": 0,
       "row": 3,
+      "color": "cyan",
       "forge": true
     },
     {
-      "id": 10055,
-      "title": "Zephyr – Effort theo Tester (ước lượng vs thực tế)",
+      "id": 10066,
+      "title": "Zephyr – Kết quả theo Độ ưu tiên Test Case",
       "col": 1,
       "row": 3,
+      "color": "purple",
       "forge": true
     },
     {
-      "id": 10056,
-      "title": "Zephyr – Effort tổng quan (ước lượng vs thực tế)",
+      "id": 10067,
+      "title": "Ma trận Bug theo Thành viên × Mức độ",
       "col": 0,
       "row": 4,
-      "forge": true
-    },
-    {
-      "id": 10057,
-      "title": "Bug mức High (Major) cần ưu tiên",
-      "col": 1,
-      "row": 4,
+      "color": "yellow",
       "forge": false
     },
     {
-      "id": 10058,
-      "title": "Danh sách toàn bộ Bug Vòng 1",
+      "id": 10068,
+      "title": "Zephyr – Kết quả thực thi theo Thành viên",
+      "col": 1,
+      "row": 4,
+      "color": "green",
+      "forge": true
+    },
+    {
+      "id": 10069,
+      "title": "Zephyr – Effort theo Thành viên (Ước lượng vs Thực tế)",
       "col": 0,
       "row": 5,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10070,
+      "title": "Zephyr – Effort tổng quan (Ước lượng vs Thực tế)",
+      "col": 1,
+      "row": 5,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10071,
+      "title": "Danh sách 56 Bug Vòng 1 (phân trang 15 dòng)",
+      "col": 0,
+      "row": 6,
+      "color": "gray",
+      "forge": false
+    },
+    {
+      "id": 10072,
+      "title": "Phân bổ Bug theo Thành viên (Assignee)",
+      "col": 1,
+      "row": 6,
+      "color": "yellow",
       "forge": false
     }
   ]

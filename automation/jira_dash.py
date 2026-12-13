@@ -3,11 +3,15 @@
 
 - Không đụng dashboard cũ của bài trước (id 10001 của ORAN+UMED).
 - Tạo/cập nhật 4 bộ lọc lưu trên Jira, chia sẻ cho project TXNS (id 10003).
-- Tạo/cập nhật Dashboard `TXNS – Dashboard Kiểm thử App Mobile truyXuatNongSan` với 11 gadget:
-  - 6 gadget Jira: Pie Status, Pie Priority(=Severity), 2D Assignee×Priority, Pie Assignee,
-    Filter Results (Bug High), Filter Results (toàn bộ 56 Bug, đặt dưới cùng).
-  - 5 gadget Zephyr: Tổng quan kết quả, Kết quả theo Test Cycle, Kết quả theo Tester,
-    Effort theo Tester, Effort tổng quan — cấu hình thẳng bằng Dashboard Item Properties cho TXNS.
+- Tạo/cập nhật Dashboard `TXNS – Dashboard Kiểm thử App Mobile truyXuatNongSan` với 14 gadget phân tầng
+  và phối màu tiêu đề theo nhóm (loại bỏ biểu đồ trạng thái 1 màu "To Do"):
+  - Tầng 1 (Tổng quan): Tiến độ thực thi (Progress) + Bảng điểm Cycle (Scorecard).
+  - Tầng 2 (Rủi ro): 5 Bug High chặn phát hành + Pie Bug theo Mức độ (Priority = Severity).
+  - Tầng 3 (Truy vết & Tiến độ): Kết quả theo Độ phủ 25 UC + CHUNG + Tiến độ tích lũy theo ngày (08–13/12).
+  - Tầng 4 (Phân tích sâu): Kết quả theo Nhãn (Khu vực & Loại test) + Kết quả theo Độ ưu tiên Test Case.
+  - Tầng 5 (Thành viên): Ma trận 2D Thành viên × Mức độ Bug + Kết quả thực thi theo Tester.
+  - Tầng 6 (Effort): Effort theo Tester + Effort tổng quan (ước lượng vs thực tế).
+  - Tầng 7 (Tra cứu): Danh sách 56 Bug (phân trang 15 dòng, 4 cột gọn) + Pie Bug theo Thành viên.
 - Ghi kết quả vào `automation/jira_dash.json` (id dashboard, url, filter ids, gadget ids).
 
 Chạy: python3 automation/jira_dash.py          # dựng/cập nhật + đối chiếu
@@ -56,9 +60,12 @@ class GadgetSpec:
     title: str
     ref: str
     forge: bool
+    color: str = "blue"
     prefs: dict[str, str] | None = None
     zephyr_tester: bool = False
     zephyr_effort: bool = False
+    zephyr_period: str = "MONTH"
+    zephyr_desc: str = ""
 
 
 def project_id() -> str:
@@ -98,15 +105,15 @@ def zephyr_conditions(proj_id: int) -> dict:
     }
 
 
-def zephyr_props(proj_id: int, tester: bool, effort: bool) -> dict[str, object]:
+def zephyr_props(proj_id: int, tester: bool, effort: bool, period: str = "MONTH", desc: str = "") -> dict[str, object]:
     cond = zephyr_conditions(proj_id)
     settings = {} if effort else {
         "displayUnit": "COUNT", "traceabilityReportOption": "COVERAGE_TEST_CASES",
         "traceabilityTreeOption": "COVERAGE_TEST_CASES", "traceabilityCustomTreeDisplayOption": "CONDENSED",
-        "traceabilityMatrixOption": "COVERAGE_TEST_CASES", "period": "MONTH", "scorecardOption": "EXECUTION_RESULTS",
+        "traceabilityMatrixOption": "COVERAGE_TEST_CASES", "period": period, "scorecardOption": "EXECUTION_RESULTS",
     }
     extra = {"tester": "ASSIGNED_TO"} if tester else {}
-    info = {"description": ""}
+    info = {"description": desc}
     enc = lambda obj: urllib.parse.quote(json.dumps(obj, separators=(",", ":")), safe="")  # noqa: E731
     return {
         "conditions": cond, "settings": settings, "extraParams": extra, "gadgetInfo": info,
@@ -122,33 +129,56 @@ def gadget_plan(fids: dict[str, str]) -> list[GadgetSpec]:
     f_all = f"filter-{fids['TXNS - BUG Tất cả']}"
     f_high = f"filter-{fids['TXNS - BUG Mức High (Major)']}"
     return [
-        GadgetSpec(0, 0, "Bug theo trạng thái (Status)", G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml",
-                   False, {"projectOrFilterId": f_all, "statType": "statuses"}),
-        GadgetSpec(1, 0, "Bug theo mức độ (Priority = Severity)", G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml",
-                   False, {"projectOrFilterId": f_all, "statType": "priorities"}),
-        GadgetSpec(0, 1, "Bug theo thành viên × mức độ",
+        # Tầng 1: Tiến độ & bảng điểm tổng quan
+        GadgetSpec(0, 0, "Zephyr – Tiến độ thực thi Vòng 1 (391 ca)",
+                   G_ZEPHYR + "test-execution-results-progress", True, color="purple",
+                   zephyr_desc="190 Pass · 71 Fail · 130 Not Executed (22 không chạy + 108 ca tay tạm bỏ qua)"),
+        GadgetSpec(1, 0, "Zephyr – Bảng điểm chất lượng Cycle TXNS-R1",
+                   G_ZEPHYR + "test-execution-scorecard-by-test-cycle", True, color="green",
+                   zephyr_desc="Tổng hợp KPI vòng 1 app mobile truyXuatNongSan (SUT 0f65843)"),
+        # Tầng 2: Rủi ro & quyết định phát hành
+        GadgetSpec(0, 1, "5 Bug mức High (Major) chặn phát hành",
+                   G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False, color="red",
+                   prefs={"filterId": f_high, "num": "10", "columnNames": "issuekey|summary|assignee"}),
+        GadgetSpec(1, 1, "Phân bổ 56 Bug theo Mức độ (Priority = Severity)",
+                   G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml", False, color="red",
+                   prefs={"projectOrFilterId": f_all, "statType": "priorities"}),
+        # Tầng 3: Truy vết 25 UC + CHUNG & vận tốc chạy theo ngày
+        GadgetSpec(0, 2, "Zephyr – Kết quả theo Độ phủ 25 UC + CHUNG",
+                   G_ZEPHYR + "test-execution-results-by-coverage", True, color="cyan",
+                   zephyr_desc="Truy vết trực tiếp 391 test case tới 26 Story yêu cầu SRS (TXNS-1..26)"),
+        GadgetSpec(1, 2, "Zephyr – Tiến độ thực thi tích lũy theo ngày (08–13/12)",
+                   G_ZEPHYR + "test-execution-results-overtime-accumulated", True, color="blue",
+                   zephyr_period="DAY", zephyr_desc="Tốc độ thực thi 261 ca tự động Maestro trong 6 ngày"),
+        # Tầng 4: Phân tích sâu theo Khu vực / Loại test & Độ ưu tiên
+        GadgetSpec(0, 3, "Zephyr – Kết quả theo Khu vực & Loại kiểm thử",
+                   G_ZEPHYR + "test-execution-results-by-label", True, color="cyan",
+                   zephyr_desc="Phân tách theo 6 khu (khu-*) và 10 loại kiểm thử (Positive, Security, Permission...)"),
+        GadgetSpec(1, 3, "Zephyr – Kết quả theo Độ ưu tiên Test Case",
+                   G_ZEPHYR + "test-execution-results-by-priority", True, color="purple",
+                   zephyr_desc="So sánh tỷ lệ Pass/Fail ở nhóm test case High, Normal, Low"),
+        # Tầng 5: Năng suất 4 thành viên
+        GadgetSpec(0, 4, "Ma trận Bug theo Thành viên × Mức độ",
                    G_JIRA + "two-dimensional-stats-gadget/gadgets/two-dimensional-stats-gadget.xml", False,
-                   {"filterId": f_all, "xstattype": "priorities", "ystattype": "assignees", "sortBy": "natural",
-                    "sortDirection": "asc", "showTotals": "true", "numberToShow": "15"}),
-        GadgetSpec(1, 1, "Bug theo thành viên (Assignee)", G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml",
-                   False, {"projectOrFilterId": f_all, "statType": "assignees"}),
-        GadgetSpec(0, 2, "Zephyr – Kết quả thực thi tổng quan", G_ZEPHYR + "test-execution-results-overall", True),
-        GadgetSpec(1, 2, "Zephyr – Kết quả thực thi theo Test Cycle",
-                   G_ZEPHYR + "test-execution-results-by-test-cycle", True),
-        GadgetSpec(0, 3, "Zephyr – Kết quả thực thi theo Tester", G_ZEPHYR + "test-execution-results-by-tester",
-                   True, zephyr_tester=True),
-        GadgetSpec(1, 3, "Zephyr – Effort theo Tester (ước lượng vs thực tế)",
-                   G_ZEPHYR + "test-execution-effort-by-tester", True, zephyr_tester=True, zephyr_effort=True),
-        GadgetSpec(0, 4, "Zephyr – Effort tổng quan (ước lượng vs thực tế)",
-                   G_ZEPHYR + "test-execution-effort-overall", True, zephyr_effort=True),
-        GadgetSpec(1, 4, "Bug mức High (Major) cần ưu tiên",
-                   G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False,
-                   {"filterId": f_high, "num": "15",
-                    "columnNames": "issuekey|summary|priority|status|assignee|labels"}),
-        GadgetSpec(0, 5, "Danh sách toàn bộ Bug Vòng 1",
-                   G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False,
-                   {"filterId": f_all, "num": "60",
-                    "columnNames": "issuekey|summary|priority|status|assignee|labels"}),
+                   color="yellow", prefs={"filterId": f_all, "xstattype": "priorities", "ystattype": "assignees",
+                                          "sortBy": "natural", "sortDirection": "asc", "showTotals": "true",
+                                          "numberToShow": "15"}),
+        GadgetSpec(1, 4, "Zephyr – Kết quả thực thi theo Thành viên",
+                   G_ZEPHYR + "test-execution-results-by-tester", True, color="green", zephyr_tester=True,
+                   zephyr_desc="Phân bổ theo owner khu vực (máy chạy tự động Maestro ghi executedById = owner)"),
+        # Tầng 6: Effort ước lượng vs thực tế
+        GadgetSpec(0, 5, "Zephyr – Effort theo Thành viên (Ước lượng vs Thực tế)",
+                   G_ZEPHYR + "test-execution-effort-by-tester", True, color="blue",
+                   zephyr_tester=True, zephyr_effort=True),
+        GadgetSpec(1, 5, "Zephyr – Effort tổng quan (Ước lượng vs Thực tế)",
+                   G_ZEPHYR + "test-execution-effort-overall", True, color="blue", zephyr_effort=True),
+        # Tầng 7: Tra cứu chi tiết cuối trang
+        GadgetSpec(0, 6, "Danh sách 56 Bug Vòng 1 (phân trang 15 dòng)",
+                   G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False, color="gray",
+                   prefs={"filterId": f_all, "num": "15", "columnNames": "issuekey|summary|priority|assignee"}),
+        GadgetSpec(1, 6, "Phân bổ Bug theo Thành viên (Assignee)",
+                   G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml", False, color="yellow",
+                   prefs={"projectOrFilterId": f_all, "statType": "assignees"}),
     ]
 
 
@@ -210,18 +240,18 @@ def configure_gadgets(dash_id: str, proj_id: int, plan: list[GadgetSpec]) -> lis
         jira("DELETE", f"/rest/api/3/dashboard/{dash_id}/gadget/{g['id']}")
     out = []
     for s in plan:
-        body = {"title": s.title, "color": "blue", "position": {"column": s.col, "row": s.row}}
+        body = {"title": s.title, "color": s.color, "position": {"column": s.col, "row": s.row}}
         body["moduleKey" if s.forge else "uri"] = s.ref
         g = jira("POST", f"/rest/api/3/dashboard/{dash_id}/gadget", body)
         gid = g["id"]
         if s.forge:
-            for k, v in zephyr_props(proj_id, s.zephyr_tester, s.zephyr_effort).items():
+            for k, v in zephyr_props(proj_id, s.zephyr_tester, s.zephyr_effort, s.zephyr_period, s.zephyr_desc).items():
                 jira("PUT", f"/rest/api/3/dashboard/{dash_id}/items/{gid}/properties/{k}", v)
         elif s.prefs:
             up = {f"up_{k}": v for k, v in {**s.prefs, "isConfigured": "true", "refresh": "false"}.items()}
             jira("PUT", f"/rest/dashboards/1.0/{dash_id}/gadget/{gid}/prefs", up)
-        out.append({"id": gid, "title": s.title, "col": s.col, "row": s.row, "forge": s.forge})
-        print(f"  [{s.col},{s.row}] {gid} {s.title}", flush=True)
+        out.append({"id": gid, "title": s.title, "col": s.col, "row": s.row, "color": s.color, "forge": s.forge})
+        print(f"  [{s.col},{s.row}] {s.color:6s} {gid} {s.title}", flush=True)
     return out
 
 
