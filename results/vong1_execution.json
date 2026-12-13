@@ -1,4 +1,44 @@
 {
+ "TC-CHUNG-BAOMAT-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-BAOMAT-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-BAOMAT-01",
+    "hong": null,
+    "luc": "2026-12-13T10:58:36",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 81
+   }
+  ],
+  "phan_loai": true,
+  "sec": 81,
+  "status": "Pass"
+ },
+ "TC-CHUNG-BAOMAT-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-BAOMAT-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-BAOMAT-08",
+    "hong": null,
+    "luc": "2026-12-13T10:58:36",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 45
+   }
+  ],
+  "phan_loai": true,
+  "sec": 45,
+  "status": "Pass"
+ },
  "TC-CHUNG-BAOMAT-11": {
   "bug": null,
   "comment": "Yêu cầu về hạ tầng máy chủ, không quan sát được từ app mobile. Bản cô lập chạy trên máy cá nhân, không phải máy chủ triển khai thật.",
@@ -8,6 +48,408 @@
   "phan_loai": true,
   "sec": 0,
   "status": "Not Executed"
+ },
+ "TC-CHUNG-DEMO-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-DEMO-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-DEMO-01",
+    "hong": null,
+    "luc": "2026-12-13T11:19:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 92
+   }
+  ],
+  "phan_loai": true,
+  "sec": 92,
+  "status": "Pass"
+ },
+ "TC-CHUNG-GIAODIEN-10": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-GIAODIEN-10",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-GIAODIEN-10",
+    "hong": null,
+    "luc": "2026-12-13T10:58:36",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 50
+   }
+  ],
+  "phan_loai": true,
+  "sec": 50,
+  "status": "Pass"
+ },
+ "TC-CHUNG-NGHIEPVU-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-NGHIEPVU-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-NGHIEPVU-02",
+    "hong": "Assertion is false: \"Vui lòng nhập lý do ghi đè.\" is visible",
+    "luc": "2026-12-13T10:58:36",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 91
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-110716/2026-12-13_110731/TC-CHUNG-NGHIEPVU-02",
+    "hong": "Assertion is false: \"Vui lòng nhập lý do ghi đè.\" is visible",
+    "luc": "2026-12-13T11:07:16",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 91
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-NGHIEPVU-02",
+    "hong": null,
+    "luc": "2026-12-13T11:19:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 105
+   }
+  ],
+  "phan_loai": true,
+  "sec": 105,
+  "status": "Pass"
+ },
+ "TC-CHUNG-NGHIEPVU-04": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-04",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-NGHIEPVU-04",
+    "hong": "No visible element found: \"Sau khi lưu, thửa A-04 chưa được thu hoạch đến.*\"",
+    "luc": "2026-12-13T11:19:17",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 44
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-04",
+    "hong": null,
+    "luc": "2026-12-13T11:30:50",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 71
+   }
+  ],
+  "phan_loai": true,
+  "sec": 71,
+  "status": "Pass"
+ },
+ "TC-CHUNG-NGHIEPVU-05": {
+  "bug": "BUG-56",
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135). Hỏng ở: Assertion is false: \".*→.*\" is visible Xem ảnh 03-chi-tiet-co-lich-su-dieu-chinh.png và 04-audit-log-dieu-chinh.png: Audit log thẻ 'Sự kiện điều chỉnh' thiếu hoàn toàn giá trị cũ → mới và lý do (lỗi describeDetail không đọc khóa cu/moi/lyDo). Tái hiện 2/2, BUG-56.",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-113639/2026-12-13_113651/TC-CHUNG-NGHIEPVU-05",
+  "ghi_chu": "Xem ảnh 03-chi-tiet-co-lich-su-dieu-chinh.png và 04-audit-log-dieu-chinh.png: Audit log thẻ 'Sự kiện điều chỉnh' thiếu hoàn toàn giá trị cũ → mới và lý do (lỗi describeDetail không đọc khóa cu/moi/lyDo). Tái hiện 2/2, BUG-56.",
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Element not found: Text matching regex: Thời điểm thực hiện",
+    "luc": "2026-12-13T10:58:36",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 90
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-110716/2026-12-13_110731/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Element not found: Text matching regex: Thời điểm thực hiện",
+    "luc": "2026-12-13T11:07:16",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 89
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Assertion is false: \"Lượng nước\" is visible",
+    "luc": "2026-12-13T11:19:17",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 87
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-112708/2026-12-13_112723/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Assertion is false: \"Lượng nước\" is visible",
+    "luc": "2026-12-13T11:27:08",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 88
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Assertion is false: \".*→.*\" is visible",
+    "luc": "2026-12-13T11:30:50",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 134
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-113639/2026-12-13_113651/TC-CHUNG-NGHIEPVU-05",
+    "hong": "Assertion is false: \".*→.*\" is visible",
+    "luc": "2026-12-13T11:36:39",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 130
+   }
+  ],
+  "phan_loai": true,
+  "sec": 130,
+  "status": "Fail"
+ },
+ "TC-CHUNG-NGHIEPVU-07": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-114859/2026-12-13_114914/TC-CHUNG-NGHIEPVU-07",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Element not found: Text matching regex: Tên sản phẩm, Index: 1",
+    "luc": "2026-12-13T10:58:36",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 77
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-110716/2026-12-13_110731/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Assertion is false: \"✓ Số kiểm tra hợp lệ\" is visible",
+    "luc": "2026-12-13T11:07:16",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 81
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Assertion is false: \"Tổng quan\" is visible",
+    "luc": "2026-12-13T11:19:17",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 55
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-112708/2026-12-13_112723/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Assertion is false: \"Tổng quan\" is visible",
+    "luc": "2026-12-13T11:27:08",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 56
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Assertion is false: \"GLN.*số kiểm tra GS1.*\" is visible",
+    "luc": "2026-12-13T11:30:50",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 129
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-113639/2026-12-13_113651/TC-CHUNG-NGHIEPVU-07",
+    "hong": "Assertion is false: \"GLN.*số kiểm tra GS1.*\" is visible",
+    "luc": "2026-12-13T11:36:39",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 128
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-114206/2026-12-13_114221/TC-CHUNG-NGHIEPVU-07",
+    "hong": "No visible element found: \"Lưu\"",
+    "luc": "2026-12-13T11:42:06",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 179
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-114522/2026-12-13_114537/TC-CHUNG-NGHIEPVU-07",
+    "hong": "No visible element found: \"Lưu\"",
+    "luc": "2026-12-13T11:45:22",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 180
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-114859/2026-12-13_114914/TC-CHUNG-NGHIEPVU-07",
+    "hong": null,
+    "luc": "2026-12-13T11:48:59",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 256
+   }
+  ],
+  "phan_loai": true,
+  "sec": 256,
+  "status": "Pass"
+ },
+ "TC-CHUNG-NGHIEPVU-08": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-NGHIEPVU-08",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-105836/2026-12-13_105847/TC-CHUNG-NGHIEPVU-08",
+    "hong": null,
+    "luc": "2026-12-13T10:58:36",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 73
+   }
+  ],
+  "phan_loai": true,
+  "sec": 73,
+  "status": "Pass"
+ },
+ "TC-CHUNG-NGHIEPVU-09": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-NGHIEPVU-09",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-NGHIEPVU-09",
+    "hong": null,
+    "luc": "2026-12-13T11:12:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 114
+   }
+  ],
+  "phan_loai": true,
+  "sec": 114,
+  "status": "Pass"
+ },
+ "TC-CHUNG-PHIEN-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-PHIEN-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-PHIEN-01",
+    "hong": null,
+    "luc": "2026-12-13T11:12:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 75
+   }
+  ],
+  "phan_loai": true,
+  "sec": 75,
+  "status": "Pass"
+ },
+ "TC-CHUNG-PQ-12": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-PQ-12",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-PQ-12",
+    "hong": null,
+    "luc": "2026-12-13T11:12:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 64
+   }
+  ],
+  "phan_loai": true,
+  "sec": 64,
+  "status": "Pass"
+ },
+ "TC-CHUNG-TUONGTHICH-01": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-TUONGTHICH-01",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-TUONGTHICH-01",
+    "hong": "No visible element found: \"Bài viết\"",
+    "luc": "2026-12-13T11:12:17",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111751/2026-12-13_111806/TC-CHUNG-TUONGTHICH-01",
+    "hong": "No visible element found: \"Bài viết\"",
+    "luc": "2026-12-13T11:17:51",
+    "rc": 1,
+    "runId": "20261213-035700",
+    "sec": 20
+   },
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111917/2026-12-13_111929/TC-CHUNG-TUONGTHICH-01",
+    "hong": null,
+    "luc": "2026-12-13T11:19:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 74
+   }
+  ],
+  "phan_loai": true,
+  "sec": 74,
+  "status": "Pass"
+ },
+ "TC-CHUNG-TUONGTHICH-02": {
+  "bug": null,
+  "comment": "Tự động (Maestro), run 20261213-035700, SUT 0f65843 (checkout 5f8e135).",
+  "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-TUONGTHICH-02",
+  "ghi_chu": null,
+  "lan": [
+   {
+    "commit": "5f8e135",
+    "evidence": "runs/20261213-035700/evidence/ca/dot-111217/2026-12-13_111229/TC-CHUNG-TUONGTHICH-02",
+    "hong": null,
+    "luc": "2026-12-13T11:12:17",
+    "rc": 0,
+    "runId": "20261213-035700",
+    "sec": 47
+   }
+  ],
+  "phan_loai": true,
+  "sec": 47,
+  "status": "Pass"
  },
  "TC-CHUNG-TUONGTHICH-05": {
   "bug": null,

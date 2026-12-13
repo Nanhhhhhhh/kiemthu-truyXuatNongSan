@@ -71,9 +71,9 @@ onFlowComplete:
     visible: "Lý do ghi đè.*"
     timeout: 10000
 - tapOn: "Tạo lô"
-- extendedWaitUntil:
-    visible: "Vui lòng nhập lý do ghi đè."
-    timeout: 10000
+- scrollUntilVisible:
+    element: "Vui lòng nhập lý do ghi đè."
+    timeout: 15000
 - assertVisible: ".*lý do ghi đè.*"
 - assertNotVisible: "Đã tạo lô thu hoạch"
 - takeScreenshot: 02-admin-thieu-ly-do

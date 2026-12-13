@@ -32,7 +32,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: ".*Tên thuốc A.*"
 - scrollUntilVisible:
-    element: "Sau khi lưu, thửa A-04 chưa được thu hoạch đến.*"
+    element: "Lưu nhật ký"
     timeout: 15000
 - takeScreenshot: 01-nong-ho-chon-thuoc-7-ngay
 

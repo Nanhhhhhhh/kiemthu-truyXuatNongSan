@@ -29,8 +29,8 @@ onFlowComplete:
     visible: "Quét tem QR"
     timeout: 30000
 - swipe:
-    start: "85%,50%"
-    end: "15%,50%"
+    start: "85%,25%"
+    end: "15%,25%"
 - takeScreenshot: 01-mb-ck-01-trang-chu-dau
 - scrollUntilVisible:
     element: "Bài viết"
@@ -43,8 +43,8 @@ onFlowComplete:
     visible: "Nhập mã in dưới tem"
     timeout: 20000
 - swipe:
-    start: "85%,50%"
-    end: "15%,50%"
+    start: "85%,70%"
+    end: "15%,70%"
 - takeScreenshot: 02-mb-ck-02-quet-tem
 
 # 3. MB-CK-03: Nhập mã tem

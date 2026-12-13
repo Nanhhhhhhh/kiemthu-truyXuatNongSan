@@ -1,10 +1,10 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 10:58 (xong khu QL 77/77 ca, chuẩn bị chạy khu CHUNG 14 ca cuối).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 11:55 (xong toàn bộ 261/261 ca `tu-dong` cả 6 khu; còn 108 ca `tay`, bước 6 và bước 7).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt CHUNG)
+## Bắt đầu phiên mới: làm tiếp bước 5 phần ca `tay` (108 ca), rồi bước 6–7
 
-**Cập nhật 2026-12-13 10:58.** Nhánh `buoc-1-4`, đã xong 5/6 khu `tu-dong` (CK-XT, NH, SX, QT-NT, QL; còn CHUNG 14 ca), **chưa push**.
+**Cập nhật 2026-12-13 11:55.** Nhánh `buoc-1-4`, đã xong **100% ca `tu-dong` (261/261)** và **100% ca `khong-chay` (22/22)**, đã commit đủ các khu (QT-NT, QL, CHUNG), **chưa push**.
 
 ### Tình hình bước 5
 
@@ -14,12 +14,20 @@
 | NH | 14 | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
 | SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42, commit `cc06822`) |
 | QT-NT | 48 | 48 | 48 | 33 | 15 | xong (2026-12-13 09:00, commit `217132d`, BUG-27..33) |
-| QL | 77 | 77 | 77 | 49 | 28 | xong (2026-12-13 10:58, BUG-34..55) |
-| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow + helper `api.js`, chuẩn bị chạy** |
+| QL | 77 | 77 | 77 | 49 | 28 | xong (2026-12-13 10:58, commit `83353b8`, BUG-34..55) |
+| CHUNG | 14 | 14 | 14 | 13 | 1 | xong (2026-12-13 11:55, BUG-56) |
 
-Tổng đang có trên `results/vong1_execution.json`: **247/261 ca `tu-dong` có bản ghi (177 Pass, 70 Fail — toàn bộ đã phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca) **chưa đụng tới**.
+Tổng đang có trên `results/vong1_execution.json`: **261/261 ca `tu-dong` có bản ghi (190 Pass, 71 Fail — toàn bộ đã xem ảnh và phân loại vào `BUG-01..56`, 0 lỗi đối chiếu)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động qua lint (`0 flow sai`)**. Ca `tay` (108 ca) **chưa đụng tới**.
 
-Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 269 ca có kết quả {'Blocked': 0, 'Fail': 70, 'Not Executed': 22, 'Pass': 177}, 0 flow sai, 0 lỗi kết quả`.
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 283 ca có kết quả {'Blocked': 0, 'Fail': 71, 'Not Executed': 22, 'Pass': 190}, 0 flow sai, 0 lỗi kết quả`.
+
+### Khu CHUNG — chi tiết (xong 2026-12-13)
+
+14/14 ca `tu-dong`: **13 Pass, 1 Fail** (`TC-CHUNG-NGHIEPVU-05` → `BUG-56` mức Medium: thẻ `"Sự kiện điều chỉnh"` trong Audit log thiếu giá trị cũ → mới và lý do do `describeDetail` không đọc khóa `cu`/`moi`/`lyDo`). Đã sửa 5 lỗi flow (`NGHIEPVU-02`, `04`, `05`, `07`, `TUONGTHICH-01`).
+
+### Khu QL — chi tiết (xong 2026-12-13)
+
+77/77 ca `tu-dong`: **49 Pass, 28 Fail** (`BUG-34..55`, gom thêm vào `BUG-19` và `BUG-22`). Nổi bật: `BUG-48` (High — kích hoạt đợt tem `#T-0010` gắn `P-2026-0002` vẫn thành công dù thửa A-05 có cảnh báo cách ly), `BUG-36` (Medium — chọn vụ rỗng trên Tổng quan không về 0), `BUG-45` (Medium — backend bỏ qua tham số `q` tìm kiếm ở Lô & tem), `BUG-50` (Medium — Quét nội bộ từ chối URL tem thùng SSCC AI 00), `BUG-55` (Medium — thu hồi 1 tem serial từ cảnh báo không tăng thẻ `"Đã thu hồi"`). Đã sửa 14 lỗi flow (bấm nhầm tiêu đề trùng tên nút `Tách lô`/`Đóng gói`/`Tạo đợt tem`, cuộn danh sách dài, `hideKeyboard` sau `Enter`, `ql-thua-khong-tuoi` gửi `{version, steps}` và lọc `workType`).
 
 ### Khu QT-NT — chi tiết (xong 2026-12-13)
 
@@ -52,7 +60,7 @@ node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có
 
 Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
 
-### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..55)
+### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..56)
 
 Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` (không chép từ bảng tóm tắt). `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
 
@@ -113,6 +121,7 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 | BUG-53 | Low | Tách lô xong hiện "Đã tách lô" + "cha → con" thay mẫu SRS | TC-MB-QL-LT05-01 |
 | BUG-54 | Low | Hộp thoại Thu hồi đợt tem thiếu câu cảnh báo không thể khôi phục | TC-MB-QL-LT09-05 |
 | BUG-55 | Medium | Thu hồi 1 tem serial từ cảnh báo không làm tăng thẻ "Đã thu hồi" (giữ nguyên 10) | TC-MB-QL-CB02-07 |
+| BUG-56 | Medium | Dòng "Sự kiện điều chỉnh" trên Audit log thiếu giá trị cũ → mới và lý do (lỗi `describeDetail`) | TC-CHUNG-NGHIEPVU-05 |
 
 **Tất cả BUG-01..20 đã được xem ảnh (gồm cả BUG-07, BUG-08 đã xem chéo ngày 2026-12-12).** BUG-21 đã xem ảnh trực tiếp; BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
 
@@ -122,16 +131,10 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 
 ### Việc tiếp theo (đúng thứ tự)
 
-1. **Helper chung đã xong (không cần làm lại):**
-   - `flows/_chung/dang-xuat-sach.yaml` đã thêm nhánh đăng xuất khu `/nen-tang` (`platform@agri.local`).
-   - `flows/_chung/api.js` đã thêm `DELETE` trong `goi()` và đủ 22 helper `VIEC` mới cho QL (13), QT-NT (5), CHUNG (4) (`node --check flows/_chung/api.js` đạt 0 lỗi).
-2. **Hoàn tất khu QT-NT (34 ca cần chạy + 6 ca Fail đợt 1 cần xem ảnh & phân loại):**
-   - Kiểm tra môi trường (`mobile.mjs doctor` 7/7 OK; nếu chết thì dựng lại `V up && M up` + `demo-data.mjs`), chạy lại 6 ca `QT-03-*`, rồi chạy 28 ca còn lại theo đợt nhỏ 8–12 ca (`QT-04..06`, rồi `NT-*` với `NT-01-01` trước `NT-02-07`), phân loại toàn bộ ca đỏ (gom lỗi câu phân quyền vào `BUG-22`, bug mới từ `BUG-27`), commit trên `buoc-1-4`.
-3. **Chạy khu QL (77 ca `tu-dong`) theo đợt nhỏ 8–12 ca** (tránh `DeviceServerDiedException`): nhóm chỉ đọc trước → nhóm có dọn → nhóm tạo mới → nhóm tiêu thụ dữ liệu demo cuối cùng (`NK02-03`, `LT06-01/02`, `LT05-01`, `LT09-01/05`, `CB02-07`, cuối cùng là `NK04-08`). Commit trên `buoc-1-4`.
-4. **Chạy khu CHUNG (14 ca `tu-dong`)** sau cùng (`TC-CHUNG-NGHIEPVU-04` phun lên A-04 và `TC-CHUNG-DEMO-01` chạm giới hạn OTP xếp cuối cùng). Lưu ý `TC-CHUNG-NGHIEPVU-05` nghi lỗi sản phẩm thật ở `describeDetail`. Commit trên `buoc-1-4`.
-5. **Ca `tay` (108 ca)**: nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
-6. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
-7. **Bước 7**: dashboard + báo cáo Markdown.
+1. ~~**Helper chung, QT-NT (48 ca), QL (77 ca), CHUNG (14 ca)**~~ **XONG 2026-12-13**: đủ 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`, `0 lỗi kết quả`). Môi trường đã dọn sạch (`M down && V down`), giữ nguyên bằng chứng ở `runs/20261213-011751/`, `runs/20261213-015915/`, `runs/20261213-035700/`.
+2. **Ca `tay` (108 ca)**: dựng lại `V up && M up` + `demo-data.mjs` (lưu ý chạy sau 08:30 giờ địa phương để bước `Nhập hộ` không lỗi 400); nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
+3. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
+4. **Bước 7**: dashboard + báo cáo Markdown.
 
 ### Runner `automation/chay_ca.py`
 

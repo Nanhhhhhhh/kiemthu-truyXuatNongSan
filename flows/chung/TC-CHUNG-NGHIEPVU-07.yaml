@@ -50,6 +50,13 @@ onFlowComplete:
 - takeScreenshot: 01-sp-gtin-sai
 
 # 1b. GTIN thiếu số (893123456001, 12 số nhưng sai số kiểm tra / độ dài) → báo lỗi tại ô, không lưu
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 15000
 - openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
 - extendedWaitUntil:
     visible: "Thêm sản phẩm"
@@ -77,6 +84,13 @@ onFlowComplete:
 - takeScreenshot: 02-sp-gtin-thieu-so
 
 # 1c. GTIN đúng chuẩn GS1 (kiểm mẫu 8931234560010 nhận hợp lệ rồi lưu bằng GTIN hợp lệ mới tránh trùng seed)
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 15000
 - openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
 - extendedWaitUntil:
     visible: "Thêm sản phẩm"
@@ -121,8 +135,8 @@ onFlowComplete:
 - inputText: "8931234000012"
 - hideKeyboard
 - tapOn: "Lưu thay đổi"
-- extendedWaitUntil:
-    visible: "GLN.*số kiểm tra GS1.*"
+- scrollUntilVisible:
+    element: "GLN.*số kiểm tra GS1.*"
     timeout: 15000
 - assertVisible: "GLN.*số kiểm tra GS1.*"
 - assertNotVisible: "Đã lưu hồ sơ đơn vị."
@@ -136,8 +150,8 @@ onFlowComplete:
 - inputText: "893123400001"
 - hideKeyboard
 - tapOn: "Lưu thay đổi"
-- extendedWaitUntil:
-    visible: "GLN.*số kiểm tra GS1.*"
+- scrollUntilVisible:
+    element: "GLN.*số kiểm tra GS1.*"
     timeout: 15000
 - assertVisible: "GLN.*số kiểm tra GS1.*"
 - assertNotVisible: "Đã lưu hồ sơ đơn vị."
@@ -178,19 +192,35 @@ onFlowComplete:
     index: 1
 - inputText: "8931234000012"
 - hideKeyboard
-- scrollUntilVisible:
-    element: "Lưu"
-    timeout: 20000
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
 - tapOn: "Lưu"
-- scrollUntilVisible:
-    element: "GLN.*số kiểm tra GS1.*"
-    direction: UP
-    timeout: 15000
+- repeat:
+    times: 4
+    while:
+      notVisible: "GLN.*số kiểm tra GS1.*"
+    commands:
+      - swipe:
+          start: "2%,15%"
+          end: "2%,85%"
 - assertVisible: "GLN.*số kiểm tra GS1.*"
 - assertNotVisible: "Đã lưu vùng / cơ sở."
 - takeScreenshot: 07-coso-gln-sai
 
 # 3b. GLN 12 số (893123400001) → báo lỗi tại ô, không lưu
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị|Tổng quan"
+    timeout: 15000
 - openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
 - extendedWaitUntil:
     visible: "Thêm vùng / cơ sở"
@@ -210,19 +240,35 @@ onFlowComplete:
     index: 1
 - inputText: "893123400001"
 - hideKeyboard
-- scrollUntilVisible:
-    element: "Lưu"
-    timeout: 20000
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
 - tapOn: "Lưu"
-- scrollUntilVisible:
-    element: "GLN.*số kiểm tra GS1.*"
-    direction: UP
-    timeout: 15000
+- repeat:
+    times: 4
+    while:
+      notVisible: "GLN.*số kiểm tra GS1.*"
+    commands:
+      - swipe:
+          start: "2%,15%"
+          end: "2%,85%"
 - assertVisible: "GLN.*số kiểm tra GS1.*"
 - assertNotVisible: "Đã lưu vùng / cơ sở."
 - takeScreenshot: 08-coso-gln-12-so
 
 # 3c. GLN đúng (8931234000011) → lưu được
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị|Tổng quan"
+    timeout: 15000
 - openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
 - extendedWaitUntil:
     visible: "Thêm vùng / cơ sở"
@@ -245,9 +291,14 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "✓ Số kiểm tra hợp lệ"
     timeout: 10000
-- scrollUntilVisible:
-    element: "Lưu"
-    timeout: 20000
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
 - tapOn: "Lưu"
 - extendedWaitUntil:
     visible: "Đã lưu vùng / cơ sở."

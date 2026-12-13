@@ -1331,3 +1331,30 @@ BUG-55:
   bang_chung:
     - runs/20261213-015915/evidence/ca/dot-104234/2026-12-13_104249/TC-MB-QL-CB02-07   # ảnh 01-the-da-thu-hoi-truoc.png (10), 03-thong-bao-da-thu-hoi.png, 04-the-da-thu-hoi-sau.png (vẫn 10), step-041 ("Tem đã bị thu hồi")
   jira: null
+
+BUG-56:
+  tom_tat: Dòng "Sự kiện điều chỉnh" trên màn Audit log thiếu hoàn toàn giá trị cũ → mới và lý do điều chỉnh
+  priority: Medium
+  man: [MB-QT-06, MB-QL-NK02]
+  uc: UC_NK_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), mở chi tiết nhật ký Tưới · Thửa A-04 đã duyệt.
+    - Tạo sự kiện điều chỉnh trường "Lượng nước (m³)" từ 4 sang 6 kèm lý do "KT-MB-điều chỉnh thử lượng nước".
+    - Mở màn Audit log (/quan-ly/audit-log) và xem thẻ "Sự kiện điều chỉnh" vừa tạo.
+  thuc_te: >-
+    Thẻ "Sự kiện điều chỉnh" chỉ hiển thị tiêu đề "Nhật ký · ...b174b1", người thực hiện và "IP: 127.0.x.x"; hoàn toàn
+    không hiện giá trị cũ → mới ("4 m³ → 6 m³") cũng như lý do điều chỉnh (khác với thẻ "Ghi đè chặn thu hoạch" ngay
+    dưới có hiện lý do "KT-MB-ghi đè thử"). Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NK_03 MF03 và BR-C05: dòng "Sự kiện điều chỉnh" trong Audit log hiển thị đầy đủ giá trị cũ → mới và lý do điều chỉnh.
+  anh_huong: >-
+    Quản trị HTX xem Audit log không nắm được nội dung và lý do chỉnh sửa nhật ký mà phải tra lại từng bản ghi nhật ký gốc.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: backend ghi các khóa `cu`, `moi`, `lyDo` trong `audit_log.data`, nhưng hàm
+    `describeDetail` trên mobile (`apps/mobile/src/features/quan-tri/labels.ts`) chỉ đọc `reason`, `note`, `before`, `after`.
+  ca: [TC-CHUNG-NGHIEPVU-05]
+  bang_chung:
+    - runs/20261213-035700/evidence/ca/dot-113050/2026-12-13_113102/TC-CHUNG-NGHIEPVU-05   # lần 1, ảnh 03-chi-tiet-co-lich-su-dieu-chinh.png, 04-audit-log-dieu-chinh.png
+    - runs/20261213-035700/evidence/ca/dot-113639/2026-12-13_113651/TC-CHUNG-NGHIEPVU-05   # tái hiện 2/2
+  jira: null

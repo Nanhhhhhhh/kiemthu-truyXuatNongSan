@@ -80,11 +80,11 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Điều chỉnh nhật ký"
     timeout: 15000
-- tapOn: "Thời điểm thực hiện"
+- tapOn: "Thời gian thực hiện"
 - extendedWaitUntil:
-    visible: "Lượng nước"
+    visible: "Lượng nước.*"
     timeout: 10000
-- tapOn: "Lượng nước"
+- tapOn: "Lượng nước.*"
 - extendedWaitUntil:
     visible: "Giá trị hiện tại:.*"
     timeout: 10000
