@@ -129,6 +129,9 @@ BUG-06:
   anh_huong: >-
     Lệch quy tắc nghiệp vụ giữa SRS và sản phẩm (app lẫn backend). Cần nhóm chốt với đội phát triển: MST 13 số (mã
     chi nhánh) có thể là chủ ý; nếu SRS đúng thì sửa cả app và backend.
+  ghi_chu: >-
+    Chờ nhóm chốt với đội phát triển: đặc tả mobile ghi "nhận 10 hoặc 13 số", SRS UC_NT_04 BR02 ghi 10. Đến khi
+    chốt, bug giữ theo SRS (thước đo đã chốt ở quyết định 1); nếu nhóm chấp nhận 13 số là chủ ý thì đóng bug này.
   ca: [TC-MB-CK-10-10, TC-MB-QT-02-07]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10   # ảnh 01-da-dien, 02-sau-khi-gui; chạy 1 lần (ca chạm giới hạn đăng ký 5/giờ, không chạy lại); dòng tenant MST 0312345678001 (V psql)

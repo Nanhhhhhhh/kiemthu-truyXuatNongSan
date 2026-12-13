@@ -49,6 +49,24 @@ def jira(method, path, body=None):
     return _req(method, f"{SITE}{path}", {"Authorization": f"Basic {auth}"}, body)
 
 
+def jira_attach(issue_key, file_path, name):
+    """Đính kèm một tệp vào issue (multipart/form-data, tên tệp `name`). Trả về danh sách attachment Jira."""
+    auth = base64.b64encode(f"{CFG['email']}:{_tok('jira_token.txt')}".encode()).decode()
+    boundary = f"----kiemthu{time.time_ns()}"
+    data = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n"
+            f"Content-Type: application/octet-stream\r\n\r\n").encode() + Path(file_path).read_bytes() + \
+        f"\r\n--{boundary}--\r\n".encode()
+    r = urllib.request.Request(f"{SITE}/rest/api/3/issue/{issue_key}/attachments", data=data, method="POST",
+                               headers={"Authorization": f"Basic {auth}", "Accept": "application/json",
+                                        "X-Atlassian-Token": "no-check",
+                                        "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(r, timeout=120) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        raise HTTPError(e.code, e.read().decode(errors="replace"), "POST", r.full_url) from None
+
+
 def zephyr(method, path, body=None):
     return _req(method, f"{ZEPHYR}{path}", {"Authorization": f"Bearer {_tok('zephyr_token.txt')}"}, body)
 
