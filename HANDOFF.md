@@ -1,12 +1,34 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 11:55 (xong toàn bộ 261/261 ca `tu-dong` cả 6 khu; còn 108 ca `tay`, bước 6 và bước 7).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 12:18 (xong bước 5 phần tự động 261/261 ca; tạm bỏ qua 108 ca `tay` theo quyết định người dùng; phiên mới bắt đầu thẳng từ **bước 6**).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 phần ca `tay` (108 ca), rồi bước 6–7
+## Bắt đầu phiên mới: vào thẳng bước 6 (Jira Bug + Zephyr Cycle & Execution)
 
-**Cập nhật 2026-12-13 11:55.** Nhánh `buoc-1-4`, đã xong **100% ca `tu-dong` (261/261)** và **100% ca `khong-chay` (22/22)**, đã commit đủ các khu (QT-NT, QL, CHUNG), **chưa push**.
+**Cập nhật 2026-12-13 12:18.** Nhánh `buoc-1-4`, **chưa push**.
+- **Quyết định mới (2026-12-13):** **tạm bỏ qua 108 ca `tay`** để sang thẳng **bước 6** (đẩy Bug Jira + Cycle + Execution Zephyr) và **bước 7** (Dashboard + Báo cáo Markdown). Trong Cycle Vòng 1 trên Zephyr, 108 ca `tay` ghi trạng thái `Not Executed` kèm lý do rõ ràng (chưa chạy tay trong đợt này, không bịa kết quả); 22 ca `khong-chay` đã có sẵn `Not Executed` kèm lý do ở `results/vong1_execution.json`.
+- **Đã xong toàn bộ 261/261 ca `tu-dong` (190 Pass, 71 Fail)** và **22/22 ca `khong-chay`**, đã phân loại đủ 56 bug (`BUG-01..56`: 5 High, 9 Medium, 42 Low), 0 lỗi đối chiếu.
+- **Môi trường kiểm thử:** đã dừng sạch toàn bộ emulator, Metro, backend và Docker (`0` tiến trình, `0` container). **Bước 6 không cần dựng lại emulator hay backend**, chỉ cần đọc `results/`, `runs/*/evidence/`, `automation/zephyr_keys.json` và gọi Jira/Zephyr REST API bằng `automation/atl.py` (`~/jira_token.txt`, `~/zephyr_token.txt`).
 
-### Tình hình bước 5
+### Checklist bắt đầu ngay bước 6 trong phiên mới
+
+1. Đọc `/Users/macos/.claude/skills/qa-jira-zephyr/references/workflow.md` và `zephyr-api.md` (và xem mẫu script ở `/Users/macos/Projects/kiemthu/automation/`: `zephyr_exec.py`, `upload_evidence.py`, `zephyr_meta.py`).
+2. **Kiểm trước khi chạy bước 6** (phải 0 lỗi):
+   - `python3 automation/chay_ca.py --kiem` → `261 flow, 283 ca có kết quả {'Blocked': 0, 'Fail': 71, 'Not Executed': 22, 'Pass': 190}, 0 flow sai, 0 lỗi kết quả`
+   - `python3 automation/zephyr_kiem.py` → `428 ca (37 dự phòng Deprecated), YAML vòng 1 391 ca, 0 chỗ lệch`
+3. **Chốt 2 mục mở với người dùng (nếu cần trước khi tạo issue Jira):** `BUG-06` (MST 10 vs 13 số) và quy ước ngày `dd/mm` vs `dd/MM/yyyy` (xem mục "Cần nhóm chốt" bên dưới). Nếu người dùng không chốt thêm thì giữ đúng trạng thái hiện tại trong `results/bugs.yaml` (ghi chú rõ trên mô tả bug).
+4. **Tạo issue Bug trên Jira (`TXNS`) từ `results/bugs.yaml` (56 bug `BUG-01..56`):**
+   - Viết script idempotent (ví dụ `automation/jira_bugs.py`) đọc `results/bugs.yaml`, tạo Bug với `Severity = Priority` (High/Medium/Low), liên kết Story tương ứng (`automation/stories.json`), đính kèm ảnh chụp màn hình bằng chứng chọn lọc từ `bang_chung` (ảnh `takeScreenshot/*.png` hoặc ảnh lúc lỗi), và ghi ngược khóa `TXNS-xx` vào trường `jira` của `results/bugs.yaml`.
+   - Lưu ý: `BUG-17` và `BUG-18` có `ca: []` (phát hiện lúc chạy nhưng không có ca `tu-dong` nào Fail vì chúng) — vẫn tạo Bug Jira kèm ảnh bằng chứng để phản ánh trung thực lỗi thật (nhất là `BUG-17` mức High).
+5. **Tạo Test Cycle Vòng 1 và Execution trên Zephyr (`automation/zephyr_exec.py`):**
+   - Tạo mới Cycle (tên rõ ràng, ví dụ `Vòng 1 - Kiểm thử app mobile (2026-12-08..13)`, mốc thời gian đúng quy ước trong `HANDOFF.md`).
+   - Tạo mới execution cho đủ **391 ca vòng 1** (không dùng PUT để execution tự kế thừa `estimatedTime` từ test case):
+     - 261 ca `tu-dong`: `Pass` (190) hoặc `Fail` (71), `executedById` = owner của khu trong `automation/config.json`, `comment` gồm chi tiết chạy + đường dẫn bằng chứng; mỗi ca `Fail` link tới issue Bug Jira tương ứng qua `results/bugs.yaml`.
+     - 22 ca `khong-chay`: `Not Executed` kèm lý do từ `results/vong1_execution.json`.
+     - 108 ca `tay`: `Not Executed` kèm lý do `"Tạm bỏ qua ca chạy tay trong đợt chạy vòng 1 (chỉ thực thi bộ tự động 261 ca)"`.
+   - Đính kèm bằng chứng hoặc viết script đối chiếu (ví dụ `automation/zephyr_kiem_exec.py`) xác nhận đủ 391 execution, khớp 190 Pass / 71 Fail / 130 Not Executed và 71/71 ca Fail đều có link Bug Jira.
+6. **Chuyển sang bước 7:** tạo bộ lọc Jira + Dashboard riêng cho `TXNS` (tham khảo `/Users/macos/Projects/kiemthu/automation/jira_dash.py`) và xuất báo cáo kiểm thử Markdown chuyên nghiệp.
+
+### Tình hình bước 5 (đã chốt phần tự động)
 
 | Khu | Ca `tu-dong` | Flow đã viết | Đã chạy | Pass | Fail | Trạng thái |
 |---|---|---|---|---|---|---|
@@ -43,22 +65,16 @@ Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo 
   - Gom vào bug đã có: `TC-MB-QT-02-07` → `BUG-06`; `TC-MB-QT-02-38`, `02-39`, `03-10`, `06-16` → `BUG-22`; `TC-MB-NT-03-09` → `BUG-19`.
 - **Lưu ý môi trường cho `demo-data.mjs`:** script gửi `occurredAt: daysAgo(n) + 'T08:30'` cho các bước `Nhập hộ`; nếu chạy trước 08:30 giờ địa phương sẽ gặp lỗi 400 vượt thời điểm hiện tại. Chạy sau 08:30 cho kết quả 0 lỗi.
 
-### Môi trường
+### Môi trường (đã dừng sạch — chỉ cần dựng lại nếu chạy bổ sung ca `tay`)
 
-Run `20261212-121240` đang ở trạng thái chạy lúc tạm dừng (emulator `Pixel_API_30`, Metro `58081`, backend `54000`, Postgres/S3; đã nạp `demo-data.mjs`). Nếu sang hôm sau máy ngủ/tắt làm `doctor` báo FAIL, dọn và dựng lại bản mới (giữ nguyên `runs/20261212-121240/evidence/`):
-- `node .claude/skills/verify-agritrace/scripts/mobile.mjs down && node .claude/skills/verify-agritrace/scripts/verify.mjs down`
-- `open -a Docker` (nếu Docker tắt), rồi `V up && M up`, rồi `node /Users/macos/Downloads/truyXuatNongsan/scripts/demo-data.mjs http://localhost:54000/api`.
-- Lưu ý: nếu `DeviceServerDiedException` tái diễn khi chạy đợt dài (20+ ca), chia đợt chạy nhỏ hơn (8–12 ca mỗi lần gọi `chay_ca.py`) để tránh device server của Maestro quá tải trên emulator.
-- Nếu dừng giữa chừng còn phiên đăng nhập cũ trên Expo Go, chạy trước 1 lần `~/.maestro/bin/maestro --device emulator-5584 test -e METRO=58081 flows/_chung/dang-xuat-sach.yaml` (hoặc restart `M down && M up`).
-Runner `automation/chay_ca.py` đã sửa để tự xóa `device-logcat*.txt` ở ca Pass (giữ logcat cho ca Fail và giữ ảnh cho mọi ca). Kiểm trước khi chạy tiếp:
+Toàn bộ emulator, Metro, backend và Docker đã dừng sạch (`M down && V down`). Bằng chứng các đợt chạy được giữ nguyên trong:
+- `runs/20261208-133745/evidence/`, `runs/20261208-135311/evidence/` (CK-XT, NH)
+- `runs/20261212-121240/evidence/` (SX, QT-NT đợt 1)
+- `runs/20261213-011751/evidence/` (QT-NT phần còn lại)
+- `runs/20261213-015915/evidence/` (QL)
+- `runs/20261213-035700/evidence/` (CHUNG)
 
-```bash
-cd /Users/macos/Projects/kiemthu-truyXuatNongSan
-node .claude/skills/verify-agritrace/scripts/mobile.mjs doctor   # phải 7/7 OK
-node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có thể FAIL, không ảnh hưởng ca mobile
-```
-
-Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
+Nếu sau này cần chạy bổ sung ca `tay`: bật Docker, chạy `V up && M up`, rồi nạp `node /Users/macos/Downloads/truyXuatNongsan/scripts/demo-data.mjs http://localhost:54000/api` (**sau 08:30 giờ địa phương** để các bước `Nhập hộ` không lỗi 400). Runner `automation/chay_ca.py` tự xóa `device-logcat*.txt` ở ca Pass và giữ logcat cho ca Fail cùng ảnh chụp cho mọi ca.
 
 ### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..56)
 
@@ -123,7 +139,7 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 | BUG-55 | Medium | Thu hồi 1 tem serial từ cảnh báo không làm tăng thẻ "Đã thu hồi" (giữ nguyên 10) | TC-MB-QL-CB02-07 |
 | BUG-56 | Medium | Dòng "Sự kiện điều chỉnh" trên Audit log thiếu giá trị cũ → mới và lý do (lỗi `describeDetail`) | TC-CHUNG-NGHIEPVU-05 |
 
-**Tất cả BUG-01..20 đã được xem ảnh (gồm cả BUG-07, BUG-08 đã xem chéo ngày 2026-12-12).** BUG-21 đã xem ảnh trực tiếp; BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
+**Tất cả BUG-01..21 và BUG-27..56 đã được xem ảnh trực tiếp (gồm cả BUG-07, BUG-08 xem chéo ngày 2026-12-12);** BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
 
 **Cần nhóm chốt (không tự quyết):**
 - BUG-06: MST 13 số — đội phát triển ghi "nhận 10 hoặc 13 số", SRS UC_NT_04 BR02 ghi 10.
@@ -131,10 +147,9 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 
 ### Việc tiếp theo (đúng thứ tự)
 
-1. ~~**Helper chung, QT-NT (48 ca), QL (77 ca), CHUNG (14 ca)**~~ **XONG 2026-12-13**: đủ 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`, `0 lỗi kết quả`). Môi trường đã dọn sạch (`M down && V down`), giữ nguyên bằng chứng ở `runs/20261213-011751/`, `runs/20261213-015915/`, `runs/20261213-035700/`.
-2. **Ca `tay` (108 ca)**: dựng lại `V up && M up` + `demo-data.mjs` (lưu ý chạy sau 08:30 giờ địa phương để bước `Nhập hộ` không lỗi 400); nhiều ca làm được bằng `adb` (tắt mạng, thu hồi quyền camera, `adb emu geo fix`, `settings put system font_scale 1.3`); ghi rõ cách đã chạy trong `ghi_chu`. Ca thật sự cần người thì lập danh sách theo owner.
-3. **Bước 6**: tạo cycle rồi tạo execution qua API Zephyr (tạo mới, không PUT, để execution kế thừa estimate), `executedById` = owner, mỗi Fail link tới bug Jira; bug có bằng chứng, Severity = Priority. Đọc `references/workflow.md` của skill `qa-jira-zephyr`.
-4. **Bước 7**: dashboard + báo cáo Markdown.
+1. ~~**Bước 5 (phần tự động): CK-XT, NH, SX, QT-NT, QL, CHUNG**~~ **XONG 2026-12-13**: đủ 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`, `0 lỗi kết quả`) và 22/22 ca `khong-chay` (`Not Executed`). **108 ca `tay` tạm bỏ qua** theo quyết định người dùng (2026-12-13) và ghi `Not Executed` ở bước 6.
+2. **Bước 6 (bắt đầu ngay ở phiên mới):** tạo 56 issue Bug trên Jira (`TXNS`) kèm đính kèm bằng chứng và ghi khóa `jira` vào `results/bugs.yaml`; tạo Cycle Vòng 1 và 391 Execution trên Zephyr (tạo mới, không PUT, để kế thừa estimate; `executedById` = owner; mỗi Fail link Bug Jira; 22 `khong-chay` + 108 `tay` ghi `Not Executed` kèm lý do). Đọc `/Users/macos/.claude/skills/qa-jira-zephyr/references/workflow.md` và `zephyr-api.md`.
+3. **Bước 7:** tạo bộ lọc Jira + Dashboard riêng cho `TXNS` + báo cáo Markdown chuyên nghiệp.
 
 ### Runner `automation/chay_ca.py`
 
@@ -347,9 +362,9 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.
      - Dùng `html.escape(quote=False)`, không thì dấu ngoặc kép lưu thành `&quot;`.
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
-5. **Chạy** (đang làm): CK-XT xong 66/66 (49 Pass / 17 Fail) và NH xong 14/14 (11 Pass / 3 Fail) — xem đầu tệp. Còn: SX 42, QL 77, QT-NT 48, CHUNG 14 ca tự động; 104 ca tay; 22 ca Not Executed.
-6. **Cycle + execution + bug:** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority.
-7. **Dashboard + báo cáo.**
+5. ~~**Chạy (bước 5)**~~ **XONG PHẦN TỰ ĐỘNG 2026-12-13**: 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`), 22/22 ca `khong-chay` (`Not Executed`); 108 ca `tay` tạm bỏ qua theo quyết định người dùng.
+6. **Cycle + execution + bug (bước 6 — bắt đầu ngay ở phiên mới):** theo `references/workflow.md` của skill; mỗi Fail link bug; bug có bằng chứng, Severity = Priority; 108 ca `tay` + 22 ca `khong-chay` ghi `Not Executed` kèm lý do.
+7. **Dashboard + báo cáo (bước 7).**
 
 ## Maestro: điều đã học (bước 1)
 
