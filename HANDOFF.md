@@ -1,10 +1,10 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-12 21:10 (tạm dừng giữa khu QT-NT).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-13 09:00 (xong khu QT-NT 48/48 ca, chuẩn bị chạy khu QL và CHUNG).
 
-## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt QT-NT, QL, CHUNG)
+## Bắt đầu phiên mới: làm tiếp bước 5 (chạy nốt QL, CHUNG)
 
-**Cập nhật 2026-12-12 21:10 (cuối phiên 4, tạm dừng an toàn).** Nhánh `buoc-1-4`, đã commit `wip`, **chưa push**.
+**Cập nhật 2026-12-13 09:00.** Nhánh `buoc-1-4`, đã xong khu QT-NT 48/48 ca (33 Pass, 15 Fail, BUG-27..33), **chưa push**.
 
 ### Tình hình bước 5
 
@@ -13,30 +13,27 @@
 | CK-XT | 66 | 66 | 66 | 49 | 17 | xong (2026-12-09 01:02) |
 | NH | 14 | 14 | 14 | 11 | 3 | xong (2026-12-09 07:13) |
 | SX | 42 | 42 | 42 | 35 | 7 | xong (2026-12-12 20:42, commit `cc06822`) |
-| QT-NT | 48 | 48 | 20 (đang dở) | 8 | 12 (chưa phân loại) | **dừng giữa chừng** (xem chi tiết bên dưới) |
-| QL | 77 | 77 | 0 | — | — | **đã viết flow + helper `api.js`, chưa chạy** |
-| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow + helper `api.js`, chưa chạy** |
+| QT-NT | 48 | 48 | 48 | 33 | 15 | xong (2026-12-13 09:00, BUG-27..33) |
+| QL | 77 | 77 | 0 | — | — | **đã viết flow + helper `api.js`, chuẩn bị chạy** |
+| CHUNG | 14 | 14 | 0 | — | — | **đã viết flow + helper `api.js`, chuẩn bị chạy** |
 
-Tổng đang có trên `results/vong1_execution.json`: **142/261 ca `tu-dong` có bản ghi (103 Pass, 39 Fail — gồm 12 Fail QT-NT chưa phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca — bản ghi cũ viết nhầm 104) **chưa đụng tới**.
+Tổng đang có trên `results/vong1_execution.json`: **170/261 ca `tu-dong` có bản ghi (128 Pass, 42 Fail — toàn bộ đã phân loại)**; **22/22 ca `khong-chay` đã ghi `Not Executed` kèm lý do**; **261/261 flow tự động đã viết đủ và qua lint (`0 flow sai`)**. Ca `tay` (108 ca) **chưa đụng tới**.
 
-Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 164 ca có kết quả {'Blocked': 0, 'Fail': 39, 'Not Executed': 22, 'Pass': 103}, 0 flow sai, 12 lỗi kết quả` (đúng 12 ca Fail QT-NT chưa phân loại).
+Kiểm nhanh mọi lúc: `python3 automation/chay_ca.py --kiem` → hiện báo `261 flow, 192 ca có kết quả {'Blocked': 0, 'Fail': 42, 'Not Executed': 22, 'Pass': 128}, 0 flow sai, 0 lỗi kết quả`.
 
-### Trạng thái dừng dở khu QT-NT (đọc kỹ trước khi chạy tiếp)
+### Khu QT-NT — chi tiết (xong 2026-12-13)
 
-Subagent QT-NT vừa chạy xong đợt 1 (20 ca `QT-01..03`) thì được dừng theo yêu cầu người dùng; tiến trình `maestro` và `chay_ca.py` đã dừng sạch (`ps aux` trống):
-- **8 ca đã Pass (không cần chạy lại):** `TC-MB-QT-02-01`, `02-04`, `02-10`, `02-11`, `02-15`, `02-28`, `02-29`, `02-30`.
-- **6 ca Fail thật cần xem ảnh & phân loại (bằng chứng ở `runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/`):**
-  - `TC-MB-QT-01-06` (`"Nhật ký" is not visible`)
-  - `TC-MB-QT-01-08` (`"Hồ sơ đơn vị" is visible`)
-  - `TC-MB-QT-02-07` (`"Mã số thuế phải gồm 10 chữ số."` — nghi trùng vấn đề MST 10/13 của BUG-06)
-  - `TC-MB-QT-02-31` (`"Bạn có thay đổi chưa lưu. Rời trang.*"`)
-  - `TC-MB-QT-02-38` (`"Bạn không có quyền thực hiện thao tác này."` — nghi gom vào BUG-22)
-  - `TC-MB-QT-02-39` (`"ho-so/index" is not visible`)
-- **6 ca Fail giả do `DeviceServerDiedException` giữa đợt (CẦN CHẠY LẠI):** `TC-MB-QT-03-01`, `03-02`, `03-06`, `03-07`, `03-08`, `03-10`.
-- **28 ca QT-NT chưa chạy:**
-  - Đợt 2 (13 ca `QT-04..06`, giữ `06-21` và `06-22` trước `06-11`): `TC-MB-QT-04-02`, `04-08`, `04-09`, `04-12`, `05-07`, `05-10`, `05-14`, `06-21`, `06-22`, `06-07`, `06-11`, `06-12`, `06-16`.
-  - Đợt 3 (15 ca `NT`, **BẮT BUỘC `NT-01-01` trước `NT-02-07`**, `NT-02-22` và `NT-04-02` cuối): `TC-MB-NT-01-01`, `01-05`, `01-09`, `02-06`, `02-07`, `02-08`, `02-16`, `03-05`, `03-06`, `03-09`, `04-09`, `06-01`, `08-01`, `02-22`, `04-02`.
-- Đợt 1 chỉ đọc/kiểm nhập nên không làm hỏng dữ liệu dùng chung (HTX B, `[Tên thuốc A]`, `chixem`, `admin`, `Công ty B` còn nguyên).
+48/48 ca `tu-dong`: **33 Pass, 15 Fail**. Flow ở `flows/qt-nt/` (đã sửa 3 lỗi flow cuộn màn `TC-MB-QT-01-08`, `TC-MB-QT-03-01`, `TC-MB-QT-05-07` và cả 3 Pass).
+- **15 ca Fail thật (đều đã xem ảnh và phân loại):**
+  - `BUG-30` (High): `TC-MB-NT-02-07` — mở chi tiết đơn vị đã từ chối/có `reviewed_by` bị backend HTTP 500 `IllegalStateException` tại `TenantQueryService.reviewerName` (gọi `IamFacade.findLoginById` `@SystemTask` trong giao dịch `@Transactional`).
+  - `BUG-27` (Low): `TC-MB-QT-01-06` — thanh tab dưới khu Quản lý không ẩn tab theo quyền (Chỉ xem vẫn thấy "Nhật ký", "Lô & tem").
+  - `BUG-28` (Low): `TC-MB-QT-02-31` — rời màn Hồ sơ đơn vị khi có thay đổi chưa lưu không hiện hộp thoại hỏi (UC_NT_03 AF01).
+  - `BUG-29` (Low): `TC-MB-QT-03-06`, `03-07`, `03-08` — Ma trận phân quyền không có nút "+ Thêm vai trò" trên mobile (UC_NT_02 MF04).
+  - `BUG-31` (Low): `TC-MB-NT-02-16` — duyệt đơn vị trùng email liên hệ báo câu lỗi 409 trực tiếp thay cho câu EX04 SRS.
+  - `BUG-32` (Low): `TC-MB-NT-04-09` — danh mục Thuốc BVTV dùng chung khu Nền tảng thiếu nút "+ Thêm" trên mobile (UC_NT_06 MF01).
+  - `BUG-33` (Low): `TC-MB-NT-04-02` — ngừng dùng mục danh mục dùng chung hiện "Đã lưu." thay cho "Đã ngừng dùng [tên mục]." (UC_NT_06 MF02).
+  - Gom vào bug đã có: `TC-MB-QT-02-07` → `BUG-06`; `TC-MB-QT-02-38`, `02-39`, `03-10`, `06-16` → `BUG-22`; `TC-MB-NT-03-09` → `BUG-19`.
+- **Lưu ý môi trường cho `demo-data.mjs`:** script gửi `occurredAt: daysAgo(n) + 'T08:30'` cho các bước `Nhập hộ`; nếu chạy trước 08:30 giờ địa phương sẽ gặp lỗi 400 vượt thời điểm hiện tại. Chạy sau 08:30 cho kết quả 0 lỗi.
 
 ### Môi trường
 
@@ -55,7 +52,7 @@ node .claude/skills/verify-agritrace/scripts/verify.mjs doctor    # web Vite có
 
 Trạng thái dữ liệu dùng chung đã kiểm lại sau khi khu NH chạy xong (đều về đúng seed): đồng hồ máy chủ `overridden=false`; 5 thuốc BVTV đúng trạng thái và thời gian cách ly gốc; thửa A-03, A-04 vẫn của NH-001 (`seasonId` và ranh không đổi); lịch nhắc A-03 đang bật. **Một chỗ còn khác seed:** nhật ký phun `01a2515f-…` của A-03 đang có **yêu cầu kiểm tra ngày phun chưa đóng** (do TC-MB-NH-03-11 gửi thật). Ca đó tự đóng yêu cầu ở đầu lần chạy sau, nhưng khu QL cần biết: màn duyệt nhật ký sẽ thấy dòng "Nông hộ báo HTX kiểm tra lúc …".
 
-### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..26)
+### Danh sách bug nháp (`results/bugs.yaml`, BUG-01..33)
 
 Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` (không chép từ bảng tóm tắt). `ca: []` nghĩa là bug tìm được lúc chạy nhưng không ca `tu-dong` nào Fail vì nó (bằng chứng vẫn có trong `bang_chung`).
 
@@ -87,6 +84,13 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 | BUG-24 | Medium | Sửa thửa đã có vụ bắt buộc nhập "Vụ hiện tại", không cho xóa trắng vụ | TC-MB-SX-06-08 |
 | BUG-25 | Medium | Đổi loại vật tư từ Thuốc BVTV sang Phân bón vẫn gửi và lưu nhóm cũ "Trừ sâu" | TC-MB-SX-12-11 |
 | BUG-26 | Low | Lưu sản phẩm mới xong quay về danh sách thay vì mở khóa thêm chứng nhận, kiểm nghiệm ngay | TC-MB-SX-17-03 |
+| BUG-27 | Low | Thanh tab dưới khu Quản lý không ẩn tab theo quyền (Chỉ xem vẫn thấy Nhật ký, Lô & tem) | TC-MB-QT-01-06 |
+| BUG-28 | Low | Rời màn Hồ sơ đơn vị khi có thay đổi chưa lưu không hiện hộp xác nhận | TC-MB-QT-02-31 |
+| BUG-29 | Low | Ma trận phân quyền thiếu chức năng "+ Thêm vai trò" riêng trên mobile | TC-MB-QT-03-06, 03-07, 03-08 |
+| BUG-30 | High | Mở chi tiết đơn vị đã có người xử lý (sau từ chối/duyệt) bị backend HTTP 500 `IllegalStateException` | TC-MB-NT-02-07 |
+| BUG-31 | Low | Duyệt đơn vị trùng email liên hệ hiện lỗi 409 trực tiếp thay câu EX04 của SRS | TC-MB-NT-02-16 |
+| BUG-32 | Low | Danh mục Thuốc BVTV dùng chung khu Nền tảng thiếu nút "+ Thêm" trên mobile | TC-MB-NT-04-09 |
+| BUG-33 | Low | Ngừng dùng mục danh mục dùng chung hiện "Đã lưu." thay cho "Đã ngừng dùng [tên mục]." | TC-MB-NT-04-02 |
 
 **Tất cả BUG-01..20 đã được xem ảnh (gồm cả BUG-07, BUG-08 đã xem chéo ngày 2026-12-12).** BUG-21 đã xem ảnh trực tiếp; BUG-22..26 do subagent SX phân loại kèm bằng chứng trong `runs/20261212-121240/evidence/ca/`.
 

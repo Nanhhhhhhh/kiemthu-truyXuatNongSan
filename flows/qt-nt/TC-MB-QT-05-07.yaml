@@ -25,7 +25,7 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Tài khoản & phân quyền"
 - extendedWaitUntil:
-    visible: "Nguyễn Văn Quản Trị"
+    visible: "Đăng nhập gần nhất.*"
     timeout: 30000
 - scrollUntilVisible:
     element: "Nguyễn Văn Quản Trị"

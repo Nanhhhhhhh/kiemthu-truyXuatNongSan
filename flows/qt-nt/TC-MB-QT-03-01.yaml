@@ -18,30 +18,28 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Tài khoản & phân quyền"
 - extendedWaitUntil:
-    visible: ".*admin@htx-demo.local.*"
+    visible: "Đăng nhập gần nhất.*"
     timeout: 30000
 - assertVisible: "Tài khoản & phân quyền"
 - assertVisible: "Đăng nhập gần nhất.*"
 - assertVisible: "Hoạt động"
 - takeScreenshot: 01-danh-sach-tren
 - scrollUntilVisible:
-    element: ".*admin@htx-demo.local.*"
-    direction: UP
-    timeout: 10000
-- assertVisible: ".*admin.*"
-- scrollUntilVisible:
-    element: ".*kythuat@htx-demo.local.*"
-    timeout: 15000
-- assertVisible: ".*kythuat.*"
-- scrollUntilVisible:
     element: ".*donggoi@htx-demo.local.*"
-    direction: UP
     timeout: 15000
 - assertVisible: ".*donggoi.*"
+- scrollUntilVisible:
+    element: ".*admin@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*admin.*"
 - scrollUntilVisible:
     element: ".*chixem@htx-demo.local.*"
     timeout: 15000
 - assertVisible: ".*chixem.*"
+- scrollUntilVisible:
+    element: ".*kythuat@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*kythuat.*"
 - assertNotVisible: ".*Hoàng Văn Nông Hộ.*"
 - assertNotVisible: ".*admin@htx-b.local.*"
 - assertNotVisible: ".*platform@agri.local.*"

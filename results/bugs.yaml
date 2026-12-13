@@ -113,26 +113,26 @@ BUG-05:
     - runs/20261208-135311/evidence/ca/dot-212914/2026-12-08_212926/TC-MB-CK-01-22   # ảnh 01-muc-toi, 02-sau-dang-xuat, 03-mo-lai-nong-dan; tái hiện 3/3 lần (2 lần trước ở dot-212613, dot-212729)
   jira: null
 BUG-06:
-  tom_tat: Form đăng ký thí điểm nhận Mã số thuế 13 chữ số và tạo đơn vị, SRS chỉ cho 10 chữ số (UC_NT_04 BR02)
+  tom_tat: Kiểm tra Mã số thuế cho phép 10 hoặc 13 chữ số (đăng ký thí điểm nhận MST 13 số; hồ sơ đơn vị báo câu 10 hoặc 13 chữ số), SRS chỉ cho 10 chữ số
   priority: Low
-  man: [MB-CK-10]
+  man: [MB-CK-10, MB-QT-02]
   uc: UC_NT_04
   moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
   buoc_tai_hien:
-    - Chưa đăng nhập, mở màn đăng ký thí điểm (deep link /dang-ky-thi-diem).
-    - Nhập đủ ô bắt buộc (Tên đơn vị "HTX Rau sạch Tân Hòa", Loại hình "Hợp tác xã", Chữ ký số "Đã có", người liên hệ, email, điện thoại, tick đồng ý) với Mã số thuế 0312345678001.
-    - Bấm "Gửi đăng ký".
+    - 'Màn Đăng ký thí điểm (/dang-ky-thi-diem, TC-MB-CK-10-10): nhập đủ ô bắt buộc với MST 13 chữ số 0312345678001 rồi bấm "Gửi đăng ký".'
+    - 'Màn Hồ sơ đơn vị (/quan-ly/ho-so, TC-MB-QT-02-07): đăng nhập admin@htx-demo.local, sửa ô "Mã số thuế (MST)" thành 9 chữ số 012345678 rồi bấm ngoài ô / "Lưu thay đổi".'
   thuc_te: >-
-    Gửi thành công, hiện "Đã gửi đăng ký"; bảng tenant có đơn vị mới MST 0312345678001, trạng thái PENDING. App kiểm
-    /^\d{10}(\d{3})?$/ và backend (TenantFields.TAX_CODE) cũng nhận 10 hoặc 13 chữ số, câu lỗi là "Mã số thuế phải gồm
-    10 hoặc 13 chữ số.". Đặc tả mobile ghi nhận MST 10 hoặc 13 chữ số, không có duyệt lệch SRS.
-  mong_doi: Theo SRS UC_NT_04 BR02, MST gồm 10 chữ số; MST 13 chữ số bị từ chối với "Mã số thuế phải gồm 10 chữ số.", không tạo đơn vị.
+    Ở Đăng ký thí điểm: gửi thành công, hiện "Đã gửi đăng ký"; bảng tenant có đơn vị mới MST 0312345678001, trạng thái PENDING.
+    Ở Hồ sơ đơn vị: báo lỗi "Mã số thuế phải gồm 10 hoặc 13 chữ số." thay vì "Mã số thuế phải gồm 10 chữ số.".
+    App kiểm /^\d{10}(\d{3})?$/ và backend (TenantFields.TAX_CODE) cũng nhận 10 hoặc 13 chữ số. Đặc tả mobile ghi nhận MST 10 hoặc 13 chữ số, không có duyệt lệch SRS.
+  mong_doi: Theo SRS UC_NT_04 BR02 và UC_NT_03 EX03, MST gồm đúng 10 chữ số; MST 9 hoặc 13 chữ số bị từ chối với "Mã số thuế phải gồm 10 chữ số.", không tạo/lưu đơn vị.
   anh_huong: >-
     Lệch quy tắc nghiệp vụ giữa SRS và sản phẩm (app lẫn backend). Cần nhóm chốt với đội phát triển: MST 13 số (mã
     chi nhánh) có thể là chủ ý; nếu SRS đúng thì sửa cả app và backend.
-  ca: [TC-MB-CK-10-10]
+  ca: [TC-MB-CK-10-10, TC-MB-QT-02-07]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-213056/2026-12-08_213109/TC-MB-CK-10-10   # ảnh 01-da-dien, 02-sau-khi-gui; chạy 1 lần (ca chạm giới hạn đăng ký 5/giờ, không chạy lại); dòng tenant MST 0312345678001 (V psql)
+    - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-07   # ảnh 01-loi-mst-9-so.png: hiện "Mã số thuế phải gồm 10 hoặc 13 chữ số."
   jira: null
 BUG-07:
   tom_tat: Đang đăng nhập mà mở liên kết đặt lại mật khẩu thì app im lặng về Trang chủ, không mở màn đặt lại cũng không báo phải đăng xuất
@@ -443,36 +443,35 @@ BUG-18:
     - runs/20261208-135311/evidence/ca/dot-030508/2026-12-09_030520/TC-MB-NH-01-16   # ảnh 01-nhat-ky (còn ghi "Thửa") rồi 03-toi, 04-trang-chinh (đã thành "Thửa của tôi")
   jira: null
 BUG-19:
-  tom_tat: Vai trò khác mở đường dẫn khu Nông hộ thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
+  tom_tat: Vai trò khác mở đường dẫn khu Nông hộ hoặc khu Nền tảng thì bị đưa về Trang chủ công khai, không có câu "Bạn không có quyền thực hiện thao tác này."
   priority: Low
-  man: [MB-NH-01, MB-NH-03]
+  man: [MB-NH-01, MB-NH-03, MB-NT-03]
   uc: UC_NK_01
   moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt)
   buoc_tai_hien:
-    - Đăng nhập cán bộ kỹ thuật (kythuat@htx-demo.local), đợi màn "Tổng quan" của khu Quản lý.
-    - Mở deep link exp://127.0.0.1:<metro>/--/nong-dan.
-    - Làm lại với cán bộ đóng gói (donggoi@htx-demo.local) và deep link exp://127.0.0.1:<metro>/--/nong-dan/ghi/<seasonId A-03>/harvesting.
+    - Đăng nhập cán bộ kỹ thuật (kythuat@htx-demo.local), đợi màn "Tổng quan" của khu Quản lý, mở deep link /nong-dan (TC-MB-NH-01-18).
+    - Hoặc đăng nhập cán bộ đóng gói (donggoi@htx-demo.local), mở deep link /nong-dan/ghi/<seasonId A-03>/harvesting (TC-MB-NH-03-21).
+    - Hoặc đăng nhập Quản trị HTX (admin@htx-demo.local), mở deep link /nen-tang/danh-muc (TC-MB-NT-03-09).
   thuc_te: >-
-    Cả hai lần app chuyển về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập ·
-    Cán bộ kỹ thuật" / "Cán bộ đóng gói"). Không có câu "Bạn không có quyền thực hiện thao tác này."
-    Dữ liệu thửa, nhật ký, cách ly đều không hiện (phần chặn dữ liệu của SRS là đúng).
+    Cả ba lần app chuyển về Trang chủ công khai ("Biết rõ nông sản bạn mua đến từ đâu", thẻ "Đang đăng nhập · ...").
+    Không có câu "Bạn không có quyền thực hiện thao tác này.". Dữ liệu của khu bị chặn đều không hiện (phần chặn dữ liệu của SRS là đúng).
   mong_doi: >-
-    Theo SRS UC_NK_01 EX10 và UC_NK_02 EX06: hiện "Bạn không có quyền thực hiện thao tác này." và không hiển thị dữ liệu.
+    Theo SRS UC_NK_01 EX10, UC_NK_02 EX06 và UC_NT_06 EX01: hiện "Bạn không có quyền thực hiện thao tác này." và không hiển thị dữ liệu.
   anh_huong: >-
     Không lộ dữ liệu nên không phải lỗ hổng bảo mật; nhưng người dùng bị đẩy về Trang chủ mà không biết vì sao,
-    khó báo lỗi khi bị cấp nhầm đường dẫn. App có sẵn câu đúng (`FORBIDDEN_MSG`, dùng ở `QuyenNongHo`), chỉ là
-    không tới được màn đó.
+    khó báo lỗi khi bị cấp nhầm đường dẫn.
   nguyen_nhan_nghi_ngo: >-
-    Suy đoán từ mã nguồn ở commit ghim: `src/app/_layout.tsx` bọc màn `nong-dan` trong
-    `<Stack.Protected guard={area === 'nong-dan'}>`, nên với vai trò khác route không được đăng ký và expo-router
-    rơi về màn neo `(cong-khai)/index` trước khi `QuyenNongHo` (`features/nong-dan/chung.tsx:21`) kịp chạy.
+    Suy đoán từ mã nguồn ở commit ghim: `src/app/_layout.tsx` bọc nhóm `nong-dan` và `nen-tang` trong
+    `<Stack.Protected guard={area === ...}>`, nên với vai trò khác route không được đăng ký và expo-router
+    rơi về màn neo `(cong-khai)/index` thay vì hiện màn báo thiếu quyền.
   ghi_chu: >-
     Bảng đối chiếu của đội phát triển (doi-chieu-srs.md dòng 136 và 149) ghi EX10 và EX06 là "Đủ" với lý do
     "Không vào được nhóm route nếu sai vai trò"; quan sát thật cho thấy phần thông báo của SRS thì chưa có.
-  ca: [TC-MB-NH-01-18, TC-MB-NH-03-21]
+  ca: [TC-MB-NH-01-18, TC-MB-NH-03-21, TC-MB-NT-03-09]
   bang_chung:
     - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-01-18   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ kỹ thuật"
     - runs/20261208-135311/evidence/ca/dot-030045/2026-12-09_030057/TC-MB-NH-03-21   # ảnh 01-man-thuc-te: Trang chủ công khai, thẻ "Cán bộ đóng gói"
+    - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-03-09   # tái hiện 2/2, ảnh 01-qt-htx-mo-nen-tang.png: Trang chủ công khai, thẻ "Quản trị HTX"
   jira: null
 BUG-20:
   tom_tat: Ô "Liều lượng" của bước Phun thuốc nhận số 0 và chữ bất kỳ, không áp quy tắc "phải là số lớn hơn 0" (EX07)
@@ -534,34 +533,38 @@ BUG-21:
   jira: null
 
 BUG-22:
-  tom_tat: Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS "Bạn không có quyền thực hiện thao tác này."
+  tom_tat: Màn chặn phân quyền khu Quản lý hiện "Bạn không có quyền truy cập trang này." thay cho câu SRS và lộ tên route thô trên thanh tiêu đề
   priority: Low
-  man: [MB-SX-10, MB-SX-13]
+  man: [MB-SX-10, MB-SX-13, MB-QT-02, MB-QT-03, MB-QT-06]
   uc: UC_SX_03
   moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
   buoc_tai_hien:
-    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local).
-    - Mở thẳng deep link /quan-ly/vat-tu (TC-MB-SX-10-05) hoặc /quan-ly/quy-trinh (TC-MB-SX-13-08).
+    - Đăng nhập Cán bộ đóng gói (donggoi@htx-demo.local), mở thẳng /quan-ly/vat-tu (TC-MB-SX-10-05) hoặc /quan-ly/quy-trinh (TC-MB-SX-13-08).
+    - Hoặc đăng nhập Chỉ xem (chixem@htx-demo.local), mở thẳng /quan-ly/ho-so (TC-MB-QT-02-38, TC-MB-QT-02-39).
   thuc_te: >-
-    Cả hai màn đều chặn đúng (không hiện danh mục vật tư, nút "Thêm vật tư" hay danh sách quy trình), nhưng hiển thị câu
-    "Bạn không có quyền truy cập trang này." thay vì câu SRS "Bạn không có quyền thực hiện thao tác này.". Ngoài ra thanh
-    tiêu đề hiện tên route thô ("vat-tu/index", "quy-trinh/index"). Tái hiện 2/2 lần cho mỗi ca.
+    Các màn đều chặn đúng (không hiện dữ liệu hay nút thao tác), nhưng hiển thị câu
+    "Bạn không có quyền truy cập trang này." (riêng Audit log hiện "Bạn không có quyền thực hiện chức năng này.") thay vì câu SRS "Bạn không có quyền thực hiện thao tác này.". Ngoài ra thanh
+    tiêu đề hiện tên route thô ("vat-tu/index", "quy-trinh/index", "ho-so/index", "tai-khoan/index", "audit-log/index").
   mong_doi: >-
-    Theo SRS UC_SX_03 EX06 và UC_SX_04 EX08: màn từ chối hiện đúng thông báo "Bạn không có quyền thực hiện thao tác này."
-    và không hiển thị dữ liệu hay thao tác.
+    Theo SRS UC_SX_03 EX06, UC_SX_04 EX08, UC_NT_03 EX01: màn từ chối hiện đúng thông báo "Bạn không có quyền thực hiện thao tác này.",
+    không hiển thị dữ liệu hay thao tác, và thanh tiêu đề là tên tiếng Việt hoặc trống, không hiện tên route kỹ thuật.
   anh_huong: >-
     Không lộ dữ liệu nên không phải lỗ hổng bảo mật; chỉ lệch câu thông báo phân quyền so với SRS (CH-SX-01) và lộ tên
-    route kỹ thuật trên thanh tiêu đề. Gom chung mọi ca lệch câu chữ này theo quy ước nhóm.
+    route kỹ thuật trên thanh tiêu đề. Gom chung mọi ca cùng lỗi gốc `RequirePermission.tsx` theo quy ước nhóm.
   nguyen_nhan_nghi_ngo: >-
     Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/auth/RequirePermission.tsx:9` đặt mặc định `message = FORBIDDEN_MSG.page`
     ("Bạn không có quyền truy cập trang này.") và trả `<Empty title={message} />` trước khi `<Screen title=...>` mount nên
     Expo Router dùng tên route làm tiêu đề.
-  ca: [TC-MB-SX-10-05, TC-MB-SX-13-08]
+  ca: [TC-MB-SX-10-05, TC-MB-SX-13-08, TC-MB-QT-02-38, TC-MB-QT-02-39, TC-MB-QT-03-10, TC-MB-QT-06-16]
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-10-05   # lần 1, ảnh 01-tu-choi-vat-tu.png
     - runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-10-05   # lần 2, tái hiện 2/2
     - runs/20261212-121240/evidence/ca/dot-192156/2026-12-12_192211/TC-MB-SX-13-08   # lần 1, ảnh 01-tu-choi-quy-trinh.png
     - runs/20261212-121240/evidence/ca/dot-193103/2026-12-12_193116/TC-MB-SX-13-08   # lần 2, tái hiện 2/2
+    - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-38   # ảnh 01-chi-xem-bi-chan.png: "Bạn không có quyền truy cập trang này.", tiêu đề "ho-so/index"
+    - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-39   # ảnh 01-tieu-de-man-chan-quyen.png: tiêu đề "ho-so/index"
+    - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-10   # tái hiện 2/2, ảnh 01-ky-thuat-bi-chan.png: tiêu đề "tai-khoan/index"
+    - runs/20261213-011751/evidence/ca/dot-084345/2026-12-13_084400/TC-MB-QT-06-16   # tái hiện 2/2, ảnh 01-ky-thuat-bi-chan-audit.png: "Bạn không có quyền thực hiện chức năng này.", tiêu đề "audit-log/index"
   jira: null
 
 BUG-23:
@@ -672,4 +675,174 @@ BUG-26:
   bang_chung:
     - runs/20261212-121240/evidence/ca/dot-200614/2026-12-12_200627/TC-MB-SX-17-03   # lần 1, ảnh 01-hop-thoai-da-luu.png, 02-man-sau-khi-luu.png
     - runs/20261212-121240/evidence/ca/dot-201231/2026-12-12_201246/TC-MB-SX-17-03   # lần 2, tái hiện 2/2
+  jira: null
+
+BUG-27:
+  tom_tat: Thanh tab dưới khu Quản lý không ẩn tab theo quyền, vai trò Chỉ xem vẫn thấy tab "Nhật ký" và "Lô & tem"
+  priority: Low
+  man: [MB-QT-01]
+  uc: UC_NT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập tài khoản vai trò Chỉ xem (chixem@htx-demo.local).
+    - Quan sát thanh tab dưới tại màn "Tổng quan".
+  thuc_te: >-
+    Thanh tab dưới hiện đủ cả 5 mục: "Tổng quan", "Nhật ký", "Quét", "Lô & tem", "Thêm". Vai trò Chỉ xem không có quyền
+    với Nhật ký và Lô & tem nhưng tab vẫn hiện (bấm vào sẽ rơi vào màn chặn quyền).
+  mong_doi: >-
+    Theo nguyên tắc ẩn mục không có quyền của SRS (BR01 các UC quản trị và ma trận Phần I mục 5): vai trò Chỉ xem không thấy
+    tab "Nhật ký" và "Lô & tem", không có tab nào bấm vào chỉ để gặp màn thiếu quyền.
+  anh_huong: >-
+    Không lộ dữ liệu vì màn đích vẫn chặn quyền; gây nhiễu điều hướng cho vai trò có quyền hạn chế.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/app/quan-ly/(tabs)/_layout.tsx` khai báo cố định cả 5 `<Tabs.Screen>`,
+    không kiểm tra quyền phiên để ẩn tab.
+  ca: [TC-MB-QT-01-06]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-01-06   # ảnh 01-thanh-tab-chi-xem.png: đủ 5 tab trên thanh dưới
+  jira: null
+
+BUG-28:
+  tom_tat: Rời màn Hồ sơ đơn vị khi có thay đổi chưa lưu không hiện hộp thoại hỏi xác nhận, làm mất dữ liệu vừa sửa (UC_NT_03 AF01)
+  priority: Low
+  man: [MB-QT-02]
+  uc: UC_NT_03
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), vào tab "Thêm" → "Hồ sơ đơn vị".
+    - Sửa trường "Địa chỉ trụ sở" nhưng không bấm "Lưu thay đổi".
+    - Bấm nút Back để rời màn.
+  thuc_te: >-
+    App thoát ngay về màn "Thêm", không hiện hộp thoại "Bạn có thay đổi chưa lưu. Rời trang?" và bỏ mất thay đổi vừa gõ.
+  mong_doi: >-
+    Theo SRS UC_NT_03 AF01: hiện hộp hỏi "Bạn có thay đổi chưa lưu. Rời trang?" với hai nút "Rời trang" và "Ở lại"; chọn
+    "Ở lại" giữ nguyên màn và dữ liệu vừa sửa.
+  anh_huong: >-
+    Người dùng lỡ bấm quay lại khi đang sửa hồ sơ đơn vị bị mất ngay thông tin đã nhập; đặc tả mobile ghi AF01 chưa làm, không có duyệt bỏ.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc mã nguồn SUT ở commit ghim: `apps/mobile/src/app/quan-ly/ho-so/index.tsx:92` tính `const dirty = isDirty(form, saved)`
+    nhưng không gắn listener `beforeRemove` hoặc `BackHandler` để hỏi trước khi rời màn.
+  ca: [TC-MB-QT-02-31]
+  bang_chung:
+    - runs/20261212-121240/evidence/ca/dot-205552/2026-12-12_205605/TC-MB-QT-02-31   # ảnh 01-da-sua-chua-luu.png, 02-sau-bam-quay-lai.png (thoát thẳng về Thêm)
+  jira: null
+
+BUG-29:
+  tom_tat: Màn Ma trận phân quyền không có chức năng "+ Thêm vai trò" riêng trên mobile (UC_NT_02 MF04)
+  priority: Low
+  man: [MB-QT-03]
+  uc: UC_NT_02
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị HTX (admin@htx-demo.local), vào tab "Thêm" → "Tài khoản & phân quyền".
+    - Chuyển sang tab "Ma trận phân quyền" và cuộn hết trang để tìm nút "+ Thêm vai trò".
+  thuc_te: >-
+    Màn chỉ hiển thị dòng ghi chú "Vai trò mặc định; vai trò riêng của HTX tạo trên bản web." và danh sách 4 vai trò mặc
+    định, không có nút "+ Thêm vai trò" nên không thể tạo mới hay kiểm tra trùng tên/thiếu quyền cho vai trò riêng trên mobile. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NT_02 MF04: tại Ma trận phân quyền có nút "+ Thêm vai trò" cho phép tạo vai trò riêng của đơn vị, báo lỗi
+    khi trùng tên hoặc chưa chọn quyền nào.
+  anh_huong: >-
+    Thiếu luồng tạo vai trò riêng trên mobile (chỉ xem được ma trận mặc định; đặc tả mobile ghi chưa làm trên mobile, không có duyệt bỏ).
+  ca: [TC-MB-QT-03-06, TC-MB-QT-03-07, TC-MB-QT-03-08]
+  bang_chung:
+    - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-06   # tái hiện 2/2, ảnh 01-ma-tran-phan-quyen.png và ảnh cuối trang step-019
+    - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-07   # tái hiện 2/2
+    - runs/20261213-011751/evidence/ca/dot-082508/2026-12-13_082521/TC-MB-QT-03-08   # tái hiện 2/2
+  jira: null
+
+BUG-30:
+  tom_tat: Mở chi tiết đơn vị đã có người xử lý (sau khi từ chối hoặc duyệt) bị lỗi 500 trên máy chủ, màn hình chỉ hiện "Có lỗi xảy ra, vui lòng thử lại"
+  priority: High
+  man: [MB-NT-02]
+  uc: UC_NT_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị nền tảng (platform@agri.local), mở chi tiết "Công ty B (hồ sơ mẫu)" ở tab "Chờ duyệt".
+    - Bấm "Từ chối", nhập lý do "Thieu chu ky so hop le" rồi bấm "Xác nhận từ chối" (hiện "Đã từ chối Công ty B (hồ sơ mẫu).").
+    - Quay về danh sách Doanh nghiệp, chuyển sang tab "Bị từ chối" (thấy Công ty B) rồi chạm mở chi tiết "Công ty B (hồ sơ mẫu)".
+  thuc_te: >-
+    Màn chi tiết "Hồ sơ đơn vị" báo lỗi "Có lỗi xảy ra, vui lòng thử lại" kèm nút "Thử lại", không xem được lý do từ chối,
+    người từ chối, thời điểm xử lý hay bất kỳ thông tin nào của đơn vị. Trên log backend (`api.log` lúc 08:47:53),
+    `GET /api/tenants/{id}` ném HTTP 500 `IllegalStateException: Không được đổi ngữ cảnh tenant khi giao dịch đang mở`.
+  mong_doi: >-
+    Theo SRS UC_NT_05 MF03: sau khi từ chối, mở chi tiết đơn vị ở tab "Bị từ chối" hiển thị đầy đủ hồ sơ cùng "Lý do từ chối",
+    "Người từ chối", "Xử lý lúc".
+  anh_huong: >-
+    Quản trị nền tảng không thể xem lại chi tiết bất kỳ đơn vị nào đã được duyệt/từ chối có ghi nhận `reviewed_by`, làm gãy
+    hoàn toàn nghiệp vụ tra cứu hồ sơ và tạm ngừng/mở lại đơn vị vừa duyệt.
+  nguyen_nhan_nghi_ngo: >-
+    Đọc stack trace trong `runs/20261213-011751/logs/api.log`: `TenantQueryService.get` (TenantQueryService.java:117) chạy
+    trong giao dịch `@Transactional`, khi đơn vị có `reviewed_by != null` thì gọi `reviewerName` (dòng 134) →
+    `IamFacade.findLoginById` (đánh dấu `@SystemTask`) → `SystemTaskAspect` gọi `TenantContextHolder.switchTo` giữa giao dịch
+    đang mở nên bị chặn bằng `IllegalStateException`.
+  ca: [TC-MB-NT-02-07]
+  bang_chung:
+    - runs/20261213-011751/evidence/ca/dot-084452/2026-12-13_084506/TC-MB-NT-02-07   # ảnh 02-da-tu-choi.png, 03-tab-bi-tu-choi.png, step-037 ("Có lỗi xảy ra, vui lòng thử lại")
+    - runs/20261213-011751/logs/api.log                                              # stack trace IllegalStateException lúc 08:47:53.154
+  jira: null
+
+BUG-31:
+  tom_tat: Duyệt đơn vị khi không tạo được tài khoản quản trị (trùng email liên hệ) hiện câu lỗi chi tiết của máy chủ thay cho câu EX04 của SRS
+  priority: Low
+  man: [MB-NT-02]
+  uc: UC_NT_05
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Tạo sẵn tài khoản dùng email liên hệ của HTX A (lienhe.a@example.vn).
+    - Đăng nhập Quản trị nền tảng (platform@agri.local), mở "HTX A (hồ sơ mẫu)", bấm "Duyệt" → "Xác nhận duyệt".
+  thuc_te: >-
+    Hộp thoại báo "Email liên hệ đã có tài khoản trên nền tảng" thay vì câu EX04 "Không duyệt được đơn vị. Vui lòng thử lại."
+    (app dùng `actionError` nên hiển thị thông điệp lỗi 409 trực tiếp; còn nhánh 5xx hiện "Không lưu được thay đổi. Vui lòng thử lại.").
+    Phần nghiệp vụ giữ trạng thái Chờ duyệt và không tạo tài khoản mới hoạt động đúng. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NT_05 EX04: hiện "Không duyệt được đơn vị. Vui lòng thử lại.", đơn vị vẫn ở trạng thái "Chờ duyệt" và không tạo tài khoản quản trị mới.
+  anh_huong: >-
+    Chỉ lệch câu thông báo so với SRS (đặc tả mobile ghi EX04 Một phần, CH-QT-NT-02); không gây mất dữ liệu hay sai trạng thái.
+  ca: [TC-MB-NT-02-16]
+  bang_chung:
+    - runs/20261213-011751/evidence/ca/dot-085001/2026-12-13_085016/TC-MB-NT-02-16   # tái hiện 2/2, ảnh 01-loi-duyet-don-vi.png
+  jira: null
+
+BUG-32:
+  tom_tat: Danh mục dùng chung (Thuốc BVTV) khu Nền tảng không có nút "+ Thêm" để thêm mục mới trên mobile (UC_NT_06 MF01)
+  priority: Low
+  man: [MB-NT-04]
+  uc: UC_NT_06
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị nền tảng (platform@agri.local), mở tab "Danh mục" → "Thuốc BVTV".
+    - Cuộn hết danh sách để tìm nút "+ Thêm" mục thuốc BVTV dùng chung.
+  thuc_te: >-
+    Màn chỉ có ô tìm kiếm và danh sách các thuốc BVTV kèm nút "Ngừng dùng" / "Dùng lại", không có nút "+ Thêm" hay
+    thao tác sửa mục trên mobile. Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NT_06 MF01: Quản trị nền tảng có thể thêm thuốc BVTV dùng chung mới ("Đã lưu.") để mọi đơn vị cùng sử dụng.
+  anh_huong: >-
+    Thiếu chức năng thêm/sửa danh mục dùng chung trên mobile (đặc tả mobile ghi chỉ làm trên web, không có duyệt bỏ).
+  ca: [TC-MB-NT-04-09]
+  bang_chung:
+    - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-04-09   # tái hiện 2/2, ảnh 01-danh-sach-thuoc-khong-co-them.png và step-017
+  jira: null
+
+BUG-33:
+  tom_tat: Ngừng dùng mục danh mục dùng chung hiện "Đã lưu." thay cho thông báo "Đã ngừng dùng [tên mục]." theo SRS (UC_NT_06 MF02)
+  priority: Low
+  man: [MB-NT-04]
+  uc: UC_NT_06
+  moi_truong: Android 11 emulator Pixel_API_30 (320×640), Expo Go, SUT commit 0f65843 (chạy từ 5f8e135, mã app giống hệt); đã nạp demo-data
+  buoc_tai_hien:
+    - Đăng nhập Quản trị nền tảng (platform@agri.local), mở tab "Danh mục" → "Thuốc BVTV".
+    - Bấm "Ngừng dùng" ở thẻ "[Tên thuốc A]", xác nhận "Ngừng dùng" trên hộp thoại.
+    - Đọc thông báo sau khi ngừng dùng.
+  thuc_te: >-
+    Trạng thái thẻ chuyển sang "Ngừng dùng" đúng nhưng hộp thoại thông báo chỉ ghi "Đã lưu." thay vì "Đã ngừng dùng [Tên thuốc A].".
+    Tái hiện 2/2 lần.
+  mong_doi: >-
+    Theo SRS UC_NT_06 MF02: sau khi xác nhận ngừng dùng, hiện thông báo "Đã ngừng dùng" kèm tên mục.
+  anh_huong: >-
+    Chỉ lệch câu thông báo so với SRS (đặc tả mobile ghi rõ hiện "Đã lưu."); nghiệp vụ ngừng dùng hoạt động bình thường.
+  ca: [TC-MB-NT-04-02]
+  bang_chung:
+    - runs/20261213-011751/evidence/ca/dot-085607/2026-12-13_085621/TC-MB-NT-04-02   # tái hiện 2/2, ảnh 01-hop-xac-nhan-ngung-dung.png, 02-thong-bao-sau-ngung-dung.png
   jira: null

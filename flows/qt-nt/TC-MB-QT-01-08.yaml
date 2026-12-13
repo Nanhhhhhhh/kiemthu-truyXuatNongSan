@@ -14,7 +14,7 @@ onFlowComplete:
     timeout: 60000
 - tapOn: "Thêm"
 - extendedWaitUntil:
-    visible: "Hồ sơ đơn vị"
+    visible: "Vùng trồng"
     timeout: 20000
 - scrollUntilVisible:
     element: "Đăng xuất"
