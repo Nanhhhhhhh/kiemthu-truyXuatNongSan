@@ -74,7 +74,7 @@ def existing_keys():
     return keys
 
 
-def body(c, khu, ucs_ten, folder_id, approved):
+def body(c, khu, ucs_ten, folder_id, approved, comp_id):
     uc = c["uc"]
     obj = [f"<b>{h(uc)}</b> {h(', '.join(c['muc']))}"]
     if c.get("man"):
@@ -89,7 +89,7 @@ def body(c, khu, ucs_ten, folder_id, approved):
             "precondition": h(c["tien_dieu_kien"]), "estimatedTime": estimate_ms(c),
             "labels": [c["loai"], f"khu-{khu}", c["thuc_thi"]] + (["cau-hoi-mo"] if c.get("cau_hoi_mo") else []),
             "priorityName": c["uu_tien"], "statusName": approved, "folderId": folder_id,
-            "ownerId": CFG["accounts"][c["owner"]]}
+            "componentId": comp_id, "ownerId": CFG["accounts"][c["owner"]]}
 
 
 def steps(c):
@@ -109,6 +109,7 @@ def main():
     ensure_project()
     stories = json.loads((ROOT / "automation/stories.json").read_text())
     story_ids = json.loads((ROOT / "automation/stories_ids.json").read_text())
+    comps = json.loads((ROOT / "automation/components.json").read_text())
     ucs_ten = {p.stem: yaml.safe_load(p.read_text())["ten"] for p in (ROOT / "requirements/uc").glob("UC_*.yaml")}
     cases = load_cases()[: a.gioi_han] if a.gioi_han else load_cases()
 
@@ -123,9 +124,10 @@ def main():
     tally = Counter()
 
     def one(item):
-        """Một ca đến trạng thái đủ: có test case, đúng một link Coverage, đủ bước. Chạy lại cho cùng kết quả."""
+        """Một ca đến trạng thái đủ: có test case, đúng component, đúng một link Coverage, đủ bước."""
         khu, _, c = item
-        b = body(c, khu, ucs_ten, folders[folder_of(khu, c)], approved)
+        comp_id = int(comps[khu]["id"])
+        b = body(c, khu, ucs_ten, folders[folder_of(khu, c)], approved, comp_id)
         story = int(story_ids[stories[c["uc"]]])
         key = keys.get(c["ma"])
         if key is None:
@@ -139,11 +141,16 @@ def main():
         cur = zephyr("GET", f"/testcases/{key}")
         did = []
         if a.cap_nhat:
-            cur.update({k: v for k, v in b.items() if k not in ("statusName", "priorityName", "folderId", "ownerId")})
+            cur.update({k: v for k, v in b.items()
+                        if k not in ("statusName", "priorityName", "folderId", "ownerId", "componentId")})
             cur.update({"status": {"id": st[approved]}, "folder": {"id": b["folderId"]},
-                        "owner": {"accountId": b["ownerId"]}})
+                        "component": {"id": comp_id}, "owner": {"accountId": b["ownerId"]}})
             zephyr("PUT", f"/testcases/{key}", cur)
             did.append("sửa")
+        elif (cur.get("component") or {}).get("id") != comp_id:
+            cur["component"] = {"id": comp_id}
+            zephyr("PUT", f"/testcases/{key}", cur)
+            did.append("component")
         if story not in [l["issueId"] for l in cur.get("links", {}).get("issues", [])]:
             zephyr("POST", f"/testcases/{key}/links/issues", {"issueId": story})
             did.append("link")
@@ -166,7 +173,7 @@ def main():
     have = {lb for t in zephyr_all(f"/testcases?projectKey={KEY}") for lb in t.get("labels", [])}
     first, rest = [], []
     for item in cases:
-        lbs = set(body(item[2], item[0], ucs_ten, 0, approved)["labels"])
+        lbs = set(body(item[2], item[0], ucs_ten, 0, approved, 0)["labels"])
         (first if lbs - have else rest).append(item)
         have |= lbs
     for item in first:

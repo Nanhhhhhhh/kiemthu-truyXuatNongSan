@@ -1,0 +1,26 @@
+{
+  "CK-XT": {
+    "id": "10000",
+    "name": "CK-XT – Công khai & Xác thực"
+  },
+  "NH": {
+    "id": "10001",
+    "name": "NH – Nông hộ"
+  },
+  "SX": {
+    "id": "10002",
+    "name": "SX – Quản lý sản xuất"
+  },
+  "QL": {
+    "id": "10003",
+    "name": "QL – Nhật ký, lô & tem"
+  },
+  "QT-NT": {
+    "id": "10004",
+    "name": "QT-NT – Quản trị & Nền tảng"
+  },
+  "CHUNG": {
+    "id": "10005",
+    "name": "CHUNG – Quy tắc chung & Phi chức năng"
+  }
+}

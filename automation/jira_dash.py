@@ -4,14 +4,14 @@
 - Không đụng dashboard cũ của bài trước (id 10001 của ORAN+UMED).
 - Tạo/cập nhật 4 bộ lọc lưu trên Jira, chia sẻ cho project TXNS (id 10003).
 - Tạo/cập nhật Dashboard `TXNS – Dashboard Kiểm thử App Mobile truyXuatNongSan` với 14 gadget phân tầng
-  và phối màu tiêu đề theo nhóm (loại bỏ biểu đồ trạng thái 1 màu "To Do"):
+  và phối màu tiêu đề theo nhóm (dùng 6 Component khu vực, không trùng lặp dữ liệu):
   - Tầng 1 (Tổng quan): Tiến độ thực thi (Progress) + Bảng điểm Cycle (Scorecard).
   - Tầng 2 (Rủi ro): 5 Bug High chặn phát hành + Pie Bug theo Mức độ (Priority = Severity).
-  - Tầng 3 (Truy vết & Tiến độ): Kết quả theo Độ phủ 25 UC + CHUNG + Tiến độ tích lũy theo ngày (08–13/12).
-  - Tầng 4 (Phân tích sâu): Kết quả theo Nhãn (Khu vực & Loại test) + Kết quả theo Độ ưu tiên Test Case.
-  - Tầng 5 (Thành viên): Ma trận 2D Thành viên × Mức độ Bug + Kết quả thực thi theo Tester.
-  - Tầng 6 (Effort): Effort theo Tester + Effort tổng quan (ước lượng vs thực tế).
-  - Tầng 7 (Tra cứu): Danh sách 56 Bug (phân trang 15 dòng, 4 cột gọn) + Pie Bug theo Thành viên.
+  - Tầng 3 (Sức khỏe 6 Module): Kết quả thực thi theo 6 Khu vực (Component) + Ma trận 2D Bug theo Khu vực × Mức độ.
+  - Tầng 4 (Truy vết & Vận tốc): Kết quả theo Độ phủ 25 UC + CHUNG + Tiến độ tích lũy theo ngày (08–13/12).
+  - Tầng 5 (Ưu tiên & Thành viên): Kết quả theo Độ ưu tiên Test Case + Kết quả thực thi theo Tester.
+  - Tầng 6 (Năng suất & Effort): Ma trận 2D Bug theo Thành viên × Mức độ + Effort theo Tester.
+  - Tầng 7 (Tra cứu & Effort tổng): Danh sách 56 Bug (phân trang 15 dòng, có cột Component) + Effort tổng quan.
 - Ghi kết quả vào `automation/jira_dash.json` (id dashboard, url, filter ids, gadget ids).
 
 Chạy: python3 automation/jira_dash.py          # dựng/cập nhật + đối chiếu
@@ -139,46 +139,49 @@ def gadget_plan(fids: dict[str, str]) -> list[GadgetSpec]:
         # Tầng 2: Rủi ro & quyết định phát hành
         GadgetSpec(0, 1, "5 Bug mức High (Major) chặn phát hành",
                    G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False, color="red",
-                   prefs={"filterId": f_high, "num": "10", "columnNames": "issuekey|summary|assignee"}),
+                   prefs={"filterId": f_high, "num": "10", "columnNames": "issuekey|summary|components|assignee"}),
         GadgetSpec(1, 1, "Phân bổ 56 Bug theo Mức độ (Priority = Severity)",
                    G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml", False, color="red",
                    prefs={"projectOrFilterId": f_all, "statType": "priorities"}),
-        # Tầng 3: Truy vết 25 UC + CHUNG & vận tốc chạy theo ngày
-        GadgetSpec(0, 2, "Zephyr – Kết quả theo Độ phủ 25 UC + CHUNG",
+        # Tầng 3: Sức khỏe & mật độ lỗi theo 6 Module (Component)
+        GadgetSpec(0, 2, "Zephyr – Kết quả thực thi theo 6 Khu vực (Component)",
+                   G_ZEPHYR + "test-execution-results-by-component", True, color="cyan",
+                   zephyr_desc="So sánh Pass / Fail / Not Executed tách bạch trên đúng 6 khu chức năng"),
+        GadgetSpec(1, 2, "Ma trận Bug theo Khu vực (Component) × Mức độ",
+                   G_JIRA + "two-dimensional-stats-gadget/gadgets/two-dimensional-stats-gadget.xml", False,
+                   color="yellow", prefs={"filterId": f_all, "xstattype": "priorities", "ystattype": "components",
+                                          "sortBy": "total", "sortDirection": "desc", "showTotals": "true",
+                                          "numberToShow": "10"}),
+        # Tầng 4: Truy vết 25 UC + CHUNG & vận tốc chạy theo ngày
+        GadgetSpec(0, 3, "Zephyr – Kết quả theo Độ phủ 25 UC + CHUNG",
                    G_ZEPHYR + "test-execution-results-by-coverage", True, color="cyan",
                    zephyr_desc="Truy vết trực tiếp 391 test case tới 26 Story yêu cầu SRS (TXNS-1..26)"),
-        GadgetSpec(1, 2, "Zephyr – Tiến độ thực thi tích lũy theo ngày (08–13/12)",
+        GadgetSpec(1, 3, "Zephyr – Tiến độ thực thi tích lũy theo ngày (08–13/12)",
                    G_ZEPHYR + "test-execution-results-overtime-accumulated", True, color="blue",
                    zephyr_period="DAY", zephyr_desc="Tốc độ thực thi 261 ca tự động Maestro trong 6 ngày"),
-        # Tầng 4: Phân tích sâu theo Khu vực / Loại test & Độ ưu tiên
-        GadgetSpec(0, 3, "Zephyr – Kết quả theo Khu vực & Loại kiểm thử",
-                   G_ZEPHYR + "test-execution-results-by-label", True, color="cyan",
-                   zephyr_desc="Phân tách theo 6 khu (khu-*) và 10 loại kiểm thử (Positive, Security, Permission...)"),
-        GadgetSpec(1, 3, "Zephyr – Kết quả theo Độ ưu tiên Test Case",
+        # Tầng 5: Độ ưu tiên Test Case & Kết quả theo Thành viên
+        GadgetSpec(0, 4, "Zephyr – Kết quả theo Độ ưu tiên Test Case",
                    G_ZEPHYR + "test-execution-results-by-priority", True, color="purple",
                    zephyr_desc="So sánh tỷ lệ Pass/Fail ở nhóm test case High, Normal, Low"),
-        # Tầng 5: Năng suất 4 thành viên
-        GadgetSpec(0, 4, "Ma trận Bug theo Thành viên × Mức độ",
-                   G_JIRA + "two-dimensional-stats-gadget/gadgets/two-dimensional-stats-gadget.xml", False,
-                   color="yellow", prefs={"filterId": f_all, "xstattype": "priorities", "ystattype": "assignees",
-                                          "sortBy": "natural", "sortDirection": "asc", "showTotals": "true",
-                                          "numberToShow": "15"}),
         GadgetSpec(1, 4, "Zephyr – Kết quả thực thi theo Thành viên",
                    G_ZEPHYR + "test-execution-results-by-tester", True, color="green", zephyr_tester=True,
                    zephyr_desc="Phân bổ theo owner khu vực (máy chạy tự động Maestro ghi executedById = owner)"),
-        # Tầng 6: Effort ước lượng vs thực tế
-        GadgetSpec(0, 5, "Zephyr – Effort theo Thành viên (Ước lượng vs Thực tế)",
+        # Tầng 6: Năng suất Bug & Effort theo Thành viên
+        GadgetSpec(0, 5, "Ma trận Bug theo Thành viên × Mức độ",
+                   G_JIRA + "two-dimensional-stats-gadget/gadgets/two-dimensional-stats-gadget.xml", False,
+                   color="yellow", prefs={"filterId": f_all, "xstattype": "priorities", "ystattype": "assignees",
+                                          "sortBy": "total", "sortDirection": "desc", "showTotals": "true",
+                                          "numberToShow": "10"}),
+        GadgetSpec(1, 5, "Zephyr – Effort theo Thành viên (Ước lượng vs Thực tế)",
                    G_ZEPHYR + "test-execution-effort-by-tester", True, color="blue",
                    zephyr_tester=True, zephyr_effort=True),
-        GadgetSpec(1, 5, "Zephyr – Effort tổng quan (Ước lượng vs Thực tế)",
-                   G_ZEPHYR + "test-execution-effort-overall", True, color="blue", zephyr_effort=True),
-        # Tầng 7: Tra cứu chi tiết cuối trang
+        # Tầng 7: Danh mục 56 Bug (phân trang) & Effort tổng quan
         GadgetSpec(0, 6, "Danh sách 56 Bug Vòng 1 (phân trang 15 dòng)",
                    G_JIRA + "filter-results-gadget/gadgets/filter-results-gadget.xml", False, color="gray",
-                   prefs={"filterId": f_all, "num": "15", "columnNames": "issuekey|summary|priority|assignee"}),
-        GadgetSpec(1, 6, "Phân bổ Bug theo Thành viên (Assignee)",
-                   G_JIRA + "pie-chart-gadget/gadgets/piechart-gadget.xml", False, color="yellow",
-                   prefs={"projectOrFilterId": f_all, "statType": "assignees"}),
+                   prefs={"filterId": f_all, "num": "15",
+                          "columnNames": "issuekey|summary|priority|components|assignee"}),
+        GadgetSpec(1, 6, "Zephyr – Effort tổng quan (Ước lượng vs Thực tế)",
+                   G_ZEPHYR + "test-execution-effort-overall", True, color="blue", zephyr_effort=True),
     ]
 
 

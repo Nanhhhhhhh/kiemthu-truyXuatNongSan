@@ -21,6 +21,7 @@ def main():
     cases = {c["ma"]: (k, c) for k, _, c in load_cases()}
     stories = json.loads((ROOT / "automation/stories.json").read_text())
     story_ids = json.loads((ROOT / "automation/stories_ids.json").read_text())
+    comps = json.loads((ROOT / "automation/components.json").read_text())
     ucs_ten = {p.stem: yaml.safe_load(p.read_text())["ten"] for p in (ROOT / "requirements/uc").glob("UC_*.yaml")}
     st = {s["id"]: s["name"] for s in zephyr_all(f"/statuses?projectKey={KEY}&statusType=TEST_CASE")}
     pr = {p["id"]: p["name"] for p in zephyr_all(f"/priorities?projectKey={KEY}")}
@@ -52,6 +53,7 @@ def main():
         want = {
             "tên": (t["name"], f"{c['ma']} - {c['ten']}"),
             "owner": ((t.get("owner") or {}).get("accountId"), CFG["accounts"][c["owner"]]),
+            "component": ((t.get("component") or {}).get("id"), int(comps[khu]["id"])),
             "priority": (pr.get(t["priority"]["id"]), c["uu_tien"]),
             "trạng thái": (st.get(t["status"]["id"]), "Approved"),
             "ước lượng": (t.get("estimatedTime") or 0, estimate_ms(c)),

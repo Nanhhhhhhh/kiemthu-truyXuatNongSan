@@ -123,23 +123,26 @@ def specs() -> dict[str, BugSpec]:
     bugs: dict[str, dict] = yaml.safe_load(raw)
     notes = evidence_notes(raw)
     stories: dict[str, str] = json.loads((ROOT / "automation/stories.json").read_text())
+    comps: dict[str, dict] = json.loads((ROOT / "automation/components.json").read_text())
     tc_keys: dict[str, str] = json.loads((ROOT / "automation/zephyr_keys.json").read_text())
-    cases = {c["ma"]: c for _, _, c in load_cases()}
+    cases = {c["ma"]: (khu, c) for khu, _, c in load_cases()}
     out: dict[str, BugSpec] = {}
     for ma, b in bugs.items():
         if b["ca"]:
-            owner = cases[b["ca"][0]]["owner"]
+            khu, first_c = cases[b["ca"][0]]
+            owner = first_c["owner"]
         else:
-            owners = Counter(c["owner"] for c in cases.values() if b["man"][0] in c.get("man", []))
-            if not owners:
-                sys.exit(f"{ma}: không tìm được owner cho màn {b['man'][0]}")
-            owner = owners.most_common(1)[0][0]
+            matches = [(k, c["owner"]) for k, c in cases.values() if b["man"][0] in c.get("man", [])]
+            if not matches:
+                sys.exit(f"{ma}: không tìm được khu/owner cho màn {b['man'][0]}")
+            khu, owner = Counter(matches).most_common(1)[0][0]
         files = evidence_files(b["bang_chung"])
         story = stories[b["uc"]]
         out[ma] = BugSpec(ma, {
             "summary": f"[{ma}] {b['tom_tat']}"[:SUMMARY_MAX],
             "priority": {"name": b["priority"]},
             "labels": sorted([ma, NHAN_CHUNG, SEVERITY[b["priority"]], b["uc"]]),
+            "components": [{"id": comps[khu]["id"]}],
             "assignee": {"accountId": CFG["accounts"][owner]},
             "description": description(ma, b, story, tc_keys, notes, len(files)),
         }, story, files)
@@ -152,7 +155,7 @@ def existing() -> dict[str, dict]:
     while True:
         r = jira("POST", "/rest/api/3/search/jql", {
             "jql": f"project = {KEY} AND issuetype = Bug AND labels = {NHAN_CHUNG}",
-            "fields": ["summary", "labels", "priority", "assignee", "attachment", "issuelinks"],
+            "fields": ["summary", "labels", "priority", "assignee", "components", "attachment", "issuelinks"],
             "maxResults": 100, **({"nextPageToken": token} if token else {})})
         for i in r.get("issues", []):
             for lb in i["fields"]["labels"]:
@@ -221,10 +224,12 @@ def kiem(want: dict[str, BugSpec]) -> list[str]:
         f = i["fields"]
         got = {"summary": f["summary"], "priority": f["priority"]["name"],
                "assignee": (f["assignee"] or {}).get("accountId"),
+               "component": [c["id"] for c in f.get("components") or []],
                "nhãn": sorted(f["labels"]), "khóa trong bugs.yaml": in_yaml.get(m),
                "bugs_jira.json": saved.get(m), "link Story": s.story in linked_keys(i)}
         exp = {"summary": s.fields["summary"], "priority": s.fields["priority"]["name"],
                "assignee": s.fields["assignee"]["accountId"],
+               "component": [c["id"] for c in s.fields["components"]],
                "nhãn": s.fields["labels"], "khóa trong bugs.yaml": i["key"],
                "bugs_jira.json": {"key": i["key"], "id": i["id"]}, "link Story": True}
         errs += [f"{m} ({i['key']}): {k} = {got[k]!r}, cần {exp[k]!r}" for k in exp if got[k] != exp[k]]

@@ -169,7 +169,7 @@ def render(d: dict) -> str:
         "| Hạng mục | Khóa / Số lượng | Liên kết |",
         "|---|---|---|",
         f"| **Dashboard thống kê TXNS** | {len(dash['gadgets'])} gadget ({sum(not g['forge'] for g in dash['gadgets'])} Jira + {sum(g['forge'] for g in dash['gadgets'])} Zephyr) | {dash['url']} |",
-        f"| Project Jira `{KEY}` | 26 Story + {len(bugs)} Bug | {SITE}/jira/software/c/projects/{KEY}/summary |",
+        f"| Project Jira `{KEY}` | 6 Component + 26 Story + {len(bugs)} Bug | {SITE}/jira/software/c/projects/{KEY}/summary |",
         f"| Zephyr Test Plan | `{PLAN_KEY}` | {SITE}/projects/{KEY}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testPlan/{PLAN_KEY} |",
         f"| Zephyr Test Cycle | `{CYCLE_KEY}` ({n_tc} execution) | {SITE}/projects/{KEY}?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCycle/{CYCLE_KEY} |",
     ]

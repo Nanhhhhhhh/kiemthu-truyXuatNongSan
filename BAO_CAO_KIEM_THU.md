@@ -25,7 +25,7 @@ Toàn bộ dữ liệu nằm trên site `https://nanhyeager.atlassian.net`, proj
 | Hạng mục | Khóa / Số lượng | Liên kết |
 |---|---|---|
 | **Dashboard thống kê TXNS** | 14 gadget (5 Jira + 9 Zephyr) | https://nanhyeager.atlassian.net/jira/dashboards/10034 |
-| Project Jira `TXNS` | 26 Story + 56 Bug | https://nanhyeager.atlassian.net/jira/software/c/projects/TXNS/summary |
+| Project Jira `TXNS` | 6 Component + 26 Story + 56 Bug | https://nanhyeager.atlassian.net/jira/software/c/projects/TXNS/summary |
 | Zephyr Test Plan | `TXNS-P1` | https://nanhyeager.atlassian.net/projects/TXNS?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testPlan/TXNS-P1 |
 | Zephyr Test Cycle | `TXNS-R1` (391 execution) | https://nanhyeager.atlassian.net/projects/TXNS?selectedItem=com.atlassian.plugins.atlassian-connect-plugin:com.kanoah.test-manager__main-project-page#!/testCycle/TXNS-R1 |
 | Bộ lọc `TXNS - BUG Tất cả` | filter `10039` | https://nanhyeager.atlassian.net/issues/?filter=10039 |
