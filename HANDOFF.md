@@ -1,6 +1,6 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-14 10:43 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`, **chưa push**).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-14 17:07 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + NÂNG CẤP DASHBOARD LAYOUT BA** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`, **chưa push**).
 
 ## Trạng thái hoàn tất Vòng 1 (2026-12-14)
 
@@ -10,7 +10,10 @@
   - **Zephyr Scale (`TXNS`):** `python3 automation/zephyr_exec.py` đã tạo Test Plan **`TXNS-P1`** gắn Test Cycle **`TXNS-R1`** ("Vòng 1 - Kiểm thử app mobile (2026-12-08..13)") với đủ **391 execution** (190 Pass, 71 Fail, 130 Not Executed = 22 `khong-chay` + 108 `tay`), kế thừa đúng `estimatedTime`, `executionTime` = số giây đo thật, `executedById`/`assignedToId` = owner, và liên kết đủ **71/71 ca Fail** tới Bug Jira. `zephyr_exec.py --kiem` → `0 chỗ lệch`.
 - **Bước 7 XONG (commit `c3c82e3`, nâng cấp `dbd940d`, Component `3fe6482`):**
   - **6 Component theo khu vực (`automation/components.json`):** `CK-XT`, `NH`, `SX`, `QL`, `QT-NT`, `CHUNG` gắn đủ cho 26 Story (`jira_setup.py`), 56 Bug (`jira_bugs.py`) và 391 Test Case Zephyr (`zephyr_import.py` + `zephyr_kiem.py`).
-  - **Bộ lọc & Dashboard Jira:** `python3 automation/jira_dash.py` tạo 4 bộ lọc (`10039..10042`) và Dashboard riêng **`10034`** (`https://nanhyeager.atlassian.net/jira/dashboards/10034`) gồm **14 gadget phân tầng theo màu** (5 Jira + 9 Zephyr cấu hình thẳng qua Dashboard Item Properties cho `TXNS`, không trùng lặp dữ liệu): Tầng 1 Tiến độ + Bảng điểm Cycle; Tầng 2 5 Bug High + Pie Mức độ; Tầng 3 Kết quả thực thi theo 6 Khu vực (Component) + Ma trận 2D Bug theo Khu vực × Mức độ; Tầng 4 Độ phủ 25 UC + CHUNG + Tiến độ tích lũy theo ngày; Tầng 5 Độ ưu tiên TC + Kết quả theo Thành viên; Tầng 6 Ma trận 2D Bug Thành viên × Mức độ + Effort theo Thành viên; Tầng 7 Bảng 56 Bug phân trang 15 dòng (có cột Component) + Effort tổng quan (không đụng dashboard `10001` của ORAN+UMED). `jira_dash.py --kiem` → `0 chỗ lệch`. Cấu hình lưu ở `automation/jira_dash.json`.
+  - **Bộ lọc & Dashboard Jira:** `python3 automation/jira_dash.py` tạo 4 bộ lọc (`10039..10042`, sắp theo `priority DESC, key ASC`) và Dashboard riêng **`10034`** (`https://nanhyeager.atlassian.net/jira/dashboards/10034`) với **bố cục `BA` (trái 67% rộng / phải 33% gọn)** gồm **13 gadget cân bằng hai cột** (5 Jira + 8 Zephyr) theo **3 màu ngữ nghĩa** (`blue` tiến độ/chất lượng, `red` rủi ro/bug, `gray` tra cứu/effort), tiêu đề dạng `Danh mục · Chỉ số` (bỏ tiền tố `"Zephyr – "` và số liệu cứng), phụ đề + mô tả dashboard tính tự động từ dữ liệu nguồn:
+    - Cột trái 67% (6 gadget): Bảng điểm Cycle `TXNS-R1`, Bug mức High chặn phát hành (có cột `status`), Kết quả theo 6 Component, Ma trận Bug Khu vực × Mức độ, Truy vết 25 UC + CHUNG, Danh mục 56 Bug ưu tiên High → Low (10 dòng/trang, 6 cột).
+    - Cột phải 33% (7 gadget): Tiến độ thực thi Vòng 1, Pie Bug theo Mức độ, Hoàn thành thực thi theo ngày (`overtime-completed`, loại nhiễu 130 ca `Not Executed` mang ngày tạo 13/12), Kết quả theo Độ ưu tiên TC, Kết quả theo Owner, Ma trận Bug Thành viên × Mức độ, Effort theo Thành viên (bỏ `effort-overall` trùng lặp).
+    - Không đụng dashboard `10001` của ORAN+UMED. `jira_dash.py --kiem` kiểm đủ 4 filter, mô tả dashboard, layout `BA`, màu, vị trí, `moduleKey`/`uri` và cấu hình Jira/Zephyr → `0 chỗ lệch`. Cấu hình lưu ở `automation/jira_dash.json`.
   - **Báo cáo Markdown:** `python3 automation/bao_cao.py` sinh [BAO_CAO_KIEM_THU.md](BAO_CAO_KIEM_THU.md) (296 dòng) trực tiếp từ dữ liệu nguồn (Executive Summary, liên kết nộp bài, phân công 4 thành viên, effort ước lượng vs thực tế, ma trận truy vết 25 UC + CHUNG, phân tích 5 Bug High + 9 Bug Medium + bảng 56 Bug, phạm vi 130 ca Not Executed, điểm mở & cách tái lập).
 - **Môi trường & tiến trình nền (đã xác nhận 2026-12-14 10:43):** `0` tiến trình kiểm thử (Maestro, emulator, Metro, backend, script), `0` container Docker đang chạy, `0` tác vụ nền.
 - **Việc tùy chọn còn lại cho người dùng:**
@@ -144,7 +147,7 @@ Mức = Priority = Severity. Nguồn chuẩn cho mã ca là `results/bugs.yaml` 
 
 1. ~~**Bước 5 (phần tự động): CK-XT, NH, SX, QT-NT, QL, CHUNG**~~ **XONG 2026-12-13**: đủ 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`, `0 lỗi kết quả`) và 22/22 ca `khong-chay` (`Not Executed`). **108 ca `tay` tạm bỏ qua** theo quyết định người dùng (2026-12-13).
 2. ~~**Bước 6:**~~ **XONG 2026-12-14** (`0e86a1c`): 56 Bug Jira (`TXNS-27..82`, 252 tệp đính kèm, 56 link Story), Test Plan `TXNS-P1`, Cycle `TXNS-R1` với 391 execution và 71/71 link Bug (`jira_bugs.py --kiem` & `zephyr_exec.py --kiem` đều 0 lệch).
-3. ~~**Bước 7:**~~ **XONG 2026-12-14** (`c3c82e3`, `dbd940d`): 4 bộ lọc (`10039..10042`), Dashboard `10034` (14 gadget phân tầng phối màu, `jira_dash.py --kiem` 0 lệch) và `BAO_CAO_KIEM_THU.md` sinh tự động bởi `automation/bao_cao.py`.
+3. ~~**Bước 7:**~~ **XONG 2026-12-14** (`c3c82e3`, `dbd940d`, `3fe6482`, nâng cấp `BA` 13 gadget): 4 bộ lọc (`10039..10042`), Dashboard `10034` (layout `BA` 67%/33%, 13 gadget 3 màu ngữ nghĩa, `jira_dash.py --kiem` 0 lệch) và `BAO_CAO_KIEM_THU.md` sinh tự động bởi `automation/bao_cao.py`.
 
 ### Runner `automation/chay_ca.py`
 
@@ -359,7 +362,7 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
    - Client chung `automation/atl.py` (Jira Basic bằng `email` trong config + `~/jira_token.txt`; Zephyr Bearer `~/zephyr_token.txt`).
 5. ~~**Chạy (bước 5)**~~ **XONG PHẦN TỰ ĐỘNG 2026-12-13**: 261/261 ca `tu-dong` (190 Pass, 71 Fail, `BUG-01..56`), 22/22 ca `khong-chay` (`Not Executed`); 108 ca `tay` tạm bỏ qua theo quyết định người dùng.
 6. ~~**Cycle + execution + bug (bước 6)**~~ **XONG 2026-12-14**: 56 Bug Jira (`TXNS-27..82`, 252 tệp đính kèm, 56 link Story), Test Plan `TXNS-P1`, Test Cycle `TXNS-R1` với 391 execution (190 Pass, 71 Fail link đủ Bug Jira, 130 Not Executed); `jira_bugs.py --kiem` và `zephyr_exec.py --kiem` đều `0 chỗ lệch`.
-7. ~~**Dashboard + báo cáo (bước 7)**~~ **XONG 2026-12-14**: 6 Component (`automation/components.json`) gắn đủ 26 Story / 56 Bug / 391 TC, 4 bộ lọc Jira (`10039..10042`), Dashboard `10034` (`https://nanhyeager.atlassian.net/jira/dashboards/10034`, 14 gadget phân tầng theo Component, `jira_dash.py --kiem` → `0 chỗ lệch`), và `BAO_CAO_KIEM_THU.md` sinh tự động bởi `automation/bao_cao.py`.
+7. ~~**Dashboard + báo cáo (bước 7)**~~ **XONG 2026-12-14**: 6 Component (`automation/components.json`) gắn đủ 26 Story / 56 Bug / 391 TC, 4 bộ lọc Jira (`10039..10042`), Dashboard `10034` (`https://nanhyeager.atlassian.net/jira/dashboards/10034`, layout `BA` 13 gadget 3 màu ngữ nghĩa, `jira_dash.py --kiem` → `0 chỗ lệch`), và `BAO_CAO_KIEM_THU.md` sinh tự động bởi `automation/bao_cao.py`.
 
 ## Maestro: điều đã học (bước 1)
 
