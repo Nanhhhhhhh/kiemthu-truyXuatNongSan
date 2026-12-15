@@ -17,7 +17,7 @@
 ## Traceability của Cycle và Plan (2026-12-16)
 
 - `TXNS-R1` và `TXNS-P1` liên kết tới 26 Story và web link Dashboard 10034 (`ensure_links` trong `zephyr_exec.py`, chạy lại không tạo trùng; `--kiem` báo nếu thiếu). Plan không có endpoint `GET /links`, đọc liên kết từ `GET /testplans/{key}`.
-- 37 ca thừa trên Zephyr: thư mục chứa đã bị xóa nhưng các ca rơi ra gốc thư viện (không thư mục, Deprecated), chưa bị xóa; `zephyr_kiem.py` còn 37 chỗ lệch.
+- Zephyr chỉ còn đúng 391 test case của bộ vòng 1 (người dùng đã archive các ca thừa trên giao diện 2026-12-16; API không liệt kê ca đã archive). `zephyr_kiem.py` → 391 ca, 0 chỗ lệch.
 
 ## Kiểm tổng và README (2026-12-15)
 
