@@ -1,6 +1,15 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-14 17:07 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + NÂNG CẤP DASHBOARD LAYOUT BA** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`, **chưa push**).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`, **chưa push**).
+
+## Bộ slide thuyết trình và báo cáo HTML chi tiết (2026-12-15)
+
+- **Template PPTX mã nguồn mở (MIT):** `presentation/templates/minimal_elegant_template.pptx` (từ `sky-awe/minimal-elegant-ppt-skill`, giấy phép ở `presentation/templates/LICENSE_minimal_elegant.txt`, tông xanh rừng `#315F4D` / `#20382F` / `#EDF2EE`, đã chuẩn hóa font sang `Arial` đủ dấu tiếng Việt).
+- **Bộ 20 slide thuyết trình (`presentation/BaoCao_KiemThu_truyXuatNongSan.pptx`):** sinh tự động bởi `python3 automation/sinh_slide.py` (kèm `automation/do_hoa_slide.py`, `automation/du_lieu_trinh_bay.py`, `automation/pptx_khung.py`, `automation/slide_phan1.py`, `automation/slide_phan2.py`), nâng cấp nhịp bố cục đa dạng (Dark Hero nền gradient QR/lá, Split Two-Tone, Soft Sage thẻ nổi có bóng, White Data), 16 icon vector tròn, vòng đo Donut `72,8%`, phễu Set Cover `1.043 → 391`, lộ trình 7 bước, 4 thẻ thành viên avatar, battlecards chọn/loại, khung điện thoại giả lập cho 5 Bug High và cửa sổ trình duyệt macOS cho 3 slide Jira/Zephyr (16, 17, 18), kèm Speaker Notes đủ 20 trang.
+  - Kiểm chứng: `python3 automation/kiem_slide.py` → `0 lỗi OOXML, 0 lỗi nội dung`; đã xuất và duyệt trực quan đủ 20/20 slide PNG qua `qlmanage`.
+- **Báo cáo HTML tương tác độc lập (`BAO_CAO_KIEM_THU.html`):** sinh tự động bởi `python3 automation/bao_cao_html.py` (kèm `automation/html_noi_dung.py`, `automation/html_template.py`), đồng bộ bảng màu Agritech (Deep Pine, Emerald, Harvest Gold, Coral Red trên nền Soft Sage), tự chứa CSS/JS, tích hợp 4 vòng đo KPI SVG, sơ đồ 7 bước SVG bấm chọn, 4 thẻ thành viên avatar, battlecards 8 quyết định, 4 biểu đồ SVG, 7 ảnh điện thoại đặt trong khung bezel thật, 3 cửa sổ trình duyệt Jira/Zephyr, bộ lọc tìm kiếm 56 Bug, ma trận 26 UC và 10 câu Q&A bảo vệ.
+  - Kiểm chứng: chạy trên headless Chrome cho `0 lỗi console JS`, render đủ 56 Bug, 26 UC, 7 bước quy trình, khớp 100% số liệu với `BAO_CAO_KIEM_THU.md` và bộ slide `.pptx`.
+- **Cập nhật ảnh Jira/Zephyr tự động:** chụp 3 ảnh đặt vào `presentation/jira_screenshots/` theo hướng dẫn trong `presentation/jira_screenshots/README.md` (`01_dashboard.png`, `02_zephyr_cycle.png`, `03_jira_bug.png`), rồi chạy lại `python3 automation/sinh_slide.py && python3 automation/bao_cao_html.py` để tự động chèn ảnh thay thế khung trống trên cả slide lẫn HTML.
 
 ## Trạng thái hoàn tất Vòng 1 (2026-12-14)
 
