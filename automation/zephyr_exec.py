@@ -128,6 +128,26 @@ def ensure_plan(cycle_key: str, cycle_id: int, write: bool) -> tuple[str | None,
     return p["key"], errs
 
 
+def ensure_links(loai: str, key: str, write: bool) -> list[str]:
+    """Traceability của Cycle/Plan: liên kết tới 26 Story (25 UC + CHUNG) và Dashboard 10034. Chạy lại không tạo trùng."""
+    story_ids = json.loads((ROOT / "automation/stories_ids.json").read_text())
+    dash = json.loads((ROOT / "automation/jira_dash.json").read_text())
+    dash_url = f"{CFG['site']}/jira/dashboards/{dash['id']}"
+    links = zephyr("GET", f"/{loai}/{key}/links") if loai == "testcycles" else zephyr("GET", f"/{loai}/{key}").get("links", {})
+    co_issue = {l["issueId"] for l in links.get("issues", [])}
+    co_web = {l["url"] for l in links.get("webLinks", [])}
+    thieu_issue = [int(v) for v in story_ids.values() if int(v) not in co_issue]
+    thieu_web = [] if dash_url in co_web else [dash_url]
+    if not write:
+        return ([f"{key}: thiếu liên kết tới {len(thieu_issue)} Story"] if thieu_issue else []) + \
+               ([f"{key}: thiếu web link Dashboard"] if thieu_web else [])
+    for iid in thieu_issue:
+        zephyr("POST", f"/{loai}/{key}/links/issues", {"issueId": iid})
+    for url in thieu_web:
+        zephyr("POST", f"/{loai}/{key}/links/weblinks", {"url": url, "description": "Dashboard thống kê TXNS (kết quả Vòng 1)"})
+    return []
+
+
 def ensure_cycle(write: bool) -> tuple[str | None, int | None]:
     found = [c for c in zephyr_all(f"/testcycles?projectKey={KEY}") if c["name"] == CYCLE_NAME]
     if len(found) > 1:
@@ -251,6 +271,9 @@ def main() -> None:
     ids = jira_ids()
     cycle, cycle_id = ensure_cycle(write=not a.kiem)
     plan, plan_errs = ensure_plan(cycle, cycle_id, write=not a.kiem) if cycle and cycle_id else (None, [])
+    for loai, khoa in (("testcycles", cycle), ("testplans", plan)):
+        if khoa:
+            plan_errs += ensure_links(loai, khoa, write=not a.kiem)
     if not a.kiem:
         print(f"Cycle {cycle} (Plan {plan}): {dict(ghi(cycle, want, st_name, ids))}")
     errs = plan_errs + kiem(cycle, want, st_name, ids)

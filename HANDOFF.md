@@ -14,6 +14,11 @@
 - `BAO_CAO_KIEM_THU.md`, `BAO_CAO_KIEM_THU.html` và cả thư mục `presentation/` đã gỡ khỏi repo (vẫn ở máy, khai báo trong `.git/info/exclude`), theo yêu cầu người dùng; lịch sử git cũ vẫn còn chúng. README ghi báo cáo và slide nộp riêng. `kiem_tat_ca.py` vẫn quét chúng nếu có trên máy và bỏ qua phần so nguồn trên máy không có.
 - Objective của `TXNS-P1` cần đủ 10 mục kế hoạch (nội dung ở `PLAN_MUC_TIEU`, in bằng `python3 automation/zephyr_exec.py --muc-tieu`). API Zephyr không sửa được Plan (`PUT` 405) nên người dùng đã dán trên giao diện (2026-12-16); `zephyr_exec.py --kiem` → 0 chỗ lệch, 11/11 dòng khớp `PLAN_MUC_TIEU`.
 
+## Traceability của Cycle và Plan (2026-12-16)
+
+- `TXNS-R1` và `TXNS-P1` liên kết tới 26 Story và web link Dashboard 10034 (`ensure_links` trong `zephyr_exec.py`, chạy lại không tạo trùng; `--kiem` báo nếu thiếu). Plan không có endpoint `GET /links`, đọc liên kết từ `GET /testplans/{key}`.
+- 37 ca thừa trên Zephyr: thư mục chứa đã bị xóa nhưng các ca rơi ra gốc thư viện (không thư mục, Deprecated), chưa bị xóa; `zephyr_kiem.py` còn 37 chỗ lệch.
+
 ## Kiểm tổng và README (2026-12-15)
 
 - **`python3 automation/kiem_tat_ca.py`**: một lệnh kiểm 10 mục, thoát 1 nếu có chỗ lệch. Nó chạy song song 5 lệnh `--kiem` có sẵn và `kiem_slide.py`, sinh lại báo cáo MD, báo cáo HTML và chữ slide trong bộ nhớ để so với tệp trong repo, rồi đếm độc lập Pass/Fail/NE/Bug. Thêm `--offline` thì bỏ 4 lệnh gọi API, chạy khoảng 8 giây; chạy đủ mất khoảng 9 phút, chủ yếu do API Zephyr. Lần chạy 2026-12-15 cho 10/10 OK. Đã thử sửa tay một số trong `BAO_CAO_KIEM_THU.md`: lệnh báo `LỆCH` và thoát 1.
