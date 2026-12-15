@@ -14,8 +14,7 @@ Bài tập nhóm môn Kiểm thử. Nhóm 4 người kiểm toàn bộ app mobil
 
 ## Xem gì trước
 
-- **Báo cáo đầy đủ:** [BAO_CAO_KIEM_THU.md](BAO_CAO_KIEM_THU.md). Bản tương tác là `BAO_CAO_KIEM_THU.html`: tải về rồi mở bằng trình duyệt.
-- **Slide thuyết trình:** [presentation/BaoCao_KiemThu_truyXuatNongSan.pptx](presentation/BaoCao_KiemThu_truyXuatNongSan.pptx), 20 slide có Speaker Notes.
+- **Báo cáo kiểm thử và slide thuyết trình:** nộp riêng, không để trên repo. Repo giữ các script sinh ra chúng (xem cuối trang).
 - **Jira và Zephyr Scale** (site `nanhyeager.atlassian.net`, project `TXNS`):
   - Dashboard thống kê: https://nanhyeager.atlassian.net/jira/dashboards/10034
   - Test Cycle `TXNS-R1` (391 execution) thuộc Test Plan `TXNS-P1`
@@ -30,7 +29,6 @@ Bài tập nhóm môn Kiểm thử. Nhóm 4 người kiểm toàn bộ app mobil
 | `flows/` | 261 flow Maestro cho các ca tự động, chia theo khu |
 | `results/` | `vong1_execution.json` (kết quả từng ca) và `bugs.yaml` (56 bug kèm bước tái hiện và bằng chứng) |
 | `automation/` | Script sinh và đẩy dữ liệu lên Jira/Zephyr, chạy ca, dựng dashboard, sinh báo cáo và slide |
-| `presentation/` | Bộ slide, template (giấy phép MIT) và ảnh minh họa |
 
 Ảnh chụp và log bằng chứng (`runs/`) nặng nên không đưa lên repo. Bug nào cũng đã đính kèm bằng chứng trên Jira (252 tệp).
 
@@ -46,7 +44,7 @@ python3 automation/kiem_tat_ca.py             # đủ 10 mục, có gọi API Ji
 Lệnh này đối chiếu theo hai chiều, cùng lấy `testcases/` và `results/` làm nguồn chuẩn:
 
 1. **Nguồn với Jira/Zephyr:** test case, 391 execution, 56 bug kèm tệp đính kèm, bộ lọc và dashboard trên site phải khớp nguồn.
-2. **Nguồn với báo cáo:** sinh lại báo cáo Markdown, báo cáo HTML và chữ của 20 slide rồi so với tệp trong repo. Lệnh cũng đếm độc lập số Pass/Fail/Not Executed/Bug để so với con số các bộ sinh dùng.
+2. **Nguồn với báo cáo:** trên máy có báo cáo và slide thì sinh lại báo cáo Markdown, báo cáo HTML và chữ của 20 slide rồi so với tệp đang có. Lệnh cũng đếm độc lập số Pass/Fail/Not Executed/Bug để so với con số các bộ sinh dùng.
 
 Nếu có chỗ lệch, lệnh in dòng `LỆCH` và trả mã thoát 1. Các lệnh gọi API đọc token từ `~/jira_token.txt` và `~/zephyr_token.txt`. Không token nào nằm trong repo.
 

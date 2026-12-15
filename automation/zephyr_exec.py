@@ -38,6 +38,18 @@ CYCLE_OWNER = "Nam Anh"
 CYCLE_START = "2026-12-08T01:00:00Z"  # 08:00 giờ Việt Nam, ngày bắt đầu chạy
 CYCLE_END = "2026-12-15T10:00:00Z"  # 17:00 giờ Việt Nam, kết thúc kế hoạch (quyết định 11)
 LY_DO_TAY = "Tạm bỏ qua ca chạy tay trong đợt chạy vòng 1 (chỉ thực thi bộ tự động 261 ca)."
+PLAN_MUC_TIEU = """KẾ HOẠCH KIỂM THỬ APP MOBILE truyXuatNongSan – VÒNG 1
+
+1. Mục tiêu: đánh giá app mobile có sẵn sàng phát hành không, lấy SRS (docs/srs/srs.md) làm thước đo; ra danh sách bug có bằng chứng.
+2. Phạm vi trong: toàn bộ apps/mobile (78 màn), 25 UC và nhóm chung/phi chức năng; SUT ghim commit 0f65843; 391 test case.
+3. Ngoài phạm vi: web quản trị; iOS (chưa có simulator); các mục SRS đã được duyệt "Bỏ" trên mobile.
+4. Cách tiếp cận: kiểm thử hộp đen theo SRS với các loại Positive, Negative, Boundary, Permission, Security, Network, Usability, Compatibility, Performance. 261 ca tự động bằng Maestro, 108 ca chạy tay, 22 ca không chạy được (ghi lý do).
+5. Môi trường: Android 11 emulator Pixel_API_30, Expo Go; backend và CSDL cô lập, dữ liệu seed + demo-data.mjs; quản lý trên Jira + Zephyr Scale.
+6. Phân công: Bá Bách – CK-XT; Đoàn Huy – NH, SX; Hoàng Nam – QL; Nam Anh – QT-NT, CHUNG.
+7. Lịch: thiết kế test case, dựng Jira/Zephyr 08/12/2026; Vòng 1 (Cycle TXNS-R1) chạy 08–13/12/2026; tổng hợp báo cáo 14–15/12/2026.
+8. Tiêu chí bắt đầu / dừng: bắt đầu khi test case đã Approved và môi trường kiểm đạt. Dừng vòng 1 khi mọi ca tự động có kết quả, mọi ca Fail đã phân loại và gắn bug, mọi ca Not Executed có lý do. Phát hành khi không còn bug High mở.
+9. Rủi ro và cách đỡ: giới hạn tần suất của backend (OTP, sai mật khẩu, báo tem giả) gây Fail giả – xếp thứ tự ca; bản đồ cần Google Maps API key; dữ liệu mẫu phải nạp sau 08:30.
+10. Sản phẩm bàn giao: 391 test case, Cycle TXNS-R1 (391 execution), bug trên Jira, Dashboard 10034, báo cáo kiểm thử và slide trình bày."""
 GIO_VN = timezone(timedelta(hours=7))  # `luc` trong vong1_execution.json là giờ máy chạy (UTC+7)
 LUONG = 8
 BUGS_JIRA = ROOT / "automation/bugs_jira.json"
@@ -101,18 +113,19 @@ def ensure_plan(cycle_key: str, cycle_id: int, write: bool) -> tuple[str | None,
         r = zephyr("POST", "/testplans", {
             "projectKey": KEY, "name": PLAN_NAME, "ownerId": CFG["accounts"][CYCLE_OWNER], "statusName": "Approved",
             "labels": ["vong-1", "mobile"],
-            "objective": h("Kiểm thử toàn bộ app mobile truyXuatNongSan (SUT commit 0f65843) gồm 391 test case "
-                           "phủ 25 UC + nhóm chung/phi chức năng. Vòng 1 thực thi 261 ca tự động bằng Maestro; "
-                           "22 ca không chạy và 108 ca tay ghi Not Executed kèm lý do.")})
+            "objective": h(PLAN_MUC_TIEU)})
         zephyr("POST", f"/testplans/{r['key']}/links/testcycles", {"testCycleIdOrKey": cycle_key})
         return r["key"], []
     p = found[0]
+    muc = [d.split(":", 1)[0] for d in PLAN_MUC_TIEU.splitlines() if d[:1].isdigit()]
+    thieu = [m for m in muc if m not in html.unescape(p.get("objective") or "")]
+    errs = [f"Objective của {p['key']} thiếu mục kế hoạch {thieu} (API không sửa được Plan: dán `zephyr_exec.py --muc-tieu` trên giao diện)"] if thieu else []
     linked = {c["testCycleId"] for c in p.get("links", {}).get("testCycles", [])}
     if cycle_id not in linked:
         if not write:
-            return p["key"], [f"Test Plan {p['key']} chưa liên kết cycle {cycle_key}"]
+            return p["key"], errs + [f"Test Plan {p['key']} chưa liên kết cycle {cycle_key}"]
         zephyr("POST", f"/testplans/{p['key']}/links/testcycles", {"testCycleIdOrKey": cycle_key})
-    return p["key"], []
+    return p["key"], errs
 
 
 def ensure_cycle(write: bool) -> tuple[str | None, int | None]:
@@ -228,6 +241,8 @@ def ghi(cycle: str, want: dict[str, Dich], st_name: dict[int, str], ids: dict[st
 
 
 def main() -> None:
+    if "--muc-tieu" in sys.argv:  # in nội dung Objective của Test Plan (API không cho sửa Plan đã có)
+        sys.exit(print(PLAN_MUC_TIEU))
     ap = argparse.ArgumentParser()
     ap.add_argument("--kiem", action="store_true", help="chỉ đối chiếu, không ghi")
     a = ap.parse_args()

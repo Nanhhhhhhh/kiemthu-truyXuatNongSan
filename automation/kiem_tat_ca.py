@@ -65,6 +65,8 @@ def kiem_noi_bo():
     """Quét chữ slide (cả Speaker Notes) và mọi tệp văn bản sẽ lên repo; trả về danh sách chỗ lộ."""
     lo = []
     tep = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    # Báo cáo và slide không lên repo nhưng vẫn được trình bày cho giảng viên: luôn quét nếu có trên máy.
+    tep += [str(p.relative_to(ROOT)) for p in (bao_cao.OUT, bao_cao_html.OUT_HTML, sinh_slide.OUT_PATH) if p.exists()]
     for f in tep:
         if f == "automation/kiem_tat_ca.py" or not (ROOT / f).is_file():
             continue
@@ -81,6 +83,11 @@ def kiem_noi_bo():
 
 def kiem_bao_cao():
     kq = []
+    can = [bao_cao.OUT, bao_cao_html.OUT_HTML, sinh_slide.OUT_PATH, sinh_slide.TEMPLATE_PATH]
+    if not all(p.exists() for p in can):  # báo cáo và slide không nằm trên repo, chỉ có ở máy nhóm
+        lo = kiem_noi_bo()
+        return [("Không lộ chi tiết nội bộ trong repo/slide/HTML", not lo, "; ".join(lo[:5])),
+                ("Báo cáo MD/HTML và slide", True, "không có trên máy này, bỏ qua phần so với nguồn")]
     md = bao_cao.render(bao_cao.load_all())
     kq.append(("BAO_CAO_KIEM_THU.md khớp nguồn", md == bao_cao.OUT.read_text(), "chạy lại automation/bao_cao.py"))
 

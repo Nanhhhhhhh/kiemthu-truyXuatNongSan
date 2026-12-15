@@ -9,6 +9,11 @@
 - `kiem_tat_ca.py` có thêm mục "Không lộ chi tiết nội bộ": quét chữ slide (kể cả Speaker Notes) và mọi tệp sẽ lên repo; lộ thì báo `LỆCH`.
 - **Chờ người dùng:** xóa trên giao diện Zephyr các test case không thuộc bộ vòng 1 cùng thư mục chứa chúng (API v2 không xóa được, `DELETE` trả 405). Tới khi xóa xong, `zephyr_kiem.py` và `kiem_tat_ca.py` bản đủ sẽ báo lệch, đó là đúng.
 
+## Báo cáo, slide ra khỏi repo; Objective của Test Plan (2026-12-16)
+
+- `BAO_CAO_KIEM_THU.md`, `BAO_CAO_KIEM_THU.html` và cả thư mục `presentation/` đã gỡ khỏi repo (vẫn ở máy, khai báo trong `.git/info/exclude`), theo yêu cầu người dùng; lịch sử git cũ vẫn còn chúng. README ghi báo cáo và slide nộp riêng. `kiem_tat_ca.py` vẫn quét chúng nếu có trên máy và bỏ qua phần so nguồn trên máy không có.
+- Objective của `TXNS-P1` cần đủ 10 mục kế hoạch (nội dung ở `PLAN_MUC_TIEU`, in bằng `python3 automation/zephyr_exec.py --muc-tieu`). API Zephyr không sửa được Plan (`PUT` 405) nên **người dùng dán trên giao diện**; tới khi dán xong, `zephyr_exec.py --kiem` báo 1 chỗ lệch.
+
 ## Kiểm tổng và README (2026-12-15)
 
 - **`python3 automation/kiem_tat_ca.py`**: một lệnh kiểm 10 mục, thoát 1 nếu có chỗ lệch. Nó chạy song song 5 lệnh `--kiem` có sẵn và `kiem_slide.py`, sinh lại báo cáo MD, báo cáo HTML và chữ slide trong bộ nhớ để so với tệp trong repo, rồi đếm độc lập Pass/Fail/NE/Bug. Thêm `--offline` thì bỏ 4 lệnh gọi API, chạy khoảng 8 giây; chạy đủ mất khoảng 9 phút, chủ yếu do API Zephyr. Lần chạy 2026-12-15 cho 10/10 OK. Đã thử sửa tay một số trong `BAO_CAO_KIEM_THU.md`: lệnh báo `LỆCH` và thoát 1.
