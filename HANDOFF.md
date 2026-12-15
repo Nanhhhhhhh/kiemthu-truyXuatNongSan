@@ -12,7 +12,7 @@
 ## Báo cáo, slide ra khỏi repo; Objective của Test Plan (2026-12-16)
 
 - `BAO_CAO_KIEM_THU.md`, `BAO_CAO_KIEM_THU.html` và cả thư mục `presentation/` đã gỡ khỏi repo (vẫn ở máy, khai báo trong `.git/info/exclude`), theo yêu cầu người dùng; lịch sử git cũ vẫn còn chúng. README ghi báo cáo và slide nộp riêng. `kiem_tat_ca.py` vẫn quét chúng nếu có trên máy và bỏ qua phần so nguồn trên máy không có.
-- Objective của `TXNS-P1` cần đủ 10 mục kế hoạch (nội dung ở `PLAN_MUC_TIEU`, in bằng `python3 automation/zephyr_exec.py --muc-tieu`). API Zephyr không sửa được Plan (`PUT` 405) nên **người dùng dán trên giao diện**; tới khi dán xong, `zephyr_exec.py --kiem` báo 1 chỗ lệch.
+- Objective của `TXNS-P1` cần đủ 10 mục kế hoạch (nội dung ở `PLAN_MUC_TIEU`, in bằng `python3 automation/zephyr_exec.py --muc-tieu`). API Zephyr không sửa được Plan (`PUT` 405) nên người dùng đã dán trên giao diện (2026-12-16); `zephyr_exec.py --kiem` → 0 chỗ lệch, 11/11 dòng khớp `PLAN_MUC_TIEU`.
 
 ## Kiểm tổng và README (2026-12-15)
 
