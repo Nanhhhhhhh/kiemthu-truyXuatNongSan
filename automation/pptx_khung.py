@@ -416,9 +416,13 @@ def add_browser_jira_slot(
     if img_path is not None and img_path.exists():
         with Image.open(img_path) as im:
             iw, ih = im.size
-        scale = min(vw / iw, vh / ih)
-        pw, ph = iw * scale, ih * scale
-        slide.shapes.add_picture(str(img_path), Inches(vx + (vw - pw) / 2), Inches(vy + (vh - ph) / 2), width=Inches(pw), height=Inches(ph))
+        # Lấp đầy khung: ảnh cao hơn thì cắt đáy (giữ đầu trang), ảnh rộng hơn thì cắt đều hai bên.
+        pic = slide.shapes.add_picture(str(img_path), Inches(vx), Inches(vy), width=Inches(vw), height=Inches(vh))
+        thua = 1 - (vw / vh) / (iw / ih)
+        if thua > 0:
+            pic.crop_left = pic.crop_right = thua / 2
+        else:
+            pic.crop_bottom = 1 - (iw / ih) / (vw / vh)
         return
 
     # Khung wireframe mờ mô phỏng cấu trúc trang thật bên dưới thẻ hướng dẫn

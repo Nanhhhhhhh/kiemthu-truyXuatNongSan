@@ -294,8 +294,8 @@ def build_slide_16(slide: Slide, d: ProjectSummary) -> None:
         subtitle="Dựng hoàn toàn bằng jira_dash.py với bố cục BA (67% trái · 33% phải) và 3 màu ngữ nghĩa",
         card1=("layers_green", "Bố cục BA (67% / 33%)", "Cột trái 67% (6 gadget): Bảng điểm TXNS-R1, Bug High, Kết quả 6 Component, Ma trận Bug, Truy vết 26 Story, Danh mục 56 Bug."),
         card2=("check_green", "3 màu ngữ nghĩa · 0 lệch", "Xanh: tiến độ & chất lượng. Đỏ: rủi ro & Bug High. Xám: tra cứu & effort. Cột phải 33% gồm 7 biểu đồ gọn. jira_dash.py --kiem báo 0 lệch."),
-        takeaway="Thả ảnh 01_dashboard.png vào presentation/jira_screenshots/ và chạy lại sinh_slide.py để tự động nạp ảnh.",
-        notes="Dashboard TXNS 10034 gồm 5 gadget Jira và 8 gadget Zephyr, tách rõ hai cột rộng 67% và gọn 33% theo 3 màu ngữ nghĩa. Khi bổ sung ảnh chụp 01_dashboard.png, script sẽ tự thay vào khung trình duyệt bên trái.",
+        takeaway="Dashboard dựng và đối chiếu hoàn toàn bằng script: jira_dash.py --kiem kiểm lại bố cục, màu và cấu hình bất cứ lúc nào.",
+        notes="Dashboard TXNS 10034 gồm 5 gadget Jira và 8 gadget Zephyr, tách rõ hai cột rộng 67% và gọn 33% theo 3 màu ngữ nghĩa. Số trên ảnh khớp báo cáo: 190 Pass, 71 Fail, 130 Not Executed và 56 Bug (5 High, 9 Medium, 42 Low).",
     )
 
 
