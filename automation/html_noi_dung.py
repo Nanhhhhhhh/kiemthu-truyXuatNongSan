@@ -35,22 +35,22 @@ PIPELINE_STEPS: list[dict[str, object]] = [
     },
     {
         "step": "03",
-        "title": "Thiết kế & Rút gọn Test Case (Set Cover)",
+        "title": "Thiết kế Test Case phủ 100% SRS",
         "cmd": "python3 automation/testcase.py",
         "gate": "391 ca, 0 lỗi, 0 lỗ hổng coverage",
         "why": "Đạt 100% độ phủ mọi mục SRS trong lịch trình 7 ngày mà không tự bịa câu thông báo mong đợi.",
         "how": [
-            "6 luồng viết ban đầu tạo ra 1.043 test case phủ chi tiết 6 khu vực chức năng và phi chức năng.",
-            "Script rut_gon.py gộp 23 ca chỉ phủ mục 'Bỏ' theo từng UC, sau đó chạy thuật toán Set Cover tham lam ưu tiên High > Normal > Low và tự động > tay.",
-            "Giữ 391 ca Vòng 1 (cất 656 ca vào testcases/_du-phong/), ép mỗi khu có đủ Security, Permission, Network. Kiểm chống bịa: mọi chuỗi trong ngoặc kép ở mong_doi phải tồn tại nguyên văn trong SRS hoặc mã app.",
+            "Mỗi khu chức năng có một tệp YAML nguồn chuẩn (testcases/01..06-*.yaml); quy tắc viết chung ở testcases/_dau-vao/HUONG-DAN-VIET.md.",
+            "testcase.py kiểm từng ca: cấu trúc, mã ca, tham chiếu UC/mục/màn/câu hỏi mở, và độ phủ đủ 25 UC, 380 mục MF/AF/EX, 78 màn, 65 câu hỏi mở, 23 mục chung; mỗi khu có đủ ca Security, Permission, Network.",
+            "Kiểm chống bịa: mọi chuỗi trong ngoặc kép ở mong_doi phải tồn tại nguyên văn trong SRS hoặc mã app.",
         ],
-        "artifacts": ["testcases/01..06-*.yaml", "testcases/_du-phong/", "testcases/README.md"],
+        "artifacts": ["testcases/01..06-*.yaml", "testcases/_dau-vao/HUONG-DAN-VIET.md", "testcases/README.md"],
     },
     {
         "step": "04",
         "title": "Dựng Jira Project & Đồng bộ Zephyr API",
         "cmd": "python3 automation/jira_setup.py && python3 automation/zephyr_import.py && python3 automation/zephyr_kiem.py",
-        "gate": "391 ca vòng 1 (+37 Deprecated), 0 chỗ lệch",
+        "gate": "391 ca vòng 1, 0 chỗ lệch",
         "why": "Bảo đảm truy vết chặt giữa 26 Story yêu cầu và 391 Test Case, chạy lại idempotent không tạo trùng.",
         "how": [
             "Tạo mới project company-managed TXNS (id 10003), 6 Component (CK-XT, NH, SX, QL, QT-NT, CHUNG) và 26 Story (TXNS-1..26).",
@@ -119,13 +119,6 @@ DECISIONS: list[dict[str, str]] = [
         "rejected": "Lấy đặc tả mobile hoặc hành vi app làm chuẩn",
         "why": "Tài liệu đối chiếu của đội phát triển tự ghi nhiều mục 'Một phần' hoặc 'Chưa làm' không có phê duyệt bỏ (ví dụ BUG-14 hiện 'Tem chính hãng' trước khi kiểm chữ ký). Lấy SRS làm oracle giữ tính độc lập của kiểm thử và chỉ miễn trừ các mục đã duyệt trạng thái 'Bỏ'.",
         "tradeoff": "Các chỗ SRS tự mâu thuẫn (MST 10 vs 13 số, ngày dd/mm vs dd/MM/yyyy) được tách riêng thành mục Điểm mở chờ hai đội chốt.",
-    },
-    {
-        "area": "Tối ưu tập Test Case",
-        "choice": "Set Cover tham lam rút 1.043 còn 391 ca",
-        "rejected": "Chạy toàn bộ 1.043 ca hoặc cắt bỏ cảm tính",
-        "why": "1.043 ca vượt xa quỹ thời gian 7 ngày của 4 sinh viên. Thuật toán Set Cover giữ tập nhỏ nhất mà vẫn phủ 100% mọi mục MF/AF/EX (380 mục), 78 màn hình, 65 câu hỏi mở, 23 mục chung và ít nhất 1 ca Security/Permission/Network ở mỗi khu. Dưới 390 ca sẽ bắt đầu hở coverage.",
-        "tradeoff": "656 ca bị loại không bị xóa mà lưu tại testcases/_du-phong/ để tái sử dụng cho các đợt kiểm thử sâu hơn.",
     },
     {
         "area": "Cấu trúc Jira & Zephyr",
@@ -205,10 +198,9 @@ REAL_TRAPS: list[dict[str, str]] = [
 
 AUTOMATION_SCRIPTS: list[tuple[str, str, str]] = [
     ("automation/trich_yeu_cau.py", "Trích 25 UC, 78 màn, 65 câu hỏi mở từ commit ghim 0f65843 và tự kiểm khớp bảng đối chiếu.", "0 lỗi (phát hiện 1 lệch tài liệu SUT)"),
-    ("automation/rut_gon.py", "Gộp 23 ca 'Bỏ' theo UC và chạy Set Cover tham lam rút 1.043 ca còn 391 ca Vòng 1.", "Giữ 391 ca, lưu 656 dự phòng"),
     ("automation/testcase.py", "Kiểm cấu trúc YAML, mã ca, độ phủ 100% đích SRS và chống bịa câu mong_doi.", "391 ca, 0 lỗi, 0 lỗ hổng coverage"),
     ("automation/jira_setup.py", "Tạo idempotent project TXNS, 6 Component và 26 Story (TXNS-1..26).", "26 Story, 6 Component"),
-    ("automation/zephyr_import.py", "Đẩy 391 test case kèm thư mục, bước, nhãn, estimatedTime và Coverage qua REST API.", "391 ca Approved + 37 Deprecated"),
+    ("automation/zephyr_import.py", "Đẩy 391 test case kèm thư mục, bước, nhãn, estimatedTime và Coverage qua REST API.", "391 ca Approved"),
     ("automation/zephyr_kiem.py", "Đối chiếu từng trường giữa YAML cục bộ và Zephyr Scale Cloud.", "0 chỗ lệch"),
     ("automation/chay_ca.py", "Lint assertVisible, chạy Maestro tuần tự, tự chạy lại ca đỏ, ghi results/vong1_execution.json.", "261 flow, 190 Pass, 71 Fail, 0 lỗi"),
     ("automation/jira_bugs.py", "Tạo 56 Bug (TXNS-27..82), gắn Priority/Component/Relates Story và đính kèm 252 tệp (8,25 MB).", "jira_bugs.py --kiem: 0 chỗ lệch"),
@@ -219,11 +211,6 @@ AUTOMATION_SCRIPTS: list[tuple[str, str, str]] = [
 ]
 
 DEFENSE_QA: list[dict[str, str]] = [
-    {
-        "cat": "Phương pháp",
-        "q": "Tại sao nhóm chỉ giữ 391 test case thay vì chạy đủ 1.043 ca thiết kế ban đầu?",
-        "a": "1.043 ca vượt quá quỹ thời gian 7 ngày của nhóm 4 người. Thay vì cắt cảm tính dễ bỏ sót yêu cầu, nhóm dùng thuật toán Set Cover tham lam (automation/rut_gon.py): gộp các ca chỉ phủ mục 'Bỏ' theo UC, ưu tiên giữ ca High và ca tự động trước. Tập 391 ca vẫn phủ 100% mọi mục MF/AF/EX (380 mục), 78 màn hình, 65 câu hỏi mở và đảm bảo mỗi khu đều có ca Security, Permission, Network. Dưới ngưỡng 390 ca sẽ bắt đầu hở coverage. 656 ca còn lại được bảo lưu nguyên vẹn trong testcases/_du-phong/.",
-    },
     {
         "cat": "Công cụ",
         "q": "Tại sao không dùng Appium (hay adb) mà lại chọn Maestro 2.13?",

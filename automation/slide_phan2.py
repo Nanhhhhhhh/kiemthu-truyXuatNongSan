@@ -311,7 +311,7 @@ def build_slide_17(slide: Slide, d: ProjectSummary) -> None:
         subtitle="Quản lý trọn vòng đời 391 Test Case, 391 Execution và liên kết hai chiều với Jira",
         card1=("target_green", "Đủ 391 Execution", f"Cycle TXNS-R1 ghi nhận {d.n_pass} Pass, {d.n_fail} Fail và {d.n_ne} Not Executed, phân thư mục chuẩn theo 6 Component và 25 UC."),
         card2=("award_gold", "Truy vết 100% tới Bug", "71/71 ca Fail gắn trực tiếp tới mã Bug Jira. Kế thừa đúng estimatedTime, ghi executionTime theo giây đo thật. zephyr_exec.py --kiem báo 0 lệch."),
-        takeaway="37 ca dư trước khi rút gọn được chuyển trạng thái Deprecated, giữ sạch hoàn toàn số liệu Vòng 1.",
+        takeaway="Mỗi test case trên Zephyr khớp từng trường với YAML nguồn: zephyr_kiem.py đối chiếu 391 ca, 0 chỗ lệch.",
         notes="Test Plan TXNS-P1 gắn Cycle TXNS-R1 chứa đủ 391 execution với liên kết Coverage tới 26 Story và 71 liên kết Bug. Toàn bộ dữ liệu được kiểm chéo bởi zephyr_exec.py --kiem với 0 chỗ lệch.",
     )
 

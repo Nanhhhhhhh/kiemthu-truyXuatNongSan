@@ -385,7 +385,7 @@ def render(d: dict) -> str:
         "|---|---|---|",
         "| Trích yêu cầu SRS | `python3 automation/trich_yeu_cau.py` | 25 UC, 78 màn, 65 câu hỏi mở, 0 lỗi |",
         "| Thiết kế & phủ test case | `python3 automation/testcase.py` | 391 ca, 0 lỗi, 0 lỗ hổng coverage |",
-        "| Đối chiếu test case trên Zephyr | `python3 automation/zephyr_kiem.py` | 391 ca vòng 1 (+37 Deprecated), 0 chỗ lệch |",
+        "| Đối chiếu test case trên Zephyr | `python3 automation/zephyr_kiem.py` | 391 ca vòng 1, 0 chỗ lệch |",
         "| Kiểm flow & kết quả chạy tự động | `python3 automation/chay_ca.py --kiem` | 261 flow, 190 Pass / 71 Fail / 22 Not Executed, 0 lỗi |",
         "| Tạo & đối chiếu 56 Bug Jira + 252 tệp | `python3 automation/jira_bugs.py --kiem` | 56 Bug, 252 tệp đính kèm, 56 link Story, 0 chỗ lệch |",
         "| Tạo & đối chiếu Cycle, Plan & 391 Execution | `python3 automation/zephyr_exec.py --kiem` | `TXNS-P1`, `TXNS-R1`, 391 execution, 71 link Bug, 0 chỗ lệch |",

@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 
 from atl import CFG, ROOT, zephyr, zephyr_all
-from zephyr_import import DU_PHONG, KEY, estimate_ms
+from zephyr_import import KEY, estimate_ms
 from testcase import KHU, load_cases
 
 import yaml
@@ -35,19 +35,12 @@ def main():
         return "/" + "/".join(parts)
 
     tcs = zephyr_all(f"/testcases?projectKey={KEY}")
-    spare = {c["ma"] for p in (ROOT / "testcases/_du-phong").glob("0*.yaml")
-             for c in yaml.safe_load(p.read_text())["cases"]}
-    errs, seen, retired = [], Counter(), 0
+    errs, seen = [], Counter()
     for t in tcs:
         ma = t["name"].split(" - ", 1)[0]
         seen[ma] += 1
         if ma not in cases:
-            ok = (ma in spare and st.get(t["status"]["id"]) == "Deprecated"
-                  and t.get("folder") and path(t["folder"]["id"]) == f"/{DU_PHONG}")
-            if ok:
-                retired += 1
-            else:
-                errs.append(f"{t['key']} {ma}: không thuộc vòng 1 mà chưa ở '{DU_PHONG}' với trạng thái Deprecated")
+            errs.append(f"{t['key']} {ma}: không thuộc bộ vòng 1 (xóa trên giao diện Zephyr)")
             continue
         khu, c = cases[ma]
         want = {
@@ -77,7 +70,7 @@ def main():
     errs += [f"{m}: có trong YAML, chưa có trên Zephyr" for m in cases if m not in seen]
     for e in errs[:50]:
         print("LỆCH", e)
-    print(f"Zephyr {KEY}: {len(tcs)} ca ({retired} dự phòng Deprecated), YAML vòng 1 {len(cases)} ca, {len(errs)} chỗ lệch.")
+    print(f"Zephyr {KEY}: {len(tcs)} ca, YAML vòng 1 {len(cases)} ca, {len(errs)} chỗ lệch.")
     sys.exit(1 if errs else 0)
 
 

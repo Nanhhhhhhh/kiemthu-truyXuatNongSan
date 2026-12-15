@@ -297,7 +297,7 @@ HTML_JS = """
 
   function renderPipe(idx) {
     activeStep = idx;
-    const shortNames = ["Prototype", "Trích SRS", "Set Cover", "Jira & Zephyr", "261 Maestro", "56 Bug & Exec", "Dashboard & BC"];
+    const shortNames = ["Prototype", "Trích SRS", "Thiết kế TC", "Jira & Zephyr", "261 Maestro", "56 Bug & Exec", "Dashboard & BC"];
     let svg = `<svg viewBox="0 0 980 120" width="100%" role="img" aria-label="Quy trình 7 bước tương tác">
       <line x1="70" y1="46" x2="910" y2="46" stroke="#36705b" stroke-width="3" stroke-dasharray="6 5"/>`;
     DATA.pipeline.forEach((p, i) => {

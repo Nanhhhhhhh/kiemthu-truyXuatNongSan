@@ -13,6 +13,7 @@ import argparse
 import contextlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -54,6 +55,30 @@ def chu_slide(path):
     return out
 
 
+# Chi tiết nội bộ không được lọt ra sản phẩm công khai (repo, slide, HTML). Ghi chú đầy đủ nằm ở md chỉ có trên máy.
+NOI_BO = re.compile(r"1[.,]?043|\b656 ca|set.?cover|rut_gon|_du-phong|deprecated|ngoài vòng 1|62,5%"
+                    r"|rút gọn (bộ|test|ca|còn|xuống|về)\b", re.I)
+BASE64 = re.compile(r"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+")
+
+
+def kiem_noi_bo():
+    """Quét chữ slide (cả Speaker Notes) và mọi tệp văn bản sẽ lên repo; trả về danh sách chỗ lộ."""
+    lo = []
+    tep = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    for f in tep:
+        if f == "automation/kiem_tat_ca.py" or not (ROOT / f).is_file():
+            continue
+        if f.endswith(".pptx"):
+            van_ban = " ".join(" ".join(x) if isinstance(x, list) else x for x in chu_slide(ROOT / f))
+        else:
+            try:
+                van_ban = BASE64.sub("", (ROOT / f).read_text(encoding="utf-8"))
+            except (UnicodeDecodeError, OSError):
+                continue
+        lo += [f"{f}: '{m.group(0)}'" for m in NOI_BO.finditer(van_ban)]
+    return lo
+
+
 def kiem_bao_cao():
     kq = []
     md = bao_cao.render(bao_cao.load_all())
@@ -82,6 +107,8 @@ def kiem_bao_cao():
     sinh = (data.n_tc, data.n_pass, data.n_fail, data.n_ne, data.n_bugs, data.bugs_high, data.bugs_medium, data.bugs_low)
     kq.append((f"Đếm độc lập = số bộ sinh dùng (ca/Pass/Fail/NE/Bug/H/M/L = {'/'.join(map(str, dem))})", dem == sinh,
                f"bộ sinh dùng {'/'.join(map(str, sinh))}"))
+    lo = kiem_noi_bo()
+    kq.append(("Không lộ chi tiết nội bộ trong repo/slide/HTML", not lo, "; ".join(lo[:5])))
     return kq
 
 

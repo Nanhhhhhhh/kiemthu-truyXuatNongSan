@@ -189,7 +189,7 @@ def build_slide_04(slide: Slide, d: ProjectSummary) -> None:
 
     add_notes(slide, (
         "Nhóm tổ chức dự án thành 7 bước nối tiếp bằng 12 script Python thay vì làm rời rạc bằng Excel. "
-        "Hàng trên là 4 bước chuẩn bị: thử nghiệm công cụ, trích yêu cầu SRS, thiết kế và rút gọn test case bằng Set Cover, dựng Jira và Zephyr qua API. "
+        "Hàng trên là 4 bước chuẩn bị: thử nghiệm công cụ, trích yêu cầu SRS, thiết kế test case phủ đủ SRS, dựng Jira và Zephyr qua API. "
         "Hàng dưới là 3 bước thực thi: chạy 261 flow Maestro, đẩy 56 Bug cùng 391 execution, và dựng Dashboard 13 gadget kèm 3 định dạng báo cáo."
     ))
 
@@ -255,17 +255,17 @@ def build_slide_05(slide: Slide, d: ProjectSummary) -> None:
 
 
 def build_slide_06(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 06: Pure White Canvas — Đồ họa phễu rút gọn 1.043 -> 391 (Set Cover) + 3 thẻ bảo chứng."""
+    """Slide 06: Pure White Canvas — Luồng thiết kế test case (nguồn yêu cầu → kiểm tự động → 391 ca) + 3 thẻ bảo chứng."""
     clear_all_shapes(slide)
     set_slide_bg(slide, C_WHITE)
-    add_chrome(slide, "PHẦN 2 · THIẾT KẾ TEST CASE", "Rút gọn 1.043 còn 391 ca mà vẫn phủ 100% SRS", "Dùng thuật toán Set Cover tham lam kết hợp quy tắc kiểm tự động chống bịa câu mong đợi", 6)
+    add_chrome(slide, "PHẦN 2 · THIẾT KẾ TEST CASE", f"{d.n_tc} test case phủ 100% SRS", "Mỗi ca truy vết tới mục SRS, được kiểm tự động về cấu trúc, độ phủ và chống bịa câu mong đợi", 6)
 
-    slide.shapes.add_picture(str(ASSET_DIR / "funnel_set_cover.png"), Inches(0.58), Inches(1.66), width=Inches(12.16))
+    slide.shapes.add_picture(str(ASSET_DIR / "thiet_ke_test_case.png"), Inches(0.58), Inches(1.66), width=Inches(12.16))
 
     chips = [
         ("check_green", "Phủ đủ 100% đích", "25/25 UC · 380 mục MF/AF/EX · 78 màn · 65 câu hỏi mở"),
         ("shield_red", "Chống bịa câu mong đợi", "Mọi chuỗi trong ngoặc kép phải có nguyên văn trong SRS/mã app"),
-        ("award_gold", "Ngưỡng tối ưu 391 ca", "Dưới 390 ca sẽ bắt đầu hở phủ SRS; 656 ca lưu tại _du-phong/"),
+        ("award_gold", "Ưu tiên tự động hóa", f"{d.n_auto} ca chạy bằng Maestro, {d.n_tay} ca chạy tay, {d.n_khong_chay} ca ghi rõ lý do không chạy"),
     ]
     for idx, (ico, head, desc) in enumerate(chips):
         x = 0.58 + idx * 4.12
@@ -275,9 +275,9 @@ def build_slide_06(slide: Slide, d: ProjectSummary) -> None:
         add_textbox(slide, x + 0.72, 6.04, 3.05, 0.66, desc, size=11, color=C_BODY)
 
     add_notes(slide, (
-        "Ban đầu 6 khu thiết kế 1.043 ca chi tiết, quá lớn cho lịch 7 ngày. "
-        "Nhóm viết script rut_gon.py chạy Set Cover tham lam để gộp 23 ca chỉ phủ mục Bỏ và ưu tiên giữ ca High, ca tự động cùng đủ Security, Permission, Network. "
-        "Kết quả giảm 62,5% khối lượng xuống còn đúng 391 ca với 0 lỗ hổng coverage, kèm luật chống bịa đối chiếu từng chuỗi mong đợi với SRS."
+        f"Bộ vòng 1 gồm {d.n_tc} test case chia theo 6 khu, mỗi khu một tệp YAML làm nguồn chuẩn. "
+        "Script testcase.py kiểm từng ca: cấu trúc, tham chiếu tới UC, mục SRS, màn và câu hỏi mở, độ phủ đủ 380 mục MF/AF/EX, 78 màn, 65 câu hỏi mở, 23 mục chung, và mỗi khu có ca Security, Permission, Network. "
+        "Luật chống bịa đối chiếu từng chuỗi mong đợi với SRS hoặc mã app, nên không có câu thông báo nào do nhóm tự nghĩ ra."
     ))
 
 

@@ -56,7 +56,7 @@ TEMPLATE_MAP: tuple[int, ...] = (
     3,   # 03 Tổng quan 4 KPI
     10,  # 04 Quy trình 7 bước
     8,   # 05 Tổ chức nhóm 4 thành viên
-    9,   # 06 Thiết kế Test Case (Set Cover)
+    9,   # 06 Thiết kế Test Case
     8,   # 07 Tại sao chọn Công cụ & Môi trường
     3,   # 08 Tại sao chọn Quy trình & Quản trị
     9,   # 09 Cơ chế tự động hóa & Chống flakiness
@@ -101,7 +101,7 @@ def main() -> None:
     if not TEMPLATE_PATH.exists():
         sys.exit(f"Thiếu tệp template: {TEMPLATE_PATH}")
     data = collect_data()
-    ensure_assets(data.n_pass, data.n_fail, data.n_ne, data.n_tc)
+    ensure_assets(data.n_pass, data.n_fail, data.n_ne, data.n_tc, data.n_auto, data.n_tay, data.n_khong_chay)
     clone_template_skeleton(TEMPLATE_PATH, OUT_PATH, TEMPLATE_MAP)
     prs = Presentation(str(OUT_PATH))
     if len(prs.slides) != len(BUILDERS):

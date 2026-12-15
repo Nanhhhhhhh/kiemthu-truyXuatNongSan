@@ -188,29 +188,6 @@ def main():
         print("LỖI", f)
     if failed:
         sys.exit(1)
-    if not a.gioi_han:
-        retire(load_cases(), st)
-
-
-DU_PHONG = "Dự phòng (ngoài vòng 1)"
-
-
-def retire(cases, st):
-    """Ca đã lên Zephyr mà không còn trong bộ vòng 1 (đã chuyển sang testcases/_du-phong/):
-    không xóa, mà chuyển vào thư mục Dự phòng và đặt Deprecated. Đảo lại được."""
-    keep = {c["ma"] for _, _, c in cases}
-    folder = ensure_folders([f"/{DU_PHONG}"])[f"/{DU_PHONG}"]
-    n = 0
-    for t in zephyr_all(f"/testcases?projectKey={KEY}"):
-        if t["name"].split(" - ", 1)[0] in keep:
-            continue
-        if t["status"]["id"] == st["Deprecated"] and (t.get("folder") or {}).get("id") == folder:
-            continue
-        cur = zephyr("GET", f"/testcases/{t['key']}")
-        cur.update({"status": {"id": st["Deprecated"]}, "folder": {"id": folder}})
-        zephyr("PUT", f"/testcases/{t['key']}", cur)
-        n += 1
-    print(f"Dự phòng: {n} ca chuyển sang '{DU_PHONG}', trạng thái Deprecated.")
 
 
 if __name__ == "__main__":

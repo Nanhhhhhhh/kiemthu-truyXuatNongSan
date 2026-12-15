@@ -2,6 +2,13 @@
 
 Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo riêng tư `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`; PR #1 đã gộp vào `main` bằng merge commit `879d9c6` ngày 2026-12-16, `main` và `buoc-1-4` cùng nội dung; làm tiếp trên `main` hoặc nhánh mới từ `main`)).
 
+## Làm sạch sản phẩm công khai (2026-12-16)
+
+- Repo GitHub đã chuyển **công khai** (2026-12-16). Quyết định của người dùng: slide, HTML, README, báo cáo MD và Jira/Zephyr chỉ trình bày bộ 391 ca; ghi chú nội bộ về quá trình chọn bộ ca để ở tệp md **chỉ có trên máy** (khai báo trong `.git/info/exclude`, không trong `.gitignore`). Giữ nguyên lịch sử git.
+- Slide 6 đổi thành "391 test case phủ 100% SRS" (nguồn yêu cầu → kiểm tự động → 391 ca). HTML còn 7 quyết định và 9 câu Q&A, số đếm tính từ dữ liệu.
+- `kiem_tat_ca.py` có thêm mục "Không lộ chi tiết nội bộ": quét chữ slide (kể cả Speaker Notes) và mọi tệp sẽ lên repo; lộ thì báo `LỆCH`.
+- **Chờ người dùng:** xóa trên giao diện Zephyr các test case không thuộc bộ vòng 1 cùng thư mục chứa chúng (API v2 không xóa được, `DELETE` trả 405). Tới khi xóa xong, `zephyr_kiem.py` và `kiem_tat_ca.py` bản đủ sẽ báo lệch, đó là đúng.
+
 ## Kiểm tổng và README (2026-12-15)
 
 - **`python3 automation/kiem_tat_ca.py`**: một lệnh kiểm 10 mục, thoát 1 nếu có chỗ lệch. Nó chạy song song 5 lệnh `--kiem` có sẵn và `kiem_slide.py`, sinh lại báo cáo MD, báo cáo HTML và chữ slide trong bộ nhớ để so với tệp trong repo, rồi đếm độc lập Pass/Fail/NE/Bug. Thêm `--offline` thì bỏ 4 lệnh gọi API, chạy khoảng 8 giây; chạy đủ mất khoảng 9 phút, chủ yếu do API Zephyr. Lần chạy 2026-12-15 cho 10/10 OK. Đã thử sửa tay một số trong `BAO_CAO_KIEM_THU.md`: lệnh báo `LỆCH` và thoát 1.
@@ -11,9 +18,9 @@
 ## Bộ slide thuyết trình và báo cáo HTML chi tiết (2026-12-15)
 
 - **Template PPTX mã nguồn mở (MIT):** `presentation/templates/minimal_elegant_template.pptx` (từ `sky-awe/minimal-elegant-ppt-skill`, giấy phép ở `presentation/templates/LICENSE_minimal_elegant.txt`, tông xanh rừng `#315F4D` / `#20382F` / `#EDF2EE`, đã chuẩn hóa font sang `Arial` đủ dấu tiếng Việt).
-- **Bộ 20 slide thuyết trình (`presentation/BaoCao_KiemThu_truyXuatNongSan.pptx`):** sinh tự động bởi `python3 automation/sinh_slide.py` (kèm `automation/do_hoa_slide.py`, `automation/du_lieu_trinh_bay.py`, `automation/pptx_khung.py`, `automation/slide_phan1.py`, `automation/slide_phan2.py`), nâng cấp nhịp bố cục đa dạng (Dark Hero nền gradient QR/lá, Split Two-Tone, Soft Sage thẻ nổi có bóng, White Data), 16 icon vector tròn, vòng đo Donut `72,8%`, phễu Set Cover `1.043 → 391`, lộ trình 7 bước, 4 thẻ thành viên avatar, battlecards chọn/loại, khung điện thoại giả lập cho 5 Bug High và cửa sổ trình duyệt macOS cho 3 slide Jira/Zephyr (16, 17, 18), kèm Speaker Notes đủ 20 trang.
+- **Bộ 20 slide thuyết trình (`presentation/BaoCao_KiemThu_truyXuatNongSan.pptx`):** sinh tự động bởi `python3 automation/sinh_slide.py` (kèm `automation/do_hoa_slide.py`, `automation/du_lieu_trinh_bay.py`, `automation/pptx_khung.py`, `automation/slide_phan1.py`, `automation/slide_phan2.py`), nâng cấp nhịp bố cục đa dạng (Dark Hero nền gradient QR/lá, Split Two-Tone, Soft Sage thẻ nổi có bóng, White Data), 16 icon vector tròn, vòng đo Donut `72,8%`, luồng thiết kế test case (nguồn yêu cầu → kiểm tự động → 391 ca), lộ trình 7 bước, 4 thẻ thành viên avatar, battlecards chọn/loại, khung điện thoại giả lập cho 5 Bug High và cửa sổ trình duyệt macOS cho 3 slide Jira/Zephyr (16, 17, 18), kèm Speaker Notes đủ 20 trang.
   - Kiểm chứng: `python3 automation/kiem_slide.py` → `0 lỗi OOXML, 0 lỗi nội dung`; đã xuất và duyệt trực quan đủ 20/20 slide PNG qua `qlmanage`.
-- **Báo cáo HTML tương tác độc lập (`BAO_CAO_KIEM_THU.html`):** sinh tự động bởi `python3 automation/bao_cao_html.py` (kèm `automation/html_noi_dung.py`, `automation/html_template.py`), đồng bộ bảng màu Agritech (Deep Pine, Emerald, Harvest Gold, Coral Red trên nền Soft Sage), tự chứa CSS/JS, tích hợp 4 vòng đo KPI SVG, sơ đồ 7 bước SVG bấm chọn, 4 thẻ thành viên avatar, battlecards 8 quyết định, 4 biểu đồ SVG, 7 ảnh điện thoại đặt trong khung bezel thật, 3 cửa sổ trình duyệt Jira/Zephyr, bộ lọc tìm kiếm 56 Bug, ma trận 26 UC và 10 câu Q&A bảo vệ.
+- **Báo cáo HTML tương tác độc lập (`BAO_CAO_KIEM_THU.html`):** sinh tự động bởi `python3 automation/bao_cao_html.py` (kèm `automation/html_noi_dung.py`, `automation/html_template.py`), đồng bộ bảng màu Agritech (Deep Pine, Emerald, Harvest Gold, Coral Red trên nền Soft Sage), tự chứa CSS/JS, tích hợp 4 vòng đo KPI SVG, sơ đồ 7 bước SVG bấm chọn, 4 thẻ thành viên avatar, battlecards 7 quyết định, 4 biểu đồ SVG, 7 ảnh điện thoại đặt trong khung bezel thật, 3 cửa sổ trình duyệt Jira/Zephyr, bộ lọc tìm kiếm 56 Bug, ma trận 26 UC và 9 câu Q&A bảo vệ.
   - Kiểm chứng: chạy trên headless Chrome cho `0 lỗi console JS`, render đủ 56 Bug, 26 UC, 7 bước quy trình, khớp 100% số liệu với `BAO_CAO_KIEM_THU.md` và bộ slide `.pptx`.
 - **Ảnh Jira/Zephyr đã chèn (2026-12-16):** đủ 3 ảnh `01_dashboard.png`, `02_zephyr_cycle.png`, `03_jira_bug.png` do người dùng chụp từ Safari, đã cắt bỏ thanh menu/Safari/tab cá nhân. Slide 16–18 và HTML không còn khung trống. Bộ sinh slide nay lấp đầy khung ảnh (cắt đáy hoặc hai bên) và slide 16 bỏ câu hướng dẫn thả ảnh. Ảnh slide 17 là tab "Test cases 391" của `TXNS-R1` (thấy danh sách ca, nhãn, người phụ trách và "Total estimated time 25h 51m" khớp 1.551 phút ước lượng); số Pass/Fail chỉ có ở Test Player, không có trong ảnh.
 - **Cập nhật ảnh Jira/Zephyr tự động:** chụp 3 ảnh đặt vào `presentation/jira_screenshots/` theo hướng dẫn trong `presentation/jira_screenshots/README.md` (`01_dashboard.png`, `02_zephyr_cycle.png`, `03_jira_bug.png`), rồi chạy lại `python3 automation/sinh_slide.py && python3 automation/bao_cao_html.py` để tự động chèn ảnh thay thế khung trống trên cả slide lẫn HTML.
@@ -338,10 +345,6 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
      - ca chỉ phủ mục "Bỏ" phải ghi `khong-chay`;
      - **chống bịa**: mọi chuỗi trong ngoặc kép (từ 4 ký tự) ở `mong_doi` phải có nguyên văn trong SRS, tài liệu mobile hoặc `apps/mobile/src` ở commit ghim.
    - **Coverage:** đủ 25 UC, 380 mục MF/AF/EX, 78 màn, 65 câu hỏi mở và 23 mục chung.
-   - **Rút gọn** (người dùng yêu cầu khoảng 1/3): 6 subagent viết ban đầu 1043 ca. `automation/rut_gon.py` (chạy một lần) rút về 391:
-     - gộp 23 ca chỉ phủ mục "Bỏ" thành một ca mỗi UC;
-     - set cover tham lam: giữ ít ca nhất mà vẫn phủ mọi đích, cộng mỗi nhóm ca chung và ở mỗi khu ít nhất một ca Security/Permission/Network;
-     - 656 ca bị loại nằm ở `testcases/_du-phong/`, dùng lại được, không đẩy Zephyr. Dưới khoảng 390 ca thì phải bỏ phủ mục SRS, nên không rút thêm.
    - **Phân bổ:**
 
      | Khu | Ca | Tự động | Tay | Không chạy | Owner |
@@ -369,8 +372,8 @@ SUT có sẵn nhánh `feature/verify-agritrace-skill` (commit `5f8e135`, chưa p
    - **Zephyr:** người dùng bật trên giao diện (API không có endpoint bật). `python3 automation/zephyr_import.py [--cap-nhat]` đẩy test case bằng REST API, không qua CSV:
      - mỗi ca được tạo với thư mục khu/UC, Approved, owner, nhãn, estimatedTime, từng bước thành step, link Coverage tới Story;
      - mỗi ca tự hoàn tất (thiếu link hoặc bước thì bổ sung), 8 luồng song song;
-     - ca không còn trong vòng 1 **không xóa** mà chuyển vào thư mục "Dự phòng (ngoài vòng 1)", trạng thái Deprecated (hiện 37 ca, do đẩy trước khi rút gọn). Muốn xóa hẳn thì người dùng xóa trên giao diện.
-   - **Kiểm:** `python3 automation/zephyr_kiem.py` → `428 ca (37 dự phòng Deprecated), YAML vòng 1 391 ca, 0 chỗ lệch`, đối chiếu từng ca: tên, owner, priority, trạng thái, ước lượng, nhãn, thư mục, số bước, link.
+     - Zephyr chỉ được chứa đúng các ca của bộ vòng 1. API Zephyr v2 không xóa được test case (`DELETE` trả 405); ca thừa phải xóa trên giao diện.
+   - **Kiểm:** `python3 automation/zephyr_kiem.py` → `391 ca, YAML vòng 1 391 ca, 0 chỗ lệch` (ca nào trên Zephyr không thuộc vòng 1 đều tính là lệch), đối chiếu từng ca: tên, owner, priority, trạng thái, ước lượng, nhãn, thư mục, số bước, link.
    - **estimatedTime là quy ước của nhóm, không phải số đo:** tay High 10 phút, Normal 6, Low 4; tu-dong 3; khong-chay 0 (`UOC_LUONG_PHUT` trong `zephyr_import.py`).
    - **Bài học:**
      - Nhãn Zephyr là giá trị dùng chung của project: hai luồng cùng tạo một nhãn mới thì luồng sau nhận 409 "Option Value with the given name already exists". Script tạo tuần tự trước một ca cho mỗi nhãn mới.

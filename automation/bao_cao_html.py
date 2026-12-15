@@ -301,7 +301,7 @@ def render_html(d: ProjectSummary) -> str:
       <div class="nav-group">Tổng quan</div>
       <a href="#tong-quan">1. Executive Summary</a>
       <a href="#quy-trinh">2. Làm như nào (7 bước)</a>
-      <a href="#quyet-dinh">3. Tại sao chọn (8 quyết định)</a>
+      <a href="#quyet-dinh">3. Tại sao chọn ({len(DECISIONS)} quyết định)</a>
       <div class="nav-group">Kỹ thuật &amp; Dữ liệu</div>
       <a href="#tu-dong-hoa">4. Kiến trúc tự động hóa</a>
       <a href="#ket-qua">5. Biểu đồ, Nhóm &amp; Effort</a>
@@ -346,7 +346,7 @@ def render_html(d: ProjectSummary) -> str:
       <div class="hero-actions">
         <a id="jump-high-bugs" class="cta-btn" href="#danh-muc-bug">Xem ngay 5 Bug High</a>
         <a class="cta-btn ghost" href="#bang-chung">Ảnh bằng chứng điện thoại</a>
-        <a class="cta-btn ghost" href="#qa-bao-ve">10 câu Q&amp;A bảo vệ</a>
+        <a class="cta-btn ghost" href="#qa-bao-ve">{len(DEFENSE_QA)} câu Q&amp;A bảo vệ</a>
       </div>
     </header>
 
@@ -398,7 +398,7 @@ def render_html(d: ProjectSummary) -> str:
 
     <section id="quyet-dinh" class="section">
       <div class="sec-head">
-        <h2>3. Tại sao thực hiện như vậy: 8 quyết định kiến trúc và quản trị</h2>
+        <h2>3. Tại sao thực hiện như vậy: {len(DECISIONS)} quyết định kiến trúc và quản trị</h2>
         <span class="sec-sub">Mỗi thẻ đối chiếu rõ phương án đã chọn (✓), phương án loại bỏ (✕), bằng chứng và đánh đổi</span>
       </div>
       <div class="grid-2">{decisions_html}</div>
@@ -562,7 +562,7 @@ def render_html(d: ProjectSummary) -> str:
     <section id="qa-bao-ve" class="section">
       <div class="sec-head">
         <h2>11. Bộ câu hỏi phản biện thường gặp khi bảo vệ (Q&amp;A)</h2>
-        <span class="sec-sub">10 câu hỏi trọng tâm kèm câu trả lời có dẫn chứng số liệu và tệp nguồn</span>
+        <span class="sec-sub">{len(DEFENSE_QA)} câu hỏi trọng tâm kèm câu trả lời có dẫn chứng số liệu và tệp nguồn</span>
       </div>
       {qa_html}
     </section>

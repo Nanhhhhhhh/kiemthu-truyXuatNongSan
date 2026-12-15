@@ -192,8 +192,8 @@ def _build_icons() -> None:
     sheet.unlink(missing_ok=True)
 
 
-def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int) -> None:
-    """Sinh đồ họa vòng đo KPI (Slide 03) và phễu rút gọn Set Cover (Slide 06)."""
+def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int, auto_n: int, tay_n: int, kc_n: int) -> None:
+    """Sinh đồ họa vòng đo KPI (Slide 03) và luồng thiết kế test case (Slide 06)."""
     run_n = pass_n + fail_n
     pass_pct = pass_n * 100.0 / run_n
     r = 76
@@ -218,46 +218,39 @@ def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int) -> N
     </svg>"""
     _render_svg_png(svg_donut, ASSET_DIR / "kpi_donut_pass.png", 260, 220, transparent=True)
 
-    # Phễu trực quan 1.043 -> 391 (Slide 06)
-    svg_funnel = f"""
+    # Luồng thiết kế test case: nguồn yêu cầu -> kiểm tự động -> bộ vòng 1 (Slide 06)
+    svg_flow = f"""
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 360" font-family="Arial, sans-serif">
-      <!-- Bước 1: Tập gốc 1.043 -->
-      <rect x="10" y="24" width="290" height="240" rx="18" fill="#142E25"/>
-      <text x="155" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#C8E1D3">01 · THIẾT KẾ GỐC (6 KHU)</text>
-      <text x="155" y="142" text-anchor="middle" font-size="60" font-weight="800" fill="#FFFFFF">1.043</text>
-      <text x="155" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#C8E1D3">Test Case ban đầu</text>
-      <text x="155" y="216" text-anchor="middle" font-size="13" fill="#9FC5B3">Trích từ SRS + Chống bịa 100%</text>
-      <text x="155" y="236" text-anchor="middle" font-size="13" fill="#9FC5B3">25 UC · 78 màn · 65 câu hỏi mở</text>
+      <rect x="10" y="24" width="330" height="300" rx="18" fill="#142E25"/>
+      <text x="175" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#C8E1D3">01 · NGUỒN YÊU CẦU (SRS, COMMIT 0f65843)</text>
+      <text x="175" y="124" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF">25 UC</text>
+      <text x="175" y="170" text-anchor="middle" font-size="16" fill="#D7EFE3">380 mục MF/AF/EX</text>
+      <text x="175" y="200" text-anchor="middle" font-size="16" fill="#D7EFE3">78 màn hình</text>
+      <text x="175" y="230" text-anchor="middle" font-size="16" fill="#D7EFE3">65 câu hỏi mở</text>
+      <text x="175" y="260" text-anchor="middle" font-size="16" fill="#D7EFE3">23 mục chung (BR-C, NFR, PQ)</text>
 
-      <!-- Mũi tên phễu 1 -> 2 -->
-      <polygon points="308,118 352,144 308,170" fill="#D98A1C"/>
+      <polygon points="348,148 392,174 348,200" fill="#D98A1C"/>
 
-      <!-- Bước 2: Bộ lọc Set Cover -->
-      <rect x="362" y="42" width="350" height="204" rx="18" fill="#FEF7EC" stroke="#D98A1C" stroke-width="2.5"/>
-      <text x="537" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#C47A1B">02 · THUẬT TOÁN SET COVER (rut_gon.py)</text>
-      <text x="537" y="122" text-anchor="middle" font-size="17" font-weight="800" fill="#20382F">Gộp 23 ca "Bỏ" theo từng UC</text>
-      <text x="537" y="156" text-anchor="middle" font-size="14.5" fill="#29342F">Chọn tham lam ca phủ nhiều đích nhất</text>
-      <text x="537" y="184" text-anchor="middle" font-size="14.5" fill="#29342F">Ưu tiên High &gt; Normal &gt; Low và Tự động</text>
-      <text x="537" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F634B">Ép giữ Security + Permission + Network</text>
+      <rect x="402" y="24" width="356" height="300" rx="18" fill="#FEF7EC" stroke="#D98A1C" stroke-width="2.5"/>
+      <text x="580" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#C47A1B">02 · KIỂM TỰ ĐỘNG (testcase.py)</text>
+      <text x="580" y="116" text-anchor="middle" font-size="17" font-weight="800" fill="#20382F">Cấu trúc, mã ca, tham chiếu</text>
+      <text x="580" y="152" text-anchor="middle" font-size="15" fill="#29342F">Mỗi ca truy vết tới UC, mục SRS, màn</text>
+      <text x="580" y="186" text-anchor="middle" font-size="15" fill="#29342F">Độ phủ 100% mọi đích yêu cầu</text>
+      <text x="580" y="220" text-anchor="middle" font-size="15" fill="#29342F">Mỗi khu có Security, Permission, Network</text>
+      <rect x="440" y="246" width="280" height="44" rx="10" fill="#142E25"/>
+      <text x="580" y="274" text-anchor="middle" font-size="13.5" font-weight="700" fill="#F6C873">Chống bịa: câu mong đợi lấy nguyên văn</text>
 
-      <!-- Nhánh dự phòng xuống dưới -->
-      <line x1="537" y1="248" x2="537" y2="286" stroke="#9AA8A0" stroke-width="2.5" stroke-dasharray="5 5"/>
-      <rect x="387" y="288" width="300" height="54" rx="12" fill="#FFFFFF" stroke="#B5C0BA" stroke-width="1.8"/>
-      <text x="537" y="313" text-anchor="middle" font-size="14" font-weight="800" fill="#58635D">656 ca bảo lưu tại _du-phong/</text>
-      <text x="537" y="332" text-anchor="middle" font-size="12" fill="#747C76">Không xóa · Sẵn sàng dùng lại cho đợt sau</text>
+      <polygon points="766,148 810,174 766,200" fill="#1F634B"/>
 
-      <!-- Mũi tên phễu 2 -> 3 -->
-      <polygon points="722,118 766,144 722,170" fill="#1F634B"/>
-
-      <!-- Bước 3: Tập tối ưu 391 -->
-      <rect x="776" y="24" width="374" height="240" rx="18" fill="#1F634B"/>
-      <text x="963" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#D7EFE3">03 · TẬP VÒNG 1 TỐI ƯU (0 LỖ HỔNG)</text>
-      <text x="963" y="142" text-anchor="middle" font-size="60" font-weight="800" fill="#FFFFFF">{total_tc}</text>
-      <text x="963" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#D7EFE3">Test Case · Phủ 100% mục SRS</text>
-      <rect x="812" y="198" width="302" height="44" rx="10" fill="#142E25"/>
-      <text x="963" y="225" text-anchor="middle" font-size="13.5" font-weight="700" fill="#F6C873">Giảm 62,5% khối lượng · 380/380 mục</text>
+      <rect x="820" y="24" width="330" height="300" rx="18" fill="#1F634B"/>
+      <text x="985" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#D7EFE3">03 · BỘ VÒNG 1 (0 LỖ HỔNG)</text>
+      <text x="985" y="140" text-anchor="middle" font-size="60" font-weight="800" fill="#FFFFFF">{total_tc}</text>
+      <text x="985" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#D7EFE3">Test Case · 6 khu chức năng</text>
+      <text x="985" y="222" text-anchor="middle" font-size="15" fill="#D7EFE3">{auto_n} tự động (Maestro)</text>
+      <text x="985" y="250" text-anchor="middle" font-size="15" fill="#D7EFE3">{tay_n} chạy tay</text>
+      <text x="985" y="278" text-anchor="middle" font-size="15" fill="#D7EFE3">{kc_n} không chạy được (ghi lý do)</text>
     </svg>"""
-    _render_svg_png(svg_funnel, ASSET_DIR / "funnel_set_cover.png", 1160, 360, transparent=True)
+    _render_svg_png(svg_flow, ASSET_DIR / "thiet_ke_test_case.png", 1160, 360, transparent=True)
 
     # Sơ đồ 7 bước kết nối dạng lộ trình cho Slide 04 trên nền tối
     svg_pipe = """
@@ -302,7 +295,7 @@ def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int) -> N
         <rect width="270" height="165" rx="16" fill="url(#cardDark)" stroke="#3D7B63" stroke-width="1.5"/>
         <circle cx="38" cy="40" r="20" fill="#2E8B67"/><text x="38" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">03</text>
         <text x="70" y="45" font-size="16" font-weight="800" fill="#fff">Thiết kế Test Case</text>
-        <text x="22" y="88" font-size="13" fill="#D7EFE3">1.043 rút còn 391 (Set Cover)</text>
+        <text x="22" y="88" font-size="13" fill="#D7EFE3">__TONG_TC__ ca · phủ 100% SRS</text>
         <text x="22" y="108" font-size="13" fill="#D7EFE3">Luật chống bịa câu mong đợi</text>
         <rect x="20" y="126" width="186" height="24" rx="12" fill="#10251E"/>
         <text x="32" y="142" font-size="11.5" font-weight="700" fill="#8FE0BC">✓ testcase.py · 0 hở phủ</text>
@@ -346,16 +339,17 @@ def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int) -> N
         <text x="32" y="146" font-size="11.5" font-weight="700" fill="#8FE0BC">✓ jira_dash &amp; kiem_slide · 0 lệch</text>
       </g>
     </svg>"""
+    svg_pipe = svg_pipe.replace("__TONG_TC__", str(total_tc))
     _render_svg_png(svg_pipe, ASSET_DIR / "pipeline_7_steps.png", 1200, 420, transparent=True)
 
 
-def ensure_assets(pass_n: int, fail_n: int, ne_n: int, total_tc: int) -> None:
+def ensure_assets(pass_n: int, fail_n: int, ne_n: int, total_tc: int, auto_n: int, tay_n: int, kc_n: int) -> None:
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     _build_backgrounds()
     _build_icons()
-    _build_infographics(pass_n, fail_n, ne_n, total_tc)
+    _build_infographics(pass_n, fail_n, ne_n, total_tc, auto_n, tay_n, kc_n)
 
 
 if __name__ == "__main__":
-    ensure_assets(190, 71, 130, 391)
+    ensure_assets(190, 71, 130, 391, 261, 108, 22)
     print("Đã sinh tài nguyên đồ họa:", len(list(ASSET_DIR.glob("*.png"))), "tệp PNG")
