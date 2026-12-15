@@ -376,7 +376,7 @@ def build_slide_19(slide: Slide, d: ProjectSummary) -> None:
 
 
 def build_slide_20(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 20: Dark Hero Finale — Lộ trình 3 ưu tiên Vòng 2 + Cảm ơn & Hỏi đáp."""
+    """Slide 20: Dark Hero Finale — Lộ trình 3 ưu tiên Vòng 2 + Cảm ơn."""
     clear_all_shapes(slide)
     add_full_bg(slide, "bg_dark_hero.jpg")
     add_chrome(slide, "PHẦN 5 · KẾT LUẬN & VÒNG 2", "Lộ trình hành động trước khi phát hành", "Ba bước ưu tiên cụ thể để đưa truyXuatNongSan từ No-Go sang sẵn sàng phát hành", 20, dark=True)
@@ -395,8 +395,7 @@ def build_slide_20(slide: Slide, d: ProjectSummary) -> None:
         add_textbox(slide, x + 0.22, 3.06, 3.44, 0.96, desc, size=12.5, color=C_MINT)
 
     add_textbox(slide, 0.58, 4.66, 12.15, 0.62, "Cảm ơn thầy cô và các bạn đã lắng nghe", size=34, bold=True, color=C_WHITE)
-    add_textbox(slide, 0.58, 5.38, 12.15, 0.42, "Mời đặt câu hỏi  ·  Tra cứu 56 Bug, 26 UC và Q&A chi tiết tại BAO_CAO_KIEM_THU.html", size=15, color=C_GOLD_LIGHT)
-    add_textbox(slide, 0.58, 5.96, 12.15, 0.36, f"Nhóm 4 thành viên: Bá Bách · Đoàn Huy · Hoàng Nam · Nam Anh   |   Dashboard: {d.dash['url']}", size=12.5, color=C_MINT)
+    add_textbox(slide, 0.58, 5.42, 12.15, 0.36, f"Nhóm 4 thành viên: Bá Bách · Đoàn Huy · Hoàng Nam · Nam Anh   |   Dashboard: {d.dash['url']}", size=12.5, color=C_MINT)
 
     add_notes(slide, (
         "Tổng kết lại, Vòng 1 đã hoàn tất trọn vẹn quy trình 7 bước với phán quyết No-Go có bằng chứng đầy đủ. "
