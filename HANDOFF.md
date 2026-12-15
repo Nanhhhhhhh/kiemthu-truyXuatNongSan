@@ -1,6 +1,6 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo riêng tư `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`, nhánh `main` và `buoc-1-4`, commit `c9cfc01`)).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo riêng tư `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`; PR #1 đã gộp vào `main` bằng merge commit `879d9c6` ngày 2026-12-16, `main` và `buoc-1-4` cùng nội dung; làm tiếp trên `main` hoặc nhánh mới từ `main`)).
 
 ## Kiểm tổng và README (2026-12-15)
 
