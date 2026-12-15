@@ -2,6 +2,12 @@
 
 Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo riêng tư `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`, nhánh `main` và `buoc-1-4`, commit `c9cfc01`)).
 
+## Kiểm tổng và README (2026-12-15)
+
+- **`python3 automation/kiem_tat_ca.py`**: một lệnh kiểm 10 mục, thoát 1 nếu có chỗ lệch. Nó chạy song song 5 lệnh `--kiem` có sẵn và `kiem_slide.py`, sinh lại báo cáo MD, báo cáo HTML và chữ slide trong bộ nhớ để so với tệp trong repo, rồi đếm độc lập Pass/Fail/NE/Bug. Thêm `--offline` thì bỏ 4 lệnh gọi API, chạy khoảng 8 giây; chạy đủ mất khoảng 9 phút, chủ yếu do API Zephyr. Lần chạy 2026-12-15 cho 10/10 OK. Đã thử sửa tay một số trong `BAO_CAO_KIEM_THU.md`: lệnh báo `LỆCH` và thoát 1.
+- **`README.md`** ở gốc repo cho người chấm: kết quả, liên kết, cấu trúc thư mục, cách kiểm lại.
+- Ba bộ sinh (`bao_cao.py`, `bao_cao_html.py`, `sinh_slide.py`) tất định: sinh lại không đổi byte nào và không đụng `presentation/assets/`.
+
 ## Bộ slide thuyết trình và báo cáo HTML chi tiết (2026-12-15)
 
 - **Template PPTX mã nguồn mở (MIT):** `presentation/templates/minimal_elegant_template.pptx` (từ `sky-awe/minimal-elegant-ppt-skill`, giấy phép ở `presentation/templates/LICENSE_minimal_elegant.txt`, tông xanh rừng `#315F4D` / `#20382F` / `#EDF2EE`, đã chuẩn hóa font sang `Arial` đủ dấu tiếng Việt).
