@@ -81,17 +81,18 @@ def kiem_noi_bo():
     return lo
 
 
+CO_BAO_CAO = all(p.exists() for p in (bao_cao.OUT, bao_cao_html.OUT_HTML, sinh_slide.OUT_PATH, sinh_slide.TEMPLATE_PATH))
+
+
 def kiem_bao_cao():
     kq = []
-    can = [bao_cao.OUT, bao_cao_html.OUT_HTML, sinh_slide.OUT_PATH, sinh_slide.TEMPLATE_PATH]
-    if not all(p.exists() for p in can):  # báo cáo và slide không nằm trên repo, chỉ có ở máy nhóm
-        lo = kiem_noi_bo()
-        return [("Không lộ chi tiết nội bộ trong repo/slide/HTML", not lo, "; ".join(lo[:5])),
-                ("Báo cáo MD/HTML và slide", True, "không có trên máy này, bỏ qua phần so với nguồn")]
+    data = collect_data()
+    if not CO_BAO_CAO:  # báo cáo và slide không nằm trên repo, chỉ có ở máy nhóm
+        kq.append(("Báo cáo MD/HTML và slide: không có trên máy này, bỏ qua phần so với nguồn", True, ""))
+        return kq + kiem_dem(data)
     md = bao_cao.render(bao_cao.load_all())
     kq.append(("BAO_CAO_KIEM_THU.md khớp nguồn", md == bao_cao.OUT.read_text(), "chạy lại automation/bao_cao.py"))
 
-    data = collect_data()
     html = bao_cao_html.render_html(data)
     kq.append(("BAO_CAO_KIEM_THU.html khớp nguồn", html == bao_cao_html.OUT_HTML.read_text(encoding="utf-8"),
                "chạy lại automation/bao_cao_html.py"))
@@ -106,7 +107,12 @@ def kiem_bao_cao():
         finally:
             sinh_slide.OUT_PATH = deck
     kq.append(("Chữ + Speaker Notes 20 slide khớp nguồn", khop, "chạy lại automation/sinh_slide.py"))
+    return kq + kiem_dem(data)
 
+
+def kiem_dem(data):
+    """Đếm độc lập từ tệp kết quả gốc, so với số bộ sinh dùng; kèm quét chi tiết nội bộ."""
+    kq = []
     ket_qua = json.loads((ROOT / "results/vong1_execution.json").read_text())
     tt = Counter("Not Executed" if c["thuc_thi"] == "tay" else ket_qua[c["ma"]]["status"] for _, _, c in load_cases())
     muc = Counter(b["priority"] for b in yaml.safe_load((ROOT / "results/bugs.yaml").read_text()).values())
@@ -124,7 +130,8 @@ def main():
     ap.add_argument("--offline", action="store_true", help="bỏ các lệnh cần gọi API Jira/Zephyr")
     a = ap.parse_args()
 
-    lenh = [(ten, args) for ten, args, can_mang in LENH if not (a.offline and can_mang)]
+    lenh = [(ten, args) for ten, args, can_mang in LENH
+            if not (a.offline and can_mang) and (CO_BAO_CAO or args[0] != "kiem_slide.py")]
     with ThreadPoolExecutor(len(lenh)) as ex:
         tuong_lai = [(ten, ex.submit(chay, args)) for ten, args in lenh]
         bao_cao_kq = kiem_bao_cao()
