@@ -1,0 +1,39 @@
+# TC-MB-NH-03-12: bấm "Hủy" ở hộp xác nhận "Báo HTX kiểm tra" thì không gửi yêu cầu, nút giữ nguyên.
+# Dấu "?" là ký tự đặc biệt của biểu thức chính quy nên nhãn nút khớp bằng "Ghi sai ngày phun.*Báo HTX kiểm tra".
+# Phải chạy TRƯỚC TC-MB-NH-03-11: ca kia gửi yêu cầu thật, sau đó nút đổi thành "Đã báo HTX kiểm tra".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+    timeout: 30000
+- tapOn: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+- extendedWaitUntil:
+    visible: "Hủy"
+    timeout: 15000
+- takeScreenshot: 01-hop-xac-nhan
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    notVisible: "Hủy"
+    timeout: 15000
+- assertVisible: "Ghi sai ngày phun.*Báo HTX kiểm tra"
+- assertNotVisible: "Đã báo HTX kiểm tra"
+- assertNotVisible: "Sản lượng.*"
+- takeScreenshot: 02-van-o-man-chan

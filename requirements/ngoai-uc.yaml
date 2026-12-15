@@ -1,0 +1,20 @@
+- khu: QT-NT
+  ma_uc: (Bài viết)
+  muc_srs: UC_CK_01 TBD02, quản trị bài viết
+  ma_muc: []
+  man:
+  - MB-NT-07
+  - MB-NT-08
+  man_goc: MB-NT-07, MB-NT-08
+  trang_thai: Chỉ xem
+  ghi_chu: Soạn bài bỏ theo phạm vi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:339
+- khu: QT-NT
+  ma_uc: Phần I mục 5
+  muc_srs: Phân quyền tổng hợp
+  ma_muc: []
+  man: []
+  man_goc: Ma trận vai trò – khu – menu
+  trang_thai: Đủ
+  ghi_chu: Quyền mặc định ở backend khớp bảng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:340

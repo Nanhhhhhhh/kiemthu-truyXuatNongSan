@@ -1,0 +1,33 @@
+# TC-MB-QL-NK04-21: Nhập đủ trường Tưới nhưng chưa tích cam kết thì không lưu và báo EX07 (UC_NK_04 EX07, BR08).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/00000000-0000-7000-8010-000000000002/00000000-0000-7000-8013-000000000003/irrigating
+- extendedWaitUntil:
+    visible: "Nhập hộ · Tưới"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Nguồn nước"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Nguồn nước"
+- extendedWaitUntil:
+    visible: "Giếng khoan"
+    timeout: 10000
+- tapOn: "Giếng khoan"
+- tapOn: "Lưu"
+- scrollUntilVisible:
+    element: "Vui lòng xác nhận cam kết trước khi lưu."
+    centerElement: true
+    timeout: 15000
+- assertVisible: "Vui lòng xác nhận cam kết trước khi lưu."
+- assertNotVisible: "Đã lưu nhật ký nhập hộ. Chờ duyệt."
+- takeScreenshot: 01-loi-chua-tich-cam-ket

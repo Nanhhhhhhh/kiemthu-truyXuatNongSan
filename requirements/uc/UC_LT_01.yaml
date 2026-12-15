@@ -1,0 +1,236 @@
+ma: UC_LT_01
+ten: Tạo lô thu hoạch
+nguon: docs/srs/srs.md:3227
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 4
+  Một phần: 3
+man:
+- ma: MB-QL-LT01
+  ten: Lô & tem
+- ma: MB-QL-LT02
+  ten: Tạo lô thu hoạch
+- ma: MB-QL-LT03
+  ten: Chi tiết lô thu hoạch
+- ma: MB-QL-LT04
+  ten: Tách, gộp, đóng gói
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Tạo lô
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-LT02
+  man_goc: LT02
+  trang_thai: Đủ
+  ghi_chu: Nút không khoá; thông báo khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:242
+- khu: QL
+  muc_srs: MF02 3a Gỡ cảnh báo
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-LT03
+  man_goc: LT03
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:243
+- khu: QL
+  muc_srs: MF02 3b Hủy lô
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-LT03
+  man_goc: LT03
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:244
+- khu: QL
+  muc_srs: AF01, AF02 Ghi đè
+  ma_muc:
+  - AF01
+  - AF02
+  man:
+  - MB-QL-LT02
+  man_goc: LT02
+  trang_thai: Một phần
+  ghi_chu: Ô tích thay khối "Ghi đè và tạo lô"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:245
+- khu: QL
+  muc_srs: AF04 Tách / gộp
+  ma_muc:
+  - AF04
+  man:
+  - MB-QL-LT01
+  man_goc: LT01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:246
+- khu: QL
+  muc_srs: MH01 thẻ thửa
+  ma_muc:
+  - MH01
+  man:
+  - MB-QL-LT02
+  man_goc: LT02
+  trang_thai: Một phần
+  ghi_chu: Thẻ thửa chỉ ở màn tạo lô
+  nguon: apps/mobile/docs/doi-chieu-srs.md:247
+- khu: QL
+  muc_srs: EX01–EX07
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  man:
+  - MB-QL-LT02
+  - MB-QL-LT03
+  man_goc: LT02, LT03
+  trang_thai: Một phần
+  ghi_chu: EX01 không có tiêu đề; bấm "Tạo lô" khi bị chặn không có phản hồi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:248
+muc_srs_chua_doi_chieu:
+- AF03
+luong_chinh:
+- ma: MF01
+  ten: Tạo lô từ thửa đã đủ cách ly
+  nguon: docs/srs/srs.md:3242
+- ma: MF02
+  ten: Xử lý lô bị cảnh báo cách ly
+  nguon: docs/srs/srs.md:3252
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Thửa còn cách ly, người dùng là Quản trị HTX
+  Xử lý hệ thống: Hiện khối báo chặn (EX01) kèm khối "Ghi đè (chỉ quản trị HTX)". Nút "Tạo lô" bị khóa
+  Điểm tiếp tục: AF02
+  nguon: docs/srs/srs.md:3266
+- ma: AF02
+  Rẽ nhánh từ: AF01
+  Điều kiện / Hành động: Quản trị HTX nhập "Lý do ghi đè", bấm "Ghi đè và tạo lô"
+  Xử lý hệ thống: Tạo lô như MF01 bước 5, ghi audit log hành động "Ghi đè chặn thu hoạch" kèm lý do, tên người thực hiện
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:3267
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Bấm "Huỷ"
+  Xử lý hệ thống: Đóng form, không lưu dữ liệu
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:3268
+- ma: AF04
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Tách / gộp lô"
+  Xử lý hệ thống: Chuyển sang màn Đóng gói & đồ thị lô
+  Điểm tiếp tục: UC_LT_02
+  nguon: docs/srs/srs.md:3269
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 3 / BR02
+  Điều kiện phát sinh: Ngày thu hoạch trước ngày được thu hoạch
+  Thông báo: 'Tiêu đề: "Không thể tạo lô — đang trong thời gian cách ly". Nội dung: "Phun [tên thuốc] ngày dd/mm + N ngày cách ly → được thu hoạch từ dd/mm/yyyy."'
+  Xử lý hệ thống: Khóa nút "Tạo lô". Quản trị HTX thấy khối ghi đè (AF01)
+  nguon: docs/srs/srs.md:3361
+  thong_bao_nguyen_van:
+  - Không thể tạo lô — đang trong thời gian cách ly
+  - Phun [tên thuốc] ngày dd/mm + N ngày cách ly → được thu hoạch từ dd/mm/yyyy.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 3, 4
+  Điều kiện phát sinh: Thiếu hoặc sai thửa, ngày thu hoạch, sản lượng
+  Thông báo: '"Vui lòng chọn thửa." / "Ngày thu hoạch không hợp lệ." / "Sản lượng phải lớn hơn 0."'
+  Xử lý hệ thống: Báo dưới trường lỗi, giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:3362
+  thong_bao_nguyen_van:
+  - Vui lòng chọn thửa.
+  - Ngày thu hoạch không hợp lệ.
+  - Sản lượng phải lớn hơn 0.
+- ma: EX03
+  Rẽ nhánh từ: AF02
+  Điều kiện phát sinh: Ghi đè khi chưa nhập lý do
+  Thông báo: '"Vui lòng nhập lý do ghi đè."'
+  Xử lý hệ thống: Không tạo lô
+  nguon: docs/srs/srs.md:3363
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do ghi đè.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – bước 4, AF02, MF02
+  Điều kiện phát sinh: Người không có quyền gửi thao tác (kể cả gửi trực tiếp, không qua giao diện)
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối, không đổi dữ liệu
+  nguon: docs/srs/srs.md:3364
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX05
+  Rẽ nhánh từ: MF02 – bước 3a
+  Điều kiện phát sinh: Gỡ cảnh báo khi chưa nhập lý do
+  Thông báo: '"Vui lòng nhập lý do gỡ cảnh báo."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:3365
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do gỡ cảnh báo.
+- ma: EX06
+  Rẽ nhánh từ: MF02 – bước 3b / BR08
+  Điều kiện phát sinh: Hủy lô đã tách, đã gộp hoặc đã đóng gói
+  Thông báo: '"Không thể hủy lô đã tách, gộp hoặc đóng gói."'
+  Xử lý hệ thống: Từ chối
+  nguon: docs/srs/srs.md:3366
+  thong_bao_nguyen_van:
+  - Không thể hủy lô đã tách, gộp hoặc đóng gói.
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 1, 5
+  Điều kiện phát sinh: Lỗi tải hoặc lưu dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." / "Không lưu được lô. Vui lòng thử lại."'
+  Xử lý hệ thống: Hiện nút "Thử lại"; không tạo lô dở dang
+  nguon: docs/srs/srs.md:3367
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Không lưu được lô. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Hiển thị thẻ thửa
+  Quy tắc / Kết quả xử lý: 'Thửa có vụ đang chạy, ngày hôm nay trước ngày được thu hoạch (BR-C01): nhãn "Đang cách ly", ghi lần phun quyết định, thời gian cách ly, "Còn N ngày", "thu hoạch từ dd/mm". Ngược lại: nhãn "Sẵn sàng", ghi "Phun gần nhất dd/mm · đã đủ cách ly". "Ngày hôm nay" là ngày demo (NFR08)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3275
+- ma: BR02
+  Điều kiện / Sự kiện: Ngày thu hoạch trước ngày được thu hoạch của thửa
+  Quy tắc / Kết quả xử lý: Chặn tạo lô theo BR-C02. Cách đếm ngày theo TBD-C01
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:3276
+- ma: BR03
+  Điều kiện / Sự kiện: Lần phun đang chờ duyệt
+  Quy tắc / Kết quả xử lý: Vẫn tính vào BR02 theo BR-C04
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:3277
+- ma: BR04
+  Điều kiện / Sự kiện: Ghi đè chặn
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX. "Lý do ghi đè" bắt buộc. Ghi audit log (BR-C08). Lô tạo bằng ghi đè vẫn không chọn được để đóng gói tới ngày được thu hoạch (UC_LT_02)
+  Ngoại lệ: EX03, EX04
+  nguon: docs/srs/srs.md:3278
+- ma: BR05
+  Điều kiện / Sự kiện: Lô tạo thành công
+  Quy tắc / Kết quả xử lý: Mã lô do hệ thống sinh, không trùng trong đơn vị. Lô gắn với đúng một thửa–vụ. Lô là bản ghi sản xuất, không sửa, không xóa (BR-C05)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3279
+- ma: BR06
+  Điều kiện / Sự kiện: Lô bị cảnh báo cách ly
+  Quy tắc / Kết quả xử lý: Nhãn đỏ "Cảnh báo cách ly". Không được đóng gói, không được kích hoạt tem (BR-C03). Quản trị HTX được thông báo (kênh xem TBD03)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3280
+- ma: BR07
+  Điều kiện / Sự kiện: Gỡ cảnh báo
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX. Lý do bắt buộc. Ghi audit log (BR-C08)
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:3281
+- ma: BR08
+  Điều kiện / Sự kiện: Hủy lô
+  Quy tắc / Kết quả xử lý: 'Chỉ Quản trị HTX. Chỉ hủy lô chưa tách, chưa gộp, chưa đóng gói. Lô đã đóng gói bị cảnh báo: xử lý theo TBD04'
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:3282
+- ma: BR09
+  Điều kiện / Sự kiện: Hiển thị số liệu
+  Quy tắc / Kết quả xử lý: Ngày, số theo BR-C13. Sản lượng đơn vị kg
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3283

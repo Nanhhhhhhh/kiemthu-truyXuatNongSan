@@ -1,0 +1,28 @@
+# TC-MB-QL-NK01-07: Vai trò Chỉ xem không vào được dữ liệu tab Nhật ký và Lô & tem (UC_NK_03 EX06, CH-QL-10).
+# Chụp đủ 3 ảnh để ghi nhận thanh tab có ẩn hay vẫn hiện tab theo quyền (chốt CH-QL-10).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "chixem@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- takeScreenshot: 01-thanh-tab-chi-xem
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 15000
+- assertNotVisible: "Chờ duyệt.*"
+- assertNotVisible: "Nhập hộ"
+- takeScreenshot: 02-tab-nhat-ky-chi-xem
+- tapOn: "Lô & tem"
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 15000
+- assertNotVisible: "Tạo lô"
+- assertNotVisible: "Lô thu hoạch"
+- takeScreenshot: 03-tab-lo-tem-chi-xem

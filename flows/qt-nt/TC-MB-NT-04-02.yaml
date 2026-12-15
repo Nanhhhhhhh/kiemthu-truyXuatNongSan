@@ -1,0 +1,56 @@
+# TC-MB-NT-04-02: ngừng dùng một thuốc BVTV dùng chung sau khi xác nhận -> hiện câu "Đã ngừng dùng" kèm tên,
+# thẻ đổi sang nhãn "Ngừng dùng", nút đổi thành "Dùng lại".
+# Tiền điều kiện và hậu điều kiện đảm bảo [Tên thuốc A] (00000000-0000-7000-8001-000000000001) luôn được bật lại
+# qua api.js (VIEC: bat-vat-tu-chung).
+# App hiện báo "Đã lưu." thay cho "Đã ngừng dùng [tên mục]." (ghi_chu: dự kiến Fail về câu chữ).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: bat-vat-tu-chung
+        VAT_TU: "00000000-0000-7000-8001-000000000001"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: bat-vat-tu-chung
+      VAT_TU: "00000000-0000-7000-8001-000000000001"
+- assertTrue: ${output.active == true}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Danh mục"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV"
+    timeout: 20000
+- tapOn: "Thuốc BVTV"
+- extendedWaitUntil:
+    visible: "Ngừng dùng"
+    timeout: 20000
+- tapOn:
+    text: "Ngừng dùng"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mục không còn trong danh sách chọn của các đơn vị. Dữ liệu đã ghi vẫn giữ tên mục."
+    timeout: 10000
+- assertVisible: "Mục không còn trong danh sách chọn của các đơn vị. Dữ liệu đã ghi vẫn giữ tên mục."
+- takeScreenshot: 01-hop-xac-nhan-ngung-dung
+- tapOn: "Ngừng dùng"
+- extendedWaitUntil:
+    visible: "OK"
+    timeout: 15000
+- takeScreenshot: 02-thong-bao-sau-ngung-dung
+- assertVisible: "Đã ngừng dùng.*"
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Dùng lại"
+    timeout: 15000
+- assertVisible: "Ngừng dùng"
+- assertVisible: "Dùng lại"
+- takeScreenshot: 03-the-da-ngung-dung

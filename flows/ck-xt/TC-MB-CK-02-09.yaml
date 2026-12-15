@@ -1,0 +1,23 @@
+# TC-MB-CK-02-09: màn quét / màn nhập mã có nút "Xem ví dụ kết quả tem không hợp lệ" mở trang mẫu.
+# Đặc tả mobile ghi chưa làm; flow tìm nút ở cả hai màn. "Không ghi lượt quét mới" kiểm ngoài flow (scan_log).
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "quet"
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 15000
+- takeScreenshot: 01-man-quet
+- openLink: exp://127.0.0.1:${METRO}/--/tra-cuu
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 10000
+- takeScreenshot: 02-man-nhap-ma
+- scrollUntilVisible:
+    element: "Xem ví dụ kết quả tem không hợp lệ"
+    timeout: 10000
+- tapOn: "Xem ví dụ kết quả tem không hợp lệ"
+- assertVisible: "Con tem này không xác thực được"
+- takeScreenshot: 03-trang-mau

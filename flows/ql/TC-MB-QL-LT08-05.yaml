@@ -1,0 +1,33 @@
+# TC-MB-QL-LT08-05: Tạo đợt tem serial nhưng không chọn sản phẩm thì báo EX01 "Vui lòng chọn sản phẩm." (UC_LT_03 EX01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/tao
+- extendedWaitUntil:
+    visible: "Chọn sản phẩm"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Số lượng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số lượng"
+- inputText: "10"
+- hideKeyboard
+- tapOn:
+    text: "Tạo đợt tem"
+    index: 1
+- scrollUntilVisible:
+    element: "Vui lòng chọn sản phẩm."
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng chọn sản phẩm."
+- assertNotVisible: "Đã tạo đợt tem.*"
+- takeScreenshot: 01-loi-thieu-san-pham-dot-tem

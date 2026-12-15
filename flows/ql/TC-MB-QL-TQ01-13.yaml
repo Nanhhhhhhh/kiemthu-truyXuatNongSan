@@ -1,0 +1,29 @@
+# TC-MB-QL-TQ01-13: Mục Đang cách ly có nút "Chi tiết" mở màn Lô thu hoạch tại thửa B-11 (UC_CK_05 AF03).
+# Dự kiến Fail theo đặc tả mobile: mục "Đang cách ly" chỉ hiện dòng chữ, chưa có nút "Chi tiết".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Đang cách ly.*"
+    centerElement: true
+    timeout: 25000
+- scrollUntilVisible:
+    element: ".*B-11.*"
+    centerElement: true
+    timeout: 15000
+- takeScreenshot: 01-muc-dang-cach-ly
+- tapOn: "Chi tiết"
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- assertVisible: "Lô thu hoạch"
+- assertVisible: ".*B-11.*"
+- takeScreenshot: 02-lo-tai-thua-b11

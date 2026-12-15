@@ -1,0 +1,55 @@
+# TC-MB-SX-12-10: Bấm Hủy khi đã nhập vật tư thì hỏi bỏ thay đổi; Ở lại giữ form, Bỏ thay đổi về danh sách.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu
+- extendedWaitUntil:
+    visible: "Thêm vật tư"
+    timeout: 30000
+- tapOn: "Thêm vật tư"
+- extendedWaitUntil:
+    visible: "Tên thương mại"
+    timeout: 20000
+- tapOn:
+    text: "Tên thương mại"
+    index: 1
+- inputText: "Thuốc Bỏ Dở"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Hủy"
+    timeout: 15000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Ở lại"
+    timeout: 15000
+- takeScreenshot: 01-hoi-bo-thay-doi
+- assertVisible: "Bạn có thay đổi chưa lưu. Bỏ thay đổi.*"
+- tapOn: "Ở lại"
+- scrollUntilVisible:
+    element: "Thuốc Bỏ Dở"
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 02-sau-khi-o-lai
+- assertVisible: "Thuốc Bỏ Dở"
+- scrollUntilVisible:
+    element: "Hủy"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Bỏ thay đổi"
+    timeout: 15000
+- tapOn: "Bỏ thay đổi"
+- extendedWaitUntil:
+    visible: "Thêm vật tư"
+    timeout: 20000
+- takeScreenshot: 03-ve-danh-sach
+- assertNotVisible: "Thuốc Bỏ Dở"

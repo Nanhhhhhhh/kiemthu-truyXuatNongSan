@@ -1,0 +1,119 @@
+{
+  "id": "10034",
+  "name": "TXNS – Dashboard Kiểm thử App Mobile truyXuatNongSan",
+  "url": "https://nanhyeager.atlassian.net/jira/dashboards/10034",
+  "layout": "BA",
+  "project_id": "10003",
+  "filters": {
+    "TXNS - BUG Tất cả": "10039",
+    "TXNS - BUG Mức High (Major)": "10040",
+    "TXNS - BUG Mức High & Medium": "10041",
+    "TXNS - Story Yêu cầu (UC)": "10042"
+  },
+  "gadgets": [
+    {
+      "id": 10087,
+      "title": "Tổng quan · Bảng điểm chất lượng Cycle TXNS-R1",
+      "col": 0,
+      "row": 0,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10088,
+      "title": "Rủi ro · Bug mức High (Major) chặn phát hành",
+      "col": 0,
+      "row": 1,
+      "color": "red",
+      "forge": false
+    },
+    {
+      "id": 10089,
+      "title": "Khu vực · Kết quả thực thi theo 6 Component",
+      "col": 0,
+      "row": 2,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10090,
+      "title": "Rủi ro · Ma trận Bug theo Khu vực × Mức độ",
+      "col": 0,
+      "row": 3,
+      "color": "red",
+      "forge": false
+    },
+    {
+      "id": 10091,
+      "title": "Độ phủ · Truy vết kết quả 25 UC + CHUNG",
+      "col": 0,
+      "row": 4,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10092,
+      "title": "Tra cứu · Toàn bộ Bug Vòng 1 (ưu tiên High → Low)",
+      "col": 0,
+      "row": 5,
+      "color": "gray",
+      "forge": false
+    },
+    {
+      "id": 10093,
+      "title": "Tổng quan · Tiến độ thực thi Vòng 1",
+      "col": 1,
+      "row": 0,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10094,
+      "title": "Rủi ro · Phân bổ Bug theo Mức độ (Priority = Severity)",
+      "col": 1,
+      "row": 1,
+      "color": "red",
+      "forge": false
+    },
+    {
+      "id": 10095,
+      "title": "Tiến độ · Hoàn thành thực thi theo ngày (08–13/12)",
+      "col": 1,
+      "row": 2,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10096,
+      "title": "Chất lượng · Kết quả theo Độ ưu tiên Test Case",
+      "col": 1,
+      "row": 3,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10097,
+      "title": "Thành viên · Kết quả thực thi theo Owner",
+      "col": 1,
+      "row": 4,
+      "color": "blue",
+      "forge": true
+    },
+    {
+      "id": 10098,
+      "title": "Thành viên · Ma trận Bug theo Thành viên × Mức độ",
+      "col": 1,
+      "row": 5,
+      "color": "gray",
+      "forge": false
+    },
+    {
+      "id": 10099,
+      "title": "Thành viên · Effort Ước lượng vs Thực tế",
+      "col": 1,
+      "row": 6,
+      "color": "gray",
+      "forge": true
+    }
+  ]
+}

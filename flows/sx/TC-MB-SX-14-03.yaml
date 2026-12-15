@@ -1,0 +1,35 @@
+# TC-MB-SX-14-03: Quy trình chuẩn của nền tảng chỉ xem, không có thao tác soạn hay lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/quy-trinh
+- extendedWaitUntil:
+    visible: "Chỉ xem quy trình, các bước và biểu mẫu."
+    timeout: 30000
+- scrollUntilVisible:
+    element: ".*chuẩn dùng chung.*"
+    timeout: 15000
+- tapOn: ".*chuẩn dùng chung.*"
+- extendedWaitUntil:
+    visible: "Dùng chung · Chỉ xem"
+    timeout: 30000
+- takeScreenshot: 01-chi-tiet-quy-trinh-chuan
+- assertVisible: "Dùng chung · Chỉ xem"
+- assertNotVisible: ".*Thêm bước.*"
+- assertNotVisible: "Thêm trường"
+- assertNotVisible: "Lưu quy trình"
+- scrollUntilVisible:
+    element: "Biểu mẫu.*"
+    timeout: 15000
+- takeScreenshot: 02-bieu-mau-quy-trinh-chuan
+- assertNotVisible: ".*Thêm bước.*"
+- assertNotVisible: "Thêm trường"
+- assertNotVisible: "Lưu quy trình"

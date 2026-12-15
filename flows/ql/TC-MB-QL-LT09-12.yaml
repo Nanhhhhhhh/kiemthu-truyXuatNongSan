@@ -1,0 +1,29 @@
+# TC-MB-QL-LT09-12: Xem trước tem đợt 1.800 tem hiện đủ sản phẩm, "Lô [mã lô] · HSD [ngày]", mã QR, URL có s và câu giải thích tham số s (UC_LT_03 MF04, BR09).
+# Dự kiến Fail theo đặc tả mobile: chưa làm câu giải thích tham số s dưới URL và tách Lô / HSD thành hai dòng.
+# Nên chạy TRƯỚC TC-MB-QL-LT09-05.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/${output.dot1800Id}?code=${output.dot1800Code}
+- extendedWaitUntil:
+    visible: "Xem trước tem"
+    timeout: 25000
+- scrollUntilVisible:
+    element: ".*s=.*"
+    centerElement: true
+    timeout: 20000
+- takeScreenshot: 01-xem-truoc-tem
+- assertVisible: "Lô .* · HSD .*"
+- assertVisible: ".*tham số s.*"

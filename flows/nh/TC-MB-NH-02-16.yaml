@@ -1,0 +1,67 @@
+# TC-MB-NH-02-16: khi mọi thuốc BVTV đơn vị dùng được đã bị chuyển sang Cấm thì biểu mẫu Phun thuốc phải báo
+# EX03, danh sách thuốc trống và không lưu được. Tiền điều kiện dựng qua API danh mục (flows/_chung/api.js,
+# VIEC: cam-het-thuoc cho [Tên thuốc A], B, D dùng chung và C, F riêng của đơn vị); hậu điều kiện trả lại
+# trạng thái gốc của seed. Chuyển sang Cấm thì máy chủ xóa thời gian cách ly, nên api.js ghi sẵn giá trị gốc.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: mo-lai-thuoc
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: cam-het-thuoc
+- assertTrue: ${output.conPhep == 0}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Phun thuốc"
+# Biểu mẫu Phun thuốc dài hơn một màn 320×640: nút "Lưu nhật ký" nằm dưới mép, nên chờ ô đầu tiên.
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 30000
+- assertVisible: "Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX."
+- takeScreenshot: 01-bieu-mau-bao-thieu-thuoc
+# Danh sách thuốc trống: mở tấm chọn, không còn dòng thuốc nào (mọi dòng đều có đuôi "được phép" hoặc
+# "hạn chế (hữu cơ)"), chỉ còn tiêu đề và nút Đóng.
+- tapOn: "Thuốc sử dụng"
+- extendedWaitUntil:
+    visible: "Đóng"
+    timeout: 10000
+- assertNotVisible: ".*Cách ly.*"
+- takeScreenshot: 02-danh-sach-thuoc-trong
+- tapOn: "Đóng"
+- tapOn: "Liều lượng"
+- inputText: "100"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Nước.*"
+    timeout: 10000
+- tapOn: "Nước.*"
+- inputText: "64"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu nhật ký"
+    timeout: 10000
+- tapOn: "Lưu nhật ký"
+- extendedWaitUntil:
+    visible: "Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX."
+    timeout: 15000
+- assertVisible: "Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX."
+- assertNotVisible: "Đã lưu nhật ký"
+- takeScreenshot: 03-khong-luu-duoc

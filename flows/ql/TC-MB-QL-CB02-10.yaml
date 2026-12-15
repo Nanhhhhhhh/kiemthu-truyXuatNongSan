@@ -1,0 +1,32 @@
+# TC-MB-QL-CB02-10: Cảnh báo chữ ký không hợp lệ (HTX B) hiện đủ "Chữ ký không hợp lệ", "URL quét gần nhất", "Lý do chữ ký sai" (UC_LT_04 AF03, BR02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-b.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao
+- extendedWaitUntil:
+    visible: "Chữ ký không hợp lệ.*"
+    timeout: 25000
+- tapOn: "Chữ ký không hợp lệ.*"
+- extendedWaitUntil:
+    visible: "Loại cảnh báo"
+    timeout: 20000
+- assertVisible: "Chữ ký không hợp lệ"
+- scrollUntilVisible:
+    element: "Lý do chữ ký sai"
+    centerElement: true
+    timeout: 15000
+- assertVisible: "Lý do chữ ký sai"
+- scrollUntilVisible:
+    element: "URL quét gần nhất"
+    centerElement: true
+    timeout: 15000
+- assertVisible: "URL quét gần nhất"
+- takeScreenshot: 01-chi-tiet-canh-bao-chu-ky-sai

@@ -1,0 +1,40 @@
+# TC-MB-CK-01-22: nông hộ đăng xuất ở mục "Tôi" → phiên kết thúc, app về màn Đăng nhập; deep link /nong-dan
+# không mở lại khu nông dân. Tiền điều kiện đăng nhập bằng đăng nhập nhanh (nongho@htx-demo.local), như ca ghi.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Trang chính"
+    timeout: 20000
+- tapOn: "Tôi"
+- extendedWaitUntil:
+    visible: "Đăng xuất"
+    timeout: 10000
+- takeScreenshot: 01-muc-toi
+- tapOn: "Đăng xuất"
+# Hộp thoại xác nhận: tiêu đề và nút cùng chữ "Đăng xuất"; nút xác nhận là nút dương của AlertDialog
+- tapOn:
+    id: "android:id/button1"
+# Màn đích sau đăng xuất: ghi lại rồi kiểm sau cùng, để một lần chạy cho biết cả phần deep link /nong-dan
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 02-sau-dang-xuat
+- evalScript: ${output.veDangNhap = false}
+- runFlow:
+    when:
+      visible: "Chọn vai trò của bạn để tiếp tục."
+    commands:
+      - evalScript: ${output.veDangNhap = true}
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertNotVisible: "Trang chính"
+- assertNotVisible: "Tôi"
+- takeScreenshot: 03-mo-lai-nong-dan
+# Màn Đăng nhập (MF03 bước 3), nhận ra qua dòng phụ "Chọn vai trò của bạn để tiếp tục."
+- assertTrue: ${output.veDangNhap}

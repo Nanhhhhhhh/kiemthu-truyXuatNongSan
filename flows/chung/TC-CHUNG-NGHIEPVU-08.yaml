@@ -1,0 +1,82 @@
+# TC-CHUNG-NGHIEPVU-08: thuốc BVTV trạng thái Cấm ([Tên thuốc E] trong seed R__seed_dev_danh_muc.sql) không hiện
+# trong ô chọn khi nông hộ ghi nhật ký (MB-NH-02) và khi cán bộ kỹ thuật nhập hộ (MB-QL-NK04); Danh mục vật tư
+# (MB-SX-10) vẫn liệt kê [Tên thuốc E] kèm trạng thái "Cấm sử dụng".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Nông hộ mở Ghi nhật ký bước Phun thuốc → mở ô chọn thuốc → không có [Tên thuốc E]
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "Phun thuốc"
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 30000
+- tapOn: "Thuốc sử dụng"
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 15000
+- assertNotVisible: ".*Tên thuốc E.*"
+- takeScreenshot: 01-nong-ho-khong-co-thuoc-cam
+- tapOn: "Đóng"
+
+# 2. Cán bộ kỹ thuật mở Nhập hộ nhật ký bước Phun thuốc → mở ô chọn thuốc → không có [Tên thuốc E]
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- tapOn: "Chọn…"
+- extendedWaitUntil:
+    visible: "Hoàng Văn Nông Hộ"
+    timeout: 15000
+- tapOn: "Hoàng Văn Nông Hộ"
+- extendedWaitUntil:
+    visible: "Thửa – vụ.*"
+    timeout: 15000
+- tapOn: "Chọn…"
+- extendedWaitUntil:
+    visible: "A-04 · Vụ Đông Xuân 2026"
+    timeout: 15000
+- tapOn: "A-04 · Vụ Đông Xuân 2026"
+- scrollUntilVisible:
+    element: "Phun thuốc BVTV"
+    timeout: 15000
+- tapOn: "Phun thuốc BVTV"
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 20000
+- tapOn: "Chọn…"
+- extendedWaitUntil:
+    visible: ".*Tên thuốc A.*"
+    timeout: 15000
+- assertNotVisible: ".*Tên thuốc E.*"
+- takeScreenshot: 02-nhap-ho-khong-co-thuoc-cam
+- tapOn: "Đóng"
+
+# 3. Cán bộ kỹ thuật mở Danh mục vật tư → vẫn thấy [Tên thuốc E] kèm trạng thái "Cấm sử dụng"
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu
+- extendedWaitUntil:
+    visible: "Danh mục vật tư"
+    timeout: 20000
+- assertVisible: "Danh mục vật tư"
+- scrollUntilVisible:
+    element: ".*Tên thuốc E.*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Cấm sử dụng"
+    timeout: 10000
+- assertVisible: "Cấm.*"
+- takeScreenshot: 03-danh-muc-vat-tu-co-thuoc-cam

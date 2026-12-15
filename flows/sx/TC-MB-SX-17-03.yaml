@@ -1,0 +1,51 @@
+# TC-MB-SX-17-03: Lưu sản phẩm mới xong phải mở khóa thêm chứng nhận, kiểm nghiệm ngay cho sản phẩm đó (SRS AF02).
+# Giải phóng GTIN 96385074 ở đầu ca nếu lần chạy trước đã tạo để ca tái hiện đúng bước sau khi lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: giai-phong-gtin
+      GTIN: "96385074"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm"
+    timeout: 30000
+- tapOn: "Thêm sản phẩm"
+- extendedWaitUntil:
+    visible: "Tên sản phẩm"
+    timeout: 20000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- inputText: "Bưởi Lưu Xong"
+- hideKeyboard
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: "96385074"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 20000
+- tapOn: "Lưu sản phẩm"
+- extendedWaitUntil:
+    visible: "Đã lưu sản phẩm."
+    timeout: 20000
+- takeScreenshot: 01-hop-thoai-da-luu
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm|Kết quả kiểm nghiệm"
+    timeout: 20000
+- takeScreenshot: 02-man-sau-khi-luu
+- assertVisible: "Kết quả kiểm nghiệm"
+- assertVisible: "Chứng nhận"

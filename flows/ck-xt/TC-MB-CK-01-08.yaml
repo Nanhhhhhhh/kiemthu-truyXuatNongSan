@@ -1,0 +1,23 @@
+# TC-MB-CK-01-08: từ Trang chủ bấm "Quét tem QR" → màn "Quét tem" có khung camera và dòng hướng dẫn.
+# Tiền điều kiện quyền camera: Expo Go cấp quyền theo từng dự án; đã bấm "Cho phép dùng camera" → ALLOW một lần
+# sau M up (evidence/mobile/ck-xt/cap-quyen-camera.png). Khung camera kiểm bằng mắt trên ảnh.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Quét tem QR"
+    timeout: 15000
+- tapOn: "Quét tem QR"
+- extendedWaitUntil:
+    visible: "Đưa mã QR trên tem vào trong khung"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Đang mở camera…"
+    timeout: 10000
+- assertVisible: "Quét tem"
+- assertVisible: "Đưa mã QR trên tem vào trong khung"
+- takeScreenshot: 01-man-quet-camera

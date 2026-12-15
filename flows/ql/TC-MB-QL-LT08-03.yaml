@@ -1,0 +1,51 @@
+# TC-MB-QL-LT08-03: Tạo đợt tem serial chọn sẵn lô sản phẩm A-05 thì đợt vẫn ở "Đã tạo", chưa gán lô (UC_LT_03 AF02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/tao
+- extendedWaitUntil:
+    visible: "Chọn sản phẩm"
+    timeout: 25000
+- tapOn: "Chọn sản phẩm"
+- extendedWaitUntil:
+    visible: "Bưởi da xanh · 8931234560010"
+    timeout: 15000
+- tapOn: "Bưởi da xanh · 8931234560010"
+- tapOn: "— Chưa chọn lô —"
+- extendedWaitUntil:
+    visible: "${output.loSpA05Code}.*"
+    timeout: 15000
+- tapOn: "${output.loSpA05Code}.*"
+- scrollUntilVisible:
+    element: "Số lượng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số lượng"
+- inputText: "50"
+- hideKeyboard
+- takeScreenshot: 01-nhap-serial-chon-san-lo
+- tapOn:
+    text: "Tạo đợt tem"
+    index: 1
+- extendedWaitUntil:
+    visible: "Đã tạo đợt tem.*"
+    timeout: 25000
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Đã tạo"
+    timeout: 20000
+- assertVisible: "Đã tạo"
+- assertNotVisible: "Đã gán lô"
+- takeScreenshot: 02-chi-tiet-dot-serial-da-tao

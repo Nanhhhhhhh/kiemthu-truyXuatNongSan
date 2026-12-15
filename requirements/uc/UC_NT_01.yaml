@@ -1,0 +1,461 @@
+ma: UC_NT_01
+ten: Đăng nhập, đăng xuất, quên mật khẩu
+nguon: docs/srs/srs.md:299
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 9
+  Một phần: 7
+  Chưa làm: 1
+  Bỏ: 1
+  (ngoài phạm vi tệp này): 1
+man:
+- ma: MB-CK-01
+  ten: Trang chủ
+- ma: MB-NH-08
+  ten: Tôi
+- ma: MB-NT-09
+  ten: Tôi (quản trị nền tảng)
+- ma: MB-XT-01
+  ten: Đăng nhập
+- ma: MB-XT-02
+  ten: Quên mật khẩu
+- ma: MB-XT-03
+  ten: Đặt lại mật khẩu
+- ma: MB-XT-06
+  ten: Hộp thư giả lập
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 Cán bộ đăng nhập
+  ma_muc:
+  - MF01
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:80
+- khu: CK-XT
+  muc_srs: MF02 Nông hộ OTP
+  ma_muc:
+  - MF02
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: Một ô OTP
+  nguon: apps/mobile/docs/doi-chieu-srs.md:81
+- khu: CK-XT
+  muc_srs: MF03 Đăng xuất
+  ma_muc:
+  - MF03
+  man:
+  - MB-CK-01
+  man_goc: MB-CK-01 (và các khu)
+  trang_thai: Một phần
+  ghi_chu: Về Trang chủ, không về Đăng nhập
+  nguon: apps/mobile/docs/doi-chieu-srs.md:82
+- khu: CK-XT
+  muc_srs: MF04 Quên mật khẩu
+  ma_muc:
+  - MF04
+  man:
+  - MB-XT-02
+  - MB-XT-03
+  man_goc: MB-XT-02, MB-XT-03
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:83
+- khu: CK-XT
+  muc_srs: AF01 Quản trị nền tảng
+  ma_muc:
+  - AF01
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: Vào `/nen-tang`
+  nguon: apps/mobile/docs/doi-chieu-srs.md:84
+- khu: CK-XT
+  muc_srs: AF02 Đổi số điện thoại
+  ma_muc:
+  - AF02
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:85
+- khu: CK-XT
+  muc_srs: AF03 Đổi tab
+  ma_muc:
+  - AF03
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:86
+- khu: CK-XT
+  muc_srs: AF04 Đăng ký thí điểm từ Login
+  ma_muc:
+  - AF04
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: Chỉ có ở Trang chủ
+  nguon: apps/mobile/docs/doi-chieu-srs.md:87
+- khu: CK-XT
+  muc_srs: AF05 Trang chủ từ Login
+  ma_muc:
+  - AF05
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Dùng nút quay lại
+  nguon: apps/mobile/docs/doi-chieu-srs.md:88
+- khu: CK-XT
+  muc_srs: AF06 OTP hết hạn
+  ma_muc:
+  - AF06
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:89
+- khu: CK-XT
+  muc_srs: AF07 Nông hộ đăng xuất
+  ma_muc:
+  - AF07
+  man: []
+  man_goc: Khu nông dân
+  trang_thai: (ngoài phạm vi tệp này)
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:90
+- khu: CK-XT
+  muc_srs: AF08 Đã có phiên mở Login
+  ma_muc:
+  - AF08
+  man:
+  - MB-CK-01
+  man_goc: MB-CK-01
+  trang_thai: Một phần
+  ghi_chu: Route bị chặn; vào Trang chủ có nút "Vào khu làm việc"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:91
+- khu: CK-XT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man:
+  - MB-XT-01
+  - MB-XT-02
+  - MB-XT-03
+  man_goc: MB-XT-01, 02, 03
+  trang_thai: Một phần
+  ghi_chu: Số điện thoại trống hiện EX06
+  nguon: apps/mobile/docs/doi-chieu-srs.md:92
+- khu: CK-XT
+  muc_srs: EX02–EX05, EX07–EX10, EX13
+  ma_muc:
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX07
+  - EX08
+  - EX09
+  - EX10
+  - EX13
+  man:
+  - MB-XT-01
+  - MB-XT-03
+  man_goc: MB-XT-01, 03
+  trang_thai: Đủ
+  ghi_chu: Câu do máy chủ trả
+  nguon: apps/mobile/docs/doi-chieu-srs.md:93
+- khu: CK-XT
+  muc_srs: EX06, EX11
+  ma_muc:
+  - EX06
+  - EX11
+  man:
+  - MB-XT-01
+  - MB-XT-02
+  man_goc: MB-XT-01, 02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:94
+- khu: CK-XT
+  muc_srs: EX12 Đường dẫn hết hạn
+  ma_muc:
+  - EX12
+  man:
+  - MB-XT-03
+  man_goc: MB-XT-03
+  trang_thai: Một phần
+  ghi_chu: Không có "Gửi lại hướng dẫn"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:95
+- khu: CK-XT
+  muc_srs: EX14 Hai ô không khớp
+  ma_muc:
+  - EX14
+  man:
+  - MB-XT-03
+  man_goc: MB-XT-03
+  trang_thai: Một phần
+  ghi_chu: Không xóa ô nhập lại
+  nguon: apps/mobile/docs/doi-chieu-srs.md:96
+- khu: CK-XT
+  muc_srs: EX15 Mất kết nối
+  ma_muc:
+  - EX15
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01–04
+  trang_thai: Một phần
+  ghi_chu: Câu đúng; offline có thể treo
+  nguon: apps/mobile/docs/doi-chieu-srs.md:97
+- khu: CK-XT
+  muc_srs: BR10 Khóa khi đang có phiên
+  ma_muc:
+  - BR10
+  man: []
+  man_goc: Điều hướng và phiên
+  trang_thai: Một phần
+  ghi_chu: Bị đẩy ra khỏi khu, không về Login, không thông báo
+  nguon: apps/mobile/docs/doi-chieu-srs.md:98
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Cán bộ đăng nhập bằng mật khẩu
+  nguon: docs/srs/srs.md:316
+- ma: MF02
+  ten: Nông hộ đăng nhập bằng OTP
+  nguon: docs/srs/srs.md:325
+- ma: MF03
+  ten: Đăng xuất
+  nguon: docs/srs/srs.md:335
+- ma: MF04
+  ten: Quên mật khẩu
+  nguon: docs/srs/srs.md:343
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 4
+  Điều kiện / Hành động: Tài khoản là Quản trị nền tảng
+  Xử lý hệ thống: Chuyển tới màn QuanTriNenTang
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:358
+- ma: AF02
+  Rẽ nhánh từ: MF02 – bước 4
+  Điều kiện / Hành động: Bấm "Đổi số điện thoại"
+  Xử lý hệ thống: Quay về trạng thái nhập số điện thoại, giữ số đã nhập; mã OTP đã gửi hết hiệu lực
+  Điểm tiếp tục: MF02 – bước 2
+  nguon: docs/srs/srs.md:359
+- ma: AF03
+  Rẽ nhánh từ: MF01, MF02 – bất kỳ bước
+  Điều kiện / Hành động: Đổi tab "Cán bộ HTX" / "Nông hộ"
+  Xử lý hệ thống: Xóa dữ liệu đã nhập ở tab cũ; tab "Nông hộ" luôn mở ở trạng thái nhập số điện thoại
+  Điểm tiếp tục: MF01 – bước 1 / MF02 – bước 1
+  nguon: docs/srs/srs.md:360
+- ma: AF04
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm "Đăng ký thí điểm"
+  Xử lý hệ thống: Chuyển sang UC_NT_04
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:361
+- ma: AF05
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm "Trang chủ" hoặc logo
+  Xử lý hệ thống: Chuyển tới màn TrangChu
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:362
+- ma: AF06
+  Rẽ nhánh từ: MF02 – bước 4
+  Điều kiện / Hành động: Mã OTP hết hạn (EX09)
+  Xử lý hệ thống: Người dùng bấm "Đổi số điện thoại" rồi "Nhận mã OTP" để nhận mã mới
+  Điểm tiếp tục: MF02 – bước 2
+  nguon: docs/srs/srs.md:363
+- ma: AF07
+  Rẽ nhánh từ: MF03 – bước 1
+  Điều kiện / Hành động: Nông hộ đăng xuất trên điện thoại
+  Xử lý hệ thống: Đăng xuất từ mục "Tôi" ở thanh điều hướng dưới màn NongHo (TBD04)
+  Điểm tiếp tục: MF03 – bước 2
+  nguon: docs/srs/srs.md:364
+- ma: AF08
+  Rẽ nhánh từ: MF01, MF02
+  Điều kiện / Hành động: Người dùng đã có phiên còn hiệu lực mở màn Login
+  Xử lý hệ thống: Chuyển thẳng tới màn theo vai trò (BR03)
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:365
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b2; MF02 – b2; MF04 – b2, b5
+  Điều kiện phát sinh: Trường bắt buộc để trống
+  Thông báo: '"Vui lòng nhập [tên trường]."'
+  Xử lý hệ thống: Viền đỏ trường lỗi; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:463
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b3 / BR01
+  Điều kiện phát sinh: Sai tài khoản hoặc mật khẩu
+  Thông báo: '"Tài khoản hoặc mật khẩu không đúng."'
+  Xử lý hệ thống: Xóa ô mật khẩu; giữ ô tài khoản
+  nguon: docs/srs/srs.md:464
+  thong_bao_nguyen_van:
+  - Tài khoản hoặc mật khẩu không đúng.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b3 / BR02
+  Điều kiện phát sinh: Tài khoản "Chờ kích hoạt"
+  Thông báo: '"Tài khoản chưa được kích hoạt. Vui lòng mở thư mời trong email để kích hoạt."'
+  Xử lý hệ thống: Không tạo phiên
+  nguon: docs/srs/srs.md:465
+  thong_bao_nguyen_van:
+  - Tài khoản chưa được kích hoạt. Vui lòng mở thư mời trong email để kích hoạt.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – b3 / BR02, BR10
+  Điều kiện phát sinh: Tài khoản "Đã khoá"
+  Thông báo: '"Tài khoản đã bị khoá. Vui lòng liên hệ quản trị đơn vị."'
+  Xử lý hệ thống: Không tạo phiên; phiên đang mở bị kết thúc
+  nguon: docs/srs/srs.md:466
+  thong_bao_nguyen_van:
+  - Tài khoản đã bị khoá. Vui lòng liên hệ quản trị đơn vị.
+- ma: EX05
+  Rẽ nhánh từ: MF01 – b3; MF02 – b2 / BR-C11
+  Điều kiện phát sinh: Đơn vị chưa được duyệt hoặc bị tạm ngừng
+  Thông báo: '"Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."'
+  Xử lý hệ thống: Không tạo phiên; không gửi OTP
+  nguon: docs/srs/srs.md:467
+  thong_bao_nguyen_van:
+  - Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng.
+- ma: EX06
+  Rẽ nhánh từ: MF02 – b2 / BR04
+  Điều kiện phát sinh: Số điện thoại sai định dạng
+  Thông báo: '"Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0."'
+  Xử lý hệ thống: Giữ số đã nhập
+  nguon: docs/srs/srs.md:468
+  thong_bao_nguyen_van:
+  - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+- ma: EX07
+  Rẽ nhánh từ: MF02 – b2 / BR04
+  Điều kiện phát sinh: Số chưa được đăng ký cho nông hộ nào
+  Thông báo: '"Số điện thoại chưa được đăng ký. Vui lòng liên hệ HTX của bạn."'
+  Xử lý hệ thống: Không gửi OTP
+  nguon: docs/srs/srs.md:469
+  thong_bao_nguyen_van:
+  - Số điện thoại chưa được đăng ký. Vui lòng liên hệ HTX của bạn.
+- ma: EX08
+  Rẽ nhánh từ: MF02 – b4 / BR05
+  Điều kiện phát sinh: Mã OTP sai
+  Thông báo: '"Mã OTP không đúng. Bạn còn [n] lần thử."'
+  Xử lý hệ thống: Xóa 6 ô mã; giữ trạng thái 3
+  nguon: docs/srs/srs.md:470
+  thong_bao_nguyen_van:
+  - Mã OTP không đúng. Bạn còn [n] lần thử.
+- ma: EX09
+  Rẽ nhánh từ: MF02 – b4 / BR05
+  Điều kiện phát sinh: Mã OTP hết hạn
+  Thông báo: '"Mã OTP đã hết hạn. Vui lòng nhận mã mới."'
+  Xử lý hệ thống: Đi AF06
+  nguon: docs/srs/srs.md:471
+  thong_bao_nguyen_van:
+  - Mã OTP đã hết hạn. Vui lòng nhận mã mới.
+- ma: EX10
+  Rẽ nhánh từ: MF02 – b2, b4 / BR05
+  Điều kiện phát sinh: Nhập sai hoặc yêu cầu gửi mã quá số lần cho phép
+  Thông báo: '"Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau [m] phút."'
+  Xử lý hệ thống: Tạm dừng gửi mã và xác nhận mã cho số điện thoại này trong thời gian TBD03
+  nguon: docs/srs/srs.md:472
+  thong_bao_nguyen_van:
+  - Bạn đã thử quá số lần cho phép. Vui lòng thử lại sau [m] phút.
+- ma: EX11
+  Rẽ nhánh từ: MF04 – b2
+  Điều kiện phát sinh: Email sai định dạng
+  Thông báo: '"Email không đúng định dạng."'
+  Xử lý hệ thống: Giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:473
+  thong_bao_nguyen_van:
+  - Email không đúng định dạng.
+- ma: EX12
+  Rẽ nhánh từ: MF04 – b4 / BR07
+  Điều kiện phát sinh: Đường dẫn hết hạn hoặc đã dùng
+  Thông báo: '"Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng."'
+  Xử lý hệ thống: Hiện link "Gửi lại hướng dẫn" về MH02
+  nguon: docs/srs/srs.md:474
+  thong_bao_nguyen_van:
+  - Đường dẫn đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng.
+- ma: EX13
+  Rẽ nhánh từ: MF04 – b5 / BR08
+  Điều kiện phát sinh: Mật khẩu mới không đạt quy tắc
+  Thông báo: '"Mật khẩu chưa đạt yêu cầu: [quy tắc theo TBD01]."'
+  Xử lý hệ thống: Giữ màn MH03
+  nguon: docs/srs/srs.md:475
+  thong_bao_nguyen_van:
+  - 'Mật khẩu chưa đạt yêu cầu: [quy tắc theo TBD01].'
+- ma: EX14
+  Rẽ nhánh từ: MF04 – b5 / BR08
+  Điều kiện phát sinh: Hai ô mật khẩu không khớp
+  Thông báo: '"Mật khẩu nhập lại không khớp."'
+  Xử lý hệ thống: Xóa ô "Nhập lại mật khẩu"
+  nguon: docs/srs/srs.md:476
+  thong_bao_nguyen_van:
+  - Mật khẩu nhập lại không khớp.
+- ma: EX15
+  Rẽ nhánh từ: Mọi luồng
+  Điều kiện phát sinh: Không kết nối được hệ thống
+  Thông báo: '"Không kết nối được hệ thống. Vui lòng thử lại."'
+  Xử lý hệ thống: Giữ dữ liệu đã nhập; nút trở lại trạng thái bấm được
+  nguon: docs/srs/srs.md:477
+  thong_bao_nguyen_van:
+  - Không kết nối được hệ thống. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Kiểm tra thông tin đăng nhập cán bộ
+  Quy tắc / Kết quả xử lý: 'Sai tài khoản hoặc sai mật khẩu đều trả cùng một thông báo, không cho biết sai trường nào. Giới hạn số lần nhập sai và thời gian tạm khóa: TBD02'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:371
+- ma: BR02
+  Điều kiện / Sự kiện: Trạng thái tài khoản cán bộ
+  Quy tắc / Kết quả xử lý: Chỉ tài khoản "Hoạt động" được đăng nhập. "Chờ kích hoạt" phải kích hoạt qua thư mời (UC_NT_02). "Đã khoá" bị từ chối
+  Ngoại lệ: EX03, EX04
+  nguon: docs/srs/srs.md:372
+- ma: BR03
+  Điều kiện / Sự kiện: Điều hướng sau đăng nhập
+  Quy tắc / Kết quả xử lý: Quản trị nền tảng → QuanTriNenTang. Cán bộ đơn vị (mọi vai trò, kể cả vai trò riêng) → Dashboard. Nông hộ → NongHo
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:373
+- ma: BR04
+  Điều kiện / Sự kiện: Số điện thoại nông hộ
+  Quy tắc / Kết quả xử lý: 10 chữ số, bắt đầu bằng 0; bỏ qua khoảng trắng khi kiểm tra. Phải là số đã đăng ký cho nông hộ thuộc đơn vị đang hoạt động
+  Ngoại lệ: EX06, EX07
+  nguon: docs/srs/srs.md:374
+- ma: BR05
+  Điều kiện / Sự kiện: Mã OTP
+  Quy tắc / Kết quả xử lý: '6 chữ số, dùng một lần. Mã mới làm mã cũ hết hiệu lực. Thời hạn mã, số lần nhập sai tối đa, số lần gửi lại tối đa: TBD03. Bản demo gửi mã ở chế độ giả lập (NFR07)'
+  Ngoại lệ: EX08, EX09, EX10
+  nguon: docs/srs/srs.md:375
+- ma: BR06
+  Điều kiện / Sự kiện: Đăng xuất
+  Quy tắc / Kết quả xử lý: Kết thúc phiên trên thiết bị hiện tại. Bấm "Quay lại" của trình duyệt sau khi đăng xuất không mở lại được màn quản trị
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:376
+- ma: BR07
+  Điều kiện / Sự kiện: Đường dẫn đặt lại mật khẩu
+  Quy tắc / Kết quả xử lý: 'Chỉ gửi cho tài khoản cán bộ "Hoạt động". Dùng một lần. Thời hạn hiệu lực: TBD02. Nông hộ không có mật khẩu nên không dùng chức năng này'
+  Ngoại lệ: EX12
+  nguon: docs/srs/srs.md:377
+- ma: BR08
+  Điều kiện / Sự kiện: Mật khẩu mới
+  Quy tắc / Kết quả xử lý: 'Quy tắc độ dài, độ phức tạp: TBD01. Hai ô "Mật khẩu mới" và "Nhập lại mật khẩu" phải giống nhau'
+  Ngoại lệ: EX13, EX14
+  nguon: docs/srs/srs.md:378
+- ma: BR09
+  Điều kiện / Sự kiện: Đơn vị của người dùng chưa duyệt hoặc tạm ngừng
+  Quy tắc / Kết quả xử lý: Áp dụng BR-C11 cho cả cán bộ và nông hộ
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:379
+- ma: BR10
+  Điều kiện / Sự kiện: Tài khoản bị khóa hoặc đơn vị bị tạm ngừng khi đang có phiên
+  Quy tắc / Kết quả xử lý: Phiên hiện tại hết hiệu lực ngay; thao tác tiếp theo chuyển về MH01
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:380

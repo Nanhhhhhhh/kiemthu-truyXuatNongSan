@@ -1,0 +1,280 @@
+ma: UC_LT_03
+ten: Phát hành và quản lý vòng đời tem QR
+nguon: docs/srs/srs.md:3573
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 6
+  Một phần: 2
+man:
+- ma: MB-QL-LT01
+  ten: Lô & tem
+- ma: MB-QL-LT08
+  ten: Tạo đợt tem
+- ma: MB-QL-LT09
+  ten: Chi tiết đợt tem
+- ma: MB-QL-LT10
+  ten: Quét tem / Kết quả quét
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Tạo đợt tem
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-LT08
+  man_goc: LT08
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:254
+- khu: QL
+  muc_srs: MF02 Kích hoạt, gán lô
+  ma_muc:
+  - MF02
+  man:
+  - MB-QL-LT09
+  man_goc: LT09
+  trang_thai: Đủ
+  ghi_chu: Gán lô không xác nhận
+  nguon: apps/mobile/docs/doi-chieu-srs.md:255
+- khu: QL
+  muc_srs: MF03 Thu hồi
+  ma_muc:
+  - MF03
+  man:
+  - MB-QL-LT09
+  man_goc: LT09
+  trang_thai: Một phần
+  ghi_chu: Thiếu câu cảnh báo; thông báo khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:256
+- khu: QL
+  muc_srs: MF04 Xem trước, in PDF
+  ma_muc:
+  - MF04
+  man:
+  - MB-QL-LT09
+  man_goc: LT09
+  trang_thai: Một phần
+  ghi_chu: Thiếu câu giải thích `s`; in qua chia sẻ PDF
+  nguon: apps/mobile/docs/doi-chieu-srs.md:257
+- khu: QL
+  muc_srs: AF01 SSCC
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-LT08
+  man_goc: LT08
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:258
+- khu: QL
+  muc_srs: AF02 Serial chọn sẵn lô
+  ma_muc:
+  - AF02
+  man:
+  - MB-QL-LT08
+  man_goc: LT08
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:259
+- khu: QL
+  muc_srs: EX01–EX09
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  - EX08
+  - EX09
+  man:
+  - MB-QL-LT08
+  - MB-QL-LT09
+  man_goc: LT08, LT09
+  trang_thai: Đủ
+  ghi_chu: EX03, EX04, EX06, EX08 câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:260
+- khu: QL
+  muc_srs: BR11 Thẻ vòng đời
+  ma_muc:
+  - BR11
+  man:
+  - MB-QL-LT01
+  - MB-QL-LT10
+  man_goc: LT01, LT10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:261
+muc_srs_chua_doi_chieu:
+- AF03
+- AF04
+luong_chinh:
+- ma: MF01
+  ten: Tạo đợt tem
+  nguon: docs/srs/srs.md:3588
+- ma: MF02
+  ten: Kích hoạt và gán lô
+  nguon: docs/srs/srs.md:3598
+- ma: MF03
+  ten: Thu hồi tem
+  nguon: docs/srs/srs.md:3607
+- ma: MF04
+  ten: Xem trước và in PDF
+  nguon: docs/srs/srs.md:3615
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Loại mã "SSCC (00) · thùng"
+  Xử lý hệ thống: Chọn lô sản phẩm; số lượng tự điền bằng số thùng của lô, không sửa
+  Điểm tiếp tục: MF01 – bước 4
+  nguon: docs/srs/srs.md:3627
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Loại mã "GTIN + serial" và chọn sẵn lô sản phẩm
+  Xử lý hệ thống: Đợt tạo xong vẫn ở "Đã tạo"; gán lô theo MF02 bước 3 (TBD02)
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:3628
+- ma: AF03
+  Rẽ nhánh từ: MF03 – bước 1
+  Điều kiện / Hành động: Thu hồi từ cảnh báo tem
+  Xử lý hệ thống: Theo UC_LT_04
+  Điểm tiếp tục: UC_LT_04
+  nguon: docs/srs/srs.md:3629
+- ma: AF04
+  Rẽ nhánh từ: Mọi bước
+  Điều kiện / Hành động: Bấm "Huỷ" trên hộp thoại
+  Xử lý hệ thống: Đóng, không đổi dữ liệu
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:3630
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 3 / BR01
+  Điều kiện phát sinh: Thiếu sản phẩm hoặc lô theo loại mã; lô SSCC chưa có mã thùng
+  Thông báo: '"Vui lòng chọn sản phẩm." / "Vui lòng chọn lô sản phẩm." / "Lô [mã lô] chưa có mã thùng SSCC. Đóng gói lô trước khi phát hành tem thùng."'
+  Xử lý hệ thống: Không tạo đợt
+  nguon: docs/srs/srs.md:3723
+  thong_bao_nguyen_van:
+  - Vui lòng chọn sản phẩm.
+  - Vui lòng chọn lô sản phẩm.
+  - Lô [mã lô] chưa có mã thùng SSCC. Đóng gói lô trước khi phát hành tem thùng.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 3 / BR02
+  Điều kiện phát sinh: Số lượng trống, ≤ 0, không nguyên, vượt giới hạn
+  Thông báo: '"Số lượng phải là số nguyên lớn hơn 0."'
+  Xử lý hệ thống: Không tạo đợt
+  nguon: docs/srs/srs.md:3724
+  thong_bao_nguyen_van:
+  - Số lượng phải là số nguyên lớn hơn 0.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 1 / BR05
+  Điều kiện phát sinh: Lô của đợt có cờ cảnh báo cách ly
+  Thông báo: '"Lô [mã lô] đang bị cảnh báo cách ly. Không thể kích hoạt tem tới khi Quản trị HTX xử lý."'
+  Xử lý hệ thống: Giữ trạng thái
+  nguon: docs/srs/srs.md:3725
+  thong_bao_nguyen_van:
+  - Lô [mã lô] đang bị cảnh báo cách ly. Không thể kích hoạt tem tới khi Quản trị HTX xử lý.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 3 / BR07
+  Điều kiện phát sinh: Lô khác sản phẩm, chưa đóng gói, bị cảnh báo hoặc đã hủy
+  Thông báo: '"Không thể gán tem cho lô [mã lô]: lô không cùng sản phẩm, chưa đóng gói, đã hủy hoặc đang bị cảnh báo cách ly."'
+  Xử lý hệ thống: Giữ trạng thái
+  nguon: docs/srs/srs.md:3726
+  thong_bao_nguyen_van:
+  - 'Không thể gán tem cho lô [mã lô]: lô không cùng sản phẩm, chưa đóng gói, đã hủy hoặc đang bị cảnh báo cách ly.'
+- ma: EX05
+  Rẽ nhánh từ: MF03 – bước 2
+  Điều kiện phát sinh: Chưa nhập lý do thu hồi
+  Thông báo: '"Vui lòng nhập lý do thu hồi."'
+  Xử lý hệ thống: Giữ hộp thoại
+  nguon: docs/srs/srs.md:3727
+  thong_bao_nguyen_van:
+  - Vui lòng nhập lý do thu hồi.
+- ma: EX06
+  Rẽ nhánh từ: MF04 – bước 2
+  Điều kiện phát sinh: Đợt chỉ còn tem đã thu hồi; tạo PDF lỗi
+  Thông báo: '"Đợt tem không còn tem nào để in." / "Không tạo được file PDF. Vui lòng thử lại."'
+  Xử lý hệ thống: Không tạo file
+  nguon: docs/srs/srs.md:3728
+  thong_bao_nguyen_van:
+  - Đợt tem không còn tem nào để in.
+  - Không tạo được file PDF. Vui lòng thử lại.
+- ma: EX07
+  Rẽ nhánh từ: MF01–MF03
+  Điều kiện phát sinh: Người không có quyền gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối
+  nguon: docs/srs/srs.md:3729
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX08
+  Rẽ nhánh từ: BR06
+  Điều kiện phát sinh: Thao tác trái vòng đời (kích hoạt lại, thao tác trên tem đã thu hồi, do người khác vừa đổi trạng thái)
+  Thông báo: '"Trạng thái tem đã thay đổi, không thể thực hiện thao tác. Vui lòng tải lại."'
+  Xử lý hệ thống: Từ chối, tải lại bảng
+  nguon: docs/srs/srs.md:3730
+  thong_bao_nguyen_van:
+  - Trạng thái tem đã thay đổi, không thể thực hiện thao tác. Vui lòng tải lại.
+- ma: EX09
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Lỗi tải dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại."'
+  Xử lý hệ thống: Nút "Thử lại"
+  nguon: docs/srs/srs.md:3731
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Loại mã
+  Quy tắc / Kết quả xử lý: 'Ba loại theo kế hoạch mục 4.1: "GTIN + serial (01 + 21)" cần sản phẩm; "GTIN + lô (01 + 10)" cần sản phẩm và lô sản phẩm; "SSCC (00) · thùng" cần lô sản phẩm đã có SSCC (UC_LT_02)'
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:3636
+- ma: BR02
+  Điều kiện / Sự kiện: Số lượng
+  Quy tắc / Kết quả xử lý: 'Số nguyên > 0. Giới hạn tối đa mỗi đợt: TBD04'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:3637
+- ma: BR03
+  Điều kiện / Sự kiện: Sinh mã
+  Quy tắc / Kết quả xử lý: Serial không trùng trong cùng GTIN. Mã GS1 đúng BR-C09. Mỗi tem có URL dạng GS1 Digital Link kèm tham số chữ ký `s` và phiên bản khóa, ký theo TBD-C03
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3638
+- ma: BR04
+  Điều kiện / Sự kiện: Mã đợt
+  Quy tắc / Kết quả xử lý: Hệ thống sinh, không trùng trong đơn vị, dạng "#T-0057"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3639
+- ma: BR05
+  Điều kiện / Sự kiện: Kích hoạt tem của lô có cờ cảnh báo cách ly
+  Quy tắc / Kết quả xử lý: Từ chối (BR-C03)
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:3640
+- ma: BR06
+  Điều kiện / Sự kiện: Vòng đời tem
+  Quy tắc / Kết quả xử lý: Đã tạo → Đã kích hoạt → Đã gán lô → Đã thu hồi, chỉ đi một chiều (kế hoạch mục 4.3). Bảng mục 3.2
+  Ngoại lệ: EX08
+  nguon: docs/srs/srs.md:3641
+- ma: BR07
+  Điều kiện / Sự kiện: Gán lô
+  Quy tắc / Kết quả xử lý: Lô sản phẩm của đơn vị, cùng GTIN với đợt, không có cờ cảnh báo, không hủy. Đợt "GTIN + lô", "SSCC" đã gắn lô từ khi tạo thì gán lô là xác nhận lô đó
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:3642
+- ma: BR08
+  Điều kiện / Sự kiện: Thu hồi
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX. Được từ mọi trạng thái trừ "Đã thu hồi". Lý do bắt buộc. Ghi audit log (BR-C08). Không hoàn tác
+  Ngoại lệ: EX05, EX07
+  nguon: docs/srs/srs.md:3643
+- ma: BR09
+  Điều kiện / Sự kiện: Xem trước tem
+  Quy tắc / Kết quả xử lý: Hiện tên sản phẩm, "Lô [mã lô] · HSD [ngày]", mã QR, URL trong QR, câu giải thích tham số `s`. Nội dung câu theo TBD-C03 (TBD01)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3644
+- ma: BR10
+  Điều kiện / Sự kiện: In PDF
+  Quy tắc / Kết quả xử lý: 'In tem chưa thu hồi của đợt đang chọn. Đợt lớn chạy nền, có tiến trình. QR trên PDF quét lại ra đúng URL. Khổ tem, bố cục trang: TBD05'
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:3645
+- ma: BR11
+  Điều kiện / Sự kiện: Thẻ vòng đời
+  Quy tắc / Kết quả xử lý: Mỗi thẻ là số tem đã qua bước đó (cộng dồn), riêng "Đã thu hồi" là số tem bị thu hồi. Số theo BR-C13
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3646

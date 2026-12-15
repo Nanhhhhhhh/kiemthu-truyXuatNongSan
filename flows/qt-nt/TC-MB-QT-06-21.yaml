@@ -1,0 +1,33 @@
+# TC-MB-QT-06-21: thao tác sửa hồ sơ đơn vị trong Audit log phải hiện nhãn tiếng Việt, không hiện mã thô
+# "tenant.cap_nhat_ho_so". Tiền điều kiện dựng qua api.js (VIEC: ghi-sua-ho-so: sửa địa chỉ rồi trả ngay về giá trị
+# gốc để vừa sinh dòng audit hôm nay vừa giữ nguyên hồ sơ seed).
+# labels.ts hiện chưa ánh xạ tenant.cap_nhat_ho_so nên app in nguyên mã kỹ thuật.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ghi-sua-ho-so
+- assertTrue: ${output.daGhi == true}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Áp dụng"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Nguyễn Văn Quản Trị.*"
+    timeout: 15000
+- takeScreenshot: 01-audit-sau-sua-ho-so
+- assertNotVisible: "tenant\\.cap_nhat_ho_so"

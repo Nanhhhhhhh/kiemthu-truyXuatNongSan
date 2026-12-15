@@ -1,0 +1,27 @@
+# PROTOTYPE (bỏ đi sau bước 1): gõ tiếng Việt có dấu vào form Đăng ký thí điểm, so khớp nguyên văn.
+# Biến thể A: inputText. Biến thể B (chạy khi A hỏng): setClipboard + pasteText.
+appId: host.exp.exponent
+---
+- runFlow: _dang-xuat-sach.yaml
+- openLink: exp://127.0.0.1:${METRO}/--/dang-ky-thi-diem
+- extendedWaitUntil:
+    visible: "Tên đơn vị"
+    timeout: 15000
+- tapOn: "Tên đơn vị"
+- eraseText: 60
+- inputText: "Hợp tác xã Nông nghiệp Đồng Tháp"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Họ tên người liên hệ"
+- tapOn: "Họ tên người liên hệ"
+- eraseText: 60
+- inputText: "Nguyễn Thị Hằng"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Nguyễn Thị Hằng"
+- takeScreenshot: tieng-viet-inputText
+- scrollUntilVisible:
+    element: "Hợp tác xã Nông nghiệp Đồng Tháp"
+    direction: UP
+- takeScreenshot: tieng-viet-inputText-tren
+- back

@@ -1,0 +1,24 @@
+# TC-MB-QL-NK04-11: Vụ không có bước Tưới trong quy trình thì mở /nhap-ho/.../irrigating không hiện biểu mẫu và báo EX02 (UC_NK_04 EX02).
+# Helper ql-thua-khong-tuoi dựng quy trình không có bước irrigating cùng thửa KT-NT01 của NH-002 (idempotent).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-thua-khong-tuoi
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/${output.farmerId}/${output.seasonId}/irrigating
+- extendedWaitUntil:
+    visible: ".*chưa có bước.*"
+    timeout: 25000
+- assertNotVisible: "Lưu và nhập tiếp"
+- assertVisible: "Vụ của thửa .* chưa có bước .* trong quy trình."
+- takeScreenshot: 01-vu-khong-co-buoc-tuoi

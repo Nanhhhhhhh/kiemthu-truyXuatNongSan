@@ -1,0 +1,41 @@
+# TC-MB-CK-07-03: ở hồ sơ bấm "Báo tem nghi giả", nhập mô tả rồi "Hủy" → quay lại "Hành trình sản phẩm", không lưu.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# "Không có báo cáo mới" kiểm ngoài flow: fake_report không có dòng mang mô tả này. URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.lo}
+# Đợi hồ sơ tải xong ở đầu trang. Hai lần (23:56, CK-04-13 và CK-07-03) hồ sơ mở ra đã cuộn xuống giữa nhật ký nên
+# "Số lô" nằm trên mép màn: cuộn lên tới thẻ sản phẩm thay vì chỉ đợi (đang tải thì lệnh này cũng chờ tới 30 giây).
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
+    timeout: 30000
+# Nhật ký hành trình của lô dài nhiều màn: 20 giây mặc định không cuộn tới cuối (lần chạy 23:41)
+- scrollUntilVisible:
+    element: "Nghi ngờ tem giả?"
+    timeout: 120000
+- scrollUntilVisible:
+    element: "Báo tem nghi giả"
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Nhập thử rồi hủy bỏ"
+- hideKeyboard
+- takeScreenshot: 01-da-nhap
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Nghi ngờ tem giả?"
+    timeout: 10000
+- assertVisible: "Hành trình sản phẩm"
+- assertNotVisible: "Gửi báo cáo"
+- takeScreenshot: 02-ve-hanh-trinh

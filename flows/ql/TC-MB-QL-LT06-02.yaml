@@ -1,0 +1,78 @@
+# TC-MB-QL-LT06-02: Chọn đúng một lô nguồn (A-05 300 kg) để đóng gói 3 thùng × 100 đơn vị (UC_LT_02 AF01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-dam-bao-lo-a05-300
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/goi
+- extendedWaitUntil:
+    visible: "Lô thu hoạch nguồn"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "${output.lotA05Code}.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "${output.lotA05Code}.*"
+- scrollUntilVisible:
+    element: "Sản phẩm"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản phẩm"
+- extendedWaitUntil:
+    visible: "Bưởi da xanh"
+    timeout: 10000
+- tapOn:
+    text: "Bưởi da xanh"
+    index: 0
+- scrollUntilVisible:
+    element: "Cơ sở đóng gói"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Cơ sở đóng gói"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói Thí điểm"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói Thí điểm"
+- scrollUntilVisible:
+    element: "Số thùng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số thùng"
+- inputText: "3"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Số đơn vị / thùng.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số đơn vị / thùng.*"
+- inputText: "100"
+- hideKeyboard
+- takeScreenshot: 01-nhap-dong-goi-1-lo
+- tapOn:
+    point: "50%,94%"
+- extendedWaitUntil:
+    visible: "Đã đóng gói"
+    timeout: 25000
+- takeScreenshot: 02-da-dong-goi-1-lo
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Đồ thị lô"
+    timeout: 20000
+- assertVisible: ".*3 thùng.*"
+- takeScreenshot: 03-do-thi-1-lo
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo?muc=packed
+- extendedWaitUntil:
+    visible: "Lô sản phẩm"
+    timeout: 20000
+- takeScreenshot: 04-muc-lo-san-pham
+- assertVisible: ".*gộp từ 1 lô.*"

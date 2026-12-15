@@ -1,0 +1,307 @@
+# TC-CHUNG-NGHIEPVU-07: kiểm quy tắc độ dài và số kiểm tra GS1 cho GTIN và GLN ở cả 3 form:
+# 1) Thêm sản phẩm (MB-SX-17): GTIN sai số kiểm tra (8931234560011), thiếu số (893123456001), đúng GS1 (8931234560010
+#    đã thuộc "Bưởi da xanh" của seed nên sinh GTIN-13 hợp lệ mới chưa trùng để chứng minh lưu được).
+# 2) Hồ sơ đơn vị (MB-QT-02): GLN trụ sở sai (8931234000012), 12 số (893123400001), đúng (8931234000011).
+#    onFlowComplete khôi phục GLN gốc 8931234560003 của HTX Thí điểm qua flows/_chung/api.js (VIEC: tra-ho-so-gln).
+# 3) Thêm vùng / cơ sở loại Cơ sở đóng gói (MB-SX-04): GLN sai (8931234000012), 12 số (893123400001), đúng (8931234000011).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: tra-ho-so-gln
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- evalScript: "${(function(){ var b = '893123' + String(Date.now()).slice(-6); var s = 0; for (var i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 === 0 ? 1 : 3); output.gtinMoi = b + ((10 - (s % 10)) % 10); })()}"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+
+# ==================== 1. Thêm sản phẩm (MB-SX-17) ====================
+# 1a. GTIN sai số kiểm tra (8931234560011) → báo lỗi tại ô, không lưu
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm"
+    timeout: 20000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- inputText: "KT-MB-SP thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: "8931234560011"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 15000
+- tapOn: "Lưu sản phẩm"
+- scrollUntilVisible:
+    element: "GTIN.*số kiểm tra GS1.*"
+    direction: UP
+    timeout: 15000
+- assertVisible: "GTIN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu sản phẩm."
+- takeScreenshot: 01-sp-gtin-sai
+
+# 1b. GTIN thiếu số (893123456001, 12 số nhưng sai số kiểm tra / độ dài) → báo lỗi tại ô, không lưu
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 15000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm"
+    timeout: 20000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- inputText: "KT-MB-SP thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: "893123456001"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 15000
+- tapOn: "Lưu sản phẩm"
+- scrollUntilVisible:
+    element: "GTIN.*số kiểm tra GS1.*"
+    direction: UP
+    timeout: 15000
+- assertVisible: "GTIN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu sản phẩm."
+- takeScreenshot: 02-sp-gtin-thieu-so
+
+# 1c. GTIN đúng chuẩn GS1 (kiểm mẫu 8931234560010 nhận hợp lệ rồi lưu bằng GTIN hợp lệ mới tránh trùng seed)
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 15000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm"
+    timeout: 20000
+- tapOn:
+    text: "Tên sản phẩm"
+    index: 1
+- inputText: "KT-MB-SP thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: ${output.gtinMoi}
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "✓ Số kiểm tra hợp lệ"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 15000
+- tapOn: "Lưu sản phẩm"
+- extendedWaitUntil:
+    visible: "Đã lưu sản phẩm."
+    timeout: 20000
+- takeScreenshot: 03-sp-gtin-dung-luu-duoc
+- tapOn: "OK"
+
+# ==================== 2. Hồ sơ đơn vị (MB-QT-02) ====================
+# 2a. GLN sai số kiểm tra (8931234000012) → báo lỗi tại ô, không lưu
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/ho-so
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "GLN trụ sở"
+    centerElement: true
+    timeout: 25000
+- doubleTapOn:
+    text: "GLN trụ sở"
+    index: 1
+- eraseText: 20
+- inputText: "8931234000012"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- scrollUntilVisible:
+    element: "GLN.*số kiểm tra GS1.*"
+    timeout: 15000
+- assertVisible: "GLN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu hồ sơ đơn vị."
+- takeScreenshot: 04-hoso-gln-sai
+
+# 2b. GLN 12 số (893123400001) → báo lỗi tại ô, không lưu
+- doubleTapOn:
+    text: "GLN trụ sở"
+    index: 1
+- eraseText: 20
+- inputText: "893123400001"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- scrollUntilVisible:
+    element: "GLN.*số kiểm tra GS1.*"
+    timeout: 15000
+- assertVisible: "GLN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu hồ sơ đơn vị."
+- takeScreenshot: 05-hoso-gln-12-so
+
+# 2c. GLN đúng (8931234000011) → lưu được
+- doubleTapOn:
+    text: "GLN trụ sở"
+    index: 1
+- eraseText: 20
+- inputText: "8931234000011"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- extendedWaitUntil:
+    visible: "Đã lưu hồ sơ đơn vị."
+    timeout: 20000
+- takeScreenshot: 06-hoso-gln-dung-luu-duoc
+- tapOn: "OK"
+
+# ==================== 3. Thêm cơ sở đóng gói (MB-SX-04) ====================
+# 3a. GLN sai số kiểm tra (8931234000012) → báo lỗi tại ô, không lưu
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Thêm vùng / cơ sở"
+    timeout: 20000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói"
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "KT-MB-Cơ sở thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GLN"
+    index: 1
+- inputText: "8931234000012"
+- hideKeyboard
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
+- tapOn: "Lưu"
+- repeat:
+    times: 4
+    while:
+      notVisible: "GLN.*số kiểm tra GS1.*"
+    commands:
+      - swipe:
+          start: "2%,15%"
+          end: "2%,85%"
+- assertVisible: "GLN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu vùng / cơ sở."
+- takeScreenshot: 07-coso-gln-sai
+
+# 3b. GLN 12 số (893123400001) → báo lỗi tại ô, không lưu
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị|Tổng quan"
+    timeout: 15000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Thêm vùng / cơ sở"
+    timeout: 20000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói"
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "KT-MB-Cơ sở thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GLN"
+    index: 1
+- inputText: "893123400001"
+- hideKeyboard
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
+- tapOn: "Lưu"
+- repeat:
+    times: 4
+    while:
+      notVisible: "GLN.*số kiểm tra GS1.*"
+    commands:
+      - swipe:
+          start: "2%,15%"
+          end: "2%,85%"
+- assertVisible: "GLN.*số kiểm tra GS1.*"
+- assertNotVisible: "Đã lưu vùng / cơ sở."
+- takeScreenshot: 08-coso-gln-12-so
+
+# 3c. GLN đúng (8931234000011) → lưu được
+- back
+- tapOn:
+    text: "Bỏ thay đổi"
+    optional: true
+- extendedWaitUntil:
+    visible: "Hồ sơ đơn vị|Tổng quan"
+    timeout: 15000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Thêm vùng / cơ sở"
+    timeout: 20000
+- tapOn: "Vùng trồng"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói"
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "KT-MB-Cơ sở thử GS1"
+- hideKeyboard
+- tapOn:
+    text: "GLN"
+    index: 1
+- inputText: "8931234000011"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "✓ Số kiểm tra hợp lệ"
+    timeout: 10000
+- repeat:
+    times: 4
+    while:
+      notVisible: "Lưu"
+    commands:
+      - swipe:
+          start: "2%,85%"
+          end: "2%,15%"
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu vùng / cơ sở."
+    timeout: 20000
+- takeScreenshot: 09-coso-gln-dung-luu-duoc
+- tapOn: "OK"

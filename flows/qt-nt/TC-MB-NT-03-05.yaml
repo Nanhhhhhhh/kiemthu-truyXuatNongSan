@@ -1,0 +1,23 @@
+# TC-MB-NT-03-05: từ tab "Danh mục" bấm tab "Doanh nghiệp" thì về màn duyệt đơn vị, tab "Chờ duyệt" đang chọn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Danh mục"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV"
+    timeout: 20000
+- takeScreenshot: 01-tab-danh-muc
+- tapOn: "Doanh nghiệp"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 15000
+- assertVisible: "Chờ duyệt.*"
+- takeScreenshot: 02-ve-tab-doanh-nghiep

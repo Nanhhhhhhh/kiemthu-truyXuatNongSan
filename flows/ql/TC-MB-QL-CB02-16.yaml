@@ -1,0 +1,42 @@
+# TC-MB-QL-CB02-16: Chi tiết cảnh báo serial hiện khối báo cáo tem nghi giả cùng tem và chạm mở chi tiết báo cáo (UC_LT_04 BR07, MF03).
+# PHẢI chạy TRƯỚC TC-MB-QL-CB02-07. Chữ "nơi mua" viết thường theo nguyên văn mong_doi (Maestro không phân biệt hoa thường nên khớp nhãn "Nơi mua").
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao/${output.cbSerialId}
+- extendedWaitUntil:
+    visible: "Loại cảnh báo"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Báo cáo tem nghi giả cùng tem"
+    centerElement: true
+    speed: 80
+    timeout: 60000
+- scrollUntilVisible:
+    element: ".*hộp có 2 tem giống hệt nhau.*"
+    centerElement: true
+    timeout: 15000
+- assertVisible: ".*hộp có 2 tem giống hệt nhau.*"
+- takeScreenshot: 01-bao-cao-cung-tem
+- tapOn: ".*hộp có 2 tem giống hệt nhau.*"
+- extendedWaitUntil:
+    visible: "Báo tem nghi giả"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Nơi mua"
+    centerElement: true
+    timeout: 15000
+- assertVisible: "nơi mua"
+- takeScreenshot: 02-chi-tiet-bao-cao-tem-gia

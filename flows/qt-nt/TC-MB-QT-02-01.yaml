@@ -1,0 +1,57 @@
+# TC-MB-QT-02-01: mở Hồ sơ đơn vị hiện đúng hồ sơ seed HTX Thí điểm, nhãn duyệt, chữ ký số và mã GS1.
+# Nút "Lưu thay đổi" đang tắt không assert được enabled: false trên React Native (kiểm trạng thái mờ trên ảnh 01).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Đã được nền tảng duyệt"
+    timeout: 30000
+- assertVisible: "Hồ sơ đơn vị"
+- assertVisible: "Thông tin pháp lý, mã GS1 và chữ ký số dùng để ký tem QR."
+- assertVisible: "Đã được nền tảng duyệt"
+- assertVisible: "Lưu thay đổi"
+- takeScreenshot: 01-dau-man-ho-so
+- scrollUntilVisible:
+    element: "DKKD-THI-DIEM-01"
+    timeout: 15000
+- assertVisible: "DKKD-THI-DIEM-01"
+- scrollUntilVisible:
+    element: "Người đại diện"
+    timeout: 15000
+- assertVisible: "Người đại diện"
+- scrollUntilVisible:
+    element: "Địa chỉ trụ sở"
+    timeout: 15000
+- assertVisible: "Địa chỉ trụ sở"
+- takeScreenshot: 02-thong-tin-phap-ly
+- scrollUntilVisible:
+    element: "Đang hiệu lực"
+    timeout: 15000
+- assertVisible: "Đang hiệu lực"
+- scrollUntilVisible:
+    element: "54 03 A1 … 9F"
+    timeout: 15000
+- assertVisible: "54 03 A1 … 9F"
+- takeScreenshot: 03-chu-ky-so
+- scrollUntilVisible:
+    element: "893123456"
+    timeout: 15000
+- assertVisible: "893123456"
+- scrollUntilVisible:
+    element: "8931234560003"
+    timeout: 15000
+- assertVisible: "8931234560003"
+- takeScreenshot: 04-ma-gs1

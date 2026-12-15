@@ -1,0 +1,21 @@
+# TC-MB-SX-03-02: Trường Chứng nhận ở chi tiết Vùng bưởi Thí điểm phải hiện tên loại "VietGAP", không hiện mã viết hoa "VIETGAP".
+# Maestro so chuỗi không phân biệt hoa thường nên dùng copyTextFrom + assertTrue so nguyên hoa thường.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/00000000-0000-7000-8011-000000000001
+- extendedWaitUntil:
+    visible: "Chứng nhận"
+    timeout: 30000
+- takeScreenshot: 01-chi-tiet-vung-buoi-chung-nhan
+- assertVisible: "VietGAP"
+- copyTextFrom: "VietGAP"
+- assertTrue: ${maestro.copiedText == 'VietGAP'}

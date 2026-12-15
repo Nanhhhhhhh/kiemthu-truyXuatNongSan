@@ -1,0 +1,46 @@
+# TC-MB-SX-12-06: Thời gian cách ly âm (-3) thì báo phải là số nguyên từ 0 trở lên và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vat-tu/them?loai=PESTICIDE
+- extendedWaitUntil:
+    visible: "Tên thương mại"
+    timeout: 30000
+- tapOn:
+    text: "Tên thương mại"
+    index: 1
+- inputText: "Thuốc Cách Ly Âm"
+- hideKeyboard
+- tapOn:
+    text: "Hoạt chất"
+    index: 1
+- inputText: "Hoạt chất âm"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Thời gian cách ly.*ngày.*"
+    timeout: 15000
+- tapOn:
+    text: "Thời gian cách ly.*ngày.*"
+    index: 1
+- setClipboard: "-3"
+- pasteText
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- scrollUntilVisible:
+    element: "Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên."
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 01-loi-cach-ly-am
+- assertVisible: "Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên."
+- assertNotVisible: "Đã lưu vật tư."

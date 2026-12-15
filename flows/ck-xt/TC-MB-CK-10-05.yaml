@@ -1,0 +1,44 @@
+# TC-MB-CK-10-05: gửi đăng ký hợp lệ (mở form từ Trang chủ), ở màn "Đã gửi đăng ký" bấm "Về trang chủ" → Trang chủ.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# MST khác du_lieu của ca (0312345682): đơn vị MST đó đã tạo ở lần chạy 21:30 của run 20261208-135311 nên gửi lại sẽ
+# bị từ chối trùng MST. 0312345698 là MST 10 số chưa dùng, số kiểm tra đúng (trọng số 31,29,23,19,17,13,7,5,3).
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Đăng ký HTX thí điểm"
+- tapOn: "Đăng ký HTX thí điểm"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 10000
+- runFlow:
+    file: ../_chung/dien-dang-ky.yaml
+    env:
+      TEN: "HTX Rau sạch Tân Hòa"
+      MST: "0312345698"
+      CHU_KY: "Đã có"
+      HO_TEN: "Nguyễn Thị Hằng"
+      EMAIL: "lienhe.af04@example.vn"
+      SDT: "0987654321"
+- tapOn: "Gửi đăng ký"
+- extendedWaitUntil:
+    visible: "Về trang chủ"
+    timeout: 20000
+- takeScreenshot: 01-da-gui
+- tapOn: "Về trang chủ"
+# Trang chủ giữ vị trí cuộn cũ (đã cuộn tới thẻ đăng ký): nhận ra qua nút chỉ Trang chủ có, rồi cuộn lên khối đầu
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Truy xuất nông sản"
+    direction: UP
+- assertVisible: "Truy xuất nông sản"
+- takeScreenshot: 02-trang-chu

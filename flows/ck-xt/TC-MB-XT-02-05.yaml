@@ -1,0 +1,18 @@
+# TC-MB-XT-02-05: quên mật khẩu với email "abc@" → báo sai định dạng, dữ liệu giữ nguyên.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "quen-mat-khau"
+- extendedWaitUntil:
+    visible: "Gửi hướng dẫn"
+    timeout: 15000
+- tapOn: "Email"
+- inputText: "abc@"
+- hideKeyboard
+- tapOn: "Gửi hướng dẫn"
+- assertVisible: "Email không đúng định dạng."
+- assertVisible: "abc@"
+- takeScreenshot: 01-loi-email

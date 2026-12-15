@@ -1,0 +1,65 @@
+# TC-MB-SX-04-04: Bỏ trống Tên, MSVT, Cây trồng (đã vẽ ranh 3 đỉnh hợp lệ) thì báo lỗi từng ô và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Tên vùng / cơ sở"
+    timeout: 30000
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "0 đỉnh.*"
+    timeout: 15000
+- tapOn:
+    point: "30%,35%"
+- extendedWaitUntil:
+    visible: "1 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "70%,35%"
+- extendedWaitUntil:
+    visible: "2 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "50%,58%"
+- extendedWaitUntil:
+    visible: "3 đỉnh.*"
+    timeout: 10000
+- takeScreenshot: 01-da-ve-3-dinh
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập Tên vùng / cơ sở."
+    timeout: 15000
+- takeScreenshot: 02-loi-bo-trong-3-o
+- assertVisible: "Vui lòng nhập Tên vùng / cơ sở."
+- assertVisible: "Vui lòng nhập Mã số vùng trồng .*MSVT.*"
+- assertVisible: "Vui lòng nhập Cây trồng."
+- assertNotVisible: "Đã lưu vùng / cơ sở."

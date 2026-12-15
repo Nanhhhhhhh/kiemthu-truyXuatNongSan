@@ -1,0 +1,37 @@
+# TC-MB-XT-03-08: "Mật khẩu mới" và "Nhập lại mật khẩu" khác nhau → báo không khớp, ô "Nhập lại mật khẩu" bị xóa.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# Liên kết còn hạn lấy qua API cho chixem@htx-demo.local. Ô nhập lại là ô che chữ: trống hay không kiểm bằng
+# mắt trên ảnh 02 và bằng cây giao diện (M text) ngay sau khi chạy.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dat-lai
+      EMAIL: "chixem@htx-demo.local"
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- openLink: ${output.link}
+- extendedWaitUntil:
+    visible: "Mật khẩu mới"
+    timeout: 15000
+- tapOn: "Mật khẩu mới"
+- inputText: "MatKhauMoi@2026"
+- hideKeyboard
+- tapOn: "Nhập lại mật khẩu"
+- inputText: "MatKhauMoi@2027"
+- hideKeyboard
+- takeScreenshot: 01-da-nhap
+- tapOn:
+    text: "Đặt lại mật khẩu"
+    below: "Nhập lại mật khẩu"
+- assertVisible: "Mật khẩu nhập lại không khớp."
+- assertVisible: "Nhập lại mật khẩu"
+- takeScreenshot: 02-khong-khop
+# Ô "Nhập lại mật khẩu" phải bị xóa. Ô che chữ còn giá trị thì cây giao diện ghi chuỗi chấm "•••" (M text sau lần chạy
+# 23:20 thấy 15 chấm ở cả hai ô), nên kiểm không còn ô chấm nào dưới nhãn "Nhập lại mật khẩu *".
+- assertNotVisible:
+    text: "•+"
+    below: "Nhập lại mật khẩu \\*"

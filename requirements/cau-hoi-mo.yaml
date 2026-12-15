@@ -1,0 +1,555 @@
+- ma: CH-CK-XT-01
+  khu: CK-XT
+  tieu_de: Mở app khi mất mạng thì bị coi là đã đăng xuất
+  noi_dung: '`src/auth/session.tsx:50` `fetchSession().catch(() => null)`: lỗi mạng (không phải 401) cũng thành `session = null`, nên `area = null` và mọi khu bị chặn. Nông hộ mở app ngoài đồng không có sóng sẽ không vào được khu nông dân dù cookie còn. Khi có mạng lại, không có gì tự nạp lại phiên (chỉ mở lại app). Nghi lỗi nặng với luồng offline.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:794
+  pham_vi: chung (khu CK-XT)
+- ma: CH-CK-XT-02
+  khu: CK-XT
+  tieu_de: Mất mạng làm nút treo ở trạng thái tải
+  noi_dung: '`src/offline/OfflineSync.tsx:15-16` báo `onlineManager` theo NetInfo; các mutation ở màn công khai/xác thực dùng `networkMode` mặc định (`online`) nên khi offline bị tạm dừng thay vì báo lỗi. Có thể không bao giờ hiện EX15 / "Chưa gửi được báo cáo…" / "Không tải được hồ sơ…" mà nút quay mãi (cần kiểm tra trên máy thật; chỉ `src/features/nong-dan/*` và `src/offline/hooks.ts` đặt `networkMode: ''always''`).'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:795
+  pham_vi: chung (khu CK-XT)
+- ma: CH-CK-XT-03
+  khu: CK-XT
+  tieu_de: Phiên hết hạn không về màn Đăng nhập và không báo gì
+  noi_dung: '`src/api/http.ts:150` + `src/auth/session.tsx:58-61` chỉ xóa phiên; `Stack.Protected` đẩy người dùng ra (cần kiểm tra đi đâu). Cookie cũ không bị xóa (`clearCookies` không được gọi). SRS BR10 yêu cầu về MH01.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:796
+  pham_vi: chung (khu CK-XT)
+- ma: CH-CK-XT-04
+  khu: CK-XT
+  tieu_de: Báo tem giả vượt giới hạn hiện sai câu
+  noi_dung: Máy chủ trả 409 kèm "Bạn đã gửi nhiều báo cáo trong thời gian ngắn. Vui lòng thử lại sau." (`FakeReportService.java:88`), nhưng `src/app/(cong-khai)/bao-tem-gia.tsx:79-83` chỉ đọc `details` khi 400, còn lại hiện "Chưa gửi được báo cáo. Vui lòng thử lại."
+  man:
+  - MB-CK-07
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:797
+  pham_vi: màn
+- ma: CH-CK-XT-05
+  khu: CK-XT
+  tieu_de: '"Tem chính hãng" hiện trước khi kiểm'
+  noi_dung: '`src/features/cong-khai/JourneyView.tsx:145-151`: hiện khi `!broken`, kể cả chưa bấm kiểm và khi mở bằng mã gõ tay (không chữ ký). Trái SRS UC_CK_03 BR01.'
+  man:
+  - MB-CK-04
+  uc:
+  - UC_CK_03
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:798
+  pham_vi: màn
+- ma: CH-CK-XT-06
+  khu: CK-XT
+  tieu_de: Máy quét nhận QR host `localhost` và chuỗi chỉ có đường dẫn
+  noi_dung: '`src/config/env.ts:7` mặc định `TRACE_HOSTS` có `localhost`; `src/utils/gs1.ts:34-40` nhận chuỗi không phải URL nếu chứa `01/<gtin>/<10|21>/…`. Bản phát hành có nên nhận không? Ngoài ra `parseTraceCode` không kiểm số kiểm tra GTIN khi quét (chỉ khi gõ tay).'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:799
+  pham_vi: chung (khu CK-XT)
+- ma: CH-CK-XT-07
+  khu: CK-XT
+  tieu_de: Deep link đặt lại mật khẩu / kích hoạt khi đang có phiên
+  noi_dung: '`/dat-lai-mat-khau`, `/kich-hoat`, `/hop-thu` nằm trong `(auth)` bị chặn khi có phiên (`src/app/_layout.tsx:31-33`); người đang đăng nhập bấm liên kết sẽ không thấy màn (cần kiểm tra hành vi thật). iOS chưa rõ máy chủ có `apple-app-site-association` cho `/01/`, `/dat-lai-mat-khau`, `/kich-hoat`. Biến `IAM_ACTIVATION_URL` mặc định `http://localhost:3000/kich-hoat` (backend `application.yml:94`) – cần đặt đúng ở demo.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:800
+  pham_vi: chung (khu CK-XT)
+- ma: CH-CK-XT-08
+  khu: CK-XT
+  tieu_de: Ảnh báo tem giả không rõ kích thước được cho qua
+  noi_dung: '`src/app/(cong-khai)/bao-tem-gia.tsx:55`: ảnh không có `fileSize` coi là 0 byte (qua kiểm 5 MB); ảnh không có `mimeType` cũng qua. Ảnh HEIC trên iPhone có bị loại không (cần kiểm tra). Không xử lý khi từ chối quyền camera/thư viện ảnh (cần kiểm tra có lỗi văng không).'
+  man:
+  - MB-CK-07
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:801
+  pham_vi: màn
+- ma: CH-CK-XT-09
+  khu: CK-XT
+  tieu_de: Lỗi tải bài viết ở Trang chủ bị che
+  noi_dung: '`src/app/(cong-khai)/index.tsx:68-80`: lỗi API hiện "Chưa có bài viết." như khi rỗng.'
+  man:
+  - MB-CK-01
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:802
+  pham_vi: màn
+- ma: CH-CK-XT-10
+  khu: CK-XT
+  tieu_de: Đăng ký thí điểm nhận MST 13 số
+  noi_dung: (`src/app/(cong-khai)/dang-ky-thi-diem.tsx:44-45`) trong khi SRS UC_NT_04 BR02 ghi 10 chữ số – cần chốt với backend/SRS.
+  man:
+  - MB-CK-10
+  uc:
+  - UC_NT_04
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:803
+  pham_vi: màn
+- ma: CH-CK-XT-11
+  khu: CK-XT
+  tieu_de: Đăng nhập xong có thể bị điều hướng hai lần
+  noi_dung: '`src/app/(auth)/dang-nhap.tsx:15-22`: `reload()` đặt phiên làm `(auth)` bị chặn ngay, rồi mới `router.replace`. Cần kiểm tra có nháy màn / về sai khu không. Tương tự `kich-hoat.tsx:66-68` hiện `Alert` sau khi màn đã bị gỡ.'
+  man:
+  - MB-XT-01
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:804
+  pham_vi: màn
+- ma: CH-CK-XT-12
+  khu: CK-XT
+  tieu_de: Kích hoạt lỗi token không cho dán lại
+  noi_dung: '`src/app/(auth)/kich-hoat.tsx:79-80` và `dat-lai-mat-khau.tsx:75-76`: token sai thì chỉ có banner, không có ô dán liên kết khác hay nút thử lại khi lỗi mạng.'
+  man:
+  - MB-XT-04
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/01-cong-khai-va-xac-thuc.md:805
+  pham_vi: màn
+- ma: CH-NH-01
+  khu: NH
+  tieu_de: Bản "Chưa gửi được" nằm mãi trên máy
+  noi_dung: không có nút xóa/sửa/gửi lại (`src/features/nong-dan/chung.tsx:71-93`, `src/offline/queue.ts:101`). Nó cũng làm banner ở tab Tôi luôn báo còn nhật ký (`Toi.tsx:29`). Cần quyết định cách dọn.
+  man:
+  - MB-NH-08
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:532
+  pham_vi: màn
+- ma: CH-NH-02
+  khu: NH
+  tieu_de: Kẹt đầu hàng
+  noi_dung: mọi lỗi không có mã HTTP đều coi là tạm thời (`queue.ts:80-83`). Nếu tệp ảnh trên máy bị mất/hỏng làm `POST /api/files` lỗi không mã HTTP, bản ghi đó bị thử lại mãi mỗi 30 giây và chặn mọi nhật ký sau nó (`queue.ts:135`).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:533
+  pham_vi: chung (khu NH)
+- ma: CH-NH-03
+  khu: NH
+  tieu_de: Tệp ảnh không bao giờ bị xóa
+  noi_dung: ảnh sao chép vào `Paths.document` (`AnhChup.tsx:115-116`) không bị xóa khi gửi xong (`queue.ts:139`), khi bấm "Xóa ảnh" (`AnhChup.tsx:157`), khi thoát biểu mẫu, hay khi bổ sung xong. Bộ nhớ máy sẽ đầy dần.
+  man:
+  - MB-NH-02
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:534
+  pham_vi: màn
+- ma: CH-NH-04
+  khu: NH
+  tieu_de: Thứ tự gửi theo giờ mở biểu mẫu
+  noi_dung: ', không theo giờ bấm lưu (`GhiNhatKy.tsx:93,139`; `queue.ts:50`). Mở biểu mẫu thu hoạch trước, để đó, rồi ghi phun thuốc → thu hoạch đi trước phun. Có đúng ý đồ không?'
+  man:
+  - MB-NH-02
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:535
+  pham_vi: màn
+- ma: CH-NH-05
+  khu: NH
+  tieu_de: Tham số `vu` bị lựa chọn cũ đè
+  noi_dung: MB-NH-01 và MB-NH-04 ưu tiên state `chon` hơn `?vu=` (`TrangChinh.tsx:35`, `NhatKy.tsx:23`). Tab vẫn sống nên sau khi ghi từ MB-NH-07 cho vụ B, hoặc bấm "Xem nhật ký" vụ B, màn có thể vẫn hiện vụ A đã chọn tay trước đó (cần kiểm tra).
+  man:
+  - MB-NH-01
+  - MB-NH-04
+  - MB-NH-07
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:536
+  pham_vi: màn
+- ma: CH-NH-06
+  khu: NH
+  tieu_de: Ghi thu hoạch khi mất mạng gần như không làm được
+  noi_dung: cổng cách ly bắt buộc có mạng lúc mở (`ThuHoach.tsx:20`) và biểu mẫu thu hoạch không được tải sẵn (`TrangChinh.tsx:146`). SRS AF05 coi đây là luồng bình thường.
+  man:
+  - MB-NH-01
+  - MB-NH-03
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:537
+  pham_vi: màn
+- ma: CH-NH-07
+  khu: NH
+  tieu_de: Giờ hiển thị khác giờ lưu
+  noi_dung: biểu mẫu và ảnh hiện giờ đã cộng độ lệch máy chủ (`GhiNhatKy.tsx:254`, `AnhChup.tsx:137`), nhưng thẻ "Chờ gửi" hiện giờ máy (`chung.tsx:76`). Máy lệch giờ thì hai chỗ hiện hai giờ khác nhau.
+  man:
+  - MB-NH-02
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:538
+  pham_vi: màn
+- ma: CH-NH-08
+  khu: NH
+  tieu_de: 'Lỗi trường bắt buộc cho ô chọn vẫn là "Vui lòng nhập …" (`bieu-mau.ts:20`); lỗi '
+  noi_dung: Lỗi trường bắt buộc cho ô chọn vẫn là "Vui lòng nhập …" (`bieu-mau.ts:20`); lỗi thuốc dùng nhãn không đơn vị (`bieu-mau.ts:32`). Bổ sung chỉ hiện lỗi chung, không gắn lỗi trường từ máy chủ (`ChiTietNhatKy.tsx:192`).
+  man:
+  - MB-NH-05
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:539
+  pham_vi: màn
+- ma: CH-NH-09
+  khu: NH
+  tieu_de: Thẻ "Chờ gửi" luôn ghi " · GPS" (`chung.tsx:76`), không xét ảnh có tọa độ hay kh
+  noi_dung: Thẻ "Chờ gửi" luôn ghi " · GPS" (`chung.tsx:76`), không xét ảnh có tọa độ hay không (hiện tại ảnh luôn có GPS nên đúng, nhưng là chữ cố định).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:540
+  pham_vi: chung (khu NH)
+- ma: CH-NH-10
+  khu: NH
+  tieu_de: '`isInternetReachable` có thể là `null` lúc đầu; app coi là có mạng (`hooks.ts:74'
+  noi_dung: '`isInternetReachable` có thể là `null` lúc đầu; app coi là có mạng (`hooks.ts:74`, `OfflineSync.tsx:36`). Trên một số máy Android, Wi-Fi không ra Internet có thể làm lượt gửi lỗi liên tục thay vì chờ (cần kiểm tra).'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/02-nong-ho.md:541
+  pham_vi: chung (khu NH)
+- ma: CH-SX-01
+  khu: SX
+  tieu_de: Câu báo không quyền / lỗi tải khác SRS
+  noi_dung: '`src/auth/roles.ts` (`FORBIDDEN_MSG.page`) hiện "Bạn không có quyền truy cập trang này.", SRS các UC_SX dùng "Bạn không có quyền thực hiện thao tác này.". Lỗi tải (`src/ui/index.tsx:451`, `ErrorView`) không dùng câu "Không tải được dữ liệu. Vui lòng thử lại.". Cần chốt có chấp nhận không.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:950
+  pham_vi: chung (khu SX)
+- ma: CH-SX-02
+  khu: SX
+  tieu_de: Chuyển JPEG sang PDF luôn khai báo `/ColorSpace /DeviceRGB`
+  noi_dung: '(`src/features/san-xuat/anh-pdf.ts:31`). JPEG đen trắng (1 kênh) hoặc CMYK sẽ cho PDF hiển thị sai hoặc lỗi. Cũng chưa rõ `anh.width/height` từ trình chọn ảnh có khớp kích thước thật trong dữ liệu JPEG khi ảnh có EXIF xoay không: ảnh dọc có thể bị méo (cần thử trên máy thật).'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:951
+  pham_vi: chung (khu SX)
+- ma: CH-SX-03
+  khu: SX
+  tieu_de: Chế độ PDF vẫn nhận PNG ở bước đầu
+  noi_dung: (`tep-dinh-kem.tsx:49`) rồi mới báo "Ảnh này chưa hỗ trợ chuyển PDF…" (`anh-pdf.ts:4`). Nút đã ghi "Chọn ảnh JPEG" nhưng trình chọn vẫn cho chọn mọi ảnh. Ảnh HEIC của iPhone được xử lý ra sao cũng cần kiểm tra (`utils/files.ts:23` đoán loại `image/jpeg` khi thiếu `mimeType`).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:952
+  pham_vi: chung (khu SX)
+- ma: CH-SX-04
+  khu: SX
+  tieu_de: Đổi loại vật tư khi thêm giữ nguyên "Nhóm" cũ
+  noi_dung: (`vat-tu.tsx:305-309`). Chọn "Trừ sâu" rồi đổi sang "Phân bón" thì ô Nhóm hiện "Chọn…" nhưng giá trị "Trừ sâu" vẫn nằm trong form và vẫn được gửi lên. Nghi lỗi.
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:953
+  pham_vi: chung (khu SX)
+- ma: CH-SX-05
+  khu: SX
+  tieu_de: Đổi loại cơ sở khi sửa
+  noi_dung: '(`vung-trong.tsx:265`): ô "Loại cơ sở" không khóa khi sửa, nên đổi được vùng trồng đang có thửa sang Kho/Cơ sở đóng gói. Bước kiểm thửa dùng loại cũ (`vung-trong.tsx:227`). Backend có chặn không? SRS không nói.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:954
+  pham_vi: chung (khu SX)
+- ma: CH-SX-06
+  khu: SX
+  tieu_de: Danh sách rỗng dùng câu mặc định "Chưa có dữ liệu"
+  noi_dung: ở nông hộ (`nong-ho.tsx:153`) và vật tư (`vat-tu.tsx:113`). Vùng trồng (`vung-trong.tsx:104`) dùng một câu cho cả "chưa có vùng" lẫn "lọc không ra". SRS có câu hướng dẫn riêng (UC_SX_01 AC21, UC_SX_02 MH01 STT 13, UC_SX_03 MH01 STT 14, UC_SX_05 MH01 STT 3).
+  man: []
+  uc:
+  - UC_SX_01
+  - UC_SX_02
+  - UC_SX_03
+  - UC_SX_05
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:955
+  pham_vi: chung (khu SX)
+- ma: CH-SX-07
+  khu: SX
+  tieu_de: Ô tìm vật tư gọi API mỗi lần gõ
+  noi_dung: '(`vat-tu.tsx:77`, không trì hoãn): gõ nhanh tạo nhiều request; cần kiểm kết quả cuối có đúng từ khóa cuối không.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:956
+  pham_vi: chung (khu SX)
+- ma: CH-SX-08
+  khu: SX
+  tieu_de: Thửa đã có vụ thì không xóa được vụ
+  noi_dung: '(`vung-trong.tsx:413`): bắt buộc nhập lại "Vụ hiện tại". Đây có phải chủ ý (vòng đời vụ, SRS TBD05)?'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:957
+  pham_vi: chung (khu SX)
+- ma: CH-SX-09
+  khu: SX
+  tieu_de: Ô quy trình ẩn quy trình dùng chung
+  noi_dung: ở form thửa (`vung-trong.tsx:500`) và form sản phẩm (`san-pham.tsx:327`). Khớp SRS "quy trình của đơn vị", nhưng nếu HTX chưa nhân bản được quy trình nào (mobile không có nhân bản) thì ô chỉ có "Chưa gán". Cần xác nhận người dùng biết phải nhân bản trên web.
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:958
+  pham_vi: chung (khu SX)
+- ma: CH-SX-10
+  khu: SX
+  tieu_de: Chi tiết nông hộ và chi tiết thửa tải cả danh sách để tìm một bản ghi
+  noi_dung: (`nong-ho.tsx:175`, `vung-trong.tsx:327`). Đúng dữ liệu, nhưng chậm khi đơn vị có nhiều nông hộ / thửa.
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:959
+  pham_vi: chung (khu SX)
+- ma: CH-SX-11
+  khu: SX
+  tieu_de: '"Chứng nhận" ở chi tiết vùng hiện mã'
+  noi_dung: (`vung-trong.tsx:136`, `f.certType`) thay vì tên loại chứng nhận (form lưu `c.code`). Cần kiểm trên máy xem ra "VIETGAP" hay "VietGAP".
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:960
+  pham_vi: chung (khu SX)
+- ma: CH-SX-12
+  khu: SX
+  tieu_de: Thêm sản phẩm xong quay về danh sách
+  noi_dung: (`san-pham.tsx:305`, `ve()`), người dùng phải tự mở lại sản phẩm để thêm chứng nhận. Có cần chuyển thẳng vào chi tiết không?
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:961
+  pham_vi: chung (khu SX)
+- ma: CH-SX-13
+  khu: SX
+  tieu_de: '"Xóa ranh" không hỏi xác nhận'
+  noi_dung: (`ban-do.tsx:155`); chỉ còn cách bấm "Hủy" của form để lấy lại ranh cũ.
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:962
+  pham_vi: chung (khu SX)
+- ma: CH-SX-14
+  khu: SX
+  tieu_de: Hiệu lực đến của chứng nhận nhận ngày quá khứ
+  noi_dung: (`san-pham.tsx:68`). SRS không cấm, nhưng nên xác nhận đây là chủ ý (nhập chứng nhận cũ đã hết hạn).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:963
+  pham_vi: chung (khu SX)
+- ma: CH-SX-15
+  khu: SX
+  tieu_de: Ngày "hôm nay" ở MB-SX-19 lấy theo đồng hồ máy
+  noi_dung: (`san-pham.tsx:76`), backend kiểm theo `Clock` (có thể là ngày demo). Hai bên có thể lệch khi demo.
+  man:
+  - MB-SX-19
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/03-quan-ly-san-xuat.md:964
+  pham_vi: màn
+- ma: CH-QL-01
+  khu: QL
+  tieu_de: Backend bỏ qua tham số tìm `q`
+  noi_dung: '(đọc ở dự án web, chỉ tham khảo): `BatchService.list` (`agri-traceability/apps/backend/app/src/main/java/vn/agritrace/modules/label/application/BatchService.java:83`) không dùng `query.q()`; không thấy `.q()` nào trong module `lot`, `label`, `diary`. Hệ quả cần kiểm: (a) ô tìm ở mục Lô thu hoạch, Lô sản phẩm, Đợt tem và màn Báo tem nghi giả không lọc; (b) `lo/[id].tsx:27` và `tem/[id].tsx:50` tìm lô/đợt trong 50 dòng mới nhất → lô/đợt cũ hơn hiện "Không tìm thấy…"; (c) màn quét tem (`features/lo-tem/QuetTem.tsx`) vì vậy lấy 50 đợt mới nhất rồi lọc theo sản phẩm ở máy.'
+  man:
+  - MB-QL-LT10
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:999
+  pham_vi: màn
+- ma: CH-QL-02
+  khu: QL
+  tieu_de: '`lo/tao.tsx:63-64,183`: khi thửa còn cách ly mà chưa tích ghi đè, bấm "Tạo lô" g'
+  noi_dung: '`lo/tao.tsx:63-64,183`: khi thửa còn cách ly mà chưa tích ghi đè, bấm "Tạo lô" gán `errors.form = blocked` nhưng banner lỗi bị ẩn vì trùng câu chặn → người dùng không thấy phản hồi gì.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1000
+  pham_vi: chung (khu QL)
+- ma: CH-QL-03
+  khu: QL
+  tieu_de: '`lo/[id].tsx:32`: lỗi tải (mất mạng, 5xx) hiện "Không tìm thấy lô." thay vì câu '
+  noi_dung: '`lo/[id].tsx:32`: lỗi tải (mất mạng, 5xx) hiện "Không tìm thấy lô." thay vì câu lỗi + "Thử lại". Tương tự `tem/[id].tsx:55-61`.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1001
+  pham_vi: chung (khu QL)
+- ma: CH-QL-04
+  khu: QL
+  tieu_de: '`dong-goi/tach.tsx:37-39`: không xử lý lỗi tải `GET /lot/sources` → ô chọn rỗng,'
+  noi_dung: '`dong-goi/tach.tsx:37-39`: không xử lý lỗi tải `GET /lot/sources` → ô chọn rỗng, không có câu lỗi.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1002
+  pham_vi: chung (khu QL)
+- ma: CH-QL-05
+  khu: QL
+  tieu_de: '`features/nhat-ky/AdjustDialog.tsx:44,51`: giá trị số có dấu phẩy ("1,5") được g'
+  noi_dung: '`features/nhat-ky/AdjustDialog.tsx:44,51`: giá trị số có dấu phẩy ("1,5") được gửi nguyên chuỗi, chưa đổi sang "1.5"; so trùng giá trị hiện tại cũng so chuỗi thô ("1.50" khác "1.5"). Nút "Hủy" (`:137`) không xoá dữ liệu đã nhập, mở lại hộp còn giá trị cũ; trường đã chọn không cập nhật nếu danh sách trường điều chỉnh đổi sau khi lưu.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1003
+  pham_vi: chung (khu QL)
+- ma: CH-QL-06
+  khu: QL
+  tieu_de: '`tem/tao.tsx:66-68`: lỗi 400 có `details` được gán thẳng làm lỗi trường; nếu kho'
+  noi_dung: '`tem/tao.tsx:66-68`: lỗi 400 có `details` được gán thẳng làm lỗi trường; nếu khoá trong `details` không phải `productId`/`lotId`/`quantity` (hoặc `details` là mảng) thì không câu lỗi nào hiện.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1004
+  pham_vi: chung (khu QL)
+- ma: CH-QL-07
+  khu: QL
+  tieu_de: '`features/lo-tem/QuetTem.tsx` + `utils/gs1.ts:41`: chỉ nhận AI 10 và 21; tem thù'
+  noi_dung: '`features/lo-tem/QuetTem.tsx` + `utils/gs1.ts:41`: chỉ nhận AI 10 và 21; tem thùng SSCC (AI 00) đợt "SSCC (00) · thùng" quét ra "Mã không đúng dạng…". Trang hành trình `/01/...` tính một lượt quét của người mua khi cán bộ bấm mở.'
+  man:
+  - MB-QL-LT10
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1005
+  pham_vi: màn
+- ma: CH-QL-08
+  khu: QL
+  tieu_de: Các màn trả `Loading`/`ErrorView`/thiếu quyền ngoài `Screen` (ví dụ `nhap-ho/ind
+  noi_dung: Các màn trả `Loading`/`ErrorView`/thiếu quyền ngoài `Screen` (ví dụ `nhap-ho/index.tsx:24-25`, `dong-goi/goi.tsx:59-72`, `dong-goi/tach.tsx:37`, `canh-bao/index.tsx:22`, `bao-tem-gia/index.tsx:28`, `nhap-ho/[...]/[bizStep].tsx:64`) chưa đặt tiêu đề → thanh đầu trang có thể hiện tên route thô (cần kiểm tra).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1006
+  pham_vi: chung (khu QL)
+- ma: CH-QL-09
+  khu: QL
+  tieu_de: '`(tabs)/index.tsx:284`: câu "Không có việc cần xử lý." vẫn hiện khi các khối bị '
+  noi_dung: '`(tabs)/index.tsx:284`: câu "Không có việc cần xử lý." vẫn hiện khi các khối bị lỗi tải (ví dụ khối chờ duyệt lỗi và các số còn lại bằng 0) → vừa banner lỗi vừa câu "không có việc".'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1007
+  pham_vi: chung (khu QL)
+- ma: CH-QL-10
+  khu: QL
+  tieu_de: '`(tabs)/_layout.tsx`: tab "Nhật ký" và "Lô & tem" vẫn hiện với vai trò Chỉ xem ('
+  noi_dung: '`(tabs)/_layout.tsx`: tab "Nhật ký" và "Lô & tem" vẫn hiện với vai trò Chỉ xem (chỉ thấy câu thiếu quyền khi mở) – cần chốt có ẩn tab theo quyền không.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1008
+  pham_vi: chung (khu QL)
+- ma: CH-QL-11
+  khu: QL
+  tieu_de: '`nhap-ho/[...]/[bizStep].tsx:125`: ảnh không có `fileSize` (một số máy Android) '
+  noi_dung: '`nhap-ho/[...]/[bizStep].tsx:125`: ảnh không có `fileSize` (một số máy Android) bị coi là 0 byte, vượt kiểm 10 MB phía app; ảnh HEIC bị từ chối. Ảnh tải lên ngay khi chọn, bỏ ảnh hoặc không lưu nhật ký thì tệp vẫn nằm trên kho (tệp mồ côi).'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1009
+  pham_vi: chung (khu QL)
+- ma: CH-QL-12
+  khu: QL
+  tieu_de: '`canh-bao/[id].tsx`: mở chi tiết cảnh báo không tự chuyển "Đang điều tra" như SR'
+  noi_dung: '`canh-bao/[id].tsx`: mở chi tiết cảnh báo không tự chuyển "Đang điều tra" như SRS BR04 – cần chốt cách làm của web để đồng bộ.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1010
+  pham_vi: chung (khu QL)
+- ma: CH-QL-13
+  khu: QL
+  tieu_de: '`bao-tem-gia/[id].tsx:52`: số điện thoại người báo hiện đầy đủ; SRS BR06 cho phé'
+  noi_dung: '`bao-tem-gia/[id].tsx:52`: số điện thoại người báo hiện đầy đủ; SRS BR06 cho phép với Quản trị HTX, nhưng nếu vai trò tuỳ chỉnh có `canh_bao_tem.xu_ly` cũng xem được – cần chốt.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/04-quan-ly-nhat-ky-lo-tem.md:1011
+  pham_vi: chung (khu QL)
+- ma: CH-QT-NT-01
+  khu: QT-NT
+  tieu_de: Lỗi "Gửi lại lời mời" có thể không hiện
+  noi_dung: '- Khi tài khoản không còn ở trạng thái chờ, server trả 4xx với `details.field = "status"` ("Chỉ gửi lại lời mời cho tài khoản đang chờ kích hoạt."). - `toFormErrors` gắn lỗi vào `fields.status` (`src/features/quan-tri/formErrors.ts:19-20`). Màn Sửa tài khoản không có ô nào hiện `status` (`src/app/quan-ly/tai-khoan/[id].tsx:78-85`). - Kết quả: người dùng bấm nút mà không thấy phản hồi. - Lỗi có `field` không thuộc các ô của form Mời cũng bị nuốt như vậy.'
+  man:
+  - MB-QT-05
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:931
+  pham_vi: màn
+- ma: CH-QT-NT-02
+  khu: QT-NT
+  tieu_de: Lỗi EX04 khi duyệt bị đổi câu
+  noi_dung: Server ném 5xx với câu "Không duyệt được đơn vị. Vui lòng thử lại." (backend `TenantReviewService.java:76`). App dùng `actionError`, nên với 5xx hiện "Không lưu được thay đổi. Vui lòng thử lại." (`src/app/nen-tang/don-vi/[id].tsx:89`, `formErrors.ts:26-28`).
+  man:
+  - MB-NT-02
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:936
+  pham_vi: màn
+- ma: CH-QT-NT-03
+  khu: QT-NT
+  tieu_de: Lỗi tải danh sách bị hiện như "không tìm thấy"
+  noi_dung: Ở `src/app/quan-ly/tai-khoan/[id].tsx:36-43`, lỗi tải `GET /iam/users` (mất mạng, 5xx) cũng hiện "Không tìm thấy tài khoản.", không có nút "Thử lại".
+  man:
+  - MB-QT-05
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:937
+  pham_vi: màn
+- ma: CH-QT-NT-04
+  khu: QT-NT
+  tieu_de: Câu thiếu quyền không thống nhất với nhau và với SRS
+  noi_dung: '- SRS EX01 là "Bạn không có quyền thực hiện thao tác này.". - App dùng "Bạn không có quyền truy cập trang này." (`src/auth/roles.ts:32`). - Audit log và lỗi 403 mặc định dùng "Bạn không có quyền thực hiện chức năng này." (`src/app/quan-ly/audit-log/index.tsx:46`, `src/api/http.ts`). - Cần chốt một câu.'
+  man:
+  - MB-QT-06
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:938
+  pham_vi: màn
+- ma: CH-QT-NT-05
+  khu: QT-NT
+  tieu_de: Khi bị chặn quyền, màn chỉ hiện `Empty`
+  noi_dung: (`src/auth/RequirePermission.tsx:18`), không có `Screen` kèm `title`. Tiêu đề đầu màn có thể hiện tên route thô, ví dụ "ho-so/index" (cần kiểm tra trên máy).
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:943
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-06
+  khu: QT-NT
+  tieu_de: Hồ sơ đơn vị có chế độ chỉ xem không bao giờ dùng tới
+  noi_dung: Màn đã bọc `RequirePermission(DON_VI_SUA_HO_SO)` nên `editable` luôn đúng; nhánh chỉ xem là code chết (`src/app/quan-ly/ho-so/index.tsx:61,82`). Cần xác nhận có muốn cho vai trò khác xem hồ sơ không.
+  man:
+  - MB-QT-02
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:944
+  pham_vi: màn
+- ma: CH-QT-NT-07
+  khu: QT-NT
+  tieu_de: URL tệp hồ sơ có mở được trên máy thật không
+  noi_dung: '- URL tệp ĐKKD/logo là URL ký sẵn của kho S3 (`FileService.downloadUrl`). Nếu cấu hình host nội bộ (`localhost`, `minio`) thì không mở được. - Liên quan: "Xem tệp" (`ho-so/index.tsx:340`), "Xem tệp" ở chi tiết đơn vị (`don-vi/[id].tsx:68`) và ảnh logo đã lưu. - Cần kiểm tra trên môi trường thử.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:945
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-08
+  khu: QT-NT
+  tieu_de: Thanh tab khu quản lý không ẩn theo quyền
+  noi_dung: '- Ví dụ: "Chỉ xem" vẫn thấy tab "Nhật ký", "Lô & tem" rồi gặp câu thiếu quyền (`src/app/quan-ly/(tabs)/_layout.tsx`). CB đóng gói vẫn thấy tab "Nhật ký". - SRS BR01 yêu cầu ẩn mục menu với vai trò không có quyền.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:949
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-09
+  khu: QT-NT
+  tieu_de: Một số mã hành động audit chưa có nhãn
+  noi_dung: '- Mã của thao tác cấp đơn vị, ví dụ `tenant.cap_nhat_ho_so`, sẽ hiện nguyên mã (`src/features/quan-tri/labels.ts:16-25`). - Chưa rõ server có trả các dòng này ở tab "Tất cả" không.'
+  man:
+  - MB-QT-06
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:952
+  pham_vi: màn
+- ma: CH-QT-NT-10
+  khu: QT-NT
+  tieu_de: Khu nền tảng không kiểm mã quyền `nen_tang.quan_tri` ở app
+  noi_dung: ', chỉ dựa vào vai trò (`src/auth/roles.ts:20`). Hiện chấp nhận được vì backend dùng `@PlatformScope`. Ghi lại để biết.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:955
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-11
+  khu: QT-NT
+  tieu_de: '"Mở lại" đơn vị bị tạm ngừng chạy ngay, không hỏi xác nhận'
+  noi_dung: (`don-vi/[id].tsx:96-105`). Trong khi đó "Tạm ngừng" bắt nhập lý do. Cần xác nhận có chủ ý không.
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:956
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-12
+  khu: QT-NT
+  tieu_de: Đăng xuất không nhất quán giữa hai khu
+  noi_dung: Khu quản lý đăng xuất không hỏi xác nhận (`src/app/quan-ly/(tabs)/them.tsx:135`). Khu nền tảng có hỏi (`src/app/nen-tang/(tabs)/toi.tsx:27`).
+  man:
+  - MB-NT-09
+  - MB-QT-01
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:957
+  pham_vi: màn
+- ma: CH-QT-NT-13
+  khu: QT-NT
+  tieu_de: Ô tìm quy trình mẫu chuẩn gọi API mỗi lần gõ
+  noi_dung: ', không chờ như ô tìm danh mục (`src/app/nen-tang/quy-trinh/index.tsx:24`).'
+  man:
+  - MB-NT-05
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:958
+  pham_vi: màn
+- ma: CH-QT-NT-14
+  khu: QT-NT
+  tieu_de: Danh sách tài khoản không sắp xếp ở app
+  noi_dung: '(SRS MH01 dòng 9: Họ tên A→Z). Cần kiểm tra server có trả theo thứ tự này không.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:959
+  pham_vi: chung (khu QT-NT)
+- ma: CH-QT-NT-15
+  khu: QT-NT
+  tieu_de: Logo vừa chọn được tải lên ngay
+  noi_dung: ', trước khi bấm Lưu (`ho-so/index.tsx:112`). Nếu người dùng không lưu, tệp vẫn nằm trên kho. Cần xác nhận server có dọn tệp mồ côi không.'
+  man: []
+  uc: []
+  nguon: apps/mobile/docs/dac-ta-man-hinh/05-quan-tri-va-nen-tang.md:960
+  pham_vi: chung (khu QT-NT)

@@ -1,0 +1,46 @@
+# TC-MB-CK-04-13: tem sầu riêng S-01 (demo-data quét dồn hơn 20 lượt trong 48 giờ) → sau tự kiểm chứng, dòng
+# "Lịch sử quét" báo "! Lần thứ N · bất thường" kèm link "Báo tem nghi giả" ngay trong khối kiểm chứng (giữa dòng đó và nút
+# "Kiểm chứng lại"), mở form có mã tem tự điền. URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.sauRieng}
+# Khối kiểm chứng nằm dưới thẻ sản phẩm (thẻ có ảnh, dài hơn màn 320×640): đợi tải xong rồi cuộn tới nút, đặt nút
+# giữa màn để thấy cả khối (lần chạy 23:41: nút ở dưới mép màn nên đợi "Tự kiểm chứng" hết giờ)
+# Đợi hồ sơ tải xong ở đầu trang. Hai lần (23:56, CK-04-13 và CK-07-03) hồ sơ mở ra đã cuộn xuống giữa nhật ký nên
+# "Số lô" nằm trên mép màn: cuộn lên tới thẻ sản phẩm thay vì chỉ đợi (đang tải thì lệnh này cũng chờ tới 30 giây).
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Tự kiểm chứng"
+    centerElement: true
+- tapOn: "Tự kiểm chứng"
+- extendedWaitUntil:
+    visible: "Lịch sử quét"
+    timeout: 15000
+- assertVisible: "Lịch sử quét"
+- extendedWaitUntil:
+    visible: "! Lần thứ \\d+ · bất thường"
+    timeout: 3000
+- takeScreenshot: 01-lich-su-quet
+- assertVisible:
+    text: "Báo tem nghi giả"
+    below: "Lịch sử quét"
+    above: "Kiểm chứng lại"
+- tapOn:
+    text: "Báo tem nghi giả"
+    below: "Lịch sử quét"
+    above: "Kiểm chứng lại"
+- extendedWaitUntil:
+    visible: ".*/01/.*s=.*"
+    timeout: 10000
+- takeScreenshot: 02-form-bao-tem

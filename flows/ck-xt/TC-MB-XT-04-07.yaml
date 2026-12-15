@@ -1,0 +1,40 @@
+# TC-MB-XT-04-07: dán chuỗi rác 20 ký tự ở màn kích hoạt → banner lỗi nhưng vẫn phải có ô "Liên kết trong email"
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# (hoặc nút thử lại) để dán liên kết khác; dán liên kết đúng thì mở form kích hoạt.
+# Tiền điều kiện "có một liên kết mời còn hạn": mời moi.kt02@htx-demo.local qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: moi
+      EMAIL: "moi.kt02@htx-demo.local"
+      TEN: "Lê Thị Mời"
+      VAI_TRO: "TECHNICIAN"
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "kich-hoat"
+- extendedWaitUntil:
+    visible: "Dán liên kết kích hoạt trong email mời vào ô dưới."
+    timeout: 15000
+- tapOn:
+    text: "Liên kết trong email"
+    index: 1
+- setClipboard: "abcdefghij0123456789"
+- pasteText
+- extendedWaitUntil:
+    visible: "Đường dẫn lời mời.*"
+    timeout: 15000
+- takeScreenshot: 01-chuoi-rac
+# Bước 2: tìm ô để dán liên kết khác
+- assertVisible: "Liên kết trong email"
+- tapOn:
+    text: "Liên kết trong email"
+    index: 1
+- setClipboard: ${output.lienKet}
+- pasteText
+- extendedWaitUntil:
+    visible: "Kích hoạt"
+    timeout: 15000
+- takeScreenshot: 02-form-kich-hoat

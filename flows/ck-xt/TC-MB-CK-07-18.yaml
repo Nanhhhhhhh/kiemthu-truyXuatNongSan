@@ -1,0 +1,37 @@
+# TC-MB-CK-07-18: số điện thoại liên hệ 9 chữ số ở form báo tem nghi giả bị từ chối, không gửi.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- tapOn: "Báo tem nghi giả"
+- extendedWaitUntil:
+    visible: "Gửi báo cáo"
+    timeout: 10000
+- tapOn: "Mã tem"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Mô tả điều bất thường"
+- inputText: "Tem dán chồng lên tem cũ"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Không bắt buộc. Chỉ dùng để đơn vị sản xuất liên hệ khi cần."
+# Ô không bắt buộc: nhãn (TextView) và ô (EditText, nhãn trợ năng) cùng chữ; index 1 là ô nhập nằm dưới nhãn
+- tapOn:
+    text: "Số điện thoại liên hệ"
+    index: 1
+- inputText: "091234567"
+- hideKeyboard
+- tapOn: "Gửi báo cáo"
+- scrollUntilVisible:
+    element: "Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng 0."
+- assertVisible: "Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng 0."
+- assertVisible: "091234567"
+- assertNotVisible: "Cảm ơn bạn. Báo cáo đã được gửi tới đơn vị sản xuất."
+- takeScreenshot: 01-loi-so-dien-thoai

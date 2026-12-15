@@ -1,0 +1,40 @@
+# TC-MB-QL-LT03-02: Gỡ cảnh báo cách ly để trống lý do thì báo EX05 và giữ hộp thoại mở (UC_LT_01 EX05).
+# Tiền điều kiện: ql-gan-co-lo-a05 gắn cờ lô A-05 300 kg; onFlowComplete trả lại sạch bằng ql-tra-ngay-phun-a05.
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: ql-tra-ngay-phun-a05
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-gan-co-lo-a05
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/${output.lotId}?code=${output.lotCode}
+- extendedWaitUntil:
+    visible: "Cảnh báo cách ly"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Gỡ cảnh báo"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Gỡ cảnh báo"
+- extendedWaitUntil:
+    visible: "Lý do gỡ cảnh báo.*"
+    timeout: 10000
+- tapOn: "Gỡ cảnh báo"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập lý do gỡ cảnh báo."
+    timeout: 10000
+- assertVisible: "Vui lòng nhập lý do gỡ cảnh báo."
+- assertNotVisible: "Đã gỡ cảnh báo cách ly."
+- takeScreenshot: 01-loi-de-trong-ly-do-go

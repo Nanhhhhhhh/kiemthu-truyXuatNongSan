@@ -1,0 +1,41 @@
+# TC-MB-QL-LT02-16: Bấm nút "Huỷ" ở form tạo lô thì đóng form, không lưu lô mới (UC_LT_01 AF03).
+# Dự kiến Fail theo đặc tả mobile: form tạo lô không có nút "Huỷ", chỉ có nút quay lại hệ thống.
+# PHẢI chạy TRƯỚC TC-MB-QL-NK04-08 (để A-06 đang Sẵn sàng).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Lô & tem"
+- extendedWaitUntil:
+    visible: "Tạo lô"
+    timeout: 20000
+- tapOn: "Tạo lô"
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Thửa A-06"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Thửa A-06"
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "300"
+- hideKeyboard
+- takeScreenshot: 01-form-tao-lo-khong-nut-huy
+- tapOn: "Huỷ"
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 15000
+- assertNotVisible: "Thửa A-06 · 300 kg"
+- takeScreenshot: 02-da-dong-form

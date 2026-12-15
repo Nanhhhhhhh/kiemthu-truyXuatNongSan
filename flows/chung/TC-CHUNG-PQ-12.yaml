@@ -1,0 +1,79 @@
+# TC-CHUNG-PQ-12: trang công khai (hồ sơ hành trình /01/08931234560010/10/P-2026-0002, Bài viết, Nhập mã tem)
+# mở được khi chưa đăng nhập và khi đang đăng nhập bất kỳ vai trò (nông hộ, quản trị nền tảng), không màn nào
+# đòi đăng nhập. Tiền điều kiện: đã chạy scripts/demo-data.mjs.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Chưa đăng nhập (khách): hành trình, Bài viết, Nhập mã tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "01/08931234560010/10/P-2026-0002"
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
+    timeout: 30000
+- assertVisible: "P-2026-0002"
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- scrollUntilVisible:
+    element: "Tóm tắt hành trình"
+    timeout: 30000
+- takeScreenshot: 01-khach-hanh-trinh
+
+- openLink: exp://127.0.0.1:${METRO}/--/bai-viet
+- extendedWaitUntil:
+    visible: "Bài viết"
+    timeout: 20000
+- assertVisible: "Bài viết"
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- takeScreenshot: 02-khach-bai-viet
+
+- openLink: exp://127.0.0.1:${METRO}/--/tra-cuu
+- extendedWaitUntil:
+    visible: "Nhập mã tem"
+    timeout: 20000
+- assertVisible: "Nhập mã tem"
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- takeScreenshot: 03-khach-nhap-ma-tem
+
+# 2. Đang đăng nhập Nông hộ (nongho@htx-demo.local)
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/01/08931234560010/10/P-2026-0002
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
+    timeout: 30000
+- assertVisible: "P-2026-0002"
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- scrollUntilVisible:
+    element: "Tóm tắt hành trình"
+    timeout: 30000
+- takeScreenshot: 04-nong-ho-hanh-trinh
+
+# 3. Đang đăng nhập Quản trị nền tảng (platform@agri.local)
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/01/08931234560010/10/P-2026-0002
+- scrollUntilVisible:
+    element: "Số lô"
+    direction: UP
+    timeout: 30000
+- assertVisible: "P-2026-0002"
+- assertNotVisible: "Chọn vai trò của bạn để tiếp tục."
+- scrollUntilVisible:
+    element: "Tóm tắt hành trình"
+    timeout: 30000
+- takeScreenshot: 05-nen-tang-hanh-trinh

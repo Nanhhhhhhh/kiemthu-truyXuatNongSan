@@ -1,0 +1,228 @@
+ma: UC_CK_01
+ten: Xem trang chủ
+nguon: docs/srs/srs.md:3973
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 2
+  Đủ: 5
+  Bỏ: 1
+  Chỉ xem: 1
+man:
+- ma: MB-CK-01
+  ten: Trang chủ
+- ma: MB-CK-02
+  ten: Quét tem
+- ma: MB-CK-03
+  ten: Nhập mã tem
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+- ma: MB-CK-08
+  ten: Bài viết
+- ma: MB-CK-09
+  ten: Bài viết (chi tiết)
+- ma: MB-CK-10
+  ten: Đăng ký thí điểm
+- ma: MB-NT-07
+  ten: Bài viết
+- ma: MB-XT-01
+  ten: Đăng nhập
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 – Xem trang chủ
+  ma_muc:
+  - MF01
+  man:
+  - MB-CK-01
+  man_goc: MB-CK-01
+  trang_thai: Một phần
+  ghi_chu: Chỉ khối đầu, thẻ đăng nhập/đăng ký, 3 bài viết; không có nội dung tĩnh, menu
+  nguon: apps/mobile/docs/doi-chieu-srs.md:31
+- khu: CK-XT
+  muc_srs: MF02 – Kiểm tra mã từ đầu trang
+  ma_muc:
+  - MF02
+  man:
+  - MB-CK-03
+  man_goc: MB-CK-03
+  trang_thai: Một phần
+  ghi_chu: Không có ô trên trang chủ; nút mở màn nhập mã
+  nguon: apps/mobile/docs/doi-chieu-srs.md:32
+- khu: CK-XT
+  muc_srs: AF01 Quét mã
+  ma_muc:
+  - AF01
+  man:
+  - MB-CK-02
+  man_goc: MB-CK-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:33
+- khu: CK-XT
+  muc_srs: AF02 Đăng nhập
+  ma_muc:
+  - AF02
+  man:
+  - MB-XT-01
+  man_goc: MB-XT-01
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:34
+- khu: CK-XT
+  muc_srs: AF03 Đăng ký thí điểm
+  ma_muc:
+  - AF03
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:35
+- khu: CK-XT
+  muc_srs: AF04 Tra cứu tem (footer)
+  ma_muc:
+  - AF04
+  man:
+  - MB-CK-03
+  man_goc: MB-CK-03
+  trang_thai: Đủ
+  ghi_chu: Nút "Nhập mã in dưới tem"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:36
+- khu: CK-XT
+  muc_srs: AF05 Báo tem nghi giả
+  ma_muc:
+  - AF05
+  man:
+  - MB-CK-07
+  man_goc: MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:37
+- khu: CK-XT
+  muc_srs: AF06 VI/EN, AF07 menu ☰
+  ma_muc:
+  - AF06
+  - AF07
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:38
+- khu: CK-XT
+  muc_srs: AF08 Bài viết
+  ma_muc:
+  - AF08
+  man:
+  - MB-CK-08
+  - MB-CK-09
+  man_goc: MB-CK-08, MB-CK-09
+  trang_thai: Chỉ xem
+  ghi_chu: Không video, tư vấn viên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:39
+muc_srs_chua_doi_chieu:
+- EX01
+- EX02
+- EX03
+luong_chinh:
+- ma: MF01
+  ten: Xem trang chủ
+  nguon: docs/srs/srs.md:3988
+- ma: MF02
+  ten: Kiểm tra mã từ đầu trang
+  nguon: docs/srs/srs.md:3996
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Quét mã" hoặc "mở camera để quét tem →"
+  Xử lý hệ thống: Mở màn TraCuu, tab "Quét bằng camera"
+  Điểm tiếp tục: UC_CK_02 – MF01
+  nguon: docs/srs/srs.md:4008
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Đăng nhập" hoặc "Vào trang quản trị →"
+  Xử lý hệ thống: Mở màn Login
+  Điểm tiếp tục: UC_NT_01
+  nguon: docs/srs/srs.md:4009
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Đăng ký thí điểm"
+  Xử lý hệ thống: Mở form đăng ký thí điểm
+  Điểm tiếp tục: UC_NT_04
+  nguon: docs/srs/srs.md:4010
+- ma: AF04
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Tra cứu tem" ở footer
+  Xử lý hệ thống: Mở màn TraCuu
+  Điểm tiếp tục: UC_CK_02
+  nguon: docs/srs/srs.md:4011
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "Báo tem nghi giả" ở footer
+  Xử lý hệ thống: Mở form báo tem nghi giả, mã tem để trống
+  Điểm tiếp tục: UC_CK_04 – MF01
+  nguon: docs/srs/srs.md:4012
+- ma: AF06
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm "VI / EN"
+  Xử lý hệ thống: Đổi ngôn ngữ trang, giữ nguyên vị trí đang xem
+  Điểm tiếp tục: BR02
+  nguon: docs/srs/srs.md:4013
+- ma: AF07
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Trên điện thoại, bấm ☰
+  Xử lý hệ thống: 'Mở danh sách menu: Giải pháp, Quy trình, Ai dùng?, Thực địa, Bài viết, VI / EN, Đăng nhập. Bấm một mục thì đóng danh sách và cuộn tới mục đó'
+  Điểm tiếp tục: BR03
+  nguon: docs/srs/srs.md:4014
+- ma: AF08
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Bấm một bài viết, "Tất cả bài viết →", nút phát video, hoặc "Nói chuyện với tư vấn viên"
+  Xử lý hệ thống: Xử lý theo TBD02, TBD03
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:4015
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Ô mã truy xuất rỗng
+  Thông báo: Vui lòng nhập mã truy xuất.
+  Xử lý hệ thống: Không tra cứu; giữ người dùng ở ô nhập
+  nguon: docs/srs/srs.md:4081
+  thong_bao_nguyen_van: []
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Mã sai định dạng (UC_CK_02 – BR01)
+  Thông báo: Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412.
+  Xử lý hệ thống: Không tra cứu; giữ nguyên mã đã nhập để sửa
+  nguon: docs/srs/srs.md:4082
+  thong_bao_nguyen_van: []
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 3
+  Điều kiện phát sinh: Kết quả tra cứu là ngoại lệ của UC_CK_02
+  Thông báo: Theo UC_CK_02 – EX03, EX08, EX09, EX10
+  Xử lý hệ thống: Theo UC_CK_02
+  nguon: docs/srs/srs.md:4083
+  thong_bao_nguyen_van: []
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Câu "miễn phí cho hộ nhỏ" ở mục Thí điểm
+  Quy tắc / Kết quả xử lý: Hiển thị theo TBD-C17 (demo tạm ẩn)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4021
+- ma: BR02
+  Điều kiện / Sự kiện: Nút "VI / EN"
+  Quy tắc / Kết quả xử lý: 'Có hay không theo TBD-C02 (demo tạm làm đủ). Khi có: đổi ngôn ngữ cho mọi trang công khai, giữ nguyên trang đang xem (NFR06)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4022
+- ma: BR03
+  Điều kiện / Sự kiện: Hiển thị trên điện thoại (NFR01)
+  Quy tắc / Kết quả xử lý: 'Đầu trang chỉ giữ logo, nút "Quét mã" và ☰. Mục "Quy trình": đường kẻ và vòng số 1–5 nằm ở lề trái, thẻ nằm bên phải, không đè chữ'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4023
+- ma: BR04
+  Điều kiện / Sự kiện: Ô kiểm tra mã
+  Quy tắc / Kết quả xử lý: Cùng quy tắc định dạng với ô "Mã truy xuất" của UC_CK_02 (UC_CK_02 – BR01)
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:4024
+- ma: BR05
+  Điều kiện / Sự kiện: Các con số, thẻ minh họa trên trang (khối đầu trang, dải số liệu, mục "Dành cho cán bộ")
+  Quy tắc / Kết quả xử lý: Là nội dung trình bày, không phải dữ liệu của đơn vị nào (BR-C06). Nguồn số liệu theo TBD01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4025

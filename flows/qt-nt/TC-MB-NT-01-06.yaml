@@ -1,0 +1,42 @@
+# TC-MB-NT-01-06: tab "Bị từ chối" hiện HTX D; chi tiết hiện "Lý do từ chối", "Người từ chối", "Xử lý lúc"
+# và không có nút thao tác nào.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- repeat:
+    while:
+      notVisible: "Bị từ chối.*"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Bị từ chối.*"
+- extendedWaitUntil:
+    visible: "HTX D.*"
+    timeout: 20000
+- assertVisible: "HTX D.*"
+- takeScreenshot: 01-bi-tu-choi
+- tapOn: "HTX D.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Xử lý lúc"
+    timeout: 15000
+- assertVisible: "Lý do từ chối"
+- assertVisible: "Người từ chối"
+- assertVisible: "Xử lý lúc"
+- assertNotVisible: "Duyệt"
+- assertNotVisible: "Từ chối"
+- assertNotVisible: "Tạm ngừng"
+- assertNotVisible: "Mở lại"
+- takeScreenshot: 02-chi-tiet-htx-d

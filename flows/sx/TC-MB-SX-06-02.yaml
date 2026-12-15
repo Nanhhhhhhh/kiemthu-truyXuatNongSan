@@ -1,0 +1,63 @@
+# TC-MB-SX-06-02: Ranh thửa có 1 đỉnh vượt ra ngoài ranh vùng (Vùng xoài Kiểm thử) thì báo lỗi và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dam-bao-vung-kt
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/${output.vungId}/thua/them
+- extendedWaitUntil:
+    visible: "Mã thửa"
+    timeout: 30000
+- tapOn:
+    text: "Mã thửa"
+    index: 1
+- inputText: "T-NGOAI"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "0 đỉnh.*"
+    timeout: 15000
+- takeScreenshot: 01-truoc-khi-cham-ranh-thua
+# 2 đỉnh nằm trong ranh xanh (giữa bản đồ), 1 đỉnh sát mép trên bản đồ (ngoài edgePadding 36px của ranh vùng)
+- tapOn:
+    point: "40%,50%"
+- extendedWaitUntil:
+    visible: "1 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "60%,50%"
+- extendedWaitUntil:
+    visible: "2 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "50%,28%"
+- extendedWaitUntil:
+    visible: "3 đỉnh.*"
+    timeout: 10000
+- takeScreenshot: 02-da-ve-dinh-ngoai-vung
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu thửa"
+    timeout: 15000
+- tapOn: "Lưu thửa"
+- scrollUntilVisible:
+    element: "Thửa phải nằm trọn trong ranh giới vùng."
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 03-loi-vuot-ranh-vung
+- assertVisible: "Thửa phải nằm trọn trong ranh giới vùng."
+- assertNotVisible: "Đã lưu thửa."

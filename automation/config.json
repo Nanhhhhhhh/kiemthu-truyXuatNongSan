@@ -17,14 +17,15 @@
     "Bá Bách": "712020:425d0a15-977d-4803-9cc6-d32464a437dd",
     "Đoàn Huy": "712020:c215afdf-77b0-46d6-94dc-d11e0f556c0b",
     "Hoàng Nam": "712020:227e358d-7f57-4a36-9d40-56978cea3b9c",
-    "Nam Anh": "TODO: accountId của chủ site (atlassianUserInfo)"
+    "Nam Anh": "712020:1eaa644a-ed64-4e28-aa3b-d1dfbbfd8a7e"
   },
   "owners_by_area": {
     "01-cong-khai-va-xac-thuc": "Bá Bách",
     "02-nong-ho": "Đoàn Huy",
     "03-quan-ly-san-xuat": "Đoàn Huy",
     "04-quan-ly-nhat-ky-lo-tem": "Hoàng Nam",
-    "05-quan-tri-va-nen-tang": "Nam Anh"
+    "05-quan-tri-va-nen-tang": "Nam Anh",
+    "06-chung-va-phi-chuc-nang": "Nam Anh"
   },
   "previous_dashboard": {
     "id": "10001",
@@ -33,5 +34,6 @@
       "UMED"
     ],
     "scripts": "/Users/macos/Projects/kiemthu/automation/jira_dash.py"
-  }
+  },
+  "email": "nanhyeager@gmail.com"
 }

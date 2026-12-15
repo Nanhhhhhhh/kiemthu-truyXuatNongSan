@@ -1,0 +1,1255 @@
+khu: SX
+ten_khu: Quản lý – sản xuất
+owner: Đoàn Huy
+cases:
+- ma: TC-MB-SX-01-02
+  ten: Cán bộ kỹ thuật không thấy ô Sản phẩm & chứng nhận
+  uc: UC_SX_05
+  muc:
+  - EX09
+  man:
+  - MB-SX-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật).
+  du_lieu: 'Tài khoản: kythuat@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Bấm tab "Thêm".
+  - Đọc các ô trong nhóm "Sản xuất" và nhóm "Lô, sản phẩm & tem".
+  mong_doi: Nhóm "Sản xuất" có "Vùng trồng", "Nông hộ", "Danh mục vật tư", "Quy trình mẫu". Không có ô "Sản phẩm & chứng nhận" (SRS UC_SX_05 mục 3.1, Cán bộ kỹ thuật không được phép, menu ẩn).
+- ma: TC-MB-SX-01-03
+  ten: Cán bộ đóng gói không thấy nhóm Sản xuất nhưng thấy Sản phẩm & chứng nhận
+  uc: UC_SX_01
+  muc:
+  - EX11
+  man:
+  - MB-SX-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Tài khoản: donggoi@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Bấm tab "Thêm".
+  - Đọc toàn bộ các nhóm ô trên màn.
+  mong_doi: Không có ô "Vùng trồng", "Nông hộ", "Danh mục vật tư", "Quy trình mẫu" (nhóm Sản xuất ẩn nếu không còn ô nào). Có ô "Sản phẩm & chứng nhận".
+- ma: TC-MB-SX-02-04
+  ten: Từ khóa không khớp mục nào thì hiện câu không tìm thấy
+  uc: UC_SX_01
+  muc:
+  - AF01
+  man:
+  - MB-SX-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở màn Vùng trồng & cơ sở.
+  du_lieu: 'Từ khóa: xyz123'
+  buoc:
+  - Gõ "xyz123" vào ô "Tìm theo tên hoặc MSVT".
+  - Xóa trắng ô tìm.
+  mong_doi: Khi có từ khóa, danh sách rỗng và hiện "Không tìm thấy vùng / cơ sở phù hợp." Xóa từ khóa thì danh sách đủ 3 mục hiện lại.
+- ma: TC-MB-SX-02-08
+  ten: Mất mạng khi tải danh sách vùng thì giữ màn, báo lỗi và Thử lại tải lại được
+  uc: UC_SX_01
+  muc:
+  - EX14
+  man:
+  - MB-SX-02
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở màn Vùng trồng & cơ sở.
+  du_lieu: Tắt Wi-Fi và dữ liệu di động của emulator
+  buoc:
+  - Tắt mạng của emulator.
+  - Kéo danh sách xuống để tải lại.
+  - Bật lại mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng, màn vẫn ở Vùng trồng & cơ sở, hiện "Không tải được dữ liệu. Vui lòng thử lại." và nút "Thử lại". Bật mạng rồi bấm "Thử lại" thì danh sách tải lại đủ 3 mục.
+  ghi_chu: Đặc tả mobile ghi câu theo loại lỗi ("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.") → dự kiến Fail về câu chữ (CH-SX-01).
+- ma: TC-MB-SX-03-02
+  ten: Trường Chứng nhận ở chi tiết vùng hiện tên loại chứng nhận, không hiện mã
+  uc: UC_SX_01
+  muc:
+  - MF01
+  man:
+  - MB-SX-03
+  cau_hoi_mo:
+  - CH-SX-11
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (Vùng bưởi Thí điểm có chứng nhận loại VietGAP). Đã đăng nhập admin@htx-demo.local.
+  du_lieu: Vùng bưởi Thí điểm
+  buoc:
+  - Mở chi tiết Vùng bưởi Thí điểm.
+  - Đọc dòng "Chứng nhận".
+  mong_doi: Dòng "Chứng nhận" hiện tên loại chứng nhận "VietGAP" như danh mục loại chứng nhận (SRS MH01 STT 4, 18), không hiện mã nội bộ viết hoa.
+  ghi_chu: Đặc tả mobile ghi trường này hiện mã loại (ví dụ "VIETGAP") → dự kiến Fail (CH-SX-11).
+- ma: TC-MB-SX-03-04
+  ten: Chi tiết kho không có thửa và không có nút Thêm thửa
+  uc: UC_SX_01
+  muc:
+  - AF02
+  - BR07
+  man:
+  - MB-SX-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở màn Vùng trồng & cơ sở.
+  du_lieu: Kho lạnh Thí điểm
+  buoc:
+  - Chạm dòng Kho lạnh Thí điểm.
+  mong_doi: Màn chi tiết có thẻ thông tin và mục "Bản đồ". Không có mục "Thửa của vùng trồng", không có nút "Thêm thửa".
+- ma: TC-MB-SX-04-04
+  ten: Bỏ trống tên, MSVT, cây trồng của vùng trồng thì báo lỗi từng ô và không lưu
+  uc: UC_SX_01
+  muc:
+  - EX01
+  - BR02
+  man:
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, loại Vùng trồng.
+  du_lieu: Để trống Tên vùng / cơ sở, MSVT, Cây trồng; vẽ ranh 3 đỉnh hợp lệ
+  buoc:
+  - Vẽ ranh 3 đỉnh trên bản đồ.
+  - Để trống các ô còn lại, bấm "Lưu".
+  mong_doi: Dưới ô hiện chữ đỏ "Vui lòng nhập Tên vùng / cơ sở.", "Vui lòng nhập Mã số vùng trồng (MSVT).", "Vui lòng nhập Cây trồng." Không có hộp thoại lưu thành công, màn vẫn ở form.
+- ma: TC-MB-SX-04-05
+  ten: Lưu vùng trồng chưa vẽ ranh thì báo cần vẽ ranh
+  uc: UC_SX_01
+  muc:
+  - EX07
+  - BR06
+  man:
+  - MB-SX-04
+  - TP-BĐ
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, loại Vùng trồng.
+  du_lieu: 'Tên: Vùng chưa ranh; MSVT: VT-KT-02; Cây trồng: Lúa; không chạm bản đồ'
+  buoc:
+  - Nhập Tên, MSVT, chọn Cây trồng.
+  - Không vẽ đỉnh nào, bấm "Lưu".
+  mong_doi: Dưới bản đồ hiện "Vui lòng vẽ ranh giới vùng trồng trước khi lưu." Không lưu, danh sách không có Vùng chưa ranh.
+- ma: TC-MB-SX-04-09
+  ten: GLN 13 số sai số kiểm tra thì báo lỗi, không có dấu hợp lệ
+  uc: UC_SX_01
+  muc:
+  - EX12
+  - BR12
+  man:
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở.
+  du_lieu: 'GLN: 8938500000011 (số kiểm tra đúng là 0)'
+  buoc:
+  - Nhập GLN 8938500000011.
+  - Chạm ra ngoài ô (rời ô), rồi bấm "Lưu".
+  mong_doi: 'Dưới ô GLN hiện "GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1." Không hiện "✓ Số kiểm tra hợp lệ". Không lưu.'
+- ma: TC-MB-SX-04-12
+  ten: MSVT đã có trong đơn vị thì báo trùng và giữ form để sửa
+  uc: UC_SX_01
+  muc:
+  - EX02
+  - BR03
+  man:
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (Vùng bưởi Thí điểm có MSVT VT-BT-01). Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở.
+  du_lieu: 'Tên: Vùng trùng MSVT; MSVT: VT-BT-01; Cây trồng: Bưởi; ranh 3 đỉnh'
+  buoc:
+  - Nhập đủ trường với MSVT VT-BT-01, vẽ ranh 3 đỉnh.
+  - Bấm "Lưu".
+  mong_doi: Hộp thoại "Không thực hiện được" với nội dung "Mã số vùng trồng đã tồn tại trong đơn vị." Đóng hộp thoại thì vẫn ở form, dữ liệu đã nhập còn nguyên. Danh sách không có Vùng trùng MSVT.
+- ma: TC-MB-SX-04-13
+  ten: GLN đã dùng cho cơ sở khác của đơn vị thì báo trùng
+  uc: UC_SX_01
+  muc:
+  - EX03
+  - BR12
+  man:
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (Cơ sở đóng gói Thí điểm có GLN 8938500000027). Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở.
+  du_lieu: 'Loại cơ sở: Kho; Tên: Kho trùng GLN; GLN: 8938500000027'
+  buoc:
+  - Chọn "Kho", nhập Tên và GLN 8938500000027.
+  - Bấm "Lưu".
+  mong_doi: Hộp thoại "Không thực hiện được" với nội dung "GLN đã được dùng cho vùng hoặc cơ sở khác." Không lưu, vẫn ở form.
+- ma: TC-MB-SX-04-15
+  ten: Sửa ranh vùng làm thửa nằm ngoài thì không lưu và giữ ranh cũ
+  uc: UC_SX_01
+  muc:
+  - EX13
+  - BR08
+  man:
+  - MB-SX-04
+  - TP-BĐ
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: CSDL vừa seed (Vùng bưởi Thí điểm có thửa A-03, A-04, B-11). Đã đăng nhập admin@htx-demo.local, đang ở chi tiết Vùng bưởi Thí điểm.
+  du_lieu: Ranh mới là tam giác nhỏ ở góc trái trên của vùng, không chứa thửa nào
+  buoc:
+  - Bấm "Sửa thông tin / ranh giới".
+  - Bấm "Xóa ranh", chạm 3 điểm tạo tam giác nhỏ ở góc trái trên vùng cũ (nhìn bản đồ để tránh các thửa).
+  - Bấm "Lưu".
+  - Bấm "Hủy", chọn "Bỏ thay đổi", xem lại bản đồ ở chi tiết vùng.
+  mong_doi: 'Dưới bản đồ hiện "Không thể lưu ranh vùng: thửa" kèm mã một thửa nằm ngoài (A-03, A-04 hoặc B-11). Không có "Đã lưu vùng / cơ sở.". Chi tiết vùng vẫn hiện ranh cũ bao các thửa.'
+- ma: TC-MB-SX-04-17
+  ten: Đổi loại một vùng trồng đang có thửa sang Kho không được làm mất ràng buộc thửa chỉ thuộc vùng trồng
+  uc: UC_SX_01
+  muc:
+  - MF02
+  - BR07
+  man:
+  - MB-SX-04
+  cau_hoi_mo:
+  - CH-SX-05
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã có Vùng xoài Kiểm thử với thửa T-01 (sau TC-MB-SX-06-01). Đã đăng nhập admin@htx-demo.local, đang ở chi tiết Vùng xoài Kiểm thử.
+  du_lieu: 'Loại cơ sở mới: Kho'
+  buoc:
+  - Bấm "Sửa thông tin / ranh giới".
+  - Đổi Loại cơ sở sang "Kho", bấm "Lưu".
+  - Mở lại chi tiết Vùng xoài Kiểm thử.
+  mong_doi: Hệ thống không để một kho có thửa (BR07). Thao tác bị chặn (ô Loại khóa hoặc báo lỗi khi lưu); chi tiết vẫn là Vùng trồng, thửa T-01 còn nguyên trong mục "Thửa của vùng trồng".
+  ghi_chu: SRS không nói trực tiếp việc đổi loại khi sửa; đặc tả mobile ghi ô Loại cơ sở không khóa khi sửa và bước kiểm thửa dùng loại cũ, chưa rõ backend có chặn → nếu lưu được thì ghi lỗi theo BR07 (CH-SX-05).
+- ma: TC-MB-SX-06-02
+  ten: Ranh thửa vượt ra ngoài ranh vùng thì không lưu
+  uc: UC_SX_01
+  muc:
+  - EX06
+  - BR08
+  man:
+  - MB-SX-06
+  - TP-BĐ
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã có Vùng xoài Kiểm thử. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm thửa của vùng này.
+  du_lieu: 'Mã thửa: T-NGOAI; Ranh: 3 đỉnh, một đỉnh ở mép trên bản đồ (ngoài ranh xanh)'
+  buoc:
+  - Nhập Mã thửa.
+  - Chạm 2 điểm trong vùng và 1 điểm ở mép trên bản đồ, ngoài ranh vùng.
+  - Bấm "Lưu thửa".
+  mong_doi: Dưới bản đồ hiện "Thửa phải nằm trọn trong ranh giới vùng." Không lưu, chi tiết vùng không có T-NGOAI.
+- ma: TC-MB-SX-06-03
+  ten: Mã thửa đã có trong đơn vị (ở vùng khác) thì báo trùng
+  uc: UC_SX_01
+  muc:
+  - EX08
+  - BR09
+  man:
+  - MB-SX-06
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (thửa A-03 thuộc Vùng bưởi Thí điểm). Đã có Vùng xoài Kiểm thử. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm thửa của Vùng xoài Kiểm thử.
+  du_lieu: 'Mã thửa: A-03; Ranh: 3 đỉnh trong vùng'
+  buoc:
+  - Nhập Mã thửa A-03, vẽ ranh 3 đỉnh trong vùng.
+  - Bấm "Lưu thửa".
+  mong_doi: Hộp thoại "Không thực hiện được" với nội dung "Mã thửa đã tồn tại trong đơn vị." Đóng hộp thoại vẫn ở form để sửa mã.
+- ma: TC-MB-SX-06-08
+  ten: Sửa thửa đã có vụ, xóa trắng vụ hiện tại thì lưu được vì vụ không bắt buộc
+  uc: UC_SX_01
+  muc:
+  - MF03
+  - MH02
+  man:
+  - MB-SX-06
+  cau_hoi_mo:
+  - CH-SX-08
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã có thửa T-01 với Vụ Thu 2026 (sau TC-MB-SX-06-01). Đã đăng nhập admin@htx-demo.local, đang ở chi tiết thửa T-01.
+  du_lieu: 'Vụ hiện tại: để trống'
+  buoc:
+  - Bấm "Sửa thửa / ranh giới".
+  - Xóa trắng ô Vụ hiện tại.
+  - Bấm "Lưu thửa".
+  mong_doi: Lưu thành công "Đã lưu thửa." vì Vụ hiện tại không bắt buộc (SRS MH02 STT 6); chi tiết thửa hiện "Vụ hiện tại" trống (—).
+  ghi_chu: Đặc tả mobile ghi thửa đã có vụ thì bắt buộc nhập lại vụ ("Vui lòng nhập Vụ hiện tại.") → dự kiến Fail; vòng đời vụ SRS TBD05 chưa chốt (CH-SX-08).
+- ma: TC-MB-SX-06-09
+  ten: Ô Quy trình áp dụng của thửa chỉ liệt kê quy trình của đơn vị
+  uc: UC_SX_01
+  muc:
+  - MF03
+  - MH02
+  man:
+  - MB-SX-06
+  cau_hoi_mo:
+  - CH-SX-09
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (có Quy trình VietGAP bưởi (mẫu) của HTX và Quy trình VietGAP bưởi (chuẩn dùng chung)). Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm thửa của Vùng bưởi Thí điểm.
+  du_lieu: 'Vụ hiện tại: Vụ Thu 2026'
+  buoc:
+  - Nhập Vụ hiện tại.
+  - Bấm ô "Quy trình áp dụng" và đọc danh sách lựa chọn.
+  mong_doi: Danh sách có "Chưa gán" và Quy trình VietGAP bưởi (mẫu); không có quy trình chuẩn dùng chung (SRS MH02 STT 7, nguồn là quy trình của đơn vị).
+  ghi_chu: CH-SX-09 hỏi người dùng có biết phải nhân bản quy trình chuẩn trên web khi HTX chưa có quy trình riêng; ghi nhận trải nghiệm khi chạy.
+- ma: TC-TP-BĐ-02
+  ten: Ranh chỉ có 2 đỉnh thì báo cần ít nhất 3 điểm và vẫn cho vẽ tiếp
+  uc: UC_SX_01
+  muc:
+  - EX05
+  - BR04
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, đã nhập Tên, MSVT, Cây trồng hợp lệ.
+  du_lieu: Chạm 2 điểm
+  buoc:
+  - Chạm 2 điểm trên bản đồ.
+  - Bấm "Lưu".
+  - Chạm thêm điểm thứ ba, bấm "Lưu".
+  mong_doi: Lần lưu đầu hiện "Ranh giới cần ít nhất 3 điểm.", không lưu, 2 đỉnh vẫn còn trên bản đồ. Thêm đỉnh thứ ba rồi lưu thì thành công "Đã lưu vùng / cơ sở."
+- ma: TC-TP-BĐ-04
+  ten: Vùng đã có ranh, kéo một đỉnh để sửa ranh hiện có
+  uc: UC_SX_01
+  muc:
+  - AF03
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã có Vùng xoài Kiểm thử chưa có thửa (sau TC-MB-SX-04-01). Đã đăng nhập admin@htx-demo.local, đang ở chi tiết vùng này.
+  du_lieu: Kéo đỉnh 1 ra xa tâm vùng khoảng 1 cm trên màn
+  buoc:
+  - Bấm "Sửa thông tin / ranh giới".
+  - Giữ và kéo ghim của một đỉnh ra ngoài.
+  - Bấm "Lưu", mở lại chi tiết.
+  mong_doi: Ranh hiện có hiện sẵn với các đỉnh kéo được. Sau khi kéo, số đỉnh không đổi (không sinh đỉnh mới), diện tích xem trước tăng. Lưu thành công "Đã lưu vùng / cơ sở."; chi tiết hiện ranh mới.
+  ghi_chu: SRS yêu cầu bấm "Vẽ polygon" trước; đặc tả mobile không có nút này, form luôn ở chế độ vẽ (đã đối chiếu là Đủ). Kéo ghim cần thao tác nhấn giữ chính xác nên chạy tay.
+- ma: TC-TP-BĐ-06
+  ten: Xóa ranh khi sửa rồi Hủy thì ranh cũ được giữ
+  uc: UC_SX_01
+  muc:
+  - AF04
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  cau_hoi_mo:
+  - CH-SX-13
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở chi tiết Vùng bưởi Thí điểm.
+  du_lieu: Không nhập
+  buoc:
+  - Bấm "Sửa thông tin / ranh giới".
+  - Bấm "Xóa ranh".
+  - Bấm "Hủy", chọn "Bỏ thay đổi".
+  mong_doi: Bấm Hủy sau khi xóa ranh thì hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?". Chọn "Bỏ thay đổi" thì về chi tiết, bản đồ vẫn hiện ranh cũ của Vùng bưởi Thí điểm.
+  ghi_chu: Đặc tả mobile ghi "Xóa ranh" xóa hết đỉnh không hỏi xác nhận (CH-SX-13); ghi nhận để đội chốt có cần hỏi trước khi xóa.
+- ma: TC-TP-BĐ-09
+  ten: Nhập tệp .txt thì báo sai định dạng và ranh giữ nguyên
+  uc: UC_SX_01
+  muc:
+  - EX09
+  - BR11
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp ranh.txt đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, đã chạm 3 đỉnh.
+  du_lieu: 'Tệp: ranh.txt'
+  buoc:
+  - Bấm "Nhập tệp KML / GeoJSON", chọn ranh.txt.
+  mong_doi: Hộp thoại "Không thực hiện được" với "Tệp không đúng định dạng KML hoặc GeoJSON." Bản đồ vẫn giữ 3 đỉnh cũ.
+- ma: TC-TP-BĐ-11
+  ten: Nhập GeoJSON chỉ có Point thì báo không có polygon
+  uc: UC_SX_01
+  muc:
+  - EX10
+  - BR11
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp diem.geojson (một Feature kiểu Point) đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, đã chạm 3 đỉnh.
+  du_lieu: 'Tệp: diem.geojson'
+  buoc:
+  - Bấm "Nhập tệp KML / GeoJSON", chọn diem.geojson.
+  mong_doi: Hộp thoại "Không thực hiện được" với "Tệp không có ranh giới (polygon) nào để nhập." Bản đồ vẫn giữ 3 đỉnh cũ.
+- ma: TC-TP-BĐ-13
+  ten: Nhập GeoJSON có polygon tự cắt thì báo ranh không hợp lệ và giữ ranh cũ
+  uc: UC_SX_01
+  muc:
+  - EX04
+  - MF04
+  man:
+  - TP-BĐ
+  - MB-SX-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp so-tam.geojson (Polygon 4 đỉnh hình số 8) đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vùng / cơ sở, đã chạm 3 đỉnh.
+  du_lieu: 'Tệp: so-tam.geojson'
+  buoc:
+  - Bấm "Nhập tệp KML / GeoJSON", chọn so-tam.geojson.
+  mong_doi: 'Hộp thoại "Không thực hiện được" với "Ranh giới không hợp lệ: các cạnh không được cắt nhau." Bản đồ vẫn giữ 3 đỉnh cũ (SRS EX04, không nhận ranh, giữ ranh cũ).'
+- ma: TC-TP-BĐ-15
+  ten: Bản đồ có nút phóng to / thu nhỏ
+  uc: UC_SX_01
+  muc:
+  - AF05
+  man:
+  - TP-BĐ
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Đã duyệt bỏ trên mobile (doi-chieu-srs.md, Bỏ, dùng cử chỉ chụm ngón thay nút "+" / "−").
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở chi tiết Vùng bưởi Thí điểm.
+  du_lieu: Không nhập
+  buoc:
+  - Bấm nút "+" trên bản đồ, rồi nút "−".
+  mong_doi: Bản đồ phóng to rồi thu nhỏ một mức (SRS AF05).
+- ma: TC-MB-SX-07-04
+  ten: Đang hiện CCCD hộ A, bấm Xem ở hộ B thì dải đổi sang hộ B và ghi thêm audit
+  uc: UC_SX_02
+  muc:
+  - AF01
+  - BR07
+  man:
+  - MB-SX-07
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs. Đã đăng nhập admin@htx-demo.local, đang ở màn Nông hộ, dải đang hiện CCCD của Lê Văn Hùng.
+  du_lieu: Hộ A Lê Văn Hùng, hộ B Phạm Thị Mai (CCCD 079200000005)
+  buoc:
+  - Bấm "Xem CCCD" trên thẻ Phạm Thị Mai.
+  - Kiểm audit log.
+  mong_doi: Dải thông báo đổi sang CCCD của Phạm Thị Mai (079200000005); không còn CCCD của Lê Văn Hùng. Audit log có thêm 1 dòng xem CCCD cho Phạm Thị Mai.
+- ma: TC-MB-SX-07-08
+  ten: Cán bộ kỹ thuật không thấy nút Xem CCCD
+  uc: UC_SX_02
+  muc:
+  - EX06
+  - BR07
+  man:
+  - MB-SX-07
+  - MB-SX-08
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs. Đã đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật).
+  du_lieu: 'Tài khoản: kythuat@htx-demo.local'
+  buoc:
+  - Mở màn Nông hộ.
+  - Mở "Chi tiết nông hộ" của Lê Văn Hùng.
+  mong_doi: Cả danh sách và chi tiết đều không có nút "Xem CCCD"; CCCD chỉ ở dạng che. Vẫn thấy danh sách và nút "Thêm nông hộ".
+- ma: TC-MB-SX-07-10
+  ten: Mất mạng khi tải danh sách nông hộ thì báo lỗi và Thử lại tải lại được
+  uc: UC_SX_02
+  muc:
+  - EX07
+  man:
+  - MB-SX-07
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Nông hộ.
+  du_lieu: Tắt mạng emulator
+  buoc:
+  - Tắt mạng, kéo danh sách xuống để tải lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng hiện "Không tải được dữ liệu. Vui lòng thử lại." và nút "Thử lại", màn giữ nguyên. Bật mạng rồi bấm "Thử lại" thì danh sách tải lại.
+  ghi_chu: Đặc tả mobile ghi câu theo loại lỗi ("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.") → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-07-11
+  ten: Không ghi được audit log khi xem CCCD thì không hiện CCCD
+  uc: UC_SX_02
+  muc:
+  - EX08
+  man:
+  - MB-SX-07
+  loai: Security
+  uu_tien: High
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần làm hỏng việc ghi bảng audit log ở backend (khóa bảng hoặc dừng CSDL giữa chừng), là thao tác phá hủy ngoài phạm vi app; bản cô lập không có công cụ tiêm lỗi này.
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs, backend bị tiêm lỗi khi ghi audit. Đã đăng nhập admin@htx-demo.local, đang ở màn Nông hộ.
+  du_lieu: Nông hộ Lê Văn Hùng
+  buoc:
+  - Bấm "Xem CCCD" của Lê Văn Hùng.
+  mong_doi: Hộp thoại báo "Chưa xem được CCCD. Vui lòng thử lại." Không có dải CCCD, không lộ số đầy đủ.
+- ma: TC-MB-SX-08-02
+  ten: Đang hiện CCCD ở chi tiết, chuyển app ra nền rồi mở lại thì CCCD đã che
+  uc: UC_SX_02
+  muc:
+  - AF02
+  - MF03
+  man:
+  - MB-SX-08
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs. Đã đăng nhập admin@htx-demo.local, đang ở chi tiết nông hộ Lê Văn Hùng.
+  du_lieu: Không nhập
+  buoc:
+  - Bấm "Xem CCCD", thấy số đầy đủ.
+  - Bấm phím Home của emulator, mở lại Expo Go về app.
+  mong_doi: Khi quay lại, dải CCCD đã ẩn, CCCD ở dạng che.
+- ma: TC-MB-SX-08-04
+  ten: Đơn vị có nhiều nông hộ, mở chi tiết hộ cuối danh sách vẫn ra đúng hộ trong thời gian chấp nhận được
+  uc: UC_SX_02
+  muc:
+  - MF01
+  man:
+  - MB-SX-08
+  - MB-SX-05
+  cau_hoi_mo:
+  - CH-SX-10
+  loai: Performance
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: HTX Thí điểm có thêm 300 nông hộ tạo bằng API (POST /farmer/farmers) và Vùng bưởi Thí điểm có thêm 100 thửa. Đã đăng nhập admin@htx-demo.local.
+  du_lieu: Nông hộ tạo sau cùng (thứ 300); thửa tạo sau cùng
+  buoc:
+  - Mở màn Nông hộ, tìm hộ tạo sau cùng, bấm "Chi tiết nông hộ"; bấm giờ từ lúc chạm tới lúc hiện thẻ.
+  - Mở chi tiết Vùng bưởi Thí điểm, chạm thửa tạo sau cùng; bấm giờ tương tự.
+  mong_doi: Cả hai màn mở đúng bản ghi (không báo "Không tìm thấy nông hộ." hay "Không tìm thấy thửa."), không treo, thời gian mở ghi lại bằng giây và không chậm hơn rõ rệt so với mở danh sách.
+  ghi_chu: Đặc tả mobile ghi chi tiết tải cả danh sách rồi tìm theo id (CH-SX-10); nếu backend phân trang thì có thể không tìm thấy bản ghi ở trang sau.
+- ma: TC-MB-SX-09-01
+  ten: Thêm nông hộ đủ thông tin, gán thửa và tải phiếu PDF thì lưu thành công
+  uc: UC_SX_02
+  muc:
+  - MF02
+  - BR04
+  - BR05
+  - BR09
+  man:
+  - MB-SX-09
+  - TP-TEP
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Có thửa T-02 chưa gán nông hộ (thêm ở màn Thêm thửa của Vùng xoài Kiểm thử, Nông hộ để "Chưa gán"). Tệp phieu-dong-y.pdf (200 KB) đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Nông hộ.
+  du_lieu: 'Họ và tên: Nguyễn Văn Kiểm; SĐT: 0987111222; CCCD: 079200111222; Thửa: T-02; Tệp: phieu-dong-y.pdf'
+  buoc:
+  - Bấm "Thêm nông hộ".
+  - Nhập Họ và tên, Số điện thoại, Số CCCD; tích thửa T-02.
+  - Tích ô xác nhận đã có phiếu đồng ý, bấm "Chọn tệp PDF" và chọn phieu-dong-y.pdf.
+  - Bấm "Lưu nông hộ".
+  - Bấm "Thêm nông hộ" lần nữa, xem danh sách thửa chưa gán, rồi bấm "Hủy".
+  mong_doi: Hộp thoại "Đã lưu nông hộ." rồi quay về danh sách. Tổng số nông hộ tăng 1; thẻ mới có SĐT, CCCD dạng che, thửa T-02, đồng ý xử lý dữ liệu Đã ký kèm ngày hôm nay. Mở lại form thêm thì T-02 không còn trong danh sách thửa chưa gán.
+- ma: TC-MB-SX-09-02
+  ten: Tích nông hộ không dùng smartphone thì thẻ hiện cách ghi HTX nhập hộ
+  uc: UC_SX_02
+  muc:
+  - AF03
+  - BR08
+  man:
+  - MB-SX-09
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp phieu-dong-y.pdf đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Họ và tên: Trần Thị Nhập Hộ; SĐT: 0987111333; CCCD: 079200111333'
+  buoc:
+  - Nhập Họ và tên, Số điện thoại, Số CCCD.
+  - Tích "Nông hộ không dùng smartphone — HTX sẽ nhập hộ nhật ký".
+  - Tích xác nhận phiếu, chọn phieu-dong-y.pdf, bấm "Lưu nông hộ".
+  mong_doi: Lưu thành công "Đã lưu nông hộ.". Thẻ Trần Thị Nhập Hộ ở danh sách có cách ghi "HTX nhập hộ"; lọc "HTX nhập hộ" vẫn thấy hộ này.
+- ma: TC-MB-SX-09-03
+  ten: Bỏ trống họ tên, số điện thoại, CCCD thì báo lỗi từng ô
+  uc: UC_SX_02
+  muc:
+  - EX01
+  man:
+  - MB-SX-09
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: Để trống mọi ô
+  buoc:
+  - Bấm "Lưu nông hộ".
+  mong_doi: Dưới các ô hiện "Vui lòng nhập Họ và tên.", "Vui lòng nhập Số điện thoại.", "Vui lòng nhập Số CCCD." Không lưu.
+- ma: TC-MB-SX-09-09
+  ten: Số điện thoại đã dùng cho nông hộ khác thì báo trùng
+  uc: UC_SX_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-SX-09
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: CSDL vừa seed (Hoàng Văn Nông Hộ có SĐT 0912345678). Tệp phieu-dong-y.pdf đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Họ và tên: Hộ Trùng SĐT; SĐT: 0912345678; CCCD: 079200111555'
+  buoc:
+  - Nhập đủ thông tin với SĐT 0912345678, tích phiếu, chọn PDF.
+  - Bấm "Lưu nông hộ".
+  mong_doi: Hộp thoại "Không thực hiện được" với "Số điện thoại đã được dùng cho nông hộ khác." Không lưu, form giữ dữ liệu để sửa.
+- ma: TC-MB-SX-09-10
+  ten: CCCD đã có trong đơn vị thì báo trùng mà không lộ tên hộ trùng
+  uc: UC_SX_02
+  muc:
+  - EX03
+  - BR03
+  man:
+  - MB-SX-09
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs (Lê Văn Hùng có CCCD 079200000004). Tệp phieu-dong-y.pdf đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Họ và tên: Hộ Trùng CCCD; SĐT: 0987111666; CCCD: 079200000004'
+  buoc:
+  - Nhập đủ thông tin với CCCD 079200000004, tích phiếu, chọn PDF.
+  - Bấm "Lưu nông hộ".
+  mong_doi: Hộp thoại "Không thực hiện được" với "Số CCCD đã tồn tại trong đơn vị." Nội dung không có tên Lê Văn Hùng hay thông tin hộ trùng. Không lưu.
+- ma: TC-MB-SX-09-11
+  ten: Chưa tích xác nhận và chưa tải phiếu thì không lưu
+  uc: UC_SX_02
+  muc:
+  - EX04
+  - BR05
+  man:
+  - MB-SX-09
+  - TP-TEP
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Họ và tên: Hộ Thiếu Phiếu; SĐT: 0987111777; CCCD: 079200111777'
+  buoc:
+  - Nhập Họ và tên, Số điện thoại, Số CCCD hợp lệ.
+  - Không tích ô xác nhận, không chọn tệp, bấm "Lưu nông hộ".
+  mong_doi: Hiện "Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu." Không lưu, danh sách không có Hộ Thiếu Phiếu.
+- ma: TC-MB-SX-09-14
+  ten: Bấm Hủy khi đã nhập thông tin nông hộ thì hỏi bỏ thay đổi và không lưu
+  uc: UC_SX_02
+  muc:
+  - AF04
+  man:
+  - MB-SX-09
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Họ và tên: Hộ Bỏ Dở'
+  buoc:
+  - Nhập Họ và tên.
+  - Bấm "Hủy", chọn "Bỏ thay đổi".
+  mong_doi: Hiện "Bạn có thay đổi chưa lưu. Bỏ thay đổi?" với "Ở lại" và "Bỏ thay đổi". Chọn "Bỏ thay đổi" thì về màn Nông hộ, không có Hộ Bỏ Dở, tổng số không đổi.
+- ma: TC-MB-SX-10-04
+  ten: Gõ nhanh từ khóa vào ô tìm vật tư thì kết quả cuối khớp từ khóa cuối
+  uc: UC_SX_03
+  muc:
+  - MF01
+  man:
+  - MB-SX-10
+  cau_hoi_mo:
+  - CH-SX-07
+  loai: Performance
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở màn Danh mục vật tư, nhóm Thuốc BVTV.
+  du_lieu: 'Gõ liên tục không dừng: "Hoạt chất D"'
+  buoc:
+  - Gõ liên tục "Hoạt chất D" vào ô "Tìm tên, hoạt chất".
+  - Chờ 3 giây, đọc danh sách.
+  mong_doi: Danh sách cuối cùng chỉ có thuốc D (hoạt chất D), không bị kết quả của từ khóa ngắn hơn (ví dụ H) gửi trước đè lên.
+  ghi_chu: Đặc tả mobile ghi mỗi ký tự gọi một lần API, không trì hoãn (CH-SX-07); có thể sai kết quả khi phản hồi về lệch thứ tự.
+- ma: TC-MB-SX-10-05
+  ten: Cán bộ đóng gói mở thẳng màn vật tư bị từ chối với câu SRS
+  uc: UC_SX_03
+  muc:
+  - EX06
+  man:
+  - MB-SX-10
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập donggoi@htx-demo.local.
+  du_lieu: 'Deep link: /quan-ly/vat-tu'
+  buoc:
+  - Mở deep link /quan-ly/vat-tu.
+  mong_doi: Màn hiện "Bạn không có quyền thực hiện thao tác này." Không hiện danh mục, không có nút "Thêm vật tư".
+  ghi_chu: Đặc tả mobile ghi câu "Bạn không có quyền truy cập trang này." → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-10-06
+  ten: Mất mạng khi tải danh mục vật tư thì báo lỗi và Thử lại tải lại được
+  uc: UC_SX_03
+  muc:
+  - EX07
+  man:
+  - MB-SX-10
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Danh mục vật tư.
+  du_lieu: Tắt mạng emulator
+  buoc:
+  - Tắt mạng, đổi ô nhóm sang Giống để tải lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng hiện "Không tải được dữ liệu. Vui lòng thử lại." và nút "Thử lại", màn giữ nguyên. Bật mạng rồi bấm "Thử lại" thì danh sách nhóm Giống tải lại.
+  ghi_chu: Đặc tả mobile ghi câu theo loại lỗi → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-10-07
+  ten: 'Các mục đã duyệt bỏ trên mobile của UC_SX_03: MF03, AF04, EX04, EX05'
+  uc: UC_SX_03
+  muc:
+  - MF03
+  - AF04
+  - EX04
+  - EX05
+  man:
+  - MB-SX-10
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-10-07, TC-MB-SX-10-08, TC-MB-SX-10-09, TC-MB-SX-10-10.
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Danh mục vật tư. Có tệp vat-tu.xlsx đúng mẫu 3 dòng hợp lệ.
+  du_lieu: 'Tệp: vat-tu.xlsx'
+  buoc:
+  - 'Với từng mục MF03, AF04, EX04, EX05: tìm trên app chức năng tương ứng (Nhập vật tư từ tệp Excel; Tệp Excel mọi dòng đều lỗi thì khóa nút Nhập; Tệp không phải xlsx hoặc sai cột so với mẫu thì không đọc; Dòng dữ liệu Excel không hợp lệ thì báo lỗi theo dòng và bỏ qua dòng đó).'
+  mong_doi: Không có trên mobile, đúng phạm vi đã duyệt (doi-chieu-srs.md ghi Bỏ). Thao tác làm trên web.
+- ma: TC-MB-SX-11-01
+  ten: Mục dùng chung chỉ xem, không có nút sửa hay xóa
+  uc: UC_SX_03
+  muc:
+  - AF02
+  - BR06
+  man:
+  - MB-SX-11
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập admin@htx-demo.local, đang ở màn Danh mục vật tư, nhóm Thuốc BVTV.
+  du_lieu: Thuốc dùng chung [Tên thuốc A]
+  buoc:
+  - Chạm thẻ [Tên thuốc A].
+  mong_doi: Màn chi tiết hiện "Tên thương mại", "Hoạt chất", "Thời gian cách ly", "Trạng thái", "Nguồn" là "Dùng chung · Chỉ xem". Không có nút "Sửa vật tư" và "Xóa vật tư", không mở form sửa.
+- ma: TC-MB-SX-12-03
+  ten: Chọn Cấm sử dụng thì không bắt buộc thời gian cách ly và thẻ hiện gạch ngang
+  uc: UC_SX_03
+  muc:
+  - AF01
+  man:
+  - MB-SX-12
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư, loại Thuốc BVTV.
+  du_lieu: 'Tên thương mại: Thuốc Cấm Kiểm thử; Hoạt chất: Paraquat; Trạng thái: Cấm sử dụng'
+  buoc:
+  - Nhập Tên thương mại, Hoạt chất.
+  - Chọn Trạng thái "Cấm sử dụng".
+  - Bấm "Lưu".
+  mong_doi: Sau khi chọn "Cấm sử dụng", ô Thời gian cách ly (ngày) biến mất. Lưu thành công "Đã lưu vật tư."; thẻ mới có nhãn "Cấm sử dụng" và cách ly —.
+- ma: TC-MB-SX-12-04
+  ten: Thuốc Hạn chế (hữu cơ) bỏ trống cách ly thì báo bắt buộc
+  uc: UC_SX_03
+  muc:
+  - EX01
+  - BR04
+  man:
+  - MB-SX-12
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư, loại Thuốc BVTV.
+  du_lieu: 'Tên thương mại: Thuốc Hữu cơ KT; Hoạt chất: Dầu neem; Trạng thái: Hạn chế (hữu cơ); Cách ly: để trống'
+  buoc:
+  - Nhập Tên thương mại, Hoạt chất, chọn Trạng thái "Hạn chế (hữu cơ)".
+  - Để trống cách ly, bấm "Lưu".
+  mong_doi: Dưới ô hiện "Vui lòng nhập Thời gian cách ly (ngày)." Không lưu.
+- ma: TC-MB-SX-12-06
+  ten: Thời gian cách ly âm thì báo phải là số nguyên từ 0
+  uc: UC_SX_03
+  muc:
+  - EX03
+  - BR04
+  man:
+  - MB-SX-12
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư, loại Thuốc BVTV, đã nhập Tên thương mại và Hoạt chất.
+  du_lieu: 'Thời gian cách ly: -3'
+  buoc:
+  - Nhập "-3" vào ô Thời gian cách ly (ngày) (dán từ bộ nhớ tạm nếu bàn phím số không có dấu trừ).
+  - Bấm "Lưu".
+  mong_doi: Dưới ô hiện "Thời gian cách ly phải là số nguyên ngày, từ 0 trở lên." Không lưu.
+- ma: TC-MB-SX-12-09
+  ten: Vật tư trùng nhóm, tên thương mại, hoạt chất với mục dùng chung (khác hoa thường) thì không lưu
+  uc: UC_SX_03
+  muc:
+  - EX02
+  - BR03
+  man:
+  - MB-SX-12
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (mục dùng chung [Tên thuốc A], [Hoạt chất A], nhóm Thuốc BVTV). Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư, loại Thuốc BVTV.
+  du_lieu: 'Tên thương mại: [tên thuốc a]; Hoạt chất: [hoạt chất a]; Cách ly: 7'
+  buoc:
+  - Nhập Tên thương mại và Hoạt chất viết thường, nhập cách ly 7.
+  - Bấm "Lưu".
+  mong_doi: Hộp thoại "Không thực hiện được" với "Vật tư này đã có trong danh mục." Không lưu, số đếm nhóm không đổi.
+- ma: TC-MB-SX-12-10
+  ten: Bấm Hủy khi đã nhập vật tư thì hỏi bỏ thay đổi
+  uc: UC_SX_03
+  muc:
+  - AF03
+  man:
+  - MB-SX-12
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư.
+  du_lieu: 'Tên thương mại: Thuốc Bỏ Dở'
+  buoc:
+  - Nhập Tên thương mại.
+  - Bấm "Hủy", chọn "Ở lại"; bấm "Hủy" lần nữa, chọn "Bỏ thay đổi".
+  mong_doi: Hiện "Bạn có thay đổi chưa lưu. Bỏ thay đổi?". "Ở lại" giữ form và chữ đã nhập; "Bỏ thay đổi" về danh sách, không có Thuốc Bỏ Dở.
+- ma: TC-MB-SX-12-11
+  ten: Chọn nhóm của Thuốc BVTV rồi đổi loại sang Phân bón thì không lưu nhóm cũ
+  uc: UC_SX_03
+  muc:
+  - MF02
+  man:
+  - MB-SX-12
+  cau_hoi_mo:
+  - CH-SX-04
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm vật tư, loại Thuốc BVTV.
+  du_lieu: 'Nhóm: Trừ sâu; rồi Loại vật tư: Phân bón; Tên thương mại: Phân Kiểm thử'
+  buoc:
+  - Chọn Nhóm "Trừ sâu".
+  - Đổi Loại vật tư sang Phân bón, quan sát ô Nhóm.
+  - Nhập Tên thương mại, bấm "Lưu".
+  - Mở chi tiết Phân Kiểm thử ở nhóm Phân bón.
+  mong_doi: Phân Kiểm thử được lưu trong nhóm Phân bón, trường "Nhóm" trống hoặc là giá trị của Phân bón; không có giá trị "Trừ sâu" của thuốc BVTV.
+  ghi_chu: Đặc tả mobile ghi ô Nhóm hiện "Chọn…" nhưng giá trị "Trừ sâu" vẫn nằm trong form và được gửi lên (CH-SX-04) → nghi lỗi, dự kiến Fail.
+- ma: TC-MB-SX-13-01
+  ten: Danh sách quy trình hiện quy trình của HTX và quy trình chuẩn dùng chung ở chế độ chỉ xem
+  uc: UC_SX_04
+  muc:
+  - MF01
+  man:
+  - MB-SX-13
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (Quy trình VietGAP bưởi (mẫu) của HTX, Quy trình VietGAP bưởi (chuẩn dùng chung)). Đã đăng nhập kythuat@htx-demo.local.
+  du_lieu: 'Tài khoản: kythuat@htx-demo.local'
+  buoc:
+  - Mở màn Quy trình mẫu (tab "Thêm" → "Quy trình mẫu").
+  mong_doi: Có khối "Chỉ xem quy trình, các bước và biểu mẫu." Danh sách có 2 quy trình, mỗi dòng có cây trồng Bưởi, tiêu chuẩn VietGAP, phiên bản, số bước (5) và nguồn "Của HTX" hoặc "Dùng chung".
+  ghi_chu: SRS hiện quy trình dạng nút và chọn sẵn quy trình đầu; mobile tách danh sách và chi tiết, mục đã đối chiếu là Chỉ xem.
+- ma: TC-MB-SX-13-04
+  ten: 'Các mục đã duyệt bỏ trên mobile của UC_SX_04: MF02, MF03, EX01, EX02, MF04, AF02, AF03, AF04, EX03, EX04, EX05, EX06, EX07'
+  uc: UC_SX_04
+  muc:
+  - MF02
+  - MF03
+  - EX01
+  - EX02
+  - MF04
+  - AF02
+  - AF03
+  - AF04
+  - EX03
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  man:
+  - MB-SX-13
+  - MB-SX-14
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Đã duyệt bỏ trên mobile (doi-chieu-srs.md, trạng thái Bỏ). Gộp từ TC-MB-SX-13-04, TC-MB-SX-13-05, TC-MB-SX-13-06, TC-MB-SX-13-07, TC-MB-SX-14-05, TC-MB-SX-14-06, TC-MB-SX-14-07, TC-MB-SX-14-08, TC-MB-SX-14-09, TC-MB-SX-14-10, TC-MB-SX-14-11, TC-MB-SX-14-12, TC-MB-SX-14-13.
+  tien_dieu_kien: Đã đăng nhập kythuat@htx-demo.local, đang ở màn Quy trình mẫu.
+  du_lieu: 'Tiêu chuẩn: Hữu cơ; Cây trồng: Xoài'
+  buoc:
+  - 'Với từng mục MF02, MF03, EX01, EX02, MF04, AF02, AF03, AF04, EX03, EX04, EX05, EX06, EX07: tìm trên app chức năng tương ứng (Tạo quy trình mới theo tiêu chuẩn và cây trồng; Nhân bản quy trình chuẩn thành quy trình của đơn vị; Tạo quy trình chưa chọn tiêu chuẩn hoặc cây trồng thì không tạo; Đơn vị đã có quy trình cùng tiêu chuẩn và cây trồng thì không tạo; Soạn bước, thêm trường và lưu quy trình thành phiên bản mới; Bấm vào trường có sẵn thì mở cấu hình để sửa; Lưu quy trình đang được vụ áp dụng thì tạo phiên bản mới, vụ cũ giữ phiên bản cũ; Rời quy trình khi có thay đổi chưa lưu thì hỏi bỏ thay đổi; Tên bước trống hoặc trùng thì không thêm bước; Tên trường trống hoặc trùng trong bước thì không lưu trường; Trường Lựa chọn có dưới 2 giá trị thì không lưu trường; Quy trình không có bước hoặc có bước không có trường thì không lưu; Bước có cờ chặn cách ly nhưng thiếu trường thuốc BVTV bắt buộc thì không lưu).'
+  mong_doi: Không có trên mobile, đúng phạm vi đã duyệt (doi-chieu-srs.md ghi Bỏ). Thao tác làm trên web.
+- ma: TC-MB-SX-13-08
+  ten: Cán bộ đóng gói mở thẳng màn quy trình bị từ chối với câu SRS
+  uc: UC_SX_04
+  muc:
+  - EX08
+  man:
+  - MB-SX-13
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập donggoi@htx-demo.local.
+  du_lieu: 'Deep link: /quan-ly/quy-trinh'
+  buoc:
+  - Mở deep link /quan-ly/quy-trinh.
+  mong_doi: Màn hiện "Bạn không có quyền thực hiện thao tác này." Không hiện danh sách quy trình.
+  ghi_chu: Đặc tả mobile ghi câu "Bạn không có quyền truy cập trang này." → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-13-09
+  ten: Mất mạng khi tải quy trình thì báo lỗi và Thử lại tải lại được
+  uc: UC_SX_04
+  muc:
+  - EX09
+  man:
+  - MB-SX-13
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã đăng nhập kythuat@htx-demo.local, đang ở màn Quy trình mẫu.
+  du_lieu: Tắt mạng emulator
+  buoc:
+  - Tắt mạng, kéo danh sách xuống để tải lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng hiện "Không tải được dữ liệu. Vui lòng thử lại." và nút "Thử lại". Bật mạng rồi bấm "Thử lại" thì danh sách tải lại.
+  ghi_chu: Đặc tả mobile ghi câu theo loại lỗi → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-14-03
+  ten: Quy trình chuẩn của nền tảng chỉ xem, không có thao tác soạn hay lưu
+  uc: UC_SX_04
+  muc:
+  - AF01
+  - BR02
+  man:
+  - MB-SX-14
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed. Đã đăng nhập kythuat@htx-demo.local, đang ở màn Quy trình mẫu.
+  du_lieu: Quy trình VietGAP bưởi (chuẩn dùng chung)
+  buoc:
+  - Chạm dòng quy trình chuẩn dùng chung.
+  - Tìm các nút thêm bước, thêm trường, cờ, lưu quy trình.
+  mong_doi: Nhãn "Dùng chung · Chỉ xem". Không có "+ Thêm bước", "Thêm trường", ô tích cờ, "Lưu quy trình"; không kéo thả được bước hay trường.
+  ghi_chu: SRS cho "Nhân bản" quy trình chuẩn; mobile bỏ nhân bản (xem TC-MB-SX-13-05, khong-chay).
+- ma: TC-MB-SX-15-02
+  ten: Đơn vị chưa có sản phẩm thì hiện câu hướng dẫn thêm sản phẩm
+  uc: UC_SX_05
+  muc:
+  - MF01
+  - MH01
+  man:
+  - MB-SX-15
+  cau_hoi_mo:
+  - CH-SX-06
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed, CHƯA chạy scripts/demo-data.mjs (HTX B chưa có sản phẩm). Đã đăng nhập admin@htx-b.local.
+  du_lieu: 'Tài khoản: admin@htx-b.local'
+  buoc:
+  - Mở deep link /quan-ly/san-pham.
+  mong_doi: Hiện "Chưa có sản phẩm." kèm hướng dẫn bấm Thêm sản phẩm để bắt đầu (SRS MH01 STT 3).
+  ghi_chu: Đặc tả mobile ghi rỗng hiện "Chưa có sản phẩm phù hợp." → dự kiến Fail (CH-SX-06).
+- ma: TC-MB-SX-15-04
+  ten: Mất mạng khi tải danh sách sản phẩm thì báo lỗi và Thử lại tải lại được
+  uc: UC_SX_05
+  muc:
+  - EX08
+  man:
+  - MB-SX-15
+  cau_hoi_mo:
+  - CH-SX-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã đăng nhập donggoi@htx-demo.local, đang ở màn Sản phẩm & chứng nhận.
+  du_lieu: Tắt mạng emulator
+  buoc:
+  - Tắt mạng, kéo danh sách xuống để tải lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Khi mất mạng hiện "Không tải được dữ liệu. Vui lòng thử lại." và nút "Thử lại", màn giữ nguyên. Bật mạng rồi bấm "Thử lại" thì danh sách tải lại.
+  ghi_chu: Đặc tả mobile ghi câu theo loại lỗi → dự kiến Fail về câu chữ.
+- ma: TC-MB-SX-16-04
+  ten: Bấm mở tệp chứng nhận thì mở được PDF
+  uc: UC_SX_05
+  muc:
+  - AF01
+  man:
+  - MB-SX-16
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs (kết quả kiểm nghiệm có tệp phieu-kiem-nghiem.pdf). Emulator có ứng dụng xem PDF hoặc Chrome. Đã đăng nhập admin@htx-demo.local, đang ở chi tiết Bưởi da xanh.
+  du_lieu: Kết quả kiểm nghiệm Dư lượng thuốc BVTV
+  buoc:
+  - Bấm "Mở tệp đính kèm" trên thẻ kết quả kiểm nghiệm.
+  - Quay lại app.
+  mong_doi: Nút quay trong lúc lấy đường dẫn, sau đó PDF phiếu kiểm nghiệm mở được và đọc được nội dung. Quay lại app vẫn ở chi tiết sản phẩm.
+  ghi_chu: SRS mở PDF ở thẻ mới qua link "PDF"; đặc tả mobile dùng nút "Mở tệp đính kèm" mở bằng ứng dụng ngoài (đã đối chiếu Đủ).
+- ma: TC-MB-SX-17-03
+  ten: Lưu sản phẩm mới xong thì mở khóa thêm chứng nhận, kiểm nghiệm ngay cho sản phẩm đó
+  uc: UC_SX_05
+  muc:
+  - MF02
+  - AF02
+  man:
+  - MB-SX-17
+  cau_hoi_mo:
+  - CH-SX-12
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm sản phẩm.
+  du_lieu: 'Tên sản phẩm: Bưởi Lưu Xong; GTIN: 96385074'
+  buoc:
+  - Nhập Tên sản phẩm và GTIN, bấm "Lưu sản phẩm".
+  - Đóng hộp thoại, quan sát màn hiện ra.
+  mong_doi: Sau khi lưu, sản phẩm vừa tạo đang được chọn và khối "Chứng nhận", "Kết quả kiểm nghiệm" mở khóa để thêm ngay (SRS AF02 chỉ khóa khi chưa lưu).
+  ghi_chu: Đặc tả mobile ghi thêm mới xong quay về danh sách, người dùng phải tự mở lại sản phẩm (CH-SX-12) → dự kiến Fail.
+- ma: TC-MB-SX-17-04
+  ten: Bỏ trống tên sản phẩm và GTIN thì báo lỗi từng ô
+  uc: UC_SX_05
+  muc:
+  - EX01
+  - BR02
+  man:
+  - MB-SX-17
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm sản phẩm.
+  du_lieu: Để trống mọi ô
+  buoc:
+  - Bấm "Lưu sản phẩm".
+  mong_doi: Dưới ô hiện "Vui lòng nhập Tên sản phẩm." và "Vui lòng nhập GTIN." Không lưu.
+- ma: TC-MB-SX-17-07
+  ten: GTIN sai số kiểm tra thì báo không hợp lệ, không có dấu hợp lệ
+  uc: UC_SX_05
+  muc:
+  - EX04
+  - BR02
+  man:
+  - MB-SX-17
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm sản phẩm.
+  du_lieu: 'GTIN: 8938500123458 (số kiểm tra đúng là 0)'
+  buoc:
+  - Nhập GTIN, chạm sang ô khác, bấm "Lưu sản phẩm".
+  mong_doi: 'Hiện "GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1." Không có "✓ Số kiểm tra hợp lệ". Không lưu.'
+- ma: TC-MB-SX-17-10
+  ten: GTIN đã dùng cho sản phẩm khác của đơn vị thì không lưu
+  uc: UC_SX_05
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-SX-17
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: CSDL vừa seed (Bưởi da xanh có GTIN 8931234560010). Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm sản phẩm.
+  du_lieu: 'Tên sản phẩm: Bưởi trùng GTIN; GTIN: 8931234560010'
+  buoc:
+  - Nhập Tên và GTIN trùng, bấm "Lưu sản phẩm".
+  mong_doi: Hộp thoại "Không thực hiện được" với "GTIN đã được dùng cho sản phẩm khác." Không lưu, vẫn ở form.
+- ma: TC-MB-SX-17-12
+  ten: Bấm Hủy khi đã sửa sản phẩm thì hỏi bỏ thay đổi
+  uc: UC_SX_05
+  muc:
+  - AF03
+  man:
+  - MB-SX-17
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã đăng nhập donggoi@htx-demo.local, đang ở màn Sửa sản phẩm của Bưởi da xanh.
+  du_lieu: 'Tên sản phẩm: Bưởi đổi tên'
+  buoc:
+  - Sửa Tên sản phẩm.
+  - Bấm "Hủy", chọn "Bỏ thay đổi".
+  mong_doi: Hiện "Bạn có thay đổi chưa lưu. Bỏ thay đổi?" với "Ở lại" và "Bỏ thay đổi". Chọn "Bỏ thay đổi" thì về chi tiết, tên vẫn là Bưởi da xanh.
+- ma: TC-MB-SX-18-06
+  ten: Hiệu lực đến là ngày quá khứ vẫn lưu được và hiện nhãn Đã hết hạn
+  uc: UC_SX_05
+  muc:
+  - MF03
+  - BR07
+  man:
+  - MB-SX-18
+  - MB-SX-16
+  cau_hoi_mo:
+  - CH-SX-14
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp chung-nhan.pdf đã đẩy vào emulator. Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm chứng nhận của Bưởi Kiểm thử.
+  du_lieu: 'Loại: GlobalGAP; Số: GG-CU-01; Tổ chức cấp: Tổ chức cũ; Hiệu lực đến: 01/01/2020; Tệp: chung-nhan.pdf'
+  buoc:
+  - Nhập đủ trường với Hiệu lực đến 01/01/2020, chọn PDF.
+  - Bấm "Lưu chứng nhận".
+  mong_doi: Lưu thành công "Đã lưu chứng nhận."; thẻ GG-CU-01 ở chi tiết có nhãn đỏ "Đã hết hạn" (SRS không cấm nhập chứng nhận đã hết hạn, BR07 tính nhãn).
+  ghi_chu: CH-SX-14 cần đội xác nhận việc cho nhập ngày quá khứ là chủ ý.
+- ma: TC-MB-SX-19-01
+  ten: Thêm kết quả kiểm nghiệm Đạt kèm PDF thì lưu và hiện thẻ mới
+  uc: UC_SX_05
+  muc:
+  - MF04
+  - BR08
+  man:
+  - MB-SX-19
+  - TP-TEP
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs (Bưởi da xanh có lô sản phẩm). Tệp phieu-kn.pdf đã đẩy vào emulator. Đã đăng nhập donggoi@htx-demo.local, đang ở chi tiết Bưởi da xanh.
+  du_lieu: 'Lô: lô đầu tiên trong danh sách; Chỉ tiêu: Dư lượng thuốc BVTV; Phòng thử nghiệm: Phòng thử nghiệm Kiểm thử; Ngày: hôm qua (dd/MM/yyyy); Kết quả: Đạt; Tệp: phieu-kn.pdf'
+  buoc:
+  - Bấm "Thêm kết quả kiểm nghiệm".
+  - Chọn Lô, nhập Chỉ tiêu, Phòng thử nghiệm, sửa Ngày thành hôm qua, chọn Kết quả "Đạt".
+  - Bấm "Chọn tệp PDF", chọn phieu-kn.pdf.
+  - Bấm "Lưu kết quả kiểm nghiệm".
+  mong_doi: Ô Ngày mặc định là hôm nay khi mở form. Sau khi lưu có "Đã lưu kết quả kiểm nghiệm." rồi về chi tiết; mục "Kết quả kiểm nghiệm" có thẻ mới với lô đã chọn, chỉ tiêu, phòng thử nghiệm, ngày hôm qua, nhãn Đạt và nút "Mở tệp đính kèm".
+- ma: TC-MB-SX-19-04
+  ten: Đồng hồ demo lùi ngày, nhập ngày hôm nay thật thì bị chặn theo ngày hệ thống
+  uc: UC_SX_05
+  muc:
+  - EX07
+  - BR09
+  man:
+  - MB-SX-19
+  cau_hoi_mo:
+  - CH-SX-15
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Đã chạy scripts/demo-data.mjs. Đặt đồng hồ demo (PUT /dev/clock) ngày hôm nay = ngày thật − 5; trả về null sau khi chạy. Tệp phieu-kn.pdf đã đẩy vào emulator. Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm kết quả kiểm nghiệm của Bưởi da xanh.
+  du_lieu: 'Ngày: ngày thật hôm nay (giữ mặc định của form)'
+  buoc:
+  - Nhập đủ Lô, Chỉ tiêu, Phòng thử nghiệm, Kết quả, chọn PDF; giữ Ngày mặc định.
+  - Bấm "Lưu kết quả kiểm nghiệm".
+  mong_doi: Không lưu; báo "Ngày kiểm nghiệm không được sau ngày hôm nay." vì ngày hôm nay của hệ thống (đồng hồ demo, NFR08) sớm hơn ngày nhập.
+  ghi_chu: Đặc tả mobile ghi app kiểm theo đồng hồ máy nên cho qua, backend kiểm theo ngày demo (CH-SX-15); ghi câu lỗi thực tế backend trả và việc ô Ngày mặc định lệch ngày demo.
+- ma: TC-MB-SX-19-06
+  ten: Sản phẩm chưa có lô thì không cho thêm kết quả kiểm nghiệm
+  uc: UC_SX_05
+  muc:
+  - BR08
+  - EX06
+  man:
+  - MB-SX-19
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Đã có sản phẩm Bưởi Kiểm thử chưa có lô (TC-MB-SX-17-01). Đã đăng nhập donggoi@htx-demo.local, đang ở chi tiết Bưởi Kiểm thử.
+  du_lieu: Sản phẩm Bưởi Kiểm thử
+  buoc:
+  - Bấm "Thêm kết quả kiểm nghiệm".
+  mong_doi: Thay cho ô Lô có khối "Sản phẩm chưa có lô để gắn kết quả kiểm nghiệm."; nút "Lưu kết quả kiểm nghiệm" bị khóa.
+- ma: TC-TP-TEP-02
+  ten: Phiếu đồng ý PDF lớn hơn 10 MB thì không nhận tệp
+  uc: UC_SX_02
+  muc:
+  - EX05
+  - BR05
+  man:
+  - TP-TEP
+  - MB-SX-09
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Tệp lon-11mb.pdf (11 MB) đã đẩy vào emulator. Đã đăng nhập admin@htx-demo.local, đang ở màn Thêm nông hộ.
+  du_lieu: 'Tệp: lon-11mb.pdf'
+  buoc:
+  - Bấm "Chọn tệp PDF", chọn lon-11mb.pdf.
+  mong_doi: Báo "Tệp phải là PDF, JPG hoặc PNG và không vượt dung lượng cho phép." Không gắn tệp vào form.
+- ma: TC-TP-TEP-04
+  ten: Ảnh sản phẩm định dạng GIF thì không nhận
+  uc: UC_SX_05
+  muc:
+  - EX03
+  - BR01
+  man:
+  - TP-TEP
+  - MB-SX-17
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Thư viện ảnh emulator có anh.gif. Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm sản phẩm.
+  du_lieu: 'Ảnh: anh.gif'
+  buoc:
+  - Bấm "Chọn ảnh", chọn anh.gif.
+  mong_doi: Báo "Ảnh phải là JPG hoặc PNG và không vượt dung lượng cho phép." Không gắn ảnh vào form.
+- ma: TC-TP-TEP-08
+  ten: Chọn ảnh PNG ở nút Chọn ảnh JPEG của chứng nhận thì không nhận
+  uc: UC_SX_05
+  muc:
+  - EX05
+  man:
+  - TP-TEP
+  - MB-SX-18
+  cau_hoi_mo:
+  - CH-SX-03
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Thư viện ảnh emulator có anh-chung-nhan.png. Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm chứng nhận.
+  du_lieu: 'Ảnh: anh-chung-nhan.png'
+  buoc:
+  - Quan sát trình chọn ảnh sau khi bấm "Chọn ảnh JPEG" (có cho chọn PNG không).
+  - Chọn anh-chung-nhan.png.
+  mong_doi: Tệp không được nhận, form không có tệp; có thông báo lỗi rõ ràng cho người dùng (đặc tả ghi "Ảnh này chưa hỗ trợ chuyển PDF. Vui lòng chọn ảnh JPEG hoặc tệp PDF.").
+  ghi_chu: CH-SX-03, trình chọn vẫn cho chọn mọi ảnh dù nút ghi "Chọn ảnh JPEG"; ghi nhận để đội chốt có lọc ngay ở trình chọn.
+- ma: TC-TP-TEP-10
+  ten: Ảnh JPEG đen trắng chuyển sang PDF vẫn hiển thị đúng
+  uc: UC_SX_05
+  muc:
+  - MF03
+  - BR06
+  man:
+  - TP-TEP
+  - MB-SX-18
+  cau_hoi_mo:
+  - CH-SX-02
+  loai: Compatibility
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Thư viện ảnh emulator có chung-nhan-xam.jpg (JPEG grayscale 1 kênh). Đã đăng nhập donggoi@htx-demo.local, đang ở màn Thêm chứng nhận của Bưởi Kiểm thử.
+  du_lieu: 'Số: VG-XAM-01; Ảnh: chung-nhan-xam.jpg'
+  buoc:
+  - Nhập đủ trường, bấm "Chọn ảnh JPEG", chọn chung-nhan-xam.jpg.
+  - Bấm "Lưu chứng nhận", bấm "Mở tệp đính kèm" của VG-XAM-01; mở cùng tệp trên máy tính bằng trình đọc PDF thứ hai.
+  mong_doi: Lưu thành công. PDF mở được ở cả hai trình đọc, nội dung ảnh đọc được như ảnh gốc, không lỗi, không nhiễu màu.
+  ghi_chu: Đặc tả mobile ghi chuyển JPEG luôn khai báo /ColorSpace /DeviceRGB (CH-SX-02) → JPEG 1 kênh có thể cho PDF hỏng; nghi lỗi.

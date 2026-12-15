@@ -1,0 +1,58 @@
+# TC-MB-QL-LT05-01: Tách lô A-05 300 kg thành hai lô con 180 kg + 120 kg (UC_LT_02 MF01, BR02, BR03).
+# Dự kiến Fail theo đặc tả mobile: hộp thông báo ghi "Đã tách lô" + "cha → con", khác mẫu SRS
+# "Đã tách lô [mã lô cha] thành [mã lô con 1], [mã lô con 2]."
+# Helper ql-dam-bao-lo-a05-300 lấy lô A-05 300 kg chưa đóng gói (hoặc tạo mới nếu đã dùng ở ca trước).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-dam-bao-lo-a05-300
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/tach?lotId=${output.lotId}
+- extendedWaitUntil:
+    visible: "Lô con 1.*"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Lô con 1.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lô con 1.*"
+- inputText: "180"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lô con 2.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lô con 2.*"
+- inputText: "120"
+- hideKeyboard
+- takeScreenshot: 01-nhap-tach-lo
+- tapOn:
+    text: "Tách lô"
+    index: 1
+- extendedWaitUntil:
+    visible: "Đã tách lô.*"
+    timeout: 20000
+- takeScreenshot: 02-thong-bao-tach-lo
+- assertVisible: "Đã tách lô .* thành .*"
+- tapOn: "OK"
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*180 kg.*"
+    centerElement: true
+    timeout: 15000
+- assertVisible: ".*180 kg.*"
+- assertVisible: ".*120 kg.*"
+- takeScreenshot: 03-hai-lo-con

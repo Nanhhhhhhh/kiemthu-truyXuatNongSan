@@ -1,0 +1,35 @@
+# TC-MB-SX-19-06: Sản phẩm chưa có lô thì hiện khối thông báo chưa có lô và khóa nút Lưu kết quả kiểm nghiệm.
+# Trạng thái mờ/khóa của nút kiểm bằng mắt trên ảnh 02 (RN bỏ accessibility button khi disabled).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dam-bao-sp-kt
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/${output.spId}
+- extendedWaitUntil:
+    visible: "Bưởi Kiểm thử"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Thêm kết quả kiểm nghiệm"
+    timeout: 20000
+- tapOn: "Thêm kết quả kiểm nghiệm"
+- extendedWaitUntil:
+    visible: "Sản phẩm chưa có lô để gắn kết quả kiểm nghiệm."
+    timeout: 20000
+- takeScreenshot: 01-chua-co-lo
+- assertVisible: "Sản phẩm chưa có lô để gắn kết quả kiểm nghiệm."
+- scrollUntilVisible:
+    element: "Lưu kết quả kiểm nghiệm"
+    timeout: 15000
+- takeScreenshot: 02-nut-luu-bi-khoa
+- assertVisible: "Lưu kết quả kiểm nghiệm"

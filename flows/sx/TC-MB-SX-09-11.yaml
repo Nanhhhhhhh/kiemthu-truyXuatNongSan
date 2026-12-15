@@ -1,0 +1,42 @@
+# TC-MB-SX-09-11: Chưa tích xác nhận và chưa tải phiếu đồng ý thì không lưu nông hộ.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho/them
+- extendedWaitUntil:
+    visible: "Họ và tên"
+    timeout: 30000
+- tapOn:
+    text: "Họ và tên"
+    index: 1
+- inputText: "Hộ Thiếu Phiếu"
+- hideKeyboard
+- tapOn:
+    text: "Số điện thoại"
+    index: 1
+- inputText: "0987111777"
+- hideKeyboard
+- tapOn:
+    text: "Số CCCD"
+    index: 1
+- inputText: "079200111777"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu nông hộ"
+    timeout: 20000
+- tapOn: "Lưu nông hộ"
+- scrollUntilVisible:
+    element: "Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu."
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 01-loi-thieu-phieu-dong-y
+- assertVisible: "Cần có phiếu đồng ý xử lý dữ liệu cá nhân đã ký trước khi lưu."
+- assertNotVisible: "Đã lưu nông hộ."

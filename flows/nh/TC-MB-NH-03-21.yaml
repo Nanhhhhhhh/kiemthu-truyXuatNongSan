@@ -1,0 +1,19 @@
+# TC-MB-NH-03-21: cán bộ đóng gói mở deep link màn kiểm tra thu hoạch của A-03 thì phải bị từ chối kèm câu EX06.
+# seasonId 00000000-0000-7000-8013-000000000001 là vụ của thửa A-03 trong seed (đã đối chiếu với API).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/nong-dan/ghi/00000000-0000-7000-8013-000000000001/harvesting
+- takeScreenshot: 01-man-thuc-te
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."
+- assertNotVisible: "Sản lượng"
+- assertNotVisible: "Lưu nhật ký"
+- takeScreenshot: 02-tu-choi

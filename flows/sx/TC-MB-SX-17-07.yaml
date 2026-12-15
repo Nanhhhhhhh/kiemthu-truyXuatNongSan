@@ -1,0 +1,37 @@
+# TC-MB-SX-17-07: GTIN sai số kiểm tra GS1 thì báo không hợp lệ, không có dấu hợp lệ và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham/them
+- extendedWaitUntil:
+    visible: "GTIN"
+    timeout: 30000
+- tapOn:
+    text: "GTIN"
+    index: 1
+- inputText: "8938500123458"
+- hideKeyboard
+- tapOn:
+    text: "Quy cách"
+    index: 1
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Lưu sản phẩm"
+    timeout: 20000
+- tapOn: "Lưu sản phẩm"
+- scrollUntilVisible:
+    element: "GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1."
+    direction: UP
+    timeout: 15000
+- takeScreenshot: 01-loi-gtin-sai-so-kiem-tra
+- assertVisible: "GTIN không hợp lệ: sai độ dài hoặc số kiểm tra GS1."
+- assertNotVisible: "✓ Số kiểm tra hợp lệ"
+- assertNotVisible: "Đã lưu sản phẩm."

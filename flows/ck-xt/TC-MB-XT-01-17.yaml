@@ -1,0 +1,35 @@
+# TC-MB-XT-01-17: nhập sai OTP (000000) → banner "Mã OTP không đúng. Bạn còn …" kèm số lần thử, ô mã bị xóa,
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# vẫn ở bước nhập OTP. Dùng 1 lượt gửi OTP của 0912345678. Câu lỗi có phần số lần thử ở sau nên kiểm bằng
+# extendedWaitUntil với ".*" (assertVisible của Maestro so khớp toàn chuỗi).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/nhan-otp.yaml
+    env:
+      SDT: "0912345678"
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: "000000"
+- hideKeyboard
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Mã OTP không đúng. Bạn còn.*"
+    timeout: 15000
+- assertNotVisible: "000000"
+# Vẫn ở bước nhập OTP: nút "Đổi số điện thoại" của bước này còn đó
+- extendedWaitUntil:
+    visible: "Đổi số điện thoại"
+    timeout: 3000
+- assertNotVisible: "Trang chính"
+- takeScreenshot: 01-sai-otp

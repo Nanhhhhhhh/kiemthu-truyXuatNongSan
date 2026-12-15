@@ -1,0 +1,37 @@
+# Flow con dùng chung: mở lại dự án, đăng xuất nếu còn phiên. Dùng làm `onFlowComplete` cho flow có
+# đăng nhập (giữ bất biến "giữa hai ca app chưa đăng nhập", xem mo.yaml). Menu dev do khoi-dong.yaml đóng.
+# Sau flow này app chưa đăng nhập, dù lần chạy trước dừng ở đâu. Ca tự mở màn bắt đầu bằng deep link.
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản.*|Chọn vai trò.*|Tổng quan|Duyệt HTX.*"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Tổng quan"
+    commands:
+      - tapOn: "Thêm"
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
+- runFlow:
+    when:
+      visible: "Duyệt HTX.*"
+    commands:
+      - tapOn: "Tôi"
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"
+      - extendedWaitUntil:
+          visible: "Bạn muốn đăng xuất khỏi ứng dụng.*"
+          timeout: 10000
+      - tapOn: "Đăng xuất"
+- runFlow:
+    when:
+      visible: "Vào khu làm việc"
+    commands:
+      - scrollUntilVisible:
+          element: "Đăng xuất"
+      - tapOn: "Đăng xuất"

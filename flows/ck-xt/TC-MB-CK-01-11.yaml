@@ -1,0 +1,19 @@
+# TC-MB-CK-01-11: từ Trang chủ bấm "Nhập mã in dưới tem" → màn nhập mã có ô "Mã truy xuất", "Tra cứu", "Quét mã QR".
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 15000
+- tapOn: "Nhập mã in dưới tem"
+- extendedWaitUntil:
+    visible: "Tra cứu"
+    timeout: 10000
+- assertVisible: "Mã truy xuất"
+- assertVisible: "Tra cứu"
+- assertVisible: "Quét mã QR"
+- takeScreenshot: 01-man-nhap-ma

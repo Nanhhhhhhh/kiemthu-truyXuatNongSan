@@ -1,0 +1,21 @@
+# TC-MB-CK-06-03: tem thuộc đợt chưa kích hoạt (demo-data) → "Tem chưa được kích hoạt", không có dữ liệu sản phẩm,
+# không có nút báo tem giả. URL tem lấy qua API.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.chuaKichHoat}
+- extendedWaitUntil:
+    visible: "Tem chưa được kích hoạt"
+    timeout: 30000
+- assertVisible: "Tem chưa được kích hoạt"
+- assertVisible: "Tem này chưa được kích hoạt. Thông tin sản phẩm chưa được công bố."
+- assertNotVisible: "Báo tem nghi giả"
+- assertNotVisible: "Số lô"
+- takeScreenshot: 01-tem-chua-kich-hoat

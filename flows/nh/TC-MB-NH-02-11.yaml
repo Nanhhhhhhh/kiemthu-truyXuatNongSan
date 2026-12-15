@@ -1,0 +1,52 @@
+# TC-MB-NH-02-11: Liều lượng bằng 0 phải bị chặn kèm câu "Liều (ml) phải là số lớn hơn 0." (SRS MH02 STT 5:
+# ô Liều là số dương). Quy trình mẫu của seed khai Liều lượng là ô CHỮ tối đa 50 ký tự, không phải ô số.
+# Chuỗi assert để nguyên như `mong_doi` (ngoặc đơn không escape): ca này đo đúng câu SRS đòi, không đo câu app in.
+# Chọn thuốc theo "Cách ly 7 ngày" vì nhãn dòng là "[Tên thuốc A] · Cách ly 7 ngày · được phép" và dấu ngoặc
+# vuông của tên thuốc là ký tự đặc biệt trong biểu thức chính quy của Maestro; chỉ [Tên thuốc A] có 7 ngày.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Phun thuốc"
+# Biểu mẫu Phun thuốc dài hơn một màn 320×640: nút "Lưu nhật ký" nằm dưới mép, nên chờ ô đầu tiên.
+- extendedWaitUntil:
+    visible: "Thuốc sử dụng"
+    timeout: 30000
+- tapOn: "Thuốc sử dụng"
+- extendedWaitUntil:
+    visible: ".*Cách ly 7 ngày.*"
+    timeout: 10000
+- tapOn: ".*Cách ly 7 ngày.*"
+- tapOn: "Liều lượng"
+- inputText: "0"
+- hideKeyboard
+# Nhãn ô là "Nước (lít)" (nhãn + đơn vị), nên khớp bằng "Nước.*".
+- scrollUntilVisible:
+    element: "Nước.*"
+    timeout: 10000
+- tapOn: "Nước.*"
+- inputText: "64"
+- hideKeyboard
+- takeScreenshot: 01-da-nhap-lieu-0
+- scrollUntilVisible:
+    element: "Lưu nhật ký"
+    timeout: 10000
+- tapOn: "Lưu nhật ký"
+- takeScreenshot: 02-sau-khi-luu
+- assertNotVisible: "Đã lưu nhật ký"
+- assertVisible: "Liều (ml) phải là số lớn hơn 0."

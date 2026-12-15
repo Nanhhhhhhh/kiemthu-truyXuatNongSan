@@ -1,0 +1,232 @@
+ma: UC_NT_04
+ten: Đăng ký đơn vị thí điểm
+nguon: docs/srs/srs.md:922
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 8
+  Một phần: 1
+man:
+- ma: MB-CK-10
+  ten: Đăng ký thí điểm
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 Gửi đăng ký
+  ma_muc:
+  - MF01
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:100
+- khu: CK-XT
+  muc_srs: AF01, AF02
+  ma_muc:
+  - AF01
+  - AF02
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:101
+- khu: CK-XT
+  muc_srs: AF03 Quay lại
+  ma_muc:
+  - AF03
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: Nút quay lại thanh đầu
+  nguon: apps/mobile/docs/doi-chieu-srs.md:102
+- khu: CK-XT
+  muc_srs: AF04 Về trang chủ
+  ma_muc:
+  - AF04
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:103
+- khu: CK-XT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:104
+- khu: CK-XT
+  muc_srs: EX02 MST
+  ma_muc:
+  - EX02
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Một phần
+  ghi_chu: Nhận 10 hoặc 13 số, câu khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:105
+- khu: CK-XT
+  muc_srs: EX03, EX06
+  ma_muc:
+  - EX03
+  - EX06
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: Câu máy chủ
+  nguon: apps/mobile/docs/doi-chieu-srs.md:106
+- khu: CK-XT
+  muc_srs: EX04
+  ma_muc:
+  - EX04
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:107
+- khu: CK-XT
+  muc_srs: EX05 Tệp
+  ma_muc:
+  - EX05
+  man:
+  - MB-CK-10
+  man_goc: MB-CK-10
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:108
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Gửi hồ sơ đăng ký thí điểm
+  nguon: docs/srs/srs.md:939
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: Không tải bản scan ĐKKD
+  Xử lý hệ thống: Cho gửi; hồ sơ ghi "Thiếu ĐKKD"
+  Điểm tiếp tục: MF01 – b3
+  nguon: docs/srs/srs.md:953
+- ma: AF02
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: Chọn "Chưa có" ở trường Chữ ký số
+  Xử lý hệ thống: Cho gửi; hồ sơ ghi chữ ký số "Thiếu"
+  Điểm tiếp tục: MF01 – b3
+  nguon: docs/srs/srs.md:954
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: Bấm "Quay lại"
+  Xử lý hệ thống: Về màn trước (TrangChu hoặc Login); không lưu dữ liệu
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:955
+- ma: AF04
+  Rẽ nhánh từ: MH02
+  Điều kiện / Hành động: Bấm "Về trang chủ"
+  Xử lý hệ thống: Mở TrangChu
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:956
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b3 / BR01
+  Điều kiện phát sinh: Trường bắt buộc để trống hoặc chưa tick đồng ý
+  Thông báo: '"Vui lòng nhập [tên trường]." / "Vui lòng xác nhận đồng ý trước khi gửi."'
+  Xử lý hệ thống: Viền đỏ trường lỗi; giữ dữ liệu
+  nguon: docs/srs/srs.md:1023
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+  - Vui lòng xác nhận đồng ý trước khi gửi.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b2, b3 / BR02
+  Điều kiện phát sinh: MST, email, điện thoại sai định dạng
+  Thông báo: '"Mã số thuế phải gồm 10 chữ số." / "Email không đúng định dạng." / "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0."'
+  Xử lý hệ thống: Không gửi
+  nguon: docs/srs/srs.md:1024
+  thong_bao_nguyen_van:
+  - Mã số thuế phải gồm 10 chữ số.
+  - Email không đúng định dạng.
+  - Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b3 / BR04
+  Điều kiện phát sinh: MST đã có đơn vị Chờ duyệt hoặc Đang hoạt động
+  Thông báo: '"Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ."'
+  Xử lý hệ thống: Không tạo đơn vị
+  nguon: docs/srs/srs.md:1025
+  thong_bao_nguyen_van:
+  - Mã số thuế này đã được đăng ký trên nền tảng. Vui lòng liên hệ quản trị nền tảng nếu cần hỗ trợ.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – b3
+  Điều kiện phát sinh: Lỗi khi lưu hoặc mất kết nối
+  Thông báo: '"Không gửi được đăng ký. Vui lòng thử lại."'
+  Xử lý hệ thống: Không tạo đơn vị; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:1026
+  thong_bao_nguyen_van:
+  - Không gửi được đăng ký. Vui lòng thử lại.
+- ma: EX05
+  Rẽ nhánh từ: MF01 – b2 / BR03
+  Điều kiện phát sinh: Tệp ĐKKD sai định dạng hoặc quá dung lượng
+  Thông báo: '"Định dạng tệp không được hỗ trợ." / "Tệp vượt quá dung lượng cho phép."'
+  Xử lý hệ thống: Bỏ tệp vừa chọn
+  nguon: docs/srs/srs.md:1027
+  thong_bao_nguyen_van:
+  - Định dạng tệp không được hỗ trợ.
+  - Tệp vượt quá dung lượng cho phép.
+- ma: EX06
+  Rẽ nhánh từ: MF01 – b3 / BR08
+  Điều kiện phát sinh: Vượt giới hạn gửi
+  Thông báo: '"Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau."'
+  Xử lý hệ thống: Không tạo đơn vị
+  nguon: docs/srs/srs.md:1028
+  thong_bao_nguyen_van:
+  - Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Trường bắt buộc
+  Quy tắc / Kết quả xử lý: Tên đơn vị, Mã số thuế, Loại hình, Họ tên người liên hệ, Email liên hệ, Điện thoại liên hệ, ô đồng ý
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:962
+- ma: BR02
+  Điều kiện / Sự kiện: Định dạng
+  Quy tắc / Kết quả xử lý: 'MST: 10 chữ số (cùng quy tắc UC_NT_03 BR03). Email đúng định dạng. Điện thoại 10 chữ số bắt đầu bằng 0'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:963
+- ma: BR03
+  Điều kiện / Sự kiện: Bản scan giấy ĐKKD
+  Quy tắc / Kết quả xử lý: Không bắt buộc khi gửi (tab Chờ duyệt có đơn vị "Thiếu ĐKKD"). Định dạng, dung lượng theo UC_NT_03 TBD03
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:964
+- ma: BR04
+  Điều kiện / Sự kiện: MST đã có trên nền tảng
+  Quy tắc / Kết quả xử lý: 'Từ chối khi MST thuộc đơn vị đang "Chờ duyệt" hoặc "Đang hoạt động". MST của đơn vị "Bị từ chối" được đăng ký lại hay không: TBD02'
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:965
+- ma: BR05
+  Điều kiện / Sự kiện: Đơn vị mới
+  Quy tắc / Kết quả xử lý: Trạng thái "Chờ duyệt" (UC_NT_05 mục 3.2). Không tài khoản nào đăng nhập được tới khi được duyệt (BR-C11)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:966
+- ma: BR06
+  Điều kiện / Sự kiện: Tình trạng hồ sơ hiển thị cho Quản trị nền tảng
+  Quy tắc / Kết quả xử lý: 'Hồ sơ ĐKKD: "Đủ" khi có Số giấy ĐKKD và bản scan; ngược lại "Thiếu ĐKKD". Chữ ký số: "Có" khi người đăng ký chọn "Đã có"; "Thiếu" khi chọn "Chưa có". Cách xác minh chữ ký số khi đăng ký: TBD03'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:967
+- ma: BR07
+  Điều kiện / Sự kiện: Dữ liệu sau khi duyệt
+  Quy tắc / Kết quả xử lý: Thông tin đơn vị chuyển thành hồ sơ đơn vị (UC_NT_03). Email liên hệ nhận thư mời tài khoản Quản trị HTX đầu tiên (UC_NT_05)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:968
+- ma: BR08
+  Điều kiện / Sự kiện: Chống gửi rác
+  Quy tắc / Kết quả xử lý: 'Cơ chế chống gửi tự động, giới hạn số lần gửi: TBD04'
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:969
+- ma: BR09
+  Điều kiện / Sự kiện: Thông báo sau khi gửi
+  Quy tắc / Kết quả xử lý: 'Có gửi email xác nhận cho người đăng ký và báo cho Quản trị nền tảng không: TBD05'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:970

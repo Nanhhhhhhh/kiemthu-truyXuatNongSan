@@ -1,0 +1,35 @@
+# TC-MB-CK-05-01: URL tem bị sửa một ký tự của chữ ký (tham số s) → trang tem không hợp lệ, không lộ dữ liệu sản phẩm.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# URL gốc lấy qua API (preview đợt tem lô Bưởi da xanh); flows/_chung/api.js đổi ký tự đầu của s.
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tem
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- openLink: ${output.tem.suaChuKy}
+- extendedWaitUntil:
+    visible: "Con tem này không xác thực được"
+    timeout: 30000
+- assertVisible: "Con tem này không xác thực được"
+- assertVisible: "Mã vừa quét"
+- assertVisible: "Chữ ký số"
+- assertVisible: "✕ Không trùng khớp"
+- assertVisible: "Thời điểm quét"
+- takeScreenshot: 01-tem-khong-hop-le
+- scrollUntilVisible:
+    element: "Bạn nên làm gì tiếp?"
+- assertVisible: "Bạn nên làm gì tiếp?"
+- assertNotVisible: "Số lô"
+- assertNotVisible: "Bưởi da xanh"
+- assertNotVisible: "Ngày thu hái"
+- takeScreenshot: 02-ban-nen-lam-gi
+- scrollUntilVisible:
+    element: "Gửi báo cáo tem giả"
+- assertNotVisible: "Số lô"
+- assertNotVisible: "Bưởi da xanh"
+- takeScreenshot: 03-cuoi-trang

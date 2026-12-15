@@ -1,0 +1,83 @@
+# TC-CHUNG-GIAODIEN-10: kiểm định dạng số kiểu Việt Nam (BR-C13) trên 5 màn:
+# Tổng quan (MB-QL-TQ01), Chi tiết vùng trồng (MB-SX-03, Vùng sầu riêng Thí điểm ~19,4 ha), Chi tiết thửa
+# (MB-SX-05, Thửa A-03 ~1,2 ha), Chi tiết lô (MB-QL-LT03, lô 1.200 kg), Chi tiết đợt tem (MB-QL-LT09, 1.800 tem).
+# Tiền điều kiện: đã chạy scripts/demo-data.mjs.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+
+# 1. Tổng quan (MB-QL-TQ01): thẻ số từ 1000 trở lên (Tem đã kích hoạt ~2.060 / 2.090) dùng dấu chấm ngăn nghìn
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: ".*\\d\\.\\d{3}.*"
+    timeout: 20000
+- assertNotVisible: ".*\\d,\\d{3}.*"
+- takeScreenshot: 01-tong-quan
+
+# 2. Chi tiết vùng trồng (MB-SX-03): Vùng sầu riêng Thí điểm có diện tích lẻ (~19,4 ha) dùng dấu phẩy thập phân
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong
+- extendedWaitUntil:
+    visible: "Vùng sầu riêng Thí điểm"
+    timeout: 20000
+- tapOn: "Vùng sầu riêng Thí điểm"
+- extendedWaitUntil:
+    visible: "Chi tiết vùng / cơ sở"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Diện tích"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "\\d+,\\d+ ha"
+    timeout: 15000
+- assertVisible: ".*,.* ha"
+- assertNotVisible: ".*\\d\\.\\d+ ha.*"
+- takeScreenshot: 02-chi-tiet-vung-trong
+
+# 3. Chi tiết thửa (MB-SX-05): Thửa A-03 có diện tích lẻ (~1,2 ha) dùng dấu phẩy thập phân
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/00000000-0000-7000-8011-000000000001/thua/00000000-0000-7000-8012-000000000001
+- extendedWaitUntil:
+    visible: "Chi tiết thửa"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "\\d+,\\d+ ha"
+    timeout: 15000
+- assertVisible: ".*,.* ha"
+- assertNotVisible: ".*\\d\\.\\d+ ha.*"
+- takeScreenshot: 03-chi-tiet-thua
+
+# 4. Chi tiết lô (MB-QL-LT03): lô A-03 sản lượng 1.200 kg dùng dấu chấm ngăn nghìn
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo
+- extendedWaitUntil:
+    visible: "Lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*1\\.200 kg.*"
+    timeout: 20000
+- tapOn: ".*1\\.200 kg.*"
+- extendedWaitUntil:
+    visible: "1\\.200 kg"
+    timeout: 20000
+- assertNotVisible: ".*1,200.*"
+- takeScreenshot: 04-chi-tiet-lo
+
+# 5. Chi tiết đợt tem (MB-QL-LT09): đợt tem theo lô 1.800 tem dùng dấu chấm ngăn nghìn
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo?muc=batches
+- extendedWaitUntil:
+    visible: "Đợt tem"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*1\\.800 tem.*"
+    timeout: 20000
+- tapOn: ".*1\\.800 tem.*"
+- extendedWaitUntil:
+    visible: "1\\.800.*"
+    timeout: 20000
+- assertNotVisible: ".*1,800.*"
+- takeScreenshot: 05-chi-tiet-dot-tem

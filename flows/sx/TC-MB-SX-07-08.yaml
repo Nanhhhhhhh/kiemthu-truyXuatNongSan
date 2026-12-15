@@ -1,0 +1,33 @@
+# TC-MB-SX-07-08: Cán bộ kỹ thuật không thấy nút Xem CCCD ở cả danh sách và chi tiết; vẫn thấy danh sách và Thêm nông hộ.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho
+- extendedWaitUntil:
+    visible: "Thêm nông hộ"
+    timeout: 30000
+- assertVisible: "Thêm nông hộ"
+- tapOn:
+    text: "Tìm họ tên, thửa"
+    index: 1
+- inputText: "Lê Văn Hùng"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Chi tiết nông hộ"
+    timeout: 20000
+- takeScreenshot: 01-danh-sach-ky-thuat
+- assertNotVisible: "Xem CCCD"
+- tapOn: "Chi tiết nông hộ"
+- extendedWaitUntil:
+    visible: "Chi tiết nông hộ"
+    timeout: 20000
+- takeScreenshot: 02-chi-tiet-ky-thuat
+- assertNotVisible: "Xem CCCD"

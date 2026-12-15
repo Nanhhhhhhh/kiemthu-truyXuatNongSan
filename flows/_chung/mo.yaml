@@ -1,0 +1,8 @@
+# Flow con mở đầu cho ca KHÔNG đăng nhập: mở nguội app thẳng vào route ${ROUTE}. Menu dev của Expo Go
+# đã được flows/_chung/khoi-dong.yaml đóng một lần đầu đợt.
+# Dựa trên bất biến: giữa hai ca app luôn ở trạng thái chưa đăng nhập. Flow nào đăng nhập thì phải khai
+# `onFlowComplete: [runFlow: ../_chung/dang-xuat-sach.yaml]` ở phần đầu để tự đăng xuất, kể cả khi đỏ.
+appId: host.exp.exponent
+---
+- stopApp
+- openLink: exp://127.0.0.1:${METRO}/--/${ROUTE}

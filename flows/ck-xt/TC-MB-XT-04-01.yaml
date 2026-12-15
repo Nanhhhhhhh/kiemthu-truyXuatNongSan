@@ -1,0 +1,69 @@
+# TC-MB-XT-04-01: người được mời (moi.kt01@htx-demo.local, Kỹ thuật) sao chép liên kết trong hộp thư giả lập của app,
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# dán ở màn kích hoạt, đặt mật khẩu → "Đã kích hoạt tài khoản." rồi vào khu Quản lý ("Tổng quan").
+# Tiền điều kiện mời qua API của admin@htx-demo.local. Trạng thái Hoạt động kiểm ở CSDL (app_user.status).
+# Chạy lại khi tài khoản chưa kích hoạt thì api.js gửi lại lời mời; đã kích hoạt rồi thì không chạy lại được: --khong-chay-lai.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: moi
+      EMAIL: "moi.kt01@htx-demo.local"
+      TEN: "Trần Văn Mời"
+      VAI_TRO: "TECHNICIAN"
+# Bước 1: mở hộp thư giả lập trong app, sao chép liên kết kích hoạt như người dùng: chạm giữ thân thư (chữ chọn
+# được) → "Select all" → "Copy" vào bộ nhớ tạm của Android. Không dùng setClipboard + pasteText: Maestro gõ từng ký tự,
+# mà màn kích hoạt lấy token ngay khi ô có "?token=" + 1 ký tự, nên token cụt và báo "hết hạn" (lần chạy 23:18).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "hop-thu"
+- extendedWaitUntil:
+    visible: ".*Trần Văn Mời.*kich-hoat\\?token=.*"
+    timeout: 30000
+- takeScreenshot: 01-hop-thu
+- longPressOn: ".*Trần Văn Mời.*kich-hoat\\?token=.*"
+# Chạm giữ trên liên kết thì Android chọn riêng URL và cất "Select all" vào "More options" (lần chạy 23:27)
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn: "More options"
+- tapOn: "Select all"
+- tapOn: "Copy"
+# Bước 2: dán bằng menu "Paste" của Android (cả chuỗi vào ô một lần)
+- openLink: exp://127.0.0.1:${METRO}/--/kich-hoat
+- extendedWaitUntil:
+    visible: "Dán liên kết kích hoạt trong email mời vào ô dưới."
+    timeout: 15000
+- longPressOn:
+    text: "Liên kết trong email"
+    index: 1
+- tapOn: "Paste"
+- extendedWaitUntil:
+    visible: "Xin chào.*Trần Văn Mời.*moi.kt01@htx-demo.local.*"
+    timeout: 15000
+- takeScreenshot: 02-loi-chao
+# Bước 3
+- tapOn: "Mật khẩu"
+- inputText: "KichHoat@2026"
+- hideKeyboard
+- tapOn: "Nhập lại mật khẩu"
+- inputText: "KichHoat@2026"
+- hideKeyboard
+- tapOn: "Kích hoạt"
+- extendedWaitUntil:
+    visible: "Đã kích hoạt tài khoản."
+    timeout: 20000
+- assertVisible: "Đã kích hoạt tài khoản."
+- takeScreenshot: 03-da-kich-hoat
+- tapOn:
+    id: "android:id/button1"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 20000
+- assertVisible: "Tổng quan"
+- takeScreenshot: 04-khu-quan-ly

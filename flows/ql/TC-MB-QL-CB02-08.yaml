@@ -1,0 +1,36 @@
+# TC-MB-QL-CB02-08: Thu hồi tem từ chi tiết cảnh báo mà để trống lý do thì báo EX03 và giữ hộp thoại mở (UC_LT_04 EX03).
+# PHẢI chạy TRƯỚC TC-MB-QL-CB02-07.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao/${output.cbSerialId}
+- extendedWaitUntil:
+    visible: "Loại cảnh báo"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Thu hồi tem"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Thu hồi tem"
+- extendedWaitUntil:
+    visible: "Lý do thu hồi.*"
+    timeout: 10000
+- tapOn: "Thu hồi"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập lý do thu hồi."
+    timeout: 10000
+- assertVisible: "Vui lòng nhập lý do thu hồi."
+- assertNotVisible: "Đã thu hồi tem."
+- takeScreenshot: 01-loi-thu-hoi-trong-ly-do

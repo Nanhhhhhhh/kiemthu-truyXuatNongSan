@@ -1,0 +1,313 @@
+ma: UC_NK_04
+ten: Nhập hộ nhật ký
+nguon: docs/srs/srs.md:3063
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 3
+  Đủ: 8
+man:
+- ma: MB-QL-NK03
+  ten: Nhập hộ nhật ký
+- ma: MB-QL-NK04
+  ten: Nhập hộ · <công việc>
+doi_chieu:
+- khu: QL
+  muc_srs: MF01 Nhập hộ phun thuốc
+  ma_muc:
+  - MF01
+  man:
+  - MB-QL-NK03
+  - MB-QL-NK04
+  man_goc: NK03, NK04
+  trang_thai: Một phần
+  ghi_chu: Thiếu khung "Người nhập / Nhập thay cho"; lưu xong về màn chọn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:231
+- khu: QL
+  muc_srs: AF01 Công việc khác
+  ma_muc:
+  - AF01
+  man:
+  - MB-QL-NK03
+  - MB-QL-NK04
+  man_goc: NK03, NK04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:232
+- khu: QL
+  muc_srs: AF02 Lưu & nhập tiếp
+  ma_muc:
+  - AF02
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:233
+- khu: QL
+  muc_srs: AF03 Lô bị cảnh báo khi ghi lùi
+  ma_muc:
+  - AF03
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Đủ
+  ghi_chu: Câu kèm "Quản trị HTX cần xử lý…"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:234
+- khu: QL
+  muc_srs: AF04 Thu hoạch khi hết cách ly
+  ma_muc:
+  - AF04
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Đủ
+  ghi_chu: Theo backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:235
+- khu: QL
+  muc_srs: AF05 Về danh sách
+  ma_muc:
+  - AF05
+  man:
+  - MB-QL-NK03
+  - MB-QL-NK04
+  man_goc: NK03, NK04
+  trang_thai: Đủ
+  ghi_chu: Nút quay lại hệ thống
+  nguon: apps/mobile/docs/doi-chieu-srs.md:236
+- khu: QL
+  muc_srs: EX01 Nông hộ không có thửa
+  ma_muc:
+  - EX01
+  man:
+  - MB-QL-NK03
+  man_goc: NK03
+  trang_thai: Một phần
+  ghi_chu: Câu hơi khác
+  nguon: apps/mobile/docs/doi-chieu-srs.md:237
+- khu: QL
+  muc_srs: EX02, EX03, EX08
+  ma_muc:
+  - EX02
+  - EX03
+  - EX08
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Đủ
+  ghi_chu: Câu do backend trả (cần kiểm tra)
+  nguon: apps/mobile/docs/doi-chieu-srs.md:238
+- khu: QL
+  muc_srs: EX04 Ngày giờ
+  ma_muc:
+  - EX04
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Một phần
+  ghi_chu: Sai định dạng dùng câu "Vui lòng nhập ngày giờ thực hiện."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:239
+- khu: QL
+  muc_srs: EX05, EX06, EX07
+  ma_muc:
+  - EX05
+  - EX06
+  - EX07
+  man:
+  - MB-QL-NK04
+  man_goc: NK04
+  trang_thai: Đủ
+  ghi_chu: Không đưa con trỏ tới trường lỗi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:240
+- khu: QL
+  muc_srs: EX09 Lỗi tải
+  ma_muc:
+  - EX09
+  man:
+  - MB-QL-NK03
+  - MB-QL-NK04
+  man_goc: NK03, NK04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:241
+muc_srs_chua_doi_chieu:
+- EX10
+luong_chinh:
+- ma: MF01
+  ten: Nhập hộ nhật ký phun thuốc
+  nguon: docs/srs/srs.md:3080
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Chọn công việc khác (Gieo trồng, Bón phân, Tưới)
+  Xử lý hệ thống: Hiển thị biểu mẫu của bước tương ứng; khung "Sự kiện sẽ được ghi" không có dòng ngày bị chặn
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:3097
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 6
+  Điều kiện / Hành động: Cán bộ bấm "Lưu & nhập tiếp"
+  Xử lý hệ thống: Lưu như MF01 bước 6–7; ở lại màn, giữ nông hộ, thửa, công việc, lý do nhập hộ; xóa các trường còn lại, ảnh, ghi chú, cam kết
+  Điểm tiếp tục: MF01 – bước 4
+  nguon: docs/srs/srs.md:3098
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 7
+  Điều kiện / Hành động: Ngày được thu hoạch mới muộn hơn ngày thu hoạch của lô đã tạo từ thửa
+  Xử lý hệ thống: Đánh dấu lô cảnh báo cách ly (BR-C03); báo thêm "Lô [mã] bị đánh dấu cảnh báo cách ly. Quản trị HTX cần xử lý trước khi đóng gói."
+  Điểm tiếp tục: MF01 – bước 8
+  nguon: docs/srs/srs.md:3099
+- ma: AF04
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Chọn công việc "Thu hoạch" khi thửa đã hết cách ly tại ngày thực hiện
+  Xử lý hệ thống: Hiển thị biểu mẫu bước Thu hoạch; lưu thành nhật ký Chờ duyệt, không tạo lô (TBD-C06)
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:3100
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Cán bộ bấm "← Về danh sách nhật ký"
+  Xử lý hệ thống: Về UC_NK_03; dữ liệu chưa lưu bị bỏ
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:3101
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 2 / BR01
+  Điều kiện phát sinh: Nông hộ không có thửa đang canh tác
+  Thông báo: '"Nông hộ này chưa có thửa đang canh tác."'
+  Xử lý hệ thống: Tắt ô Thửa và biểu mẫu
+  nguon: docs/srs/srs.md:3173
+  thong_bao_nguyen_van:
+  - Nông hộ này chưa có thửa đang canh tác.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 3 / BR02
+  Điều kiện phát sinh: Vụ của thửa chưa áp dụng quy trình hoặc quy trình không có bước đã chọn
+  Thông báo: '"Vụ của thửa [mã] chưa có bước [công việc] trong quy trình."'
+  Xử lý hệ thống: Không hiện biểu mẫu
+  nguon: docs/srs/srs.md:3174
+  thong_bao_nguyen_van:
+  - Vụ của thửa [mã] chưa có bước [công việc] trong quy trình.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – bước 4 / BR03
+  Điều kiện phát sinh: Không có thuốc được phép trong danh mục
+  Thông báo: '"Chưa có thuốc được phép trong danh mục. Hãy cập nhật Danh mục vật tư."'
+  Xử lý hệ thống: Không lưu được nhật ký phun thuốc
+  nguon: docs/srs/srs.md:3175
+  thong_bao_nguyen_van:
+  - Chưa có thuốc được phép trong danh mục. Hãy cập nhật Danh mục vật tư.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – bước 4 / BR04
+  Điều kiện phát sinh: Ngày giờ thực hiện sai định dạng hoặc sau thời điểm hiện tại
+  Thông báo: '"Ngày giờ thực hiện không hợp lệ." / "Ngày giờ thực hiện không được sau thời điểm hiện tại."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3176
+  thong_bao_nguyen_van:
+  - Ngày giờ thực hiện không hợp lệ.
+  - Ngày giờ thực hiện không được sau thời điểm hiện tại.
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 6
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc hoặc số không hợp lệ
+  Thông báo: '"Vui lòng nhập [tên trường]." / "[Tên trường] phải là số lớn hơn 0."'
+  Xử lý hệ thống: Không lưu; đưa con trỏ tới trường lỗi đầu tiên
+  nguon: docs/srs/srs.md:3177
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+  - '[Tên trường] phải là số lớn hơn 0.'
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 5 / BR07
+  Điều kiện phát sinh: Ảnh sai định dạng, quá 10 MB, hoặc quá 5 ảnh
+  Thông báo: '"Ảnh phải là JPG hoặc PNG, tối đa 10 MB, không quá 5 ảnh."'
+  Xử lý hệ thống: Không nhận ảnh lỗi; giữ ảnh đã thêm
+  nguon: docs/srs/srs.md:3178
+  thong_bao_nguyen_van:
+  - Ảnh phải là JPG hoặc PNG, tối đa 10 MB, không quá 5 ảnh.
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 6 / BR08
+  Điều kiện phát sinh: Chưa tick cam kết
+  Thông báo: '"Vui lòng xác nhận cam kết trước khi lưu."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3179
+  thong_bao_nguyen_van:
+  - Vui lòng xác nhận cam kết trước khi lưu.
+- ma: EX08
+  Rẽ nhánh từ: AF04 / BR11
+  Điều kiện phát sinh: Thu hoạch khi thửa còn cách ly tại ngày thực hiện
+  Thông báo: '"Thửa [mã] chưa được thu hoạch đến dd/mm/yyyy. Không thể ghi thu hoạch."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:3180
+  thong_bao_nguyen_van:
+  - Thửa [mã] chưa được thu hoạch đến dd/mm/yyyy. Không thể ghi thu hoạch.
+- ma: EX09
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Không tải được danh sách nông hộ, thửa hoặc biểu mẫu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:3181
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+- ma: EX10
+  Rẽ nhánh từ: '3.1'
+  Điều kiện phát sinh: Vai trò không được phép mở màn hoặc lưu
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không lưu
+  nguon: docs/srs/srs.md:3182
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Danh sách nông hộ
+  Quy tắc / Kết quả xử lý: 'Nông hộ đang hoạt động trong đơn vị (BR-C06). Theo TBD-C14: mọi nông hộ. Hiển thị "Họ tên · số điện thoại che giữa"'
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:3107
+- ma: BR02
+  Điều kiện / Sự kiện: Biểu mẫu
+  Quy tắc / Kết quả xử lý: Trường, kiểu dữ liệu, bắt buộc lấy từ bước của quy trình mà vụ của thửa đang áp dụng (TBD-C10)
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:3108
+- ma: BR03
+  Điều kiện / Sự kiện: Danh sách thuốc
+  Quy tắc / Kết quả xử lý: Chỉ thuốc được phép (BR-C10); thuốc "Hạn chế (hữu cơ)" theo TBD-C08. Mỗi dòng "[Tên thuốc] · cách ly N ngày"
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:3109
+- ma: BR04
+  Điều kiện / Sự kiện: Ngày giờ thực hiện
+  Quy tắc / Kết quả xử lý: Mặc định thời điểm hiện tại. Không được sau thời điểm hiện tại. Được ghi lùi ngày; giới hạn lùi xem TBD01
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:3110
+- ma: BR05
+  Điều kiện / Sự kiện: Dòng ngày bị chặn
+  Quy tắc / Kết quả xử lý: Tính theo BR-C01 với ngày thực hiện đã nhập, gồm cả lần phun đang nhập. Cách đếm ngày theo TBD-C01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3111
+- ma: BR06
+  Điều kiện / Sự kiện: Lý do nhập hộ
+  Quy tắc / Kết quả xử lý: Bắt buộc, chọn từ danh sách. Danh sách giá trị xem TBD02
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:3112
+- ma: BR07
+  Điều kiện / Sự kiện: Ảnh
+  Quy tắc / Kết quả xử lý: Không bắt buộc. Thường là ảnh sổ ghi chép. Tối đa 5 ảnh, định dạng JPG / PNG, mỗi ảnh tối đa 10 MB. Ảnh nhập hộ không dùng để kiểm vị trí trong thửa
+  Ngoại lệ: EX06
+  nguon: docs/srs/srs.md:3113
+- ma: BR08
+  Điều kiện / Sự kiện: Cam kết
+  Quy tắc / Kết quả xử lý: Bắt buộc tick "Tôi xác nhận thông tin được nông hộ cung cấp và chịu trách nhiệm về nội dung nhập hộ"
+  Ngoại lệ: EX07
+  nguon: docs/srs/srs.md:3114
+- ma: BR09
+  Điều kiện / Sự kiện: Nhật ký nhập hộ
+  Quy tắc / Kết quả xử lý: Ghi người nhập, nhập thay cho nông hộ nào, lý do, cam kết. Nguồn "HTX nhập hộ", trạng thái Chờ duyệt. Không sửa, không xóa; sai thì tạo sự kiện điều chỉnh ở UC_NK_03 (BR-C05)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3115
+- ma: BR10
+  Điều kiện / Sự kiện: Ghi lùi ngày lần phun
+  Quy tắc / Kết quả xử lý: Áp dụng BR-C03 với mọi lô đã tạo từ thửa trong vụ
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3116
+- ma: BR11
+  Điều kiện / Sự kiện: Thu hoạch khi còn cách ly tại ngày thực hiện
+  Quy tắc / Kết quả xử lý: Từ chối (BR-C02). Ghi đè chỉ ở UC_LT_01
+  Ngoại lệ: EX08
+  nguon: docs/srs/srs.md:3117
+- ma: BR12
+  Điều kiện / Sự kiện: Lưu & nhập tiếp
+  Quy tắc / Kết quả xử lý: Mỗi lần bấm chỉ tạo một nhật ký; chống bấm hai lần
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:3118

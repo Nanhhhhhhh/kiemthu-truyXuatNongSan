@@ -1,0 +1,49 @@
+# TC-MB-QT-06-22: chạm ô Đối tượng (kythuat@htx-demo.local) ở dòng đổi vai trò trên Audit log: app không lỗi,
+# không đóng (ghi nhận có mở màn chi tiết tài khoản hay không qua ảnh 02, SRS AF02 để TBD03).
+# Tiền điều kiện dựng qua api.js (VIEC: ghi-doi-vai-tro: đổi vai trò tạm rồi trả ngay về TECHNICIAN).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ghi-doi-vai-tro
+      EMAIL: "kythuat@htx-demo.local"
+      VAI_TRO_TAM: "PACKER"
+      VAI_TRO_GOC: "TECHNICIAN"
+- assertTrue: ${output.daGhi == true}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Ghi lại các thao tác nhạy cảm.*"
+    timeout: 30000
+- repeat:
+    while:
+      notVisible: "Phân quyền"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Phân quyền"
+- scrollUntilVisible:
+    element: "kythuat@htx-demo.local"
+    timeout: 15000
+- takeScreenshot: 01-truoc-cham-doi-tuong
+- tapOn: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Audit log|Sửa tài khoản"
+    timeout: 10000
+- assertNotVisible: "Không tải được audit log."
+- takeScreenshot: 02-sau-cham-doi-tuong

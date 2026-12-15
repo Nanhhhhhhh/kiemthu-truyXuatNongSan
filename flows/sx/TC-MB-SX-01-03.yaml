@@ -1,0 +1,23 @@
+# TC-MB-SX-01-03: Cán bộ đóng gói vào tab Thêm không thấy nhóm Sản xuất nhưng thấy Sản phẩm & chứng nhận.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Sản phẩm & chứng nhận"
+    timeout: 20000
+- takeScreenshot: 01-menu-them-dong-goi
+- assertVisible: "Sản phẩm & chứng nhận"
+- assertNotVisible: "Sản xuất"
+- assertNotVisible: "Vùng trồng"
+- assertNotVisible: "Nông hộ"
+- assertNotVisible: "Danh mục vật tư"
+- assertNotVisible: "Quy trình mẫu"

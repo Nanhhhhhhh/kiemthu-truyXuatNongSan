@@ -1,0 +1,18 @@
+# TC-MB-CK-03-06: mã có chữ số kiểm tra GTIN sai (…451, đúng là …450) → báo sai định dạng, giữ nguyên mã.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "tra-cuu"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 15000
+- tapOn: "8938500123450-L0412"
+- inputText: "8938500123451-L0412"
+- hideKeyboard
+- tapOn: "Tra cứu"
+- assertVisible: "Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412."
+- assertVisible: "8938500123451-L0412"
+- assertNotVisible: "Hành trình sản phẩm"
+- takeScreenshot: 01-loi-so-kiem-tra

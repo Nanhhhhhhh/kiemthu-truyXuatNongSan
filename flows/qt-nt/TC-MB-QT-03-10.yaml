@@ -1,0 +1,21 @@
+# TC-MB-QT-03-10: cán bộ kỹ thuật mở thẳng /quan-ly/tai-khoan bị chặn và hiện câu EX01 của SRS.
+# App hiện "Bạn không có quyền truy cập trang này." khác câu EX01 của SRS (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tai-khoan
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-ky-thuat-bi-chan
+- assertNotVisible: "Ma trận phân quyền"
+- assertNotVisible: ".*admin@htx-demo.local.*"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

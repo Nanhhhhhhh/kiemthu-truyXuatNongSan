@@ -1,0 +1,325 @@
+ma: UC_CK_02
+ten: Tra cứu nguồn gốc
+nguon: docs/srs/srs.md:4119
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 10
+  Chưa làm: 1
+  Một phần: 4
+man:
+- ma: MB-CK-01
+  ten: Trang chủ
+- ma: MB-CK-02
+  ten: Quét tem
+- ma: MB-CK-03
+  ten: Nhập mã tem
+- ma: MB-CK-04
+  ten: Hành trình sản phẩm (hồ sơ)
+- ma: MB-CK-05
+  ten: Hành trình sản phẩm (tem không hợp lệ)
+- ma: MB-CK-06
+  ten: Hành trình sản phẩm (thông báo trạng thái tem)
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 Quét tem bằng camera
+  ma_muc:
+  - MF01
+  man:
+  - MB-CK-02
+  - MB-CK-04
+  man_goc: MB-CK-02 → MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:40
+- khu: CK-XT
+  muc_srs: MF02 Tra cứu mã gõ tay
+  ma_muc:
+  - MF02
+  man:
+  - MB-CK-03
+  - MB-CK-04
+  man_goc: MB-CK-03 → MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: Chỉ AI 10
+  nguon: apps/mobile/docs/doi-chieu-srs.md:41
+- khu: CK-XT
+  muc_srs: AF01 Quét bằng camera hệ thống
+  ma_muc:
+  - AF01
+  man:
+  - MB-CK-04
+  man_goc: Deep link → MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: Cần cấu hình App Links / Universal Links
+  nguon: apps/mobile/docs/doi-chieu-srs.md:42
+- khu: CK-XT
+  muc_srs: AF02 Chuyển tab Nhập mã
+  ma_muc:
+  - AF02
+  man:
+  - MB-CK-02
+  - MB-CK-03
+  man_goc: MB-CK-02 → MB-CK-03
+  trang_thai: Đủ
+  ghi_chu: Màn riêng thay cho tab
+  nguon: apps/mobile/docs/doi-chieu-srs.md:43
+- khu: CK-XT
+  muc_srs: AF03 Chữ ký không khớp
+  ma_muc:
+  - AF03
+  man:
+  - MB-CK-05
+  man_goc: MB-CK-05
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:44
+- khu: CK-XT
+  muc_srs: AF04 Xem ví dụ tem không hợp lệ
+  ma_muc:
+  - AF04
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:45
+- khu: CK-XT
+  muc_srs: AF05 Báo tem nghi giả (footer)
+  ma_muc:
+  - AF05
+  man:
+  - MB-CK-01
+  - MB-CK-07
+  man_goc: MB-CK-01 → MB-CK-07
+  trang_thai: Một phần
+  ghi_chu: Màn tra cứu không có nút này
+  nguon: apps/mobile/docs/doi-chieu-srs.md:46
+- khu: CK-XT
+  muc_srs: EX01, EX02
+  ma_muc:
+  - EX01
+  - EX02
+  man:
+  - MB-CK-03
+  man_goc: MB-CK-03
+  trang_thai: Đủ
+  ghi_chu: Câu nguyên văn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:47
+- khu: CK-XT
+  muc_srs: EX03 Không tìm thấy
+  ma_muc:
+  - EX03
+  man:
+  - MB-CK-06
+  man_goc: MB-CK-06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:48
+- khu: CK-XT
+  muc_srs: EX04 Từ chối camera
+  ma_muc:
+  - EX04
+  man:
+  - MB-CK-02
+  man_goc: MB-CK-02
+  trang_thai: Một phần
+  ghi_chu: Không tự chuyển sang nhập mã
+  nguon: apps/mobile/docs/doi-chieu-srs.md:49
+- khu: CK-XT
+  muc_srs: EX05 Không có camera
+  ma_muc:
+  - EX05
+  man:
+  - MB-CK-02
+  man_goc: MB-CK-02
+  trang_thai: Một phần
+  ghi_chu: Câu lỗi khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:50
+- khu: CK-XT
+  muc_srs: EX06 QR lạ
+  ma_muc:
+  - EX06
+  man:
+  - MB-CK-02
+  man_goc: MB-CK-02
+  trang_thai: Đủ
+  ghi_chu: Hộp thoại, quét tiếp
+  nguon: apps/mobile/docs/doi-chieu-srs.md:51
+- khu: CK-XT
+  muc_srs: EX08 Tem thu hồi
+  ma_muc:
+  - EX08
+  man:
+  - MB-CK-06
+  man_goc: MB-CK-06
+  trang_thai: Đủ
+  ghi_chu: Có nút báo tem giả
+  nguon: apps/mobile/docs/doi-chieu-srs.md:52
+- khu: CK-XT
+  muc_srs: EX09 Tem chưa kích hoạt
+  ma_muc:
+  - EX09
+  man:
+  - MB-CK-06
+  man_goc: MB-CK-06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:53
+- khu: CK-XT
+  muc_srs: EX10 Mất kết nối
+  ma_muc:
+  - EX10
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Câu "Không tải được hồ sơ hành trình…" (EX08 UC_CK_03), không phải EX10; offline có thể treo
+  nguon: apps/mobile/docs/doi-chieu-srs.md:54
+muc_srs_chua_doi_chieu:
+- EX07
+luong_chinh:
+- ma: MF01
+  ten: Quét tem bằng camera
+  nguon: docs/srs/srs.md:4134
+- ma: MF02
+  ten: Tra cứu bằng mã gõ tay
+  nguon: docs/srs/srs.md:4146
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Người mua quét tem bằng ứng dụng camera có sẵn trên điện thoại (không qua màn Tra cứu)
+  Xử lý hệ thống: Trình duyệt mở thẳng đường dẫn trong tem
+  Điểm tiếp tục: MF01 – bước 4
+  nguon: docs/srs/srs.md:4160
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Bấm tab "Nhập mã"
+  Xử lý hệ thống: Tắt camera, chuyển sang tab "Nhập mã"
+  Điểm tiếp tục: MF02 – bước 1
+  nguon: docs/srs/srs.md:4161
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 4
+  Điều kiện / Hành động: Chữ ký không khớp
+  Xử lý hệ thống: Ghi nhận lượt quét với kết quả "Không khớp" (dùng cho cảnh báo chữ ký không hợp lệ ở UC_LT_04 – BR02), mở trang tem không hợp lệ
+  Điểm tiếp tục: UC_CK_03 – MF03
+  nguon: docs/srs/srs.md:4162
+- ma: AF04
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Bấm "Xem ví dụ kết quả tem không hợp lệ"
+  Xử lý hệ thống: Mở trang tem không hợp lệ bằng dữ liệu mẫu; không ghi lượt quét
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:4163
+- ma: AF05
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm "Báo tem nghi giả" ở footer
+  Xử lý hệ thống: Mở form báo tem nghi giả, mã tem để trống
+  Điểm tiếp tục: UC_CK_04 – MF01
+  nguon: docs/srs/srs.md:4164
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Ô "Mã truy xuất" rỗng
+  Thông báo: Vui lòng nhập mã truy xuất.
+  Xử lý hệ thống: Không tra cứu
+  nguon: docs/srs/srs.md:4217
+  thong_bao_nguyen_van: []
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 2 / BR01
+  Điều kiện phát sinh: Mã sai định dạng hoặc sai số kiểm tra
+  Thông báo: Mã không đúng định dạng. Hãy nhập dãy số in dưới mã QR, ví dụ 8938500123450-L0412.
+  Xử lý hệ thống: Không tra cứu; giữ nguyên mã để sửa
+  nguon: docs/srs/srs.md:4218
+  thong_bao_nguyen_van: []
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 3; MF01 – bước 4
+  Điều kiện phát sinh: Mã đúng định dạng nhưng không có trong hệ thống
+  Thông báo: Không tìm thấy sản phẩm với mã này. Hãy kiểm tra lại dãy số in dưới mã QR.
+  Xử lý hệ thống: Không ghi lượt quét; cho nhập hoặc quét lại
+  nguon: docs/srs/srs.md:4219
+  thong_bao_nguyen_van: []
+- ma: EX04
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Người mua từ chối quyền camera
+  Thông báo: Không mở được camera vì chưa được cấp quyền. Bạn có thể nhập mã in dưới tem QR.
+  Xử lý hệ thống: Tự chuyển sang tab "Nhập mã", đặt con trỏ vào ô "Mã truy xuất"
+  nguon: docs/srs/srs.md:4220
+  thong_bao_nguyen_van: []
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Thiết bị không có camera hoặc camera đang bận
+  Thông báo: Không mở được camera trên thiết bị này. Bạn có thể nhập mã in dưới tem QR.
+  Xử lý hệ thống: Như EX04
+  nguon: docs/srs/srs.md:4221
+  thong_bao_nguyen_van: []
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện phát sinh: Mã QR đọc được không phải tem của nền tảng
+  Thông báo: Mã QR này không phải tem truy xuất nguồn gốc của hệ thống.
+  Xử lý hệ thống: Không ghi lượt quét; camera tiếp tục quét
+  nguon: docs/srs/srs.md:4222
+  thong_bao_nguyen_van: []
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 4 / BR02
+  Điều kiện phát sinh: Chữ ký không khớp
+  Thông báo: Theo UC_CK_03 – MH02
+  Xử lý hệ thống: AF03
+  nguon: docs/srs/srs.md:4223
+  thong_bao_nguyen_van: []
+- ma: EX08
+  Rẽ nhánh từ: MF01 – bước 4 / BR03
+  Điều kiện phát sinh: Tem đã thu hồi
+  Thông báo: Tem này đã bị đơn vị sản xuất thu hồi và không còn hiệu lực.
+  Xử lý hệ thống: Ghi lượt quét kết quả "Đã thu hồi"; không mở hồ sơ hành trình; hiện link "Báo tem nghi giả" (UC_CK_04, tự điền mã tem). Cách hiển thị theo TBD01
+  nguon: docs/srs/srs.md:4224
+  thong_bao_nguyen_van: []
+- ma: EX09
+  Rẽ nhánh từ: MF01 – bước 4 / BR03
+  Điều kiện phát sinh: Tem chưa kích hoạt
+  Thông báo: Tem này chưa được kích hoạt. Thông tin sản phẩm chưa được công bố.
+  Xử lý hệ thống: Không mở hồ sơ hành trình. Có ghi lượt quét hay không theo TBD01
+  nguon: docs/srs/srs.md:4225
+  thong_bao_nguyen_van: []
+- ma: EX10
+  Rẽ nhánh từ: MF01 – bước 4; MF02 – bước 3
+  Điều kiện phát sinh: Mất kết nối hoặc hệ thống lỗi
+  Thông báo: Không tải được kết quả. Vui lòng thử lại.
+  Xử lý hệ thống: Hiện nút "Thử lại"; giữ nguyên mã đã nhập (BR-C14)
+  nguon: docs/srs/srs.md:4226
+  thong_bao_nguyen_van: []
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Định dạng mã gõ tay
+  Quy tắc / Kết quả xử lý: '`<mã sản phẩm>-<số lô>`, ví dụ `8938500123450-L0412`. Mã sản phẩm đúng độ dài và số kiểm tra theo BR-C09. Số lô gồm chữ và số, tối đa 20 ký tự. Không phân biệt hoa thường; bỏ khoảng trắng đầu, cuối'
+  Ngoại lệ: EX01, EX02
+  nguon: docs/srs/srs.md:4170
+- ma: BR02
+  Điều kiện / Sự kiện: Kiểm chữ ký khi quét tem
+  Quy tắc / Kết quả xử lý: Chữ ký trong tem phải khớp với đơn vị sản xuất (TBD-C03). Không khớp thì đi AF03
+  Ngoại lệ: AF03
+  nguon: docs/srs/srs.md:4171
+- ma: BR03
+  Điều kiện / Sự kiện: Kết quả theo trạng thái tem (UC_LT_03)
+  Quy tắc / Kết quả xử lý: 'Đã kích hoạt / Đã gán lô: mở hồ sơ hành trình. Đã thu hồi: EX08. Chưa kích hoạt: EX09'
+  Ngoại lệ: EX08, EX09
+  nguon: docs/srs/srs.md:4172
+- ma: BR04
+  Điều kiện / Sự kiện: Mỗi lượt quét hoặc tra cứu ra kết quả
+  Quy tắc / Kết quả xử lý: 'Ghi nhận: thời điểm, vị trí gần đúng (cấp tỉnh/thành), mã tem, cách tra (quét / gõ tay), kết quả (Khớp / Không khớp / Đã thu hồi / Chưa kiểm). Người mua không phải nhập gì thêm. Thời hạn lưu theo TBD-C16'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4173
+- ma: BR05
+  Điều kiện / Sự kiện: Sau mỗi lượt quét có chữ ký khớp
+  Quy tắc / Kết quả xử lý: Đếm lượt quét của mã tem trong cửa sổ thời gian theo TBD-C04. Vượt ngưỡng thì tạo cảnh báo quét bất thường cho đơn vị sở hữu tem, chuyển sang UC_LT_04. Người mua vẫn xem được hồ sơ; dòng "Lịch sử quét" ở UC_CK_03 hiện "bất thường"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4174
+- ma: BR06
+  Điều kiện / Sự kiện: Hiển thị trên điện thoại (NFR01)
+  Quy tắc / Kết quả xử lý: Khung "Quét bằng camera / Nhập mã" nằm ngay dưới tiêu đề, trước 3 thẻ bước. Đầu trang dùng ☰ như UC_CK_01 – BR03
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4175
+- ma: BR07
+  Điều kiện / Sự kiện: Dữ liệu hiển thị sau tra cứu
+  Quy tắc / Kết quả xử lý: Chỉ dữ liệu công khai theo BR-C12
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4176

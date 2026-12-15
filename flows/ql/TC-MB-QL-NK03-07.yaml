@@ -1,0 +1,35 @@
+# TC-MB-QL-NK03-07: Màn ở trạng thái thiếu quyền vẫn phải hiện tiêu đề màn tiếng Việt, không lộ tên route (UC_NK_04 EX10, CH-QL-08).
+# Chụp đủ 4 màn trước rồi chốt kiểm ở /quan-ly/nhap-ho để giữ đủ bằng chứng 4 route khi phát hiện lỗi.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "chixem@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/tach
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-dong-goi-tach
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/canh-bao
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 02-canh-bao
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/bao-tem-gia
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 03-bao-tem-gia
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 04-nhap-ho
+- assertNotVisible: "nhap-ho/index"
+- assertVisible: "Nhập hộ nhật ký"

@@ -1,0 +1,16 @@
+# PROTOTYPE biến thể B: dán chữ có dấu qua clipboard thay vì gõ.
+appId: host.exp.exponent
+---
+- runFlow: _dang-xuat-sach.yaml
+- openLink: exp://127.0.0.1:${METRO}/--/dang-ky-thi-diem
+- extendedWaitUntil:
+    visible: "Tên đơn vị"
+    timeout: 15000
+- setClipboard: "Hợp tác xã Nông nghiệp Đồng Tháp"
+- tapOn: "Tên đơn vị"
+- eraseText: 60
+- pasteText
+- hideKeyboard
+- takeScreenshot: tieng-viet-clipboard
+- assertVisible: "Hợp tác xã Nông nghiệp Đồng Tháp"
+- back

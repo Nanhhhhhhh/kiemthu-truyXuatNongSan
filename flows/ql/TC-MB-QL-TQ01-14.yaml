@@ -1,0 +1,30 @@
+# TC-MB-QL-TQ01-14: Chạm mục "Sẵn sàng" trong "Cần xử lý" mở màn "Tạo lô thu hoạch", thửa A-06 có nhãn "Sẵn sàng" (UC_CK_05 AF04).
+# Phải chạy TRƯỚC TC-MB-QL-NK04-08 (ca nhập hộ phun thuốc lùi ngày làm A-06 bị cách ly).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Sẵn sàng"
+    centerElement: true
+    timeout: 25000
+- takeScreenshot: 01-muc-san-sang
+- tapOn: "Sẵn sàng"
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- assertVisible: "Tạo lô thu hoạch"
+- scrollUntilVisible:
+    element: "Thửa A-06"
+    centerElement: true
+    timeout: 15000
+- assertVisible: ".*A-06.*"
+- assertVisible: "Sẵn sàng"
+- takeScreenshot: 02-man-tao-lo-a06

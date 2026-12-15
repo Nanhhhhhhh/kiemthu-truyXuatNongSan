@@ -1,0 +1,341 @@
+ma: UC_CK_03
+ten: Xem hành trình sản phẩm và tự kiểm chứng
+nguon: docs/srs/srs.md:4267
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 9
+  Một phần: 5
+  Chưa làm: 2
+  Bỏ: 1
+man:
+- ma: MB-CK-04
+  ten: Hành trình sản phẩm (hồ sơ)
+- ma: MB-CK-05
+  ten: Hành trình sản phẩm (tem không hợp lệ)
+- ma: MB-CK-07
+  ten: Báo tem nghi giả
+doi_chieu:
+- khu: CK-XT
+  muc_srs: MF01 Xem hồ sơ
+  ma_muc:
+  - MF01
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:55
+- khu: CK-XT
+  muc_srs: MF02 Tự kiểm chứng
+  ma_muc:
+  - MF02
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:56
+- khu: CK-XT
+  muc_srs: MF03 Tem không hợp lệ
+  ma_muc:
+  - MF03
+  man:
+  - MB-CK-05
+  man_goc: MB-CK-05
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:57
+- khu: CK-XT
+  muc_srs: AF01 Mở từ mã gõ tay
+  ma_muc:
+  - AF01
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Vẫn hiện "Tem chính hãng"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:58
+- khu: CK-XT
+  muc_srs: AF02 Thu gọn kết quả
+  ma_muc:
+  - AF02
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Chưa làm
+  ghi_chu: Thay bằng "Kiểm chứng lại"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:59
+- khu: CK-XT
+  muc_srs: AF03 Quét tem khác
+  ma_muc:
+  - AF03
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Dùng nút quay lại
+  nguon: apps/mobile/docs/doi-chieu-srs.md:60
+- khu: CK-XT
+  muc_srs: AF04 Gửi báo cáo
+  ma_muc:
+  - AF04
+  man:
+  - MB-CK-04
+  - MB-CK-07
+  man_goc: MB-CK-04 → MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:61
+- khu: CK-XT
+  muc_srs: AF05 Quét lại
+  ma_muc:
+  - AF05
+  man:
+  - MB-CK-05
+  man_goc: MB-CK-05
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:62
+- khu: CK-XT
+  muc_srs: AF06 Gửi báo cáo tem giả
+  ma_muc:
+  - AF06
+  man:
+  - MB-CK-05
+  - MB-CK-07
+  man_goc: MB-CK-05 → MB-CK-07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:63
+- khu: CK-XT
+  muc_srs: AF07 Về trang chủ
+  ma_muc:
+  - AF07
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:64
+- khu: CK-XT
+  muc_srs: BR01 Khối "Tem chính hãng"
+  ma_muc:
+  - BR01
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Hiện cả khi chưa kiểm
+  nguon: apps/mobile/docs/doi-chieu-srs.md:65
+- khu: CK-XT
+  muc_srs: EX01–EX03 Kết quả kiểm
+  ma_muc:
+  - EX01
+  - EX02
+  - EX03
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:66
+- khu: CK-XT
+  muc_srs: EX04 Không kiểm được
+  ma_muc:
+  - EX04
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Câu khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:67
+- khu: CK-XT
+  muc_srs: EX05 Không có sự kiện
+  ma_muc:
+  - EX05
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Ẩn mục, không có câu
+  nguon: apps/mobile/docs/doi-chieu-srs.md:68
+- khu: CK-XT
+  muc_srs: EX06 Không có ranh thửa
+  ma_muc:
+  - EX06
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Một phần
+  ghi_chu: Câu khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:69
+- khu: CK-XT
+  muc_srs: EX07 Không mở được tài liệu
+  ma_muc:
+  - EX07
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:70
+- khu: CK-XT
+  muc_srs: EX08 Không tải được hồ sơ
+  ma_muc:
+  - EX08
+  man:
+  - MB-CK-04
+  man_goc: MB-CK-04
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:71
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem hồ sơ hành trình
+  nguon: docs/srs/srs.md:4282
+- ma: MF02
+  ten: Tự kiểm chứng dữ liệu
+  nguon: docs/srs/srs.md:4290
+- ma: MF03
+  ten: Xem trang tem không hợp lệ
+  nguon: docs/srs/srs.md:4298
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Mở từ mã gõ tay (UC_CK_02 – MF02)
+  Xử lý hệ thống: Khối "Tem chính hãng" và dòng "Chữ ký tem" hiện theo TBD-C20. Chuỗi dữ liệu vẫn kiểm. Dòng "Lịch sử quét" theo UC_CK_02 – TBD02
+  Điểm tiếp tục: MF01 – bước 2
+  nguon: docs/srs/srs.md:4309
+- ma: AF02
+  Rẽ nhánh từ: MF02 – bước 3
+  Điều kiện / Hành động: Bấm "Thu gọn kết quả"
+  Xử lý hệ thống: Ẩn khối kết quả, nút trở lại "Tự kiểm chứng dữ liệu". Bấm lại thì kiểm lại từ đầu
+  Điểm tiếp tục: MF02 – bước 1
+  nguon: docs/srs/srs.md:4310
+- ma: AF03
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm "Quét tem khác" hoặc "Tra cứu" ở đường dẫn đầu trang
+  Xử lý hệ thống: Mở màn Tra cứu
+  Điểm tiếp tục: UC_CK_02
+  nguon: docs/srs/srs.md:4311
+- ma: AF04
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm "Gửi báo cáo →"
+  Xử lý hệ thống: Mở form báo tem nghi giả, tự điền mã tem đang xem
+  Điểm tiếp tục: UC_CK_04 – MF01
+  nguon: docs/srs/srs.md:4312
+- ma: AF05
+  Rẽ nhánh từ: MF03
+  Điều kiện / Hành động: Bấm "Quét lại"
+  Xử lý hệ thống: Mở màn Tra cứu, tab "Quét bằng camera"
+  Điểm tiếp tục: UC_CK_02 – MF01
+  nguon: docs/srs/srs.md:4313
+- ma: AF06
+  Rẽ nhánh từ: MF03
+  Điều kiện / Hành động: Bấm "Gửi báo cáo tem giả"
+  Xử lý hệ thống: Mở form báo tem nghi giả, tự điền mã vừa quét
+  Điểm tiếp tục: UC_CK_04 – MF01
+  nguon: docs/srs/srs.md:4314
+- ma: AF07
+  Rẽ nhánh từ: MF03
+  Điều kiện / Hành động: Bấm "Về trang chủ"
+  Xử lý hệ thống: Mở trang chủ
+  Điểm tiếp tục: UC_CK_01
+  nguon: docs/srs/srs.md:4315
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02 – bước 2 / BR06
+  Điều kiện phát sinh: Chữ ký tem kiểm lại không khớp
+  Thông báo: ✕ Không khớp
+  Xử lý hệ thống: Dòng "Chữ ký tem" hiện đỏ; ẩn khối "Tem chính hãng"
+  nguon: docs/srs/srs.md:4395
+  thong_bao_nguyen_van: []
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 2 / BR06
+  Điều kiện phát sinh: Có sự kiện trong chuỗi dữ liệu kiểm không đạt
+  Thông báo: ✕ x/y · Dữ liệu đã bị thay đổi sau khi ghi
+  Xử lý hệ thống: Dòng "Chuỗi dữ liệu" hiện đỏ; các dòng khác giữ kết quả riêng
+  nguon: docs/srs/srs.md:4396
+  thong_bao_nguyen_van: []
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / BR06
+  Điều kiện phát sinh: Tem đang có cảnh báo quét bất thường
+  Thông báo: '! Lần thứ N · bất thường'
+  Xử lý hệ thống: Dòng "Lịch sử quét" hiện màu cảnh báo, kèm link "Báo tem nghi giả" (AF04)
+  nguon: docs/srs/srs.md:4397
+  thong_bao_nguyen_van: []
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện phát sinh: Mất kết nối, không kiểm được
+  Thông báo: Chưa kiểm chứng được. Vui lòng thử lại.
+  Xử lý hệ thống: Hiện nút "Thử lại"; không hiện kết quả từng phần (BR-C14)
+  nguon: docs/srs/srs.md:4398
+  thong_bao_nguyen_van: []
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Lô chưa có sự kiện đã duyệt
+  Thông báo: Chưa có sự kiện nào được công bố cho lô này.
+  Xử lý hệ thống: Dòng thời gian rỗng; các mục khác vẫn hiện
+  nguon: docs/srs/srs.md:4399
+  thong_bao_nguyen_van: []
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện phát sinh: Vùng trồng chưa có ranh thửa
+  Thông báo: Chưa có bản đồ vùng trồng.
+  Xử lý hệ thống: Ẩn bản đồ; vẫn hiện mã vùng, diện tích, địa chỉ
+  nguon: docs/srs/srs.md:4400
+  thong_bao_nguyen_van: []
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện phát sinh: Không mở được tệp giấy tờ
+  Thông báo: Không mở được tài liệu. Vui lòng thử lại sau.
+  Xử lý hệ thống: Giữ nguyên trang
+  nguon: docs/srs/srs.md:4401
+  thong_bao_nguyen_van: []
+- ma: EX08
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Không tải được hồ sơ
+  Thông báo: Không tải được hồ sơ hành trình. Vui lòng thử lại.
+  Xử lý hệ thống: Hiện nút "Thử lại" (BR-C14)
+  nguon: docs/srs/srs.md:4402
+  thong_bao_nguyen_van: []
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Khối "Tem chính hãng"
+  Quy tắc / Kết quả xử lý: Chỉ hiện "Tem chính hãng · Chữ ký số khớp với đơn vị sản xuất" khi chữ ký tem đã kiểm và khớp. Mã gõ tay theo AF01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4321
+- ma: BR02
+  Điều kiện / Sự kiện: Dòng "Cách ly thuốc" trên thẻ sản phẩm
+  Quy tắc / Kết quả xử lý: Hiện "Đủ N/N ngày", N là thời gian cách ly áp dụng cho lô theo BR-C01. Lô có ghi đè chặn thu hoạch (BR-C02) theo TBD01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4322
+- ma: BR03
+  Điều kiện / Sự kiện: Tóm tắt hành trình
+  Quy tắc / Kết quả xử lý: 'Tiêu đề hiện số sự kiện và khoảng ngày từ sự kiện đầu tới sự kiện cuối. 6 bước cố định: Gieo, Chăm sóc, Phun BVTV, Thu hái, Đóng gói, Kích hoạt tem. Bước chưa có sự kiện hiện ở dạng mờ'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4323
+- ma: BR04
+  Điều kiện / Sự kiện: Dòng thời gian
+  Quy tắc / Kết quả xử lý: 'Chỉ sự kiện đã duyệt (BR-C12), xếp theo ngày tăng dần. Tên nông hộ theo TBD-C15 (demo: "hộ Nguyễn Văn A."). Sự kiện nhập hộ ghi "cán bộ HTX ghi thay, đã duyệt". Lần phun ghi tên thuốc, thời gian cách ly và "Hái được từ dd/mm" (BR-C01). Các lần bón phân, tưới liên tiếp gộp một dòng có khoảng ngày và số lần. Sự kiện có ảnh hiện "Ảnh", có vị trí hiện "có GPS". Lô gộp hiện "gộp từ N lô thu hái"'
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:4324
+- ma: BR05
+  Điều kiện / Sự kiện: Giấy tờ đi kèm
+  Quy tắc / Kết quả xử lý: Hiện chứng nhận (tên, ngày hết hiệu lực) và phiếu kiểm nghiệm (kết quả, phòng thử nghiệm) gắn với sản phẩm và lô (UC_SX_05). Chứng nhận đã hết hiệu lực theo TBD02
+  Ngoại lệ: EX07
+  nguon: docs/srs/srs.md:4325
+- ma: BR06
+  Điều kiện / Sự kiện: Kết quả 3 dòng kiểm chứng
+  Quy tắc / Kết quả xử lý: 'Chữ ký tem: "✓ Khớp · <tên doanh nghiệp>" khi khớp. Chuỗi dữ liệu: "✓ x/y · …<4 ký tự cuối mã chuỗi>", x là số sự kiện kiểm đạt, y là tổng số sự kiện của lô kể cả lô nguồn, đạt khi x = y. Lịch sử quét: "✓ Lần thứ N · bình thường", N là số lượt quét của tem tính cả lượt này; "bất thường" khi tem có cảnh báo theo UC_CK_02 – BR05'
+  Ngoại lệ: EX01, EX02, EX03
+  nguon: docs/srs/srs.md:4326
+- ma: BR07
+  Điều kiện / Sự kiện: Trang tem không hợp lệ
+  Quy tắc / Kết quả xử lý: Không hiện tên, ảnh, lô hay bất kỳ dữ liệu nào của sản phẩm. Lượt quét đã được ghi ở UC_CK_02
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4327
+- ma: BR08
+  Điều kiện / Sự kiện: Hiển thị trên điện thoại (NFR01)
+  Quy tắc / Kết quả xử lý: 'MH01: bỏ đường dẫn "Tra cứu / <số lô>" ở đầu trang hoặc chuyển xuống dưới; thanh 6 bước xếp 2 hàng 3. MH02: nhãn ở trên, giá trị ở dưới; mã vừa quét xuống dòng trọn trong khung, không tràn ngang'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:4328

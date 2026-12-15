@@ -1,0 +1,116 @@
+# TC-CHUNG-NGHIEPVU-09: quản trị nền tảng tạm ngừng HTX B (MB-NT-02) kèm lý do "KT-MB-tạm ngừng thử" → cán bộ
+# admin@htx-b.local đăng nhập bị từ chối với câu báo nguyên văn và không vào khu Quản lý; sau khi quản trị nền tảng
+# "Mở lại" HTX B thì admin@htx-b.local đăng nhập lại được.
+# Tiền/hậu điều kiện: đảm bảo HTX B đang hoạt động ở đầu ca và luôn khôi phục trạng thái hoạt động trong
+# onFlowComplete bằng flows/_chung/api.js (VIEC: mo-lai-htx-b).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: mo-lai-htx-b
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: mo-lai-htx-b
+- assertTrue: ${output.htxB == 'ACTIVE'}
+
+# 1. Quản trị nền tảng mở chi tiết HTX B, bấm "Tạm ngừng", nhập lý do, xác nhận
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 60000
+- tapOn: "Đang hoạt động.*"
+- extendedWaitUntil:
+    visible: "HTX B.*"
+    timeout: 20000
+- tapOn: "HTX B.*"
+- scrollUntilVisible:
+    element: "Tạm ngừng"
+    timeout: 20000
+- tapOn: "Tạm ngừng"
+- extendedWaitUntil:
+    visible: "Xác nhận tạm ngừng"
+    timeout: 15000
+- tapOn: "Lý do tạm ngừng"
+- inputText: "KT-MB-tạm ngừng thử"
+- hideKeyboard
+- tapOn: "Xác nhận tạm ngừng"
+- extendedWaitUntil:
+    visible: "Đã tạm ngừng HTX B.*"
+    timeout: 20000
+- takeScreenshot: 01-da-tam-ngung-htx-b
+- tapOn: "OK"
+
+# 2. Đăng xuất, thử đăng nhập admin@htx-b.local bằng mật khẩu → bị từ chối
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-b.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."
+    timeout: 20000
+- assertVisible: "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."
+- assertNotVisible: "Tổng quan"
+- takeScreenshot: 02-bi-tu-choi-dang-nhap
+
+# 3. Quản trị nền tảng mở lại HTX B
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp.*"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/nen-tang/don-vi/00000000-0000-7000-8000-000000000002
+- scrollUntilVisible:
+    element: "Mở lại"
+    timeout: 20000
+- tapOn: "Mở lại"
+- extendedWaitUntil:
+    visible: "Đã mở lại HTX B.*"
+    timeout: 20000
+- takeScreenshot: 03-da-mo-lai-htx-b
+- tapOn: "OK"
+
+# 4. Đăng xuất, đăng nhập lại admin@htx-b.local bằng mật khẩu → vào được khu Quản lý
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-b.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "HTX B.*"
+    timeout: 20000
+- assertVisible: "HTX B.*"
+- assertNotVisible: "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."
+- takeScreenshot: 04-dang-nhap-lai-thanh-cong

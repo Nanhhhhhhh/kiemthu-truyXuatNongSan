@@ -1,0 +1,40 @@
+# TC-MB-QL-LT09-07: Nhập lý do rồi bấm Hủy trên hộp Thu hồi đợt tem thì đóng hộp, đợt vẫn "Đã gán lô" (UC_LT_03 AF04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/tem/${output.dot40Id}?code=${output.dot40Code}
+- extendedWaitUntil:
+    visible: "Đã gán lô"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Thu hồi đợt tem"
+    centerElement: true
+    timeout: 20000
+- tapOn: "Thu hồi đợt tem"
+- extendedWaitUntil:
+    visible: "Lý do thu hồi.*"
+    timeout: 10000
+- tapOn: "Lý do thu hồi"
+- inputText: "Nhập thử rồi hủy"
+- hideKeyboard
+- takeScreenshot: 01-truoc-huy-thu-hoi
+- tapOn: "Hủy"
+- assertNotVisible: "Lý do thu hồi.*"
+- scrollUntilVisible:
+    element: "Đã gán lô"
+    direction: UP
+    timeout: 15000
+- assertVisible: "Đã gán lô"
+- takeScreenshot: 02-van-da-gan-lo

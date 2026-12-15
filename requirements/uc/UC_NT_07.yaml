@@ -1,0 +1,214 @@
+ma: UC_NT_07
+ten: Tra cứu audit log
+nguon: docs/srs/srs.md:1429
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 5
+  Bỏ: 1
+  Chưa làm: 2
+  Một phần: 1
+man:
+- ma: MB-QT-06
+  ten: Audit log
+doi_chieu:
+- khu: QT-NT
+  muc_srs: MF01 Xem, lọc
+  ma_muc:
+  - MF01
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Đủ
+  ghi_chu: Ô gõ ngày thay bộ chọn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:330
+- khu: QT-NT
+  muc_srs: MF02 Xuất Excel
+  ma_muc:
+  - MF02
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Theo phạm vi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:331
+- khu: QT-NT
+  muc_srs: AF01 Huỷ bộ chọn ngày
+  ma_muc:
+  - AF01
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: Không có bộ chọn; chưa bấm "Áp dụng" thì bộ lọc giữ nguyên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:332
+- khu: QT-NT
+  muc_srs: AF02 Bấm đối tượng
+  ma_muc:
+  - AF02
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: TBD03
+  nguon: apps/mobile/docs/doi-chieu-srs.md:333
+- khu: QT-NT
+  muc_srs: AF03 Rỗng
+  ma_muc:
+  - AF03
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Đủ
+  ghi_chu: Câu đúng SRS (tách hai dòng)
+  nguon: apps/mobile/docs/doi-chieu-srs.md:334
+- khu: QT-NT
+  muc_srs: BR02 Tab, BR04 phân trang 20 dòng, BR07 che IP
+  ma_muc:
+  - BR02
+  - BR04
+  - BR07
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Đủ
+  ghi_chu: IP do server che
+  nguon: apps/mobile/docs/doi-chieu-srs.md:335
+- khu: QT-NT
+  muc_srs: EX01
+  ma_muc:
+  - EX01
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Một phần
+  ghi_chu: '"…thực hiện chức năng này." thay "…thao tác này."'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:336
+- khu: QT-NT
+  muc_srs: EX02
+  ma_muc:
+  - EX02
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:337
+- khu: QT-NT
+  muc_srs: EX05 (tải)
+  ma_muc:
+  - EX05
+  man:
+  - MB-QT-06
+  man_goc: MB-QT-06
+  trang_thai: Đủ
+  ghi_chu: '"Không tải được audit log."'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:338
+muc_srs_chua_doi_chieu:
+- EX03
+- EX04
+luong_chinh:
+- ma: MF01
+  ten: Xem và lọc audit log
+  nguon: docs/srs/srs.md:1446
+- ma: MF02
+  ten: Xuất Excel
+  nguon: docs/srs/srs.md:1455
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b3
+  Điều kiện / Hành động: Bấm "Huỷ" ở bộ chọn ngày
+  Xử lý hệ thống: Giữ khoảng ngày cũ
+  Điểm tiếp tục: MF01 – b4
+  nguon: docs/srs/srs.md:1467
+- ma: AF02
+  Rẽ nhánh từ: MF01 – b4
+  Điều kiện / Hành động: Bấm vào ô Đối tượng có liên kết (lô, nông hộ, tem, nhật ký, tài khoản)
+  Xử lý hệ thống: 'Có mở màn chi tiết đối tượng không: TBD03'
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1468
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b4
+  Điều kiện / Hành động: Không có dòng nào theo bộ lọc
+  Xử lý hệ thống: Hiện trạng thái rỗng (MH01 dòng 14)
+  Điểm tiếp tục: MF01 – b2
+  nguon: docs/srs/srs.md:1469
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b1; MF02 – b1 / BR01, BR06
+  Điều kiện phát sinh: Người không có quyền mở màn, xuất Excel, hoặc gửi yêu cầu sửa / xóa audit log
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị, không xuất, không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:1528
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b3 / BR03
+  Điều kiện phát sinh: '"Từ ngày" sau "Đến ngày", hoặc "Đến ngày" sau hôm nay'
+  Thông báo: '"Khoảng ngày không hợp lệ. Vui lòng chọn lại."'
+  Xử lý hệ thống: Giữ bộ chọn ngày mở; không lọc
+  nguon: docs/srs/srs.md:1529
+  thong_bao_nguyen_van:
+  - Khoảng ngày không hợp lệ. Vui lòng chọn lại.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – b1
+  Điều kiện phát sinh: Không có dòng nào theo bộ lọc
+  Thông báo: '"Không có dữ liệu để xuất."'
+  Xử lý hệ thống: Không tạo tệp
+  nguon: docs/srs/srs.md:1530
+  thong_bao_nguyen_van:
+  - Không có dữ liệu để xuất.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – b2 / BR05
+  Điều kiện phát sinh: Vượt giới hạn số dòng xuất
+  Thông báo: '"Dữ liệu quá lớn để xuất một lần. Vui lòng thu hẹp khoảng ngày."'
+  Xử lý hệ thống: Không tạo tệp
+  nguon: docs/srs/srs.md:1531
+  thong_bao_nguyen_van:
+  - Dữ liệu quá lớn để xuất một lần. Vui lòng thu hẹp khoảng ngày.
+- ma: EX05
+  Rẽ nhánh từ: MF01, MF02
+  Điều kiện phát sinh: Lỗi tải dữ liệu, lỗi tạo tệp hoặc mất kết nối
+  Thông báo: 'Tải: "Không tải được audit log." · Xuất: "Không xuất được tệp. Vui lòng thử lại."'
+  Xử lý hệ thống: Hiện nút "Thử lại"; bộ lọc giữ nguyên
+  nguon: docs/srs/srs.md:1532
+  thong_bao_nguyen_van:
+  - Không tải được audit log.
+  - Không xuất được tệp. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Truy cập màn, xuất Excel
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị HTX (TBD-C07). Chỉ thấy audit log của đơn vị mình
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:1475
+- ma: BR02
+  Điều kiện / Sự kiện: Nhóm hành động theo tab
+  Quy tắc / Kết quả xử lý: '"Xem CCCD": xem CCCD đầy đủ. "Ghi đè chặn thu hoạch": ghi đè BR-C02. "Thu hồi tem": thu hồi tem. "Phân quyền": đổi vai trò, khóa, mở khóa tài khoản. "Sự kiện điều chỉnh": sự kiện điều chỉnh nhật ký. "Tất cả": mọi loại ở BR-C08, gồm cả gỡ cảnh báo cách ly của lô (chưa có tab riêng, TBD01)'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1476
+- ma: BR03
+  Điều kiện / Sự kiện: Khoảng ngày
+  Quy tắc / Kết quả xử lý: 'Mặc định từ ngày 01 tháng hiện tại đến hôm nay. "Từ ngày" không sau "Đến ngày"; "Đến ngày" không sau hôm nay. Tính theo giờ Việt Nam, gồm trọn ngày đầu và ngày cuối. Khoảng tối đa: TBD04'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1477
+- ma: BR04
+  Điều kiện / Sự kiện: Thứ tự, phân trang
+  Quy tắc / Kết quả xử lý: Sắp theo Thời gian mới nhất trước. 20 dòng mỗi trang
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1478
+- ma: BR05
+  Điều kiện / Sự kiện: Xuất Excel
+  Quy tắc / Kết quả xử lý: 'Xuất đúng bộ lọc đang áp dụng. IP che như trên màn. Thời gian theo BR-C13. Giới hạn số dòng mỗi lần xuất: TBD04'
+  Ngoại lệ: EX03, EX04
+  nguon: docs/srs/srs.md:1479
+- ma: BR06
+  Điều kiện / Sự kiện: Không sửa, không xóa
+  Quy tắc / Kết quả xử lý: Màn không có thao tác thêm, sửa, xóa dòng (BR-C08). Mọi yêu cầu sửa, xóa audit log bị từ chối
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:1480
+- ma: BR07
+  Điều kiện / Sự kiện: Cột IP
+  Quy tắc / Kết quả xử lý: Che hai nhóm số cuối, dạng "113.161.x.x"
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1481
+- ma: BR08
+  Điều kiện / Sự kiện: Thời hạn lưu
+  Quy tắc / Kết quả xử lý: Theo TBD-C16; bản demo lưu vĩnh viễn
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1482

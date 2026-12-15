@@ -1,0 +1,61 @@
+# TC-MB-QT-05-07: mở tài khoản của chính mình (Nguyễn Văn Quản Trị): ô Vai trò khoá, không có nút "Khoá tài khoản",
+# sửa Họ tên rồi "Lưu" vẫn được.
+# Hậu điều kiện trả lại họ tên gốc "Nguyễn Văn Quản Trị" qua flows/_chung/api.js (VIEC: dat-ten-tai-khoan).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: dat-ten-tai-khoan
+        EMAIL: "admin@htx-demo.local"
+        TEN: "Nguyễn Văn Quản Trị"
+        VAI_TRO: "TENANT_ADMIN"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Đăng nhập gần nhất.*"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Nguyễn Văn Quản Trị"
+    timeout: 15000
+- tapOn: "Nguyễn Văn Quản Trị"
+- extendedWaitUntil:
+    visible: "Sửa tài khoản"
+    timeout: 15000
+# Chạm ô Vai trò đang hiện "Quản trị HTX": bị khoá nên không mở modal chọn (không thấy nút "Đóng")
+- tapOn: "Quản trị HTX"
+- assertNotVisible: "Đóng"
+- scrollUntilVisible:
+    element: "Đăng nhập gần nhất"
+    timeout: 10000
+- assertNotVisible: "Khoá tài khoản"
+- takeScreenshot: 01-tai-khoan-chinh-minh
+- scrollUntilVisible:
+    element: "Họ tên"
+    direction: UP
+    timeout: 10000
+- tapOn: "Họ tên"
+- inputText: " 1"
+- hideKeyboard
+- assertVisible: "Lưu"
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu thay đổi."
+    timeout: 15000
+- takeScreenshot: 02-luu-ho-ten-thanh-cong
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Tài khoản & phân quyền"
+    timeout: 15000

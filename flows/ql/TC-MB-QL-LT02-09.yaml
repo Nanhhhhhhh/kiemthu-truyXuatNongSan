@@ -1,0 +1,48 @@
+# TC-MB-QL-LT02-09: Tích ghi đè mà để trống lý do (hoặc chỉ dấu cách) thì báo EX03 và không tạo lô (UC_LT_01 EX03, BR04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Thửa B-11"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Thửa B-11"
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "200"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Ghi đè chặn thu hoạch.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Ghi đè chặn thu hoạch.*"
+- scrollUntilVisible:
+    element: "Lý do ghi đè"
+    centerElement: true
+    timeout: 10000
+- tapOn: "Lý do ghi đè"
+- inputText: "   "
+- hideKeyboard
+- tapOn: "Tạo lô"
+- scrollUntilVisible:
+    element: "Vui lòng nhập lý do ghi đè."
+    centerElement: true
+    timeout: 15000
+- assertVisible: "Vui lòng nhập lý do ghi đè."
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- takeScreenshot: 01-loi-trong-ly-do-ghi-de

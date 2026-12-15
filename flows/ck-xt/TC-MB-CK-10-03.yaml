@@ -1,0 +1,43 @@
+# TC-MB-CK-10-03: chọn "Chưa có" chữ ký số vẫn gửi được; hồ sơ ở khu Nền tảng ghi chữ ký số "Thiếu".
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# Bước 3 đăng nhập platform@agri.local bằng đăng nhập nhanh (không phải ca đăng nhập).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-ky-thi-diem"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/dien-dang-ky.yaml
+    env:
+      TEN: "HTX Rau sạch Tân Hòa"
+      MST: "0312345680"
+      CHU_KY: "Chưa có"
+      HO_TEN: "Nguyễn Thị Hằng"
+      EMAIL: "lienhe.af02@example.vn"
+      SDT: "0987654321"
+- takeScreenshot: 01-da-dien
+- tapOn: "Gửi đăng ký"
+- extendedWaitUntil:
+    visible: "Đã gửi đăng ký"
+    timeout: 20000
+- takeScreenshot: 02-da-gui
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: ".*MST 0312345680.*"
+    timeout: 20000
+- tapOn: ".*MST 0312345680.*"
+- extendedWaitUntil:
+    visible: "Chữ ký số"
+    timeout: 10000
+- assertVisible: "0312345680"
+- assertVisible: "Thiếu"
+- takeScreenshot: 03-ho-so

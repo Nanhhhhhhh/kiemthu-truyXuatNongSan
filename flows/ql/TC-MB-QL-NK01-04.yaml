@@ -1,0 +1,32 @@
+# TC-MB-QL-NK01-04: Chọn mục Cần bổ sung và lọc Loại sự kiện "Thu hoạch" không có nhật ký thì hiện trạng thái rỗng (UC_NK_03 AF05).
+# Dự kiến Fail theo đặc tả mobile: app hiện "Không có nhật ký" thay vì câu SRS "Không có nhật ký nào trong mục này."
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Cần bổ sung.*"
+    timeout: 20000
+- tapOn: "Cần bổ sung.*"
+- extendedWaitUntil:
+    visible: "Tất cả"
+    timeout: 15000
+# Chạm vào giá trị đang hiện của ô chọn Loại sự kiện
+- tapOn: "Tất cả"
+- extendedWaitUntil:
+    visible: "Thu hoạch"
+    timeout: 10000
+- tapOn: "Thu hoạch"
+- extendedWaitUntil:
+    visible: "Không có nhật ký.*"
+    timeout: 15000
+- takeScreenshot: 01-trang-thai-rong
+- assertVisible: "Không có nhật ký nào trong mục này."

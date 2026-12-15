@@ -1,0 +1,86 @@
+# TC-TP-BĐ-02: Ranh chỉ có 2 đỉnh thì báo "Ranh giới cần ít nhất 3 điểm.", 2 đỉnh vẫn còn; thêm đỉnh 3 thì lưu được.
+# Cuộn qua MapView bằng lề trái (x=2%) để tránh kéo bản đồ; đợi bộ đếm đỉnh tăng sau mỗi cú chạm.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- evalScript: ${output.msvt = 'VT-BD02-' + String(Date.now()).slice(-6)}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "Tên vùng / cơ sở"
+    timeout: 30000
+- tapOn:
+    text: "Tên vùng / cơ sở"
+    index: 1
+- inputText: "Vùng hai đỉnh KT"
+- hideKeyboard
+- tapOn:
+    text: "Mã số vùng trồng.*"
+    index: 1
+- inputText: ${output.msvt}
+- hideKeyboard
+- tapOn:
+    text: "Cây trồng"
+    index: 1
+- extendedWaitUntil:
+    visible: "Bưởi"
+    timeout: 10000
+- tapOn: "Bưởi"
+# Sau khi đóng modal Chọn Cây trồng, bàn phím Android mở lại từ ô MSVT; bấm nút Done xanh (91%,95%) để đóng bàn phím an toàn.
+- tapOn:
+    point: "91%,95%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "0 đỉnh.*"
+    timeout: 15000
+- takeScreenshot: 01-truoc-khi-cham-ban-do
+- tapOn:
+    point: "30%,35%"
+- extendedWaitUntil:
+    visible: "1 đỉnh.*"
+    timeout: 10000
+- tapOn:
+    point: "70%,35%"
+- extendedWaitUntil:
+    visible: "2 đỉnh.*"
+    timeout: 10000
+- takeScreenshot: 02-sau-2-dinh
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Ranh giới cần ít nhất 3 điểm."
+    timeout: 15000
+- takeScreenshot: 03-loi-2-dinh
+- assertVisible: "Ranh giới cần ít nhất 3 điểm."
+- assertVisible: "2 đỉnh.*"
+# Bản đồ và nút Lưu cùng hiện ngay trên màn (y=13%..35% là MapView), chạm trực tiếp đỉnh 3 rồi bấm Lưu.
+- tapOn:
+    point: "50%,28%"
+- extendedWaitUntil:
+    visible: "3 đỉnh.*"
+    timeout: 10000
+- takeScreenshot: 04-sau-3-dinh
+- tapOn: "Lưu"
+- extendedWaitUntil:
+    visible: "Đã lưu vùng / cơ sở."
+    timeout: 20000
+- takeScreenshot: 05-da-luu
+- assertVisible: "Đã lưu vùng / cơ sở."
+- tapOn: "OK"

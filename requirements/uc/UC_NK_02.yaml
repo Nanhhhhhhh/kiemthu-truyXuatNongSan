@@ -1,0 +1,300 @@
+ma: UC_NK_02
+ten: Nông hộ ghi thu hoạch khi còn cách ly
+nguon: docs/srs/srs.md:2668
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 4
+  Đủ: 8
+  Bỏ: 1
+man:
+- ma: MB-NH-02
+  ten: Ghi nhật ký
+- ma: MB-NH-03
+  ten: Kiểm tra cách ly trước khi ghi thu hoạch
+- ma: MB-NH-07
+  ten: Chi tiết vụ
+doi_chieu:
+- khu: NH
+  muc_srs: MF01 (màn chặn)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-03
+  man_goc: MB-NH-03
+  trang_thai: Một phần
+  ghi_chu: Thiếu nhãn "Chưa được thu hoạch", câu giải thích, thứ trong tuần
+  nguon: apps/mobile/docs/doi-chieu-srs.md:137
+- khu: NH
+  muc_srs: MF01 b3 (công tắc nhắc)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:138
+- khu: NH
+  muc_srs: MF02 (báo HTX kiểm tra)
+  ma_muc:
+  - MF02
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:139
+- khu: NH
+  muc_srs: MF03 (ghi thu hoạch hết cách ly)
+  ma_muc:
+  - MF03
+  man:
+  - MB-NH-03
+  - MB-NH-02
+  man_goc: MB-NH-03 → MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:140
+- khu: NH
+  muc_srs: MF04 (hệ thống gửi nhắc)
+  ma_muc:
+  - MF04
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Phía máy chủ, không có màn mobile
+  nguon: apps/mobile/docs/doi-chieu-srs.md:141
+- khu: NH
+  muc_srs: AF02 (đã có lịch nhắc)
+  ma_muc:
+  - AF02
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Đủ
+  ghi_chu: Trạng thái lấy từ máy chủ
+  nguon: apps/mobile/docs/doi-chieu-srs.md:142
+- khu: NH
+  muc_srs: AF03 (Hủy xác nhận)
+  ma_muc:
+  - AF03
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:143
+- khu: NH
+  muc_srs: AF05 (thu hoạch khi mất mạng)
+  ma_muc:
+  - AF05
+  man:
+  - MB-NH-03
+  man_goc: MB-NH-03, mục Lưu tạm
+  trang_thai: Một phần
+  ghi_chu: Phải mở biểu mẫu khi có mạng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:144
+- khu: NH
+  muc_srs: EX01 (lỗi tải cách ly)
+  ma_muc:
+  - EX01
+  man:
+  - MB-NH-03
+  man_goc: MB-NH-03
+  trang_thai: Một phần
+  ghi_chu: Thông điệp khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:145
+- khu: NH
+  muc_srs: EX02 (lỗi lưu nhắc)
+  ma_muc:
+  - EX02
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Một phần
+  ghi_chu: Thông điệp khác SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:146
+- khu: NH
+  muc_srs: EX03 (đã báo kiểm tra)
+  ma_muc:
+  - EX03
+  man:
+  - MB-NH-03
+  - MB-NH-07
+  man_goc: MB-NH-03/07
+  trang_thai: Đủ
+  ghi_chu: Nút khóa "Đã báo HTX kiểm tra"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:147
+- khu: NH
+  muc_srs: EX04 (còn cách ly lúc lưu/gửi)
+  ma_muc:
+  - EX04
+  man:
+  - MB-NH-02
+  - MB-NH-03
+  man_goc: MB-NH-02/03, mục Lưu tạm
+  trang_thai: Đủ
+  ghi_chu: Câu thông báo do máy chủ trả
+  nguon: apps/mobile/docs/doi-chieu-srs.md:148
+- khu: NH
+  muc_srs: EX06 (không phải nông hộ)
+  ma_muc:
+  - EX06
+  man: []
+  man_goc: QuyenNongHo
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:149
+muc_srs_chua_doi_chieu:
+- AF01
+- AF04
+- EX05
+luong_chinh:
+- ma: MF01
+  ten: Thu hoạch bị chặn vì còn cách ly
+  nguon: docs/srs/srs.md:2685
+- ma: MF02
+  ten: Báo HTX kiểm tra ngày phun
+  nguon: docs/srs/srs.md:2694
+- ma: MF03
+  ten: Ghi thu hoạch khi đã hết cách ly
+  nguon: docs/srs/srs.md:2702
+- ma: MF04
+  ten: Hệ thống gửi nhắc hết cách ly
+  nguon: docs/srs/srs.md:2711
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Hôm nay bằng hoặc sau ngày được thu hoạch
+  Xử lý hệ thống: Không mở màn chặn
+  Điểm tiếp tục: MF03 – bước 1
+  nguon: docs/srs/srs.md:2723
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Đã có lịch nhắc cho thửa
+  Xử lý hệ thống: Công tắc hiện trạng thái bật sẵn
+  Điểm tiếp tục: MF01 – bước 3
+  nguon: docs/srs/srs.md:2724
+- ma: AF03
+  Rẽ nhánh từ: MF02 – bước 1
+  Điều kiện / Hành động: Nông hộ bấm "Hủy"
+  Xử lý hệ thống: Đóng hộp xác nhận; không gửi
+  Điểm tiếp tục: MF01 – bước 2
+  nguon: docs/srs/srs.md:2725
+- ma: AF04
+  Rẽ nhánh từ: MF04 – bước 2
+  Điều kiện / Hành động: Có lần phun mới làm ngày được thu hoạch muộn hơn
+  Xử lý hệ thống: Dời lịch nhắc sang ngày mới; không gửi tin hôm nay
+  Điểm tiếp tục: MF04 – bước 1 (ngày mới)
+  nguon: docs/srs/srs.md:2726
+- ma: AF05
+  Rẽ nhánh từ: MF03 – bước 3
+  Điều kiện / Hành động: Thiết bị mất mạng
+  Xử lý hệ thống: Lưu tạm, tự gửi khi có sóng như UC_NK_01 AF03–AF04; khi gửi vẫn kiểm tra BR08
+  Điểm tiếp tục: MF03 – bước 4 / EX04
+  nguon: docs/srs/srs.md:2727
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Không tải được dữ liệu cách ly của thửa
+  Thông báo: '"Không tải được thông tin cách ly. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Không mở biểu mẫu thu hoạch
+  nguon: docs/srs/srs.md:2803
+  thong_bao_nguyen_van:
+  - Không tải được thông tin cách ly. Vui lòng thử lại.
+  - Thử lại
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện phát sinh: Lưu bật / tắt nhắc không thành công
+  Thông báo: '"Chưa lưu được cài đặt nhắc. Vui lòng thử lại."'
+  Xử lý hệ thống: Công tắc trở về trạng thái trước
+  nguon: docs/srs/srs.md:2804
+  thong_bao_nguyen_van:
+  - Chưa lưu được cài đặt nhắc. Vui lòng thử lại.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / BR06
+  Điều kiện phát sinh: Lần phun đã có yêu cầu đang chờ HTX xử lý
+  Thông báo: '"Bác đã báo HTX kiểm tra lần phun này. HTX đang xử lý."'
+  Xử lý hệ thống: Không tạo yêu cầu mới
+  nguon: docs/srs/srs.md:2805
+  thong_bao_nguyen_van:
+  - Bác đã báo HTX kiểm tra lần phun này. HTX đang xử lý.
+- ma: EX04
+  Rẽ nhánh từ: MF03 – bước 3 / BR08
+  Điều kiện phát sinh: Thửa còn cách ly tại thời điểm lưu hoặc gửi
+  Thông báo: '"Thửa [mã] chưa được thu hoạch đến dd/mm. Nhật ký thu hoạch chưa được ghi."'
+  Xử lý hệ thống: Không ghi nhật ký; mở màn chặn MH01
+  nguon: docs/srs/srs.md:2806
+  thong_bao_nguyen_van:
+  - Thửa [mã] chưa được thu hoạch đến dd/mm. Nhật ký thu hoạch chưa được ghi.
+- ma: EX05
+  Rẽ nhánh từ: MF04 – bước 3 / BR10
+  Điều kiện phát sinh: Gửi tin nhắc lỗi
+  Thông báo: Không hiện cho nông hộ
+  Xử lý hệ thống: Lịch nhắc chuyển "Gửi lỗi"
+  nguon: docs/srs/srs.md:2807
+  thong_bao_nguyen_van: []
+- ma: EX06
+  Rẽ nhánh từ: '3.1'
+  Điều kiện phát sinh: Tài khoản không phải Nông hộ mở màn
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu
+  nguon: docs/srs/srs.md:2808
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Ngày được thu hoạch của thửa
+  Quy tắc / Kết quả xử lý: Tính theo BR-C01, gồm cả lần phun đang chờ duyệt (BR-C04, TBD-C09). Cách đếm ngày theo TBD-C01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2733
+- ma: BR02
+  Điều kiện / Sự kiện: '"Hôm nay" trước ngày được thu hoạch'
+  Quy tắc / Kết quả xử lý: Chặn ghi thu hoạch (BR-C02). Nông hộ không có quyền ghi đè. Bản demo "hôm nay" là ngày demo (NFR08)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2734
+- ma: BR03
+  Điều kiện / Sự kiện: Số ngày còn lại
+  Quy tắc / Kết quả xử lý: = ngày được thu hoạch − hôm nay, tính theo ngày lịch, giờ Việt Nam
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2735
+- ma: BR04
+  Điều kiện / Sự kiện: Thuốc và ngày phun hiển thị
+  Quy tắc / Kết quả xử lý: Là lần phun có ngày hết cách ly muộn nhất (lần phun quyết định ngày được thu hoạch). Nhiều lần phun cùng ngày hết cách ly thì lấy lần phun có ngày phun muộn nhất
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2736
+- ma: BR05
+  Điều kiện / Sự kiện: Lịch nhắc
+  Quy tắc / Kết quả xử lý: Mỗi nông hộ có tối đa một lịch nhắc cho một thửa trong vụ. Mặc định bật khi mở màn chặn lần đầu. Thời điểm và kênh gửi theo TBD-C11
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:2737
+- ma: BR06
+  Điều kiện / Sự kiện: Yêu cầu kiểm tra ngày phun
+  Quy tắc / Kết quả xử lý: Gắn với lần phun hiển thị ở BR04. Mỗi lần phun chỉ có một yêu cầu đang mở. Gửi yêu cầu không đổi ngày được thu hoạch; chỉ sự kiện điều chỉnh của HTX mới đổi (UC_NK_03, BR-C05)
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:2738
+- ma: BR07
+  Điều kiện / Sự kiện: Ghi thu hoạch khi hết cách ly
+  Quy tắc / Kết quả xử lý: Tạo nhật ký thu hoạch Chờ duyệt; không tự tạo lô (TBD-C06). HTX tạo lô ở UC_LT_01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2739
+- ma: BR08
+  Điều kiện / Sự kiện: Kiểm tra lại khi lưu
+  Quy tắc / Kết quả xử lý: Lúc lưu (hoặc lúc gửi nhật ký lưu tạm), nếu thửa còn cách ly do có lần phun mới thì từ chối
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:2740
+- ma: BR09
+  Điều kiện / Sự kiện: Ngày được thu hoạch đổi sau khi đặt nhắc
+  Quy tắc / Kết quả xử lý: Lịch nhắc tự đi theo ngày mới (muộn hơn hoặc sớm hơn do điều chỉnh)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2741
+- ma: BR10
+  Điều kiện / Sự kiện: Gửi nhắc thất bại
+  Quy tắc / Kết quả xử lý: Ghi nhận lỗi gửi; không gửi lại tự động trong bản demo
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:2742

@@ -1,0 +1,23 @@
+# TC-MB-QL-LT01-04: Bấm nút "Tách / đóng gói" ở mục Lô thu hoạch mở màn "Tách, gộp, đóng gói" (UC_LT_01 AF04).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Lô & tem"
+- extendedWaitUntil:
+    visible: "Tách / đóng gói"
+    timeout: 20000
+- takeScreenshot: 01-muc-lo-thu-hoach
+- tapOn: "Tách / đóng gói"
+- extendedWaitUntil:
+    visible: "Tách, gộp, đóng gói"
+    timeout: 20000
+- assertVisible: "Tách, gộp, đóng gói"
+- takeScreenshot: 02-man-dong-goi

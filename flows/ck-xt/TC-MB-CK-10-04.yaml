@@ -1,0 +1,44 @@
+# TC-MB-CK-10-04: nhập Tên đơn vị, Mã số thuế rồi bấm quay lại ở thanh đầu → về Trang chủ; mở lại form thì trống.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# "Không có đơn vị mới ở khu Nền tảng" kiểm ngoài flow: bảng tenant không có MST 0312345681.
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản bạn mua đến từ đâu"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Đăng ký HTX thí điểm"
+- tapOn: "Đăng ký HTX thí điểm"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 10000
+- tapOn: "Tên đơn vị"
+- inputText: "HTX Thử quay lại"
+- hideKeyboard
+- tapOn: "Mã số thuế"
+- inputText: "0312345681"
+- hideKeyboard
+- assertVisible: "HTX Thử quay lại"
+- assertVisible: "0312345681"
+- takeScreenshot: 01-da-nhap
+- tapOn: "Navigate up"
+# Bước 3: về Trang chủ (giữ vị trí cuộn cũ nên nhận ra qua nút "Nhập mã in dưới tem" chỉ Trang chủ có)
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 10000
+- takeScreenshot: 02-ve-trang-chu
+- scrollUntilVisible:
+    element: "Đăng ký HTX thí điểm"
+- tapOn: "Đăng ký HTX thí điểm"
+- extendedWaitUntil:
+    visible: "Gửi đăng ký"
+    timeout: 10000
+# Bước 4: form trống
+- assertNotVisible: "HTX Thử quay lại"
+- assertNotVisible: "0312345681"
+- takeScreenshot: 03-form-trong

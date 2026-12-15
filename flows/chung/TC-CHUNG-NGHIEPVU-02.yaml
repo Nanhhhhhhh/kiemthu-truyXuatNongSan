@@ -1,0 +1,115 @@
+# TC-CHUNG-NGHIEPVU-02: tạo lô trước ngày được thu hoạch bị từ chối với Cán bộ kỹ thuật (không có lựa chọn ghi đè);
+# Quản trị HTX bật ghi đè nhưng để trống lý do bị báo lỗi, nhập lý do "KT-MB-ghi đè thử" thì tạo được lô và
+# Audit log tab "Ghi đè chặn thu hoạch" có dòng kèm lý do.
+# Dữ liệu: dùng Thửa B-11 (demo-data.mjs phun [Tên thuốc D] cách ly 21 ngày từ 6 ngày trước nên còn đang cách ly
+# 15 ngày sau khi nạp demo-data).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+# 1. Cán bộ kỹ thuật thử tạo lô cho Thửa B-11 đang cách ly → bị từ chối, không có lựa chọn ghi đè
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Thửa B-11"
+    timeout: 20000
+- tapOn: "Thửa B-11"
+- scrollUntilVisible:
+    element: "Sản lượng \\(kg\\)"
+    timeout: 15000
+- tapOn: "Sản lượng \\(kg\\)"
+- inputText: "100"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Chỉ Quản trị HTX được ghi đè chặn thu hoạch."
+    timeout: 15000
+- assertVisible: ".*Quản trị HTX.*"
+- assertNotVisible: "Ghi đè chặn thu hoạch \\(Quản trị HTX\\)"
+- tapOn: "Tạo lô"
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- takeScreenshot: 01-kythuat-bi-tu-choi
+
+# 2. Quản trị HTX mở Tạo lô, bật ghi đè để trống lý do → báo thiếu lý do
+- runFlow: ../_chung/dang-xuat-sach.yaml
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Thửa B-11"
+    timeout: 20000
+- tapOn: "Thửa B-11"
+- scrollUntilVisible:
+    element: "Sản lượng \\(kg\\)"
+    timeout: 15000
+- tapOn: "Sản lượng \\(kg\\)"
+- inputText: "100"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Ghi đè chặn thu hoạch \\(Quản trị HTX\\)"
+    timeout: 15000
+- tapOn: "Ghi đè chặn thu hoạch \\(Quản trị HTX\\)"
+- extendedWaitUntil:
+    visible: "Lý do ghi đè.*"
+    timeout: 10000
+- tapOn: "Tạo lô"
+- scrollUntilVisible:
+    element: "Vui lòng nhập lý do ghi đè."
+    timeout: 15000
+- assertVisible: ".*lý do ghi đè.*"
+- assertNotVisible: "Đã tạo lô thu hoạch"
+- takeScreenshot: 02-admin-thieu-ly-do
+
+# 3. Nhập lý do ghi đè → tạo được lô
+- scrollUntilVisible:
+    element: "Lý do ghi đè"
+    timeout: 10000
+- tapOn: "Lý do ghi đè"
+- inputText: "KT-MB-ghi đè thử"
+- hideKeyboard
+- tapOn: "Tạo lô"
+- extendedWaitUntil:
+    visible: "Đã tạo lô thu hoạch"
+    timeout: 20000
+- takeScreenshot: 03-admin-tao-lo-thanh-cong
+- tapOn: "OK"
+
+# 4. Mở Audit log, tab "Ghi đè chặn thu hoạch" → có dòng kèm lý do "KT-MB-ghi đè thử"
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/audit-log
+- extendedWaitUntil:
+    visible: "Ghi lại các thao tác nhạy cảm.*"
+    timeout: 20000
+- repeat:
+    times: 5
+    while:
+      notVisible: "Ghi đè chặn thu hoạch"
+    commands:
+      - swipe:
+          from:
+            text: "Tất cả|Xem CCCD"
+          direction: LEFT
+- tapOn: "Ghi đè chặn thu hoạch"
+- extendedWaitUntil:
+    visible: "KT-MB-ghi đè thử"
+    timeout: 20000
+- assertVisible: "Ghi đè chặn thu hoạch"
+- assertVisible: "KT-MB-ghi đè thử"
+- takeScreenshot: 04-audit-log-ghi-de

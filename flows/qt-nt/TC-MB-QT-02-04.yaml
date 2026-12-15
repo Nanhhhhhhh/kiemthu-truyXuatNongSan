@@ -1,0 +1,51 @@
+# TC-MB-QT-02-04: để trống Tên đơn vị thì báo lỗi bắt buộc và không lưu.
+# Ô "Tên đơn vị" có required=true nên nhãn chữ là "Tên đơn vị *", còn TextInput có accessibilityLabel="Tên đơn vị".
+# Xoá sạch ô đã có sẵn dữ liệu bằng chạm giữ -> Select all -> eraseText để tránh lỗi con trỏ giữa chuỗi.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Tên đơn vị"
+    timeout: 15000
+- longPressOn: "Tên đơn vị"
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 50
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Mã số thuế \\(MST\\)"
+    timeout: 10000
+- tapOn: "Mã số thuế \\(MST\\)"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- scrollUntilVisible:
+    element: "Vui lòng nhập Tên đơn vị."
+    direction: UP
+    timeout: 15000
+- assertVisible: "Vui lòng nhập Tên đơn vị."
+- assertNotVisible: "Đã lưu hồ sơ đơn vị."
+- takeScreenshot: 01-loi-trong-ten-don-vi

@@ -1,0 +1,229 @@
+ma: UC_NT_06
+ten: Quản lý danh mục dùng chung và quy trình chuẩn
+nguon: docs/srs/srs.md:1241
+phien_ban_sut: 0f65843
+tom_tat:
+  Chưa làm: 1
+  Đủ: 4
+  Chỉ xem: 1
+  Bỏ: 3
+man:
+- ma: MB-NT-03
+  ten: Danh mục dùng chung
+- ma: MB-NT-04
+  ten: Danh sách một danh mục dùng chung
+- ma: MB-NT-05
+  ten: Quy trình mẫu chuẩn
+- ma: MB-NT-06
+  ten: Chi tiết quy trình mẫu chuẩn
+doi_chieu:
+- khu: QT-NT
+  muc_srs: MF01 Thêm, sửa mục dùng chung
+  ma_muc:
+  - MF01
+  man: []
+  man_goc: —
+  trang_thai: Chưa làm
+  ghi_chu: Chỉ trên web
+  nguon: apps/mobile/docs/doi-chieu-srs.md:321
+- khu: QT-NT
+  muc_srs: MF02 Ngừng dùng (và Dùng lại)
+  ma_muc:
+  - MF02
+  man:
+  - MB-NT-04
+  - MB-NT-05
+  man_goc: MB-NT-04, MB-NT-05
+  trang_thai: Đủ
+  ghi_chu: Thông báo "Đã lưu." thay cho "Đã ngừng dùng [tên mục]."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:322
+- khu: QT-NT
+  muc_srs: MF03 Quản lý quy trình chuẩn
+  ma_muc:
+  - MF03
+  man:
+  - MB-NT-05
+  - MB-NT-06
+  man_goc: MB-NT-05, MB-NT-06
+  trang_thai: Chỉ xem
+  ghi_chu: Soạn kéo thả bỏ theo phạm vi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:323
+- khu: QT-NT
+  muc_srs: AF01 Hỏi khi đóng form
+  ma_muc:
+  - AF01
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Không có form trên mobile
+  nguon: apps/mobile/docs/doi-chieu-srs.md:324
+- khu: QT-NT
+  muc_srs: AF02 Nhập Excel
+  ma_muc:
+  - AF02
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Theo phạm vi
+  nguon: apps/mobile/docs/doi-chieu-srs.md:325
+- khu: QT-NT
+  muc_srs: AF03 Tìm kiếm
+  ma_muc:
+  - AF03
+  man:
+  - MB-NT-04
+  - MB-NT-05
+  man_goc: MB-NT-04, MB-NT-05
+  trang_thai: Đủ
+  ghi_chu: Tìm theo tên/mã/hoạt chất/cây trồng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:326
+- khu: QT-NT
+  muc_srs: MH01 thẻ tổng hợp, BR09
+  ma_muc:
+  - MH01
+  - BR09
+  man:
+  - MB-NT-03
+  man_goc: MB-NT-03
+  trang_thai: Đủ
+  ghi_chu: Nhãn "Xem →" thay "Quản lý →"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:327
+- khu: QT-NT
+  muc_srs: EX02, EX03
+  ma_muc:
+  - EX02
+  - EX03
+  man: []
+  man_goc: —
+  trang_thai: Bỏ
+  ghi_chu: Không có form
+  nguon: apps/mobile/docs/doi-chieu-srs.md:328
+- khu: QT-NT
+  muc_srs: EX04
+  ma_muc:
+  - EX04
+  man:
+  - MB-NT-04
+  - MB-NT-05
+  man_goc: MB-NT-04, MB-NT-05
+  trang_thai: Đủ
+  ghi_chu: Cho thao tác bật/tắt
+  nguon: apps/mobile/docs/doi-chieu-srs.md:329
+muc_srs_chua_doi_chieu:
+- AF04
+- EX01
+luong_chinh:
+- ma: MF01
+  ten: Thêm, sửa mục danh mục dùng chung
+  nguon: docs/srs/srs.md:1258
+- ma: MF02
+  ten: Ngừng dùng mục danh mục
+  nguon: docs/srs/srs.md:1269
+- ma: MF03
+  ten: Quản lý quy trình mẫu chuẩn
+  nguon: docs/srs/srs.md:1277
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – b4; MF03 – b4
+  Điều kiện / Hành động: Bấm "Huỷ" hoặc đóng form khi có thay đổi
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Đóng form?"; chọn đóng thì không lưu
+  Điểm tiếp tục: MF01 – b2 / MF03 – b2
+  nguon: docs/srs/srs.md:1291
+- ma: AF02
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: 'Danh mục Thuốc BVTV, Phân bón: dùng nút "Nhập từ Excel"'
+  Xử lý hệ thống: Theo luồng nhập Excel của UC_SX_03, mục nhập vào có nguồn "Dùng chung" (phạm vi Màn, TBD-C02)
+  Điểm tiếp tục: MF01 – b5
+  nguon: docs/srs/srs.md:1292
+- ma: AF03
+  Rẽ nhánh từ: MF01 – b2
+  Điều kiện / Hành động: Gõ từ khóa vào ô tìm kiếm của bảng
+  Xử lý hệ thống: Lọc theo tên mục
+  Điểm tiếp tục: MF01 – b3
+  nguon: docs/srs/srs.md:1293
+- ma: AF04
+  Rẽ nhánh từ: MH01
+  Điều kiện / Hành động: Bấm menu "Doanh nghiệp đăng ký"
+  Xử lý hệ thống: Chuyển sang UC_NT_05
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:1294
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – b1; MF03 – b1 / BR01
+  Điều kiện phát sinh: Người không phải Quản trị nền tảng mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu; không thay đổi
+  nguon: docs/srs/srs.md:1393
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – b4; MF03 – b3 / BR02, BR06
+  Điều kiện phát sinh: Trường bắt buộc trống, sai kiểu hoặc ngoài khoảng
+  Thông báo: '"Vui lòng nhập [tên trường]." / "Thời gian cách ly phải là số nguyên từ 0 đến 365."'
+  Xử lý hệ thống: Giữ form và dữ liệu
+  nguon: docs/srs/srs.md:1394
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+  - Thời gian cách ly phải là số nguyên từ 0 đến 365.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – b4 / BR03
+  Điều kiện phát sinh: Mục đã tồn tại
+  Thông báo: '"Mục này đã có trong danh mục dùng chung."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:1395
+  thong_bao_nguyen_van:
+  - Mục này đã có trong danh mục dùng chung.
+- ma: EX04
+  Rẽ nhánh từ: MF01, MF02, MF03
+  Điều kiện phát sinh: Lỗi khi lưu hoặc mất kết nối
+  Thông báo: '"Không lưu được thay đổi. Vui lòng thử lại."'
+  Xử lý hệ thống: Dữ liệu không đổi; giữ form
+  nguon: docs/srs/srs.md:1396
+  thong_bao_nguyen_van:
+  - Không lưu được thay đổi. Vui lòng thử lại.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Thêm, sửa, ngừng dùng mục dùng chung; quản lý quy trình chuẩn
+  Quy tắc / Kết quả xử lý: Chỉ Quản trị nền tảng (BR-C06)
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:1300
+- ma: BR02
+  Điều kiện / Sự kiện: Trường của Thuốc BVTV
+  Quy tắc / Kết quả xử lý: 'Theo form "Thêm thuốc BVTV" của DanhMucVatTu: Tên thương mại (bắt buộc), Hoạt chất (bắt buộc), Nhóm, Thời gian cách ly (ngày, bắt buộc, số nguyên ≥ 0), Trạng thái (bắt buộc). Thuốc "Cấm sử dụng" áp dụng BR-C10. Thuốc "Hạn chế (hữu cơ)" theo TBD-C08'
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1301
+- ma: BR03
+  Điều kiện / Sự kiện: Trùng mục
+  Quy tắc / Kết quả xử lý: Không trùng tên trong cùng danh mục dùng chung. Thuốc BVTV xét trùng theo Tên thương mại và Hoạt chất
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:1302
+- ma: BR04
+  Điều kiện / Sự kiện: Nguồn của mục
+  Quy tắc / Kết quả xử lý: Mục do Quản trị nền tảng tạo có nguồn "Dùng chung"; đơn vị không sửa, không ngừng dùng được. Mục "HTX thêm" của đơn vị không hiện trên màn này
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1303
+- ma: BR05
+  Điều kiện / Sự kiện: Xóa mục
+  Quy tắc / Kết quả xử lý: Không xóa mục dùng chung; chỉ "Ngừng dùng" (TBD05). Mục đã ngừng dùng vẫn hiện đúng ở nhật ký, lô, sản phẩm đã ghi
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1304
+- ma: BR06
+  Điều kiện / Sự kiện: Quy trình mẫu chuẩn
+  Quy tắc / Kết quả xử lý: Dùng trình soạn và quy tắc biểu mẫu của UC_SX_04. Quy trình chuẩn chỉ dùng mục dùng chung
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1305
+- ma: BR07
+  Điều kiện / Sự kiện: HTX dùng quy trình chuẩn
+  Quy tắc / Kết quả xử lý: 'HTX nhân bản thành quy trình của mình rồi chỉnh sửa (chữ trên thẻ "HTX nhân bản và chỉnh sửa"). Sửa quy trình chuẩn không làm đổi bản HTX đã nhân bản: TBD03'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1306
+- ma: BR08
+  Điều kiện / Sự kiện: Sửa thời gian cách ly của thuốc đang được dùng
+  Quy tắc / Kết quả xử lý: 'Ảnh hưởng tới ngày được thu hoạch đã tính (BR-C01) và lô đã tạo: TBD02'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1307
+- ma: BR09
+  Điều kiện / Sự kiện: Hiển thị thẻ
+  Quy tắc / Kết quả xử lý: 'Số mục theo BR-C13 ("1.284 mục"); dòng phụ là "Cập nhật [dd/mm/yyyy]" lần sửa gần nhất, hoặc mô tả cố định (Thuốc BVTV: "Theo danh mục được phép của Bộ"; Loại chứng nhận: "VietGAP, hữu cơ, MSVT…"; Quy trình mẫu chuẩn: "HTX nhân bản và chỉnh sửa")'
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1308

@@ -1,0 +1,73 @@
+# TC-MB-NT-02-07: từ chối Công ty B với lý do hợp lệ ("Thieu chu ky so hop le") -> sang tab "Bị từ chối"
+# kèm lý do từ chối, người từ chối, xử lý lúc.
+# chay-lai: khong  (thao tác từ chối là một chiều, không có API đưa Công ty B về Chờ duyệt; PHẢI CHẠY SAU TC-MB-NT-01-01)
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Công ty B.*"
+    timeout: 15000
+- tapOn: "Công ty B.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Từ chối"
+    timeout: 15000
+- tapOn: "Từ chối"
+- extendedWaitUntil:
+    visible: "Xác nhận từ chối"
+    timeout: 10000
+- assertVisible: "Từ chối.*Công ty B.*"
+- extendedWaitUntil:
+    visible: "0/500"
+    timeout: 5000
+- tapOn: "Lý do từ chối"
+- inputText: "Thieu chu ky so hop le"
+- hideKeyboard
+- takeScreenshot: 01-hop-ly-do-tu-choi
+- tapOn: "Xác nhận từ chối"
+- extendedWaitUntil:
+    visible: "Đã từ chối Công ty B.*"
+    timeout: 15000
+- assertVisible: "Đã từ chối.*Công ty B.*"
+- takeScreenshot: 02-da-tu-choi
+- tapOn: "OK"
+- tapOn: "Navigate up"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 15000
+- repeat:
+    while:
+      notVisible: "Bị từ chối.*"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Bị từ chối.*"
+- scrollUntilVisible:
+    element: "Công ty B.*"
+    timeout: 15000
+- assertVisible: "Công ty B.*"
+- takeScreenshot: 03-tab-bi-tu-choi
+- tapOn: "Công ty B.*"
+- extendedWaitUntil:
+    visible: "Lý do từ chối"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Xử lý lúc"
+    timeout: 15000
+- assertVisible: "Lý do từ chối"
+- assertVisible: "Thieu chu ky so hop le"
+- assertVisible: "Người từ chối"
+- assertVisible: "Xử lý lúc"
+- takeScreenshot: 04-chi-tiet-cong-ty-b-bi-tu-choi

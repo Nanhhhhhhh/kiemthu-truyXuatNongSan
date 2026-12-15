@@ -1,0 +1,27 @@
+# TC-MB-XT-01-02: sai mật khẩu → banner lỗi chung, ô Mật khẩu bị xóa, ô Tài khoản giữ nguyên, không vào khu Quản lý.
+# Dùng 1/5 lượt sai mật khẩu của admin@htx-demo.local. Ô Mật khẩu (che chữ) trống kiểm bằng mắt trên ảnh 02.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-demo.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "SaiMatKhau1"
+- hideKeyboard
+- takeScreenshot: 01-da-nhap
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Tài khoản hoặc mật khẩu không đúng."
+    timeout: 15000
+- assertVisible: "Tài khoản hoặc mật khẩu không đúng."
+- assertVisible: "admin@htx-demo.local"
+- assertNotVisible: "SaiMatKhau1"
+- assertNotVisible: "Tổng quan"
+- takeScreenshot: 02-sai-mat-khau

@@ -1,0 +1,29 @@
+# TC-MB-SX-13-01: Danh sách quy trình hiện quy trình của HTX và quy trình chuẩn dùng chung ở chế độ chỉ xem.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- extendedWaitUntil:
+    visible: "Quy trình mẫu"
+    timeout: 20000
+- tapOn: "Quy trình mẫu"
+- extendedWaitUntil:
+    visible: "Chỉ xem quy trình, các bước và biểu mẫu."
+    timeout: 30000
+- takeScreenshot: 01-danh-sach-quy-trinh
+- assertVisible: "Chỉ xem quy trình, các bước và biểu mẫu."
+- assertVisible: ".*Bưởi.*VietGAP.*"
+- assertVisible: ".*phiên bản.*5.*Của HTX.*"
+- scrollUntilVisible:
+    element: ".*Dùng chung.*"
+    timeout: 15000
+- takeScreenshot: 02-quy-trinh-dung-chung
+- assertVisible: ".*phiên bản.*5.*Dùng chung.*"

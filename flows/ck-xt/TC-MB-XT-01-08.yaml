@@ -1,0 +1,28 @@
+# TC-MB-XT-01-08: tài khoản được mời nhưng chưa kích hoạt (kythuat2@htx-demo.local, lời mời của demo-data) không
+# đăng nhập được: báo chưa kích hoạt, không tạo phiên, vẫn ở màn Đăng nhập.
+appId: host.exp.exponent
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "kythuat2@htx-demo.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Tài khoản chưa được kích hoạt. Vui lòng mở thư mời trong email để kích hoạt."
+    timeout: 15000
+- assertVisible: "Tài khoản chưa được kích hoạt. Vui lòng mở thư mời trong email để kích hoạt."
+- assertNotVisible: "Tổng quan"
+# Vẫn ở màn Đăng nhập
+- extendedWaitUntil:
+    visible: "Vào bảng điều khiển"
+    timeout: 3000
+- takeScreenshot: 01-chua-kich-hoat

@@ -1,0 +1,12 @@
+# Flow con: ở màn Đăng nhập (đang mở), chọn tab "Nông hộ", nhập ${SDT}, bấm "Nhận mã OTP" và đợi bước nhập mã.
+# Mỗi lần chạy tiêu một lượt gửi OTP của số này (3 lượt/15 phút, cách nhau ít nhất 60 giây).
+appId: host.exp.exponent
+---
+- tapOn: "Nông hộ"
+- tapOn: "09xx xxx xxx"
+- inputText: ${SDT}
+- hideKeyboard
+- tapOn: "Nhận mã OTP"
+- extendedWaitUntil:
+    visible: "Mã 6 số đã gửi tới.*"
+    timeout: 15000

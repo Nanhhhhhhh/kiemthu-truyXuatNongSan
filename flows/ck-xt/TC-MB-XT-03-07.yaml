@@ -1,0 +1,36 @@
+# TC-MB-XT-03-07: mật khẩu mới "abc" không đạt quy tắc → báo "Mật khẩu chưa đạt yêu cầu" kèm quy tắc, giữ màn.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# Liên kết còn hạn lấy qua API (quên mật khẩu cho donggoi@htx-demo.local, đọc thư trong hộp thư giả lập); mỗi
+# email chỉ gửi được một thư mỗi 60 giây nên mỗi ca đặt lại mật khẩu dùng một tài khoản riêng.
+# Câu lỗi có phần quy tắc ở sau nên kiểm bằng extendedWaitUntil với ".*".
+appId: host.exp.exponent
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dat-lai
+      EMAIL: "donggoi@htx-demo.local"
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- openLink: ${output.link}
+- extendedWaitUntil:
+    visible: "Mật khẩu mới"
+    timeout: 15000
+- tapOn: "Mật khẩu mới"
+- inputText: "abc"
+- hideKeyboard
+- tapOn: "Nhập lại mật khẩu"
+- inputText: "abc"
+- hideKeyboard
+- tapOn:
+    text: "Đặt lại mật khẩu"
+    below: "Nhập lại mật khẩu"
+- extendedWaitUntil:
+    visible: "Mật khẩu chưa đạt yêu cầu.*"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Mật khẩu mới"
+    timeout: 3000
+- takeScreenshot: 01-loi-quy-tac

@@ -1,0 +1,37 @@
+# TC-MB-QL-LT02-04: Bấm "Tạo lô" khi thửa B-11 bị chặn mà chưa tích ghi đè phải có phản hồi, không im lặng (UC_LT_01 EX01, CH-QL-02).
+# Dự kiến Fail theo đặc tả mobile: khi cuộn ở ô Sản lượng và bấm "Tạo lô", errors.form bị ẩn vì trùng câu chặn nên màn không phản hồi/không cuộn tới khối chặn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo/tao
+- extendedWaitUntil:
+    visible: "Tạo lô thu hoạch"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Thửa B-11"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Thửa B-11"
+- scrollUntilVisible:
+    element: "Sản lượng.*kg.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản lượng.*kg.*"
+- inputText: "300"
+- hideKeyboard
+- takeScreenshot: 01-truoc-bam-tao-lo
+- tapOn: "Tạo lô"
+- takeScreenshot: 02-sau-bam-tao-lo
+- assertNotVisible: "Đã tạo lô thu hoạch"
+# Kiểm tra màn có tự cuộn/nhấn mạnh khối chặn hay hiện phản hồi nhìn thấy được không (không cuộn tay)
+- extendedWaitUntil:
+    visible: "Thửa còn cách ly"
+    timeout: 5000

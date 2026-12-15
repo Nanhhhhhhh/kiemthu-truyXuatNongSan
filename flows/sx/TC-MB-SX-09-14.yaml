@@ -1,0 +1,42 @@
+# TC-MB-SX-09-14: Bấm Hủy khi đã nhập thông tin nông hộ thì hỏi bỏ thay đổi; chọn Bỏ thay đổi về màn Nông hộ.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nong-ho
+- extendedWaitUntil:
+    visible: "Thêm nông hộ"
+    timeout: 30000
+- tapOn: "Thêm nông hộ"
+- extendedWaitUntil:
+    visible: "Họ và tên"
+    timeout: 20000
+- tapOn:
+    text: "Họ và tên"
+    index: 1
+- inputText: "Hộ Bỏ Dở"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Hủy"
+    timeout: 20000
+- tapOn: "Hủy"
+- extendedWaitUntil:
+    visible: "Bỏ thay đổi"
+    timeout: 15000
+- takeScreenshot: 01-hoi-bo-thay-doi
+- assertVisible: "Bạn có thay đổi chưa lưu. Bỏ thay đổi.*"
+- assertVisible: "Ở lại"
+- assertVisible: "Bỏ thay đổi"
+- tapOn: "Bỏ thay đổi"
+- extendedWaitUntil:
+    visible: "Thêm nông hộ"
+    timeout: 20000
+- takeScreenshot: 02-ve-man-nong-ho
+- assertNotVisible: "Hộ Bỏ Dở"

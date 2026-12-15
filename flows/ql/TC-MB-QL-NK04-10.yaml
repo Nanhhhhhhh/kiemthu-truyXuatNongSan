@@ -1,0 +1,32 @@
+# TC-MB-QL-NK04-10: Nhập hộ thu hoạch khi thửa B-11 còn cách ly bị từ chối với câu EX08 (UC_NK_04 EX08, BR11).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/nhap-ho/00000000-0000-7000-8010-000000000002/00000000-0000-7000-8013-000000000003/harvesting
+- extendedWaitUntil:
+    visible: "Sản lượng.*"
+    timeout: 25000
+- tapOn: "Sản lượng.*"
+- inputText: "300"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Tôi xác nhận thông tin.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tôi xác nhận thông tin.*"
+- tapOn: "Lưu"
+- scrollUntilVisible:
+    element: ".*chưa được thu hoạch đến.*"
+    centerElement: true
+    timeout: 20000
+- assertVisible: "Thửa .*B-11.* chưa được thu hoạch đến .*. Không thể ghi thu hoạch."
+- assertNotVisible: "Đã lưu nhật ký nhập hộ. Chờ duyệt."
+- takeScreenshot: 01-tu-choi-thu-hoach-cach-ly

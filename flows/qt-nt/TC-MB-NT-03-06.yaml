@@ -1,0 +1,27 @@
+# TC-MB-NT-03-06: từ tab "Danh mục" chạm thẻ "Quy trình mẫu chuẩn" mở màn "Quy trình mẫu chuẩn"
+# chỉ gồm các quy trình chuẩn dùng chung.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- tapOn: "Danh mục"
+- extendedWaitUntil:
+    visible: "Thuốc BVTV"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Quy trình mẫu chuẩn"
+    timeout: 15000
+- tapOn: "Quy trình mẫu chuẩn"
+- extendedWaitUntil:
+    visible: "HTX nhân bản và chỉnh sửa.*"
+    timeout: 20000
+- assertVisible: "Quy trình mẫu chuẩn"
+- assertVisible: ".*chuẩn.*"
+- takeScreenshot: 01-man-quy-trinh-chuan

@@ -1,0 +1,69 @@
+# TC-MB-QL-LT01-06: Ô tìm kiếm lọc đúng danh sách Đợt tem, Lô thu hoạch và Lô sản phẩm (UC_LT_03 MH01, CH-QL-01).
+# Helper ql-lay-du-lieu lấy mã dòng đầu (dotDau/loDau/loSpDau) và mã một dòng không nằm đầu (dotKhacDau/loKhacDau/loSpKhacDau)
+# để xác nhận danh sách thật sự bị lọc (assertNotVisible mã dòng đầu).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+# 1. Mục Đợt tem
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/lo?muc=batches
+- extendedWaitUntil:
+    visible: "Tìm mã đợt, lô…"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "Tìm mã đợt, lô…"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tìm mã đợt, lô…"
+- inputText: "${output.dotKhacDau}"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "${output.dotKhacDau}"
+    timeout: 15000
+- takeScreenshot: 01-loc-dot-tem
+- assertNotVisible: "${output.dotDau}"
+# 2. Mục Lô thu hoạch
+- scrollUntilVisible:
+    element: "Lô thu hoạch"
+    direction: UP
+    timeout: 15000
+- tapOn: "Lô thu hoạch"
+- extendedWaitUntil:
+    visible: "Tìm mã lô, thửa…"
+    timeout: 20000
+- tapOn: "Tìm mã lô, thửa…"
+- inputText: "${output.loKhacDau}"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "${output.loKhacDau}"
+    timeout: 15000
+- takeScreenshot: 02-loc-lo-thu-hoach
+- assertNotVisible: "${output.loDau}"
+# 3. Mục Lô sản phẩm
+- scrollUntilVisible:
+    element: "Lô sản phẩm"
+    direction: UP
+    timeout: 15000
+- tapOn: "Lô sản phẩm"
+- extendedWaitUntil:
+    visible: "Tìm mã lô sản phẩm…"
+    timeout: 20000
+- tapOn: "Tìm mã lô sản phẩm…"
+- inputText: "${output.loSpKhacDau}"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "${output.loSpKhacDau}"
+    timeout: 15000
+- takeScreenshot: 03-loc-lo-san-pham
+- assertNotVisible: "${output.loSpDau}"

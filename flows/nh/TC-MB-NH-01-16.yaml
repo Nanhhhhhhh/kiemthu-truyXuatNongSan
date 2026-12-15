@@ -1,0 +1,48 @@
+# TC-MB-NH-01-16: thanh điều hướng dưới chuyển đúng tới Nhật ký, Thửa, Tôi rồi về Trang chính.
+# Tên màn Nhật ký và Tôi không có nguyên văn trong `mong_doi` nên không dùng assertVisible được (runner chặn
+# chuỗi tự nghĩ ra): chúng được chốt bằng `extendedWaitUntil` vào chữ riêng của từng màn ("Trạng thái" chỉ có ở
+# màn Nhật ký, "Vai trò" chỉ có ở màn Tôi) — bước này vẫn làm đỏ flow nếu màn không mở — và bằng ảnh 01..04.
+# Nhãn mục "Thửa" trên thanh dưới đổi thành "Thửa của tôi" ngay sau lần mở đầu (màn tự đặt lại tiêu đề), nên
+# assertVisible dùng "Thửa.*". Chỗ lệch nhãn so với SRS MH01 STT 9 ghi thành bug riêng, không làm đỏ ca này:
+# `mong_doi` của ca chỉ đòi "thanh dưới luôn hiện đủ 4 mục" và mở đúng màn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- assertVisible: "Trang chính"
+- assertVisible: "Thửa.*"
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Trạng thái"
+    timeout: 20000
+- assertVisible: "Trang chính"
+- assertVisible: "Thửa.*"
+- takeScreenshot: 01-nhat-ky
+- tapOn: "Thửa"
+- extendedWaitUntil:
+    visible: "Thửa của tôi"
+    timeout: 20000
+- assertVisible: "Thửa của tôi"
+- assertVisible: "Trang chính"
+- takeScreenshot: 02-thua
+- tapOn: "Tôi"
+- extendedWaitUntil:
+    visible: "Vai trò"
+    timeout: 20000
+- assertVisible: "Trang chính"
+- assertVisible: "Thửa.*"
+- takeScreenshot: 03-toi
+- tapOn: "Trang chính"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- assertVisible: "Trang chính"
+- assertVisible: "Thửa.*"
+- takeScreenshot: 04-trang-chinh

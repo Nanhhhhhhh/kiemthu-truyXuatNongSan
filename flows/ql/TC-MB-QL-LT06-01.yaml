@@ -1,0 +1,95 @@
+# TC-MB-QL-LT06-01: Gộp hai lô đủ cách ly (A-05 300 kg + A-06 500 kg) và đóng gói 8 thùng × 100 đơn vị sinh SSCC (UC_LT_02 MF02, BR08).
+# Dự kiến Fail theo đặc tả mobile: hộp thông báo ghi "Đã đóng gói" + "Lô sản phẩm <mã>", khác mẫu SRS
+# "Đã đóng gói lô [mã lô sản phẩm], sinh [N] mã SSCC."
+# PHẢI chạy TRƯỚC TC-MB-QL-NK04-08 (để A-06 đủ cách ly). Helper ql-dam-bao-lo-a05-300 và ql-tao-lo dựng 2 lô nguồn sạch.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-dam-bao-lo-a05-300
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-tao-lo
+      SEASON_ID: ${output.seasonA06}
+      SAN_LUONG: "500"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "donggoi@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi
+- extendedWaitUntil:
+    visible: "Gộp và đóng gói"
+    timeout: 25000
+- tapOn: "Gộp và đóng gói"
+- extendedWaitUntil:
+    visible: "Lô thu hoạch nguồn"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "${output.lotA05Code}.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "${output.lotA05Code}.*"
+- scrollUntilVisible:
+    element: "${output.lotCode}.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "${output.lotCode}.*"
+- scrollUntilVisible:
+    element: "Sản phẩm"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Sản phẩm"
+- extendedWaitUntil:
+    visible: "Bưởi da xanh"
+    timeout: 10000
+- tapOn:
+    text: "Bưởi da xanh"
+    index: 0
+- scrollUntilVisible:
+    element: "Cơ sở đóng gói"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Cơ sở đóng gói"
+- extendedWaitUntil:
+    visible: "Cơ sở đóng gói Thí điểm"
+    timeout: 10000
+- tapOn: "Cơ sở đóng gói Thí điểm"
+- scrollUntilVisible:
+    element: "Số thùng"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số thùng"
+- inputText: "8"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Số đơn vị / thùng.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Số đơn vị / thùng.*"
+- inputText: "100"
+- hideKeyboard
+- takeScreenshot: 01-nhap-gop-dong-goi
+- tapOn:
+    point: "50%,94%"
+- extendedWaitUntil:
+    visible: "Đã đóng gói.*"
+    timeout: 25000
+- takeScreenshot: 02-thong-bao-dong-goi
+- assertVisible: "Đã đóng gói lô .*, sinh .*8.* mã SSCC."
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Đồ thị lô"
+    timeout: 20000
+- assertVisible: ".*8 thùng.*"
+- takeScreenshot: 03-do-thi-lo-moi

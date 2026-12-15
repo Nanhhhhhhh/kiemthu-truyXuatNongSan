@@ -1,0 +1,87 @@
+# TC-MB-QT-05-10: khoá tài khoản Hoạt động (Phạm Thị Chỉ Xem) sau khi xác nhận -> nhãn "Đã khoá" và dòng
+# "Khóa tài khoản" ở Audit log tab "Phân quyền".
+# Tiền điều kiện và hậu điều kiện đảm bảo chixem@htx-demo.local được mở khoá lại qua api.js (VIEC: mo-khoa-tai-khoan).
+# Thanh tab lọc Audit log là ScrollView ngang ở ~25% chiều cao màn 320x640, vuốt ngang tới tab "Phân quyền".
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: mo-khoa-tai-khoan
+        EMAIL: "chixem@htx-demo.local"
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: mo-khoa-tai-khoan
+      EMAIL: "chixem@htx-demo.local"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Tài khoản & phân quyền"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Phạm Thị Chỉ Xem"
+    timeout: 15000
+- tapOn: "Phạm Thị Chỉ Xem"
+- extendedWaitUntil:
+    visible: "Sửa tài khoản"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Khoá tài khoản"
+    timeout: 15000
+- tapOn: "Khoá tài khoản"
+- extendedWaitUntil:
+    visible: "Xác nhận"
+    timeout: 10000
+- assertVisible: "Khoá tài khoản"
+- assertVisible: ".*chixem@htx-demo.local.*Người này sẽ bị đăng xuất ngay và không đăng nhập được."
+- takeScreenshot: 01-hop-xac-nhan-khoa
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Đã khoá tài khoản."
+    timeout: 15000
+- assertVisible: "Đã khoá tài khoản."
+- takeScreenshot: 02-da-khoa
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "Tài khoản & phân quyền"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Phạm Thị Chỉ Xem"
+    timeout: 15000
+- assertVisible: "Đã khoá"
+- takeScreenshot: 03-danh-sach-da-khoa
+- tapOn: "Navigate up"
+- scrollUntilVisible:
+    element: "Audit log"
+    timeout: 15000
+- tapOn: "Audit log"
+- extendedWaitUntil:
+    visible: "Ghi lại các thao tác nhạy cảm.*"
+    timeout: 30000
+- repeat:
+    while:
+      notVisible: "Phân quyền"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Phân quyền"
+- scrollUntilVisible:
+    element: "Khóa tài khoản"
+    timeout: 15000
+- assertVisible: "Khóa tài khoản"
+- takeScreenshot: 04-audit-log-phan-quyen

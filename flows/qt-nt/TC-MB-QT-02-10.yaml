@@ -1,0 +1,44 @@
+# TC-MB-QT-02-10: nhập MST của HTX B (0000000002) thì không lưu và báo trùng từ server (409).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Hồ sơ đơn vị"
+    timeout: 15000
+- tapOn: "Hồ sơ đơn vị"
+- extendedWaitUntil:
+    visible: "Thông tin pháp lý"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Mã số thuế \\(MST\\)"
+    timeout: 15000
+- longPressOn: "Mã số thuế \\(MST\\)"
+- runFlow:
+    when:
+      notVisible: "Select all"
+    commands:
+      - tapOn:
+          text: "More options"
+          optional: true
+- tapOn:
+    text: "Select all"
+    optional: true
+- eraseText: 20
+- inputText: "0000000002"
+- hideKeyboard
+- tapOn: "Lưu thay đổi"
+- extendedWaitUntil:
+    visible: "Mã số thuế đã được đơn vị khác sử dụng trên nền tảng."
+    timeout: 15000
+- assertVisible: "Mã số thuế đã được đơn vị khác sử dụng trên nền tảng."
+- assertNotVisible: "Đã lưu hồ sơ đơn vị."
+- takeScreenshot: 01-mst-trung

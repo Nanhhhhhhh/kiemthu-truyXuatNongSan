@@ -1,0 +1,83 @@
+# TC-MB-QL-NK04-23: Nhập dở biểu mẫu Tưới B-11 rồi quay lại màn Nhật ký canh tác thì bỏ dữ liệu chưa lưu (UC_NK_04 AF05).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Nhập hộ"
+    timeout: 20000
+- tapOn: "Nhập hộ"
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 20000
+- tapOn: "Nông hộ"
+- extendedWaitUntil:
+    visible: "Đóng"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Trần Văn Hộ Khác"
+    timeout: 15000
+- tapOn: "Trần Văn Hộ Khác"
+- extendedWaitUntil:
+    visible: "Thửa – vụ"
+    timeout: 15000
+- tapOn: "Thửa – vụ"
+- extendedWaitUntil:
+    visible: "B-11.*"
+    timeout: 15000
+- tapOn: "B-11.*"
+- scrollUntilVisible:
+    element: "Tưới"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Tưới"
+- extendedWaitUntil:
+    visible: "Nhập hộ · Tưới"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Nguồn nước"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Nguồn nước"
+- extendedWaitUntil:
+    visible: "Nước máy"
+    timeout: 10000
+- tapOn: "Nước máy"
+- scrollUntilVisible:
+    element: "Lượng nước.*"
+    centerElement: true
+    timeout: 15000
+- tapOn: "Lượng nước.*"
+- inputText: "99"
+- hideKeyboard
+- takeScreenshot: 01-nhap-do-chua-luu
+- back
+- extendedWaitUntil:
+    visible: "Nhập hộ nhật ký"
+    timeout: 15000
+- back
+- extendedWaitUntil:
+    visible: "Nhật ký canh tác"
+    timeout: 15000
+- repeat:
+    while:
+      notVisible: "HTX nhập hộ"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,19%"
+          end: "15%,19%"
+- tapOn: "HTX nhập hộ"
+- extendedWaitUntil:
+    visible: ".*nhật ký"
+    timeout: 15000
+- assertNotVisible: ".*99.*"
+- takeScreenshot: 02-ve-danh-sach-khong-luu

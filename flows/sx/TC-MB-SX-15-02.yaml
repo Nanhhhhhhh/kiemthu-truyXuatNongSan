@@ -1,0 +1,18 @@
+# TC-MB-SX-15-02: Đơn vị chưa có sản phẩm (HTX B, trước demo-data.mjs) thì hiện câu hướng dẫn thêm sản phẩm.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-b.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/san-pham
+- extendedWaitUntil:
+    visible: "Thêm sản phẩm"
+    timeout: 30000
+- takeScreenshot: 01-danh-sach-rong
+- assertVisible: "Chưa có sản phẩm."

@@ -1,0 +1,27 @@
+# TC-MB-QL-LT07-02: Đồ thị lô sản phẩm A-05 (12 thùng) chỉ hiện 2 thùng đầu kèm "+ 10 thùng khác" (UC_LT_02 AF02).
+# Dự kiến Fail theo đặc tả mobile: app liệt kê toàn bộ 12 thùng, không thu gọn "+ 10 thùng khác".
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-lay-du-lieu
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/dong-goi/${output.loSpA05Id}
+- extendedWaitUntil:
+    visible: "Đồ thị lô"
+    timeout: 25000
+- scrollUntilVisible:
+    element: ".*12 thùng.*"
+    centerElement: true
+    timeout: 15000
+- takeScreenshot: 01-thung-trong-do-thi
+- assertVisible: ".*10.* thùng khác.*"

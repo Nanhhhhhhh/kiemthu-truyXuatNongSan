@@ -1,0 +1,88 @@
+# TC-MB-NT-02-22: mở lại đơn vị đang tạm ngừng (HTX B) -> hiện "Đã mở lại" kèm tên HTX B, về "Đang hoạt động",
+# và admin@htx-b.local đăng nhập lại được.
+# Tiền điều kiện tạm ngừng HTX B và hậu điều kiện an toàn mở lại HTX B qua api.js (VIEC: tam-ngung-htx-b / mo-lai-htx-b).
+appId: host.exp.exponent
+onFlowComplete:
+  - runScript:
+      file: ../_chung/api.js
+      env:
+        VIEC: mo-lai-htx-b
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: tam-ngung-htx-b
+- assertTrue: ${output.htxB == 'SUSPENDED'}
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- repeat:
+    while:
+      notVisible: "Tạm ngừng.*"
+    times: 5
+    commands:
+      - swipe:
+          start: "85%,25%"
+          end: "15%,25%"
+- tapOn: "Tạm ngừng.*"
+- extendedWaitUntil:
+    visible: "HTX B.*"
+    timeout: 20000
+- tapOn: "HTX B.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Mở lại"
+    timeout: 15000
+- takeScreenshot: 01-truoc-mo-lai
+- tapOn: "Mở lại"
+- extendedWaitUntil:
+    visible: "Đã mở lại HTX B.*"
+    timeout: 15000
+- assertVisible: "Đã mở lại.*HTX B.*"
+- takeScreenshot: 02-da-mo-lai
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Đang hoạt động"
+    direction: UP
+    timeout: 10000
+- assertVisible: "Đang hoạt động"
+- takeScreenshot: 03-htx-b-dang-hoat-dong
+# Đăng xuất Quản trị nền tảng (tab Tôi -> Đăng xuất -> xác nhận Đăng xuất) rồi đăng nhập thật admin@htx-b.local
+- tapOn: "Navigate up"
+- extendedWaitUntil:
+    visible: "Tôi"
+    timeout: 15000
+- tapOn: "Tôi"
+- scrollUntilVisible:
+    element: "Đăng xuất"
+    timeout: 10000
+- tapOn: "Đăng xuất"
+- extendedWaitUntil:
+    visible: "Bạn muốn đăng xuất khỏi ứng dụng.*"
+    timeout: 10000
+- tapOn: "Đăng xuất"
+- extendedWaitUntil:
+    visible: "Biết rõ nông sản.*|Chọn vai trò.*"
+    timeout: 20000
+- openLink: exp://127.0.0.1:${METRO}/--/dang-nhap
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- tapOn: "email@don-vi.vn"
+- inputText: "admin@htx-b.local"
+- hideKeyboard
+- tapOn: "Mật khẩu"
+- inputText: "Admin@123"
+- hideKeyboard
+- tapOn: "Vào bảng điều khiển"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 30000
+- takeScreenshot: 04-admin-htx-b-dang-nhap-duoc

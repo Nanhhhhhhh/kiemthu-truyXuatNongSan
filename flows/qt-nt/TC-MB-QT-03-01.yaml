@@ -1,0 +1,47 @@
+# TC-MB-QT-03-01: danh sách tài khoản chỉ có cán bộ HTX Thí điểm (admin, kythuat, donggoi, chixem),
+# không có nông hộ Hoàng Văn Nông Hộ, không có tài khoản HTX B hay Quản trị nền tảng, không có thao tác xoá.
+# Chạy khi chixem@htx-demo.local đang Hoạt động (trước TC-MB-QT-05-10 hoặc sau khi đã mở khoá lại).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Thêm"
+- scrollUntilVisible:
+    element: "Tài khoản & phân quyền"
+    timeout: 15000
+- tapOn: "Tài khoản & phân quyền"
+- extendedWaitUntil:
+    visible: "Đăng nhập gần nhất.*"
+    timeout: 30000
+- assertVisible: "Tài khoản & phân quyền"
+- assertVisible: "Đăng nhập gần nhất.*"
+- assertVisible: "Hoạt động"
+- takeScreenshot: 01-danh-sach-tren
+- scrollUntilVisible:
+    element: ".*donggoi@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*donggoi.*"
+- scrollUntilVisible:
+    element: ".*admin@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*admin.*"
+- scrollUntilVisible:
+    element: ".*chixem@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*chixem.*"
+- scrollUntilVisible:
+    element: ".*kythuat@htx-demo.local.*"
+    timeout: 15000
+- assertVisible: ".*kythuat.*"
+- assertNotVisible: ".*Hoàng Văn Nông Hộ.*"
+- assertNotVisible: ".*admin@htx-b.local.*"
+- assertNotVisible: ".*platform@agri.local.*"
+- assertNotVisible: "Xoá"
+- takeScreenshot: 02-danh-sach-duoi

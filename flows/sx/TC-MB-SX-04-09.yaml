@@ -1,0 +1,54 @@
+# TC-MB-SX-04-09: GLN 13 số sai số kiểm tra GS1 thì báo lỗi, không có dấu hợp lệ và không lưu.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/them
+- extendedWaitUntil:
+    visible: "GLN"
+    timeout: 30000
+- tapOn:
+    text: "GLN"
+    index: 1
+- inputText: "8938500000011"
+- hideKeyboard
+- tapOn:
+    text: "Địa chỉ"
+    index: 1
+- hideKeyboard
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Lưu"
+    timeout: 15000
+- tapOn: "Lưu"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- swipe:
+    start: "2%,15%"
+    end: "2%,85%"
+- extendedWaitUntil:
+    visible: "GLN không hợp lệ.*"
+    timeout: 15000
+- takeScreenshot: 01-loi-gln-sai-so-kiem-tra
+- assertVisible: "GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1."
+- assertNotVisible: "✓ Số kiểm tra hợp lệ"
+- assertNotVisible: "Đã lưu vùng / cơ sở."

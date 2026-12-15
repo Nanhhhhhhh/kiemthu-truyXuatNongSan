@@ -1,0 +1,1915 @@
+khu: QL
+ten_khu: Quản lý – nhật ký, lô, tem
+owner: Hoàng Nam
+ghi_chu: 'Ca dự phòng: bị loại khỏi vòng 1 bởi automation/rut_gon.py (đích phủ đã có ca khác). Không đẩy Zephyr. Ca gộp ''Bỏ'' giữ bản gốc ở đây.'
+cases:
+- ma: TC-MB-QL-TQ01-02
+  ten: Biểu đồ lượt quét theo tuần hiện 8 tuần, tuần không có lượt hiện 0
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR04
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Demo đã rải lượt quét trong 4 tuần gần đây.
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn tới khối "Lượt quét theo tuần".
+  mong_doi: Khối "Lượt quét theo tuần" hiện đúng 8 tuần gần nhất tới tuần hiện tại, nhãn tuần dạng "T<số tuần>"; các tuần trước khi rải lượt quét hiện giá trị 0, không bị bỏ.
+  ghi_chu: Đặc tả mobile vẽ thanh ngang, nhãn tuần do backend trả (cần đối chiếu dạng T<số tuần>).
+- ma: TC-MB-QL-TQ01-03
+  ten: Lượt quét theo tỉnh hiện bản đồ nhiệt và dòng Tập trung tối đa 3 tỉnh
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR05
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Demo đã tạo lượt quét có tỉnh/thành ở nhiều tỉnh.
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn tới khối lượt quét theo tỉnh/thành.
+  mong_doi: Hiện bản đồ nhiệt lượt quét theo tỉnh/thành; dòng "Tập trung:" liệt kê tối đa 3 tỉnh nhiều lượt nhất.
+  ghi_chu: Đặc tả mobile ghi bản đồ nhiệt thay bằng danh sách thanh ngang tối đa 10 tỉnh → dự kiến Fail
+- ma: TC-MB-QL-TQ01-04
+  ten: Danh sách Cần xử lý hiện 4 loại việc đúng thứ tự và nội dung
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR06
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Demo có nhật ký chờ duyệt (A-04, B-11, S-01), thửa B-11 đang cách ly, thửa A-06 sẵn sàng, cảnh báo tem quét bất thường đang mở.
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn tới khối "Cần xử lý".
+  mong_doi: 'Khối "Cần xử lý" hiện theo thứ tự: Chờ duyệt (số nhật ký, số nông hộ), Đang cách ly (Thửa B-11, ngày được thu hoạch), Cảnh báo tem (serial, số lượt, số tỉnh, khoảng thời gian), Sẵn sàng (số đủ thời gian cách ly). Loại không có việc thì ẩn.'
+  ghi_chu: Mã nguồn mobile ((tabs)/index.tsx:236-278) xếp Cảnh báo tem, Nhật ký chờ duyệt, Đang cách ly, Sẵn sàng (khác thứ tự SRS); Sẵn sàng đếm theo thửa → dự kiến Fail
+- ma: TC-MB-QL-TQ01-05
+  ten: Tỷ lệ hộ ghi đủ nhật ký hiện phần trăm, màu theo mục tiêu 80%
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR07
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX).
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn tới khối "Tỷ lệ hộ ghi đủ nhật ký".
+  mong_doi: Hiện tỷ lệ = số hộ ghi đủ / tổng số hộ có thửa trong vụ, làm tròn số nguyên phần trăm; thanh xanh khi ≥ 80%, vàng khi < 80%; có "Mục tiêu 80%" và số hộ ghi đủ / chưa đủ.
+- ma: TC-MB-QL-TQ01-06
+  ten: Ô chọn vụ mặc định vụ đang diễn ra, đổi vụ thì tải lại số liệu
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đơn vị có nhiều vụ, trong đó một vụ đang chạy.
+  buoc:
+  - Mở tab "Tổng quan", đọc ô chọn vụ.
+  - Mở ô chọn vụ, xem thứ tự danh sách.
+  - Chọn một vụ khác.
+  mong_doi: Ô chọn vụ mặc định là vụ đang diễn ra (hậu tố " (đang chạy)"); danh sách mới nhất trước; chọn vụ khác thì cả màn tải lại số liệu theo vụ đó.
+- ma: TC-MB-QL-TQ01-07
+  ten: Dòng phụ hiện độ mới số liệu cập nhật bao lâu trước
+  uc: UC_CK_05
+  muc:
+  - MF01
+  - BR08
+  man:
+  - MB-QL-TQ01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX).
+  buoc:
+  - Mở tab "Tổng quan".
+  - Đọc dòng phụ dưới tên đơn vị.
+  - Đợi 2 phút, kéo xuống để tải lại.
+  mong_doi: Dòng phụ hiện tên vụ và "cập nhật vừa xong" / "cập nhật N phút trước" theo thời điểm tính số liệu; sau khi tải lại thì cập nhật lại.
+- ma: TC-MB-QL-TQ01-11
+  ten: Thẻ Cảnh báo tem nghi giả có liên kết Điều tra ngay
+  uc: UC_CK_05
+  muc:
+  - AF01
+  - BR03
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Có ít nhất một cảnh báo tem đang mở.
+  buoc:
+  - Mở tab "Tổng quan".
+  - Tìm liên kết "Điều tra ngay →" trên thẻ "Cảnh báo tem nghi giả" và bấm.
+  mong_doi: Thẻ có "Điều tra ngay →"; bấm mở danh sách cảnh báo tem của đơn vị.
+  ghi_chu: Đặc tả mobile ghi thẻ cảnh báo không có liên kết "Điều tra ngay →" → dự kiến Fail
+- ma: TC-MB-QL-TQ01-18
+  ten: Quản trị nền tảng không xem được Tổng quan của HTX
+  uc: UC_CK_05
+  muc:
+  - EX02
+  man:
+  - MB-QL-TQ01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Mở deep link /quan-ly.
+  mong_doi: Không hiện số liệu Tổng quan của đơn vị nào; báo "Bạn không có quyền thực hiện thao tác này." (hoặc không vào được khu Quản lý).
+  ghi_chu: EX02 chưa đối chiếu trên mobile.
+- ma: TC-MB-QL-TQ01-20
+  ten: Mất mạng khi tải số liệu thì báo lỗi kèm Thử lại
+  uc: UC_CK_05
+  muc:
+  - EX05
+  man:
+  - MB-QL-TQ01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đang ở tab "Tổng quan".
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Kéo xuống để tải lại.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Khối không tải được hiện "Không tải được số liệu. Vui lòng thử lại." kèm "Thử lại"; bấm "Thử lại" khi có mạng thì số liệu hiện lại.
+  ghi_chu: 'Mất mạng toàn phần: đặc tả mobile có thể hiện câu chung "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." khi đã có dữ liệu cũ.'
+- ma: TC-MB-QL-TQ01-21
+  ten: Không có việc cần xử lý thì hiện trạng thái rỗng
+  uc: UC_CK_05
+  muc:
+  - EX06
+  man:
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. Đăng nhập admin@htx-b.local (Quản trị HTX B). CSDL vừa seed, chưa chạy demo-data. Kiểm trước trên web: HTX B không có nhật ký chờ duyệt, thửa đang cách ly/sẵn sàng, cảnh báo tem mở.'
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn tới khối "Cần xử lý".
+  mong_doi: Khối "Cần xử lý" hiện "Không có việc cần xử lý."
+- ma: TC-MB-QL-TQ01-23
+  ten: Chỉ xem không thấy nút thao tác nào trừ Xuất Excel
+  uc: UC_CK_05
+  muc:
+  - BR01
+  man:
+  - MB-QL-TQ01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập chixem@htx-demo.local (Chỉ xem).
+  buoc:
+  - Mở tab "Tổng quan".
+  - Cuộn hết màn, tìm nút/thẻ chạm được.
+  mong_doi: Số liệu hiện đủ; chỉ có nút "Xuất Excel"; không có "Điều tra", thẻ Nhật ký chờ duyệt và Sẵn sàng không chạm được.
+- ma: TC-MB-QL-TQ01-24
+  ten: Cán bộ đóng gói không thấy Điều tra, không mở được nhật ký chờ duyệt
+  uc: UC_CK_05
+  muc:
+  - BR01
+  man:
+  - MB-QL-TQ01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở tab "Tổng quan".
+  - Tìm nút "Điều tra" ở mục cảnh báo tem.
+  - Chạm thẻ Nhật ký chờ duyệt.
+  - Chạm thẻ "Sẵn sàng".
+  mong_doi: Không có nút "Điều tra"; chạm thẻ chờ duyệt không mở màn nào; chạm "Sẵn sàng" mở màn "Tạo lô thu hoạch".
+- ma: TC-MB-QL-NK01-02
+  ten: Mục HTX nhập hộ kết hợp lọc Phun thuốc chỉ hiện phun do HTX nhập
+  uc: UC_NK_03
+  muc:
+  - MF01
+  - BR01
+  - BR03
+  man:
+  - MB-QL-NK01
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Có nhật ký nhập hộ ở nhiều trạng thái (demo nhập hộ B-11, A-05, A-06, S-01).
+  buoc:
+  - Mở tab "Nhật ký".
+  - Chọn mục "HTX nhập hộ".
+  - Ở ô "Loại sự kiện" chọn "Phun thuốc".
+  mong_doi: Chỉ hiện nhật ký Phun thuốc có nguồn HTX nhập hộ, ở mọi trạng thái (Chờ duyệt, Đã duyệt); dòng "<N> nhật ký" khớp số dòng.
+- ma: TC-MB-QL-NK01-06
+  ten: Cán bộ đóng gói mở tab Nhật ký bị chặn không hiện dữ liệu
+  uc: UC_NK_03
+  muc:
+  - EX06
+  man:
+  - MB-QL-NK01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở tab "Nhật ký" (deep link /quan-ly/nhat-ky).
+  mong_doi: Không hiện nhật ký nào; báo "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi câu "Bạn không có quyền truy cập trang này." → dự kiến Fail
+- ma: TC-MB-QL-NK01-08
+  ten: Cuộn cuối danh sách tải thêm nhật ký không trùng dòng
+  uc: UC_NK_03
+  muc:
+  - MF01
+  man:
+  - MB-QL-NK01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Mục "Đã duyệt" có hơn 20 nhật ký (demo duyệt phần lớn nhật ký).
+  buoc:
+  - Mở tab "Nhật ký", chọn mục "Đã duyệt".
+  - Cuộn tới cuối danh sách, đợi tải thêm.
+  - Ghi lại các dòng đã hiện.
+  mong_doi: Lần đầu hiện 20 dòng; cuộn cuối tải thêm dòng tiếp theo; không có dòng trùng; tổng số dòng khớp dòng "<N> nhật ký".
+- ma: TC-MB-QL-NK02-01
+  ten: Duyệt nhật ký chờ duyệt có xác nhận, cập nhật số đếm
+  uc: UC_NK_03
+  muc:
+  - MF01
+  - BR06
+  man:
+  - MB-QL-NK02
+  - MB-QL-NK01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Nhật ký Bón phân · Thửa A-04 (nông hộ tự ghi) đang Chờ duyệt. Ghi lại số ở mục Chờ duyệt.
+  buoc:
+  - Mở tab "Nhật ký", mục "Chờ duyệt".
+  - Chạm dòng Bón phân · Thửa A-04.
+  - Bấm "Duyệt", ở hộp xác nhận bấm "Duyệt".
+  - Quay lại danh sách.
+  mong_doi: Báo "Đã duyệt nhật ký."; chi tiết đổi nhãn "Đã duyệt", có "Người duyệt" = tên cán bộ · thời điểm; nhật ký rời mục Chờ duyệt, số Chờ duyệt giảm 1. Dữ liệu nhật ký không đổi.
+- ma: TC-MB-QL-NK02-02
+  ten: Chi tiết nhật ký phun nhập hộ hiện nguồn, vị trí ảnh, ngày được thu hoạch
+  uc: UC_NK_03
+  muc:
+  - MF01
+  - BR04
+  - BR05
+  man:
+  - MB-QL-NK02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Nhật ký Phun thuốc · Thửa B-11 (HTX nhập hộ, không ảnh) đang Chờ duyệt.
+  buoc:
+  - Mở tab "Nhật ký", mục "Chờ duyệt".
+  - Chạm dòng Phun thuốc · Thửa B-11.
+  mong_doi: Chi tiết hiện "Nguồn" = HTX nhập hộ kèm người nhập, "Lý do nhập hộ", thuốc, liều, "Mã kiểm chứng" rút gọn, "Ngày được thu hoạch" của thửa (tính cả lần phun chờ duyệt); "Vị trí ảnh" = "Không có".
+  ghi_chu: 'Đặc tả mobile: không có dòng cảnh báo ngày được thu hoạch dạng MH01 mục 24, chỉ có trường "Ngày được thu hoạch" nếu backend trả.'
+- ma: TC-MB-QL-NK02-04
+  ten: Lý do yêu cầu bổ sung 4 ký tự bị từ chối
+  uc: UC_NK_03
+  muc:
+  - EX03
+  - BR07
+  man:
+  - MB-QL-NK02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Nhật ký Tưới · Thửa S-01 đang Chờ duyệt, hộp "Yêu cầu bổ sung" đang mở.
+  du_lieu: 'Lý do: abcd (cũng thử 6 dấu cách: bỏ khoảng trắng còn 0 ký tự)'
+  buoc:
+  - Nhập lý do 4 ký tự.
+  - Bấm "Gửi yêu cầu".
+  mong_doi: Báo "Vui lòng nhập lý do (tối thiểu 5 ký tự)."; hộp giữ mở; nhật ký vẫn "Chờ duyệt".
+- ma: TC-MB-QL-NK02-05
+  ten: Lý do yêu cầu bổ sung đúng 5 ký tự được nhận
+  uc: UC_NK_03
+  muc:
+  - MF02
+  - BR07
+  man:
+  - MB-QL-NK02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Nhật ký Phun thuốc · Thửa B-11 đang Chờ duyệt.
+  du_lieu: 'Lý do: Mờ ảnh'
+  buoc:
+  - Mở chi tiết, bấm "Yêu cầu bổ sung".
+  - Nhập lý do 5 ký tự, bấm "Gửi yêu cầu".
+  mong_doi: Gửi được; báo "Đã gửi yêu cầu bổ sung cho nông hộ."; nhãn "Cần bổ sung".
+- ma: TC-MB-QL-NK02-06
+  ten: Lý do yêu cầu bổ sung không quá 500 ký tự
+  uc: UC_NK_03
+  muc:
+  - BR07
+  man:
+  - MB-QL-NK02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Một nhật ký Chờ duyệt, hộp "Yêu cầu bổ sung" đang mở.
+  du_lieu: 'Lý do: chuỗi ''a'' x 501'
+  buoc:
+  - Dán chuỗi 501 ký tự vào ô lý do.
+  - Đếm ký tự trong ô, bấm "Gửi yêu cầu".
+  mong_doi: Ô chỉ nhận tối đa 500 ký tự (hoặc báo lỗi độ dài); lý do lưu tối đa 500 ký tự, nông hộ thấy nguyên văn.
+- ma: TC-MB-QL-NK02-10
+  ten: Điều chỉnh ngày phun xem trước ngày được thu hoạch mới
+  uc: UC_NK_03
+  muc:
+  - MF03
+  - BR09
+  man:
+  - MB-QL-NK02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Nhật ký Phun thuốc · Thửa A-06 Đã duyệt (thuốc cách ly 14 ngày, 18 ngày trước).
+  buoc:
+  - Mở chi tiết nhật ký Phun thuốc · Thửa A-06.
+  - Bấm "Điều chỉnh", chọn trường ngày phun.
+  - Nhập ngày mới lùi về 10 ngày trước (yyyy-mm-dd), chưa lưu.
+  mong_doi: Trước khi lưu, hộp hiện xem trước ngày được thu hoạch mới của thửa A-06 (ngày phun mới + 14 ngày).
+  ghi_chu: Đặc tả mobile ghi chưa làm xem trước ngày được thu hoạch (MH03 mục 5) → dự kiến Fail
+- ma: TC-MB-QL-NK02-12
+  ten: Giá trị mới trùng giá trị hiện tại bị từ chối
+  uc: UC_NK_03
+  muc:
+  - EX05
+  man:
+  - MB-QL-NK02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Hộp "Điều chỉnh nhật ký" của Bón phân · Thửa A-03 đang mở, giá trị hiện tại 35.
+  du_lieu: 'Giá trị mới: 35; Lý do: Kiểm tra trùng giá trị'
+  buoc:
+  - Chọn trường lượng phân, nhập 35.
+  - Nhập lý do hợp lệ, bấm "Lưu điều chỉnh".
+  mong_doi: Báo "Giá trị mới trùng giá trị hiện tại."; không lưu.
+- ma: TC-MB-QL-NK02-13
+  ten: Giá trị số mới bằng 0 hoặc âm bị từ chối
+  uc: UC_NK_03
+  muc:
+  - EX05
+  man:
+  - MB-QL-NK02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Hộp "Điều chỉnh nhật ký" của Bón phân · Thửa A-03 đang mở.
+  du_lieu: 'Giá trị mới: 0 rồi -1; Lý do: Kiểm tra biên số'
+  buoc:
+  - Chọn trường lượng phân, nhập 0, nhập lý do hợp lệ, bấm "Lưu điều chỉnh".
+  - Đổi giá trị thành -1, bấm lại.
+  mong_doi: Cả hai lần báo "Giá trị mới không hợp lệ."; không lưu.
+- ma: TC-MB-QL-NK02-15
+  ten: Giá trị viết khác nhưng bằng giá trị hiện tại vẫn bị coi là trùng
+  uc: UC_NK_03
+  muc:
+  - EX05
+  man:
+  - MB-QL-NK02
+  cau_hoi_mo:
+  - CH-QL-05
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Nhật ký Bón phân · Thửa A-03, lượng hiện tại 35.
+  du_lieu: 'Giá trị mới: 35,0 (thử thêm 35.00)'
+  buoc:
+  - Bấm "Điều chỉnh", chọn trường lượng phân.
+  - Nhập 35,0 và lý do hợp lệ, bấm "Lưu điều chỉnh".
+  mong_doi: Báo "Giá trị mới trùng giá trị hiện tại."; không tạo sự kiện điều chỉnh.
+  ghi_chu: Đặc tả mobile so trùng bằng chuỗi thô ("1.50" khác "1.5") nên có thể lưu được điều chỉnh vô nghĩa.
+- ma: TC-MB-QL-NK02-16
+  ten: Hủy hộp điều chỉnh rồi mở lại không còn dữ liệu cũ
+  uc: UC_NK_03
+  muc:
+  - AF03
+  man:
+  - MB-QL-NK02
+  cau_hoi_mo:
+  - CH-QL-05
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Nhật ký Bón phân · Thửa A-03 Đã duyệt.
+  buoc:
+  - Bấm "Điều chỉnh", nhập giá trị 50 và lý do.
+  - Bấm "Hủy".
+  - Bấm lại "Điều chỉnh".
+  mong_doi: Hộp đóng, không lưu điều chỉnh; mở lại thì ô giá trị mới và lý do trống, trường mặc định là trường đầu.
+- ma: TC-MB-QL-NK02-19
+  ten: Đóng yêu cầu Báo HTX kiểm tra kèm kết quả
+  uc: UC_NK_03
+  muc:
+  - MF04
+  - BR11
+  man:
+  - MB-QL-NK02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Nông hộ đã báo HTX kiểm tra lần phun của Thửa A-04 (demo).
+  du_lieu: 'Kết quả: Đã gọi nông hộ, ngày phun ghi đúng.'
+  buoc:
+  - Mở chi tiết nhật ký Phun thuốc · Thửa A-04.
+  - Đọc khối yêu cầu kiểm tra.
+  - Bấm nút đóng yêu cầu, nhập kết quả, bấm xác nhận.
+  mong_doi: Chi tiết hiện nhãn "Nông hộ báo sai ngày phun" và thời điểm báo; có nút "Đóng yêu cầu"; đóng xong yêu cầu chuyển Đã xử lý, ngày được thu hoạch không đổi.
+  ghi_chu: Đặc tả mobile ghi banner "Nông hộ báo HTX kiểm tra lúc …" và nút "Đóng yêu cầu kiểm tra" (khác nhãn SRS) → dự kiến Fail
+- ma: TC-MB-QL-NK02-21
+  ten: Lỗi tải chi tiết nhật ký báo lỗi kèm Thử lại
+  uc: UC_NK_03
+  muc:
+  - EX01
+  man:
+  - MB-QL-NK02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đang ở tab "Nhật ký", danh sách đã tải.
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Chạm một dòng nhật ký.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng bấm "Thử lại" thì chi tiết hiện đủ.
+  ghi_chu: Đặc tả mobile ghi câu lỗi lấy từ mạng/backend → dự kiến Fail
+- ma: TC-MB-QL-NK02-22
+  ten: Không xem được nhật ký của đơn vị khác qua đường dẫn
+  uc: UC_NK_03
+  muc:
+  - EX06
+  man:
+  - MB-QL-NK02
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đã lấy id một nhật ký của HTX B (qua web bằng admin@htx-b.local).
+  du_lieu: id nhật ký HTX B
+  buoc:
+  - Mở deep link /quan-ly/nhat-ky/<id nhật ký HTX B>.
+  mong_doi: Không hiện dữ liệu nhật ký của HTX B; báo lỗi kèm "Thử lại", không có nút xử lý.
+- ma: TC-MB-QL-NK02-23
+  ten: Người chỉ có quyền nhập hộ xem được chi tiết nhưng không có khối Xử lý
+  uc: UC_NK_03
+  muc:
+  - EX06
+  man:
+  - MB-QL-NK02
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Trên web đã tạo vai trò tùy chỉnh chỉ có quyền nhat_ky.nhap_ho và gán cho một tài khoản mới; đăng nhập tài khoản đó trên app.
+  buoc:
+  - Mở deep link /quan-ly/nhat-ky.
+  - Chạm một nhật ký Chờ duyệt.
+  mong_doi: Xem được chi tiết; không có "Duyệt", "Yêu cầu bổ sung", "Điều chỉnh" và nút đóng yêu cầu kiểm tra.
+  ghi_chu: Cần tạo vai trò tùy chỉnh trên web nên chạy tay.
+- ma: TC-MB-QL-NK03-03
+  ten: Đổi nông hộ sau khi chọn thửa thì xóa thửa và khối công việc
+  uc: UC_NK_04
+  muc:
+  - BR01
+  man:
+  - MB-QL-NK03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật).
+  buoc:
+  - Mở /quan-ly/nhap-ho, chọn Trần Văn Hộ Khác, chọn thửa B-11.
+  - Đổi sang nông hộ khác.
+  mong_doi: Thửa đã chọn bị bỏ, khối "Công việc" biến mất cho tới khi chọn thửa của nông hộ mới.
+- ma: TC-MB-QL-NK03-04
+  ten: Không thấy nông hộ của đơn vị khác trong danh sách nhập hộ
+  uc: UC_NK_04
+  muc:
+  - BR01
+  man:
+  - MB-QL-NK03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Biết tên một nông hộ của HTX B (xem trên web bằng admin@htx-b.local).
+  buoc:
+  - Mở /quan-ly/nhap-ho.
+  - Mở ô "Nông hộ", tìm tên nông hộ HTX B.
+  mong_doi: Không có nông hộ nào của HTX B trong danh sách.
+- ma: TC-MB-QL-NK03-06
+  ten: Cán bộ đóng gói mở màn nhập hộ bị chặn
+  uc: UC_NK_04
+  muc:
+  - EX10
+  man:
+  - MB-QL-NK03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở deep link /quan-ly/nhap-ho.
+  mong_doi: Không hiện danh sách nông hộ; báo "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile dùng RequirePermission với câu "Bạn không có quyền truy cập trang này." → dự kiến Fail
+- ma: TC-MB-QL-NK04-01
+  ten: Nhập hộ phun thuốc lưu thành nhật ký Chờ duyệt nguồn HTX nhập hộ
+  uc: UC_NK_04
+  muc:
+  - MF01
+  - BR09
+  man:
+  - MB-QL-NK04
+  - MB-QL-NK03
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đang ở màn Nhập hộ, đã chọn Trần Văn Hộ Khác, thửa B-11.
+  du_lieu: 'Liều lượng: 25 ml/bình 16 lít; Lượng nước: 16'
+  buoc:
+  - Chạm thẻ công việc Phun thuốc.
+  - Chọn thuốc cách ly 7 ngày, nhập liều lượng, lượng nước; giữ ngày giờ mặc định; giữ lý do nhập hộ mặc định.
+  - Tích cam kết "Tôi xác nhận thông tin được nông hộ cung cấp và chịu trách nhiệm về nội dung nhập hộ".
+  - Bấm "Lưu".
+  mong_doi: Báo "Đã lưu nhật ký nhập hộ. Chờ duyệt."; về màn Nhật ký canh tác, mục "HTX nhập hộ"; nhật ký mới ở trạng thái Chờ duyệt, nguồn HTX nhập hộ, ghi người nhập và nhập thay cho Trần Văn Hộ Khác.
+  ghi_chu: Đặc tả mobile ghi lưu xong quay về màn chọn nhập hộ, không về Nhật ký mục HTX nhập hộ → dự kiến Fail
+- ma: TC-MB-QL-NK04-02
+  ten: Khung Sự kiện sẽ được ghi hiện người nhập và nhập thay cho
+  uc: UC_NK_04
+  muc:
+  - MF01
+  man:
+  - MB-QL-NK04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đã chọn Trần Văn Hộ Khác, thửa B-11, công việc Phun thuốc.
+  buoc:
+  - Đọc thẻ tóm tắt đầu màn biểu mẫu.
+  mong_doi: Khung "Sự kiện sẽ được ghi" có dòng "Người nhập" (tên cán bộ kỹ thuật) và "Nhập thay cho" (Trần Văn Hộ Khác).
+  ghi_chu: Đặc tả mobile ghi chưa làm "Người nhập", "Nhập thay cho" (MH01 mục 19, 20) → dự kiến Fail
+- ma: TC-MB-QL-NK04-03
+  ten: Dòng ngày bị chặn tính theo thuốc đang nhập
+  uc: UC_NK_04
+  muc:
+  - MF01
+  - BR05
+  man:
+  - MB-QL-NK04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Thửa S-01 (Phạm Thị Mai) chưa có lần phun nào trong vụ. Đang ở biểu mẫu Phun thuốc của S-01.
+  buoc:
+  - Chọn thuốc cách ly 7 ngày.
+  - Giữ ngày thực hiện hôm nay.
+  - Đọc banner dưới khối thông tin.
+  mong_doi: 'Hiện banner ngày bị chặn dạng "Sau khi lưu: thửa" S-01 bị chặn thu hoạch đến (hôm nay + 7), kèm ngày phun + 7 ngày cách ly.'
+- ma: TC-MB-QL-NK04-04
+  ten: Ngày bị chặn lấy ngày hết cách ly muộn nhất, không phải lần phun gần nhất
+  uc: UC_NK_04
+  muc:
+  - BR05
+  man:
+  - MB-QL-NK04
+  loai: Boundary
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Thửa B-11 đã có lần phun thuốc cách ly 21 ngày cách đây 6 ngày (chờ duyệt). Đang ở biểu mẫu Phun thuốc của B-11.
+  buoc:
+  - Chọn thuốc cách ly 3 ngày, ngày thực hiện hôm nay.
+  - Đọc banner ngày bị chặn.
+  mong_doi: Ngày bị chặn là (hôm nay − 6 + 21) = hôm nay + 15, không phải hôm nay + 3; banner có "(theo lần phun trước có ngày hết cách ly muộn hơn)".
+  ghi_chu: Theo BR-C01 (ví dụ chuẩn ngày 1 thuốc 21 ngày, ngày 10 thuốc 3 ngày → thu hoạch từ ngày 22). Lần phun chờ duyệt vẫn tính (BR-C04).
+- ma: TC-MB-QL-NK04-07
+  ten: Bấm Lưu hai lần nhanh chỉ tạo một nhật ký
+  uc: UC_NK_04
+  muc:
+  - BR12
+  man:
+  - MB-QL-NK04
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Biểu mẫu Tưới thửa B-11 đã nhập đủ, đã tích cam kết. Bật giả lập mạng chậm của emulator (Network: EDGE).'
+  buoc:
+  - Bấm "Lưu" hai lần liên tiếp thật nhanh.
+  - Mở tab "Nhật ký", mục "HTX nhập hộ".
+  mong_doi: Nút khóa trong lúc lưu; chỉ có đúng một nhật ký Tưới mới của thửa B-11.
+  ghi_chu: Cần chỉnh tốc độ mạng emulator nên chạy tay.
+- ma: TC-MB-QL-NK04-14
+  ten: Ngày thực hiện không có thật bị báo không hợp lệ
+  uc: UC_NK_04
+  muc:
+  - EX04
+  man:
+  - MB-QL-NK04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đang ở biểu mẫu Tưới thửa B-11, đã nhập đủ trường.
+  du_lieu: 'Ngày: 31/02/2026'
+  buoc:
+  - Nhập ngày 31/02/2026.
+  - Tích cam kết, bấm "Lưu".
+  mong_doi: Báo "Ngày giờ thực hiện không hợp lệ."; không lưu.
+  ghi_chu: Đặc tả mobile ghi ngày sai định dạng báo "Vui lòng nhập ngày giờ thực hiện." → dự kiến Fail
+- ma: TC-MB-QL-NK04-15
+  ten: Giờ thực hiện 24:00 bị báo không hợp lệ
+  uc: UC_NK_04
+  muc:
+  - EX04
+  man:
+  - MB-QL-NK04
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đang ở biểu mẫu Tưới thửa B-11, đã nhập đủ trường.
+  du_lieu: 'Giờ: 24:00'
+  buoc:
+  - Nhập giờ 24:00.
+  - Tích cam kết, bấm "Lưu".
+  mong_doi: Báo "Ngày giờ thực hiện không hợp lệ."; không lưu.
+  ghi_chu: Đặc tả mobile báo "Vui lòng nhập ngày giờ thực hiện." cho giờ sai → dự kiến Fail
+- ma: TC-MB-QL-NK04-16
+  ten: Ngày giờ mặc định và giới hạn theo đồng hồ máy chủ (ngày demo)
+  uc: UC_NK_04
+  muc:
+  - BR04
+  man:
+  - MB-QL-NK04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đồng hồ demo (NFR08) đặt lùi 10 ngày so với ngày thật của emulator.
+  buoc:
+  - Mở biểu mẫu Tưới thửa B-11.
+  - Đọc ngày giờ mặc định.
+  - Nhập ngày thật của emulator (tương lai so với máy chủ), bấm "Lưu".
+  mong_doi: Ngày mặc định là ngày demo của máy chủ; lưu ngày thật của điện thoại bị báo "Ngày giờ thực hiện không được sau thời điểm hiện tại."
+- ma: TC-MB-QL-NK04-18
+  ten: Trường số bằng 0 bị từ chối
+  uc: UC_NK_04
+  muc:
+  - EX05
+  man:
+  - MB-QL-NK04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đang ở biểu mẫu Tưới thửa B-11.
+  du_lieu: 'Lượng nước: 0 (thử thêm -1, 0,5 phải được nhận)'
+  buoc:
+  - Nhập lượng nước 0, các trường khác hợp lệ, tích cam kết.
+  - Bấm "Lưu".
+  mong_doi: Báo theo mẫu "[Tên trường] phải là số lớn hơn 0." cho trường lượng nước; không lưu.
+- ma: TC-MB-QL-NK04-19
+  ten: Ảnh thứ 6 hoặc ảnh quá 10 MB bị từ chối, giữ ảnh đã thêm
+  uc: UC_NK_04
+  muc:
+  - EX06
+  man:
+  - MB-QL-NK04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Thư viện ảnh emulator có 6 ảnh JPG nhỏ và 1 ảnh JPG 12 MB (adb push). Đang ở biểu mẫu Tưới thửa B-11.
+  buoc:
+  - Bấm "Chọn ảnh", thêm lần lượt 5 ảnh nhỏ.
+  - Thêm ảnh thứ 6.
+  - Bỏ 1 ảnh, thêm ảnh 12 MB.
+  mong_doi: Ảnh thứ 6 và ảnh 12 MB bị từ chối với câu "Ảnh phải là JPG hoặc PNG, tối đa 10 MB, không quá 5 ảnh."; 5 ảnh hợp lệ đã thêm vẫn giữ.
+  ghi_chu: Chọn ảnh từ thư viện là hộp thoại hệ thống nên chạy tay.
+- ma: TC-MB-QL-NK04-22
+  ten: Lỗi tải biểu mẫu báo lỗi kèm Thử lại
+  uc: UC_NK_04
+  muc:
+  - EX09
+  man:
+  - MB-QL-NK04
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đã chọn Trần Văn Hộ Khác, thửa B-11 ở màn Nhập hộ.
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Chạm thẻ công việc Tưới.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng thì biểu mẫu hiện.
+  ghi_chu: Đặc tả mobile hiện câu lỗi từ http khi mất mạng → dự kiến Fail
+- ma: TC-MB-QL-LT01-01
+  ten: Quản trị HTX thấy đủ 4 mục, lô thu hoạch có nhãn trạng thái và cảnh báo
+  uc: UC_LT_01
+  muc:
+  - MH01
+  - BR06
+  man:
+  - MB-QL-LT01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Lô thu hoạch 300 kg của thửa A-05 đang bị cảnh báo cách ly: Quản trị HTX đã điều chỉnh ngày phun của nhật ký Phun thuốc · Thửa A-05 lùi về 35 ngày trước (thuốc cách ly 7 ngày) như TC-MB-QL-NK02-17.'
+  buoc:
+  - Mở tab "Lô & tem" (deep link /quan-ly/lo).
+  - Đọc thanh mục và danh sách mục "Lô thu hoạch".
+  mong_doi: Có 4 mục "Lô thu hoạch", "Lô sản phẩm", "Đợt tem", "Cảnh báo"; mỗi lô có mã, thửa, kg, ngày thu hoạch, nhãn trạng thái ("Đã đóng gói", "Đã tách", "Đã hủy"...); lô A-05 300 kg có nhãn đỏ "Cảnh báo cách ly".
+- ma: TC-MB-QL-LT01-02
+  ten: Cán bộ kỹ thuật chỉ thấy 2 mục lô
+  uc: UC_LT_01
+  muc:
+  - MH01
+  man:
+  - MB-QL-LT01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật).
+  buoc:
+  - Mở tab "Lô & tem".
+  - Đọc thanh mục.
+  mong_doi: Chỉ có "Lô thu hoạch", "Lô sản phẩm"; không có "Đợt tem", "Cảnh báo".
+- ma: TC-MB-QL-LT01-03
+  ten: Cán bộ đóng gói thấy mục lô và Đợt tem, không thấy Cảnh báo
+  uc: UC_LT_03
+  muc:
+  - MH01
+  man:
+  - MB-QL-LT01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở tab "Lô & tem".
+  - Đọc thanh mục.
+  mong_doi: Có "Lô thu hoạch", "Lô sản phẩm", "Đợt tem"; không có "Cảnh báo".
+- ma: TC-MB-QL-LT01-05
+  ten: Thẻ vòng đời tem đếm cộng dồn theo bước
+  uc: UC_LT_03
+  muc:
+  - BR11
+  man:
+  - MB-QL-LT01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Demo có đợt theo lô 1.800 tem đã kích hoạt, đợt SSCC 60 tem đã kích hoạt, đợt serial 40 tem đã gán lô, đợt 10 tem đã thu hồi, đợt 20 tem đã tạo.
+  buoc:
+  - Mở tab "Lô & tem", mục "Đợt tem".
+  - Đọc 4 thẻ vòng đời.
+  - Cộng số tem các đợt theo trạng thái ở danh sách.
+  mong_doi: '"Đã tạo" = tổng mọi tem đã tạo; "Đã kích hoạt" = số tem đã qua kích hoạt (gồm cả đã gán lô); "Đã gán lô" = số tem đã gán; "Đã thu hồi" = số tem bị thu hồi; số định dạng Việt Nam.'
+- ma: TC-MB-QL-LT01-07
+  ten: Chưa có lô thu hoạch thì hiện câu rỗng có hướng dẫn
+  uc: UC_LT_01
+  muc:
+  - MH01
+  man:
+  - MB-QL-LT01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Chưa chạy demo-data (đơn vị chưa có lô).
+  buoc:
+  - Mở tab "Lô & tem", mục "Lô thu hoạch".
+  mong_doi: Hiện "Chưa có lô thu hoạch." kèm hướng dẫn chọn thửa Sẵn sàng để tạo lô.
+  ghi_chu: Đặc tả mobile ghi câu rỗng ngắn "Chưa có lô thu hoạch", thiếu hướng dẫn → dự kiến Fail
+- ma: TC-MB-QL-LT01-08
+  ten: Lỗi tải danh sách lô báo lỗi kèm Thử lại
+  uc: UC_LT_01
+  muc:
+  - EX07
+  man:
+  - MB-QL-LT01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Mở tab "Lô & tem".
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng bấm "Thử lại" thì danh sách hiện.
+  ghi_chu: 'Đặc tả mobile hiện câu lỗi từ http (mất mạng: câu "Không kết nối được máy chủ…") → dự kiến Fail'
+- ma: TC-MB-QL-LT01-09
+  ten: Lối tắt Tem QR ở tab Thêm mở đúng mục Đợt tem
+  uc: UC_LT_03
+  muc:
+  - MH01
+  man:
+  - MB-QL-LT01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đang ở tab "Lô & tem", mục "Lô thu hoạch".
+  buoc:
+  - Mở tab "Thêm".
+  - Chạm "Tem QR".
+  mong_doi: Tab "Lô & tem" mở mục "Đợt tem" với 4 thẻ vòng đời.
+- ma: TC-MB-QL-LT02-02
+  ten: Thẻ thửa hiện Đang cách ly và Sẵn sàng đúng nội dung
+  uc: UC_LT_01
+  muc:
+  - MH01
+  - BR01
+  man:
+  - MB-QL-LT02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Thửa B-11 phun thuốc cách ly 21 ngày cách đây 6 ngày; thửa A-06 phun thuốc cách ly 14 ngày cách đây 18 ngày.
+  buoc:
+  - Mở deep link /quan-ly/lo/tao.
+  - Đọc thẻ Thửa B-11 và Thửa A-06.
+  mong_doi: 'Thẻ B-11: nhãn "Đang cách ly", lần phun quyết định, cách ly 21 ngày, còn 15 ngày, thu hoạch từ (hôm nay + 15). Thẻ A-06: nhãn "Sẵn sàng", phun gần nhất dd/mm · đã đủ cách ly.'
+  ghi_chu: SRS hiện thẻ thửa ở màn Lô thu hoạch; mobile chỉ ở màn tạo lô (đối chiếu Một phần).
+- ma: TC-MB-QL-LT02-03
+  ten: Thửa còn cách ly chặn tạo lô, có tiêu đề và nội dung chặn, nút khóa
+  uc: UC_LT_01
+  muc:
+  - EX01
+  - BR02
+  - BR03
+  man:
+  - MB-QL-LT02
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Thửa B-11 đang cách ly do lần phun đang chờ duyệt (thuốc cách ly 21 ngày, 6 ngày trước).
+  du_lieu: 'Sản lượng (kg): 300'
+  buoc:
+  - Mở /quan-ly/lo/tao, chạm thẻ Thửa B-11.
+  - Giữ ngày thu hoạch hôm nay, nhập sản lượng 300.
+  - Đọc khối báo chặn và nút "Tạo lô".
+  mong_doi: Hiện tiêu đề "Không thể tạo lô — đang trong thời gian cách ly" và nội dung theo mẫu "Phun [tên thuốc] ngày dd/mm + N ngày cách ly → được thu hoạch từ dd/mm/yyyy." (N = 21, ngày = hôm nay + 15); nút "Tạo lô" bị khóa.
+  ghi_chu: Đặc tả mobile ghi không có tiêu đề EX01 và nút "Tạo lô" không khóa → dự kiến Fail
+- ma: TC-MB-QL-LT02-05
+  ten: Một ngày trước ngày được thu hoạch vẫn bị chặn (đồng hồ demo)
+  uc: UC_LT_01
+  muc:
+  - BR02
+  - EX01
+  man:
+  - MB-QL-LT02
+  loai: Boundary
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Ngày demo D0 là ngày chạy demo-data. Đặt đồng hồ demo (NFR08) = D0 + 14. Thửa B-11 được thu hoạch từ D0 + 15.
+  buoc:
+  - Mở /quan-ly/lo/tao, chạm thẻ Thửa B-11.
+  - Giữ ngày thu hoạch mặc định, nhập sản lượng 100.
+  - Bấm "Tạo lô".
+  mong_doi: Thẻ B-11 vẫn "Đang cách ly", còn 1 ngày; không tạo được lô.
+- ma: TC-MB-QL-LT02-06
+  ten: Đúng ngày được thu hoạch thì tạo lô được (đồng hồ demo)
+  uc: UC_LT_01
+  muc:
+  - BR02
+  - MF01
+  man:
+  - MB-QL-LT02
+  loai: Boundary
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Đặt đồng hồ demo (NFR08) = D0 + 15 (ngày được thu hoạch của B-11).
+  buoc:
+  - Mở /quan-ly/lo/tao, chạm thẻ Thửa B-11.
+  - Giữ ngày thu hoạch mặc định (D0 + 15), nhập sản lượng 100.
+  - Bấm "Tạo lô".
+  mong_doi: Thẻ B-11 nhãn "Sẵn sàng"; tạo được lô Thửa B-11 · 100 kg, không cần ghi đè.
+  ghi_chu: 'Ngày phun là ngày 0 (BR-C01, TBD-C01): phun D0−6, cách ly 21 ngày → được thu hoạch từ D0+15.'
+- ma: TC-MB-QL-LT02-07
+  ten: Quản trị HTX thấy khối ghi đè có nút Ghi đè và tạo lô
+  uc: UC_LT_01
+  muc:
+  - AF01
+  man:
+  - MB-QL-LT02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Thửa B-11 đang cách ly.
+  buoc:
+  - Mở /quan-ly/lo/tao, chạm thẻ Thửa B-11, nhập sản lượng 200.
+  - Đọc phần dưới khối báo chặn.
+  mong_doi: Hiện khối "Ghi đè (chỉ quản trị HTX)" có ô "Lý do ghi đè" và nút "Ghi đè và tạo lô"; nút "Tạo lô" bị khóa.
+  ghi_chu: Đặc tả mobile ghi ghi đè bằng ô tích "Ghi đè chặn thu hoạch (Quản trị HTX)" + nút "Tạo lô" chung → dự kiến Fail
+- ma: TC-MB-QL-LT02-11
+  ten: Ngày thu hoạch không có thật bị từ chối
+  uc: UC_LT_01
+  muc:
+  - EX02
+  man:
+  - MB-QL-LT02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Ngày thu hoạch: 31/02/2026'
+  buoc:
+  - Mở /quan-ly/lo/tao, chọn Thửa A-06, nhập sản lượng 300.
+  - Nhập ngày thu hoạch 31/02/2026, bấm "Tạo lô".
+  mong_doi: Báo "Ngày thu hoạch không hợp lệ." dưới ô ngày; giữ thửa và sản lượng; không tạo lô.
+- ma: TC-MB-QL-LT02-12
+  ten: Ngày thu hoạch sau hôm nay bị từ chối
+  uc: UC_LT_01
+  muc:
+  - EX02
+  man:
+  - MB-QL-LT02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Ngày thu hoạch: hôm nay + 1'
+  buoc:
+  - Mở /quan-ly/lo/tao, chọn Thửa A-06, nhập sản lượng 300.
+  - Nhập ngày thu hoạch ngày mai, bấm "Tạo lô".
+  mong_doi: Báo "Ngày thu hoạch không hợp lệ."; không tạo lô.
+- ma: TC-MB-QL-LT02-13
+  ten: Sản lượng bằng 0 bị từ chối
+  uc: UC_LT_01
+  muc:
+  - EX02
+  man:
+  - MB-QL-LT02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Sản lượng: 0 rồi 0,01'
+  buoc:
+  - Mở /quan-ly/lo/tao, chọn Thửa A-06.
+  - Nhập sản lượng 0, bấm "Tạo lô".
+  - Đổi sản lượng thành 0,01, bấm "Tạo lô".
+  mong_doi: Lần đầu báo "Sản lượng phải lớn hơn 0.", không tạo lô; với 0,01 tạo được lô 0,01 kg.
+- ma: TC-MB-QL-LT02-17
+  ten: Mất mạng khi tạo lô báo lỗi lưu, không tạo lô dở dang
+  uc: UC_LT_01
+  muc:
+  - EX07
+  man:
+  - MB-QL-LT02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở /quan-ly/lo/tao, chọn Thửa A-06, nhập sản lượng 300.
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable), bấm "Tạo lô".
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), tải lại danh sách lô.
+  mong_doi: Báo "Không lưu được lô. Vui lòng thử lại."; dữ liệu trên form giữ nguyên; không có lô nào được tạo.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http ("Không kết nối được máy chủ…") ở banner đỏ → dự kiến Fail
+- ma: TC-MB-QL-LT02-18
+  ten: Lỗi tải danh sách thửa báo lỗi kèm Thử lại
+  uc: UC_LT_01
+  muc:
+  - EX07
+  man:
+  - MB-QL-LT02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Mở /quan-ly/lo/tao.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng thì thẻ thửa hiện.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http khi mất mạng → dự kiến Fail
+- ma: TC-MB-QL-LT03-03
+  ten: Quản trị HTX hủy lô chưa tách, chưa đóng gói
+  uc: UC_LT_01
+  muc:
+  - MF02
+  - BR08
+  man:
+  - MB-QL-LT03
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đã tạo lô thu hoạch thửa A-06 (Sẵn sàng) ngày hôm nay, 500 kg, như TC-MB-QL-LT02-01.
+  buoc:
+  - Mở chi tiết lô A-06 500 kg.
+  - Bấm "Hủy lô", đọc câu xác nhận, bấm "Hủy lô".
+  mong_doi: Câu xác nhận theo SRS (lô đã hủy không dùng được để đóng gói, phát hành tem); sau khi hủy báo "Đã hủy lô.", lô có nhãn "Đã hủy", không còn ở màn đóng gói.
+  ghi_chu: Đặc tả mobile ghi câu xác nhận "…không dùng để tách, gộp, đóng gói." khác SRS → dự kiến Fail
+- ma: TC-MB-QL-LT03-05
+  ten: Cán bộ kỹ thuật không thấy Gỡ cảnh báo và Hủy lô
+  uc: UC_LT_01
+  muc:
+  - BR07
+  - BR08
+  man:
+  - MB-QL-LT03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Lô thu hoạch 300 kg của thửa A-05 đang bị cảnh báo cách ly: Quản trị HTX đã điều chỉnh ngày phun của nhật ký Phun thuốc · Thửa A-05 lùi về 35 ngày trước (thuốc cách ly 7 ngày) như TC-MB-QL-NK02-17.'
+  buoc:
+  - Mở tab "Lô & tem", chạm lô A-05 300 kg.
+  mong_doi: Xem được thông tin lô và khối cảnh báo; không có nút "Gỡ cảnh báo", "Hủy lô".
+- ma: TC-MB-QL-LT03-06
+  ten: Gửi thẳng yêu cầu gỡ cảnh báo bằng phiên Cán bộ kỹ thuật bị từ chối
+  uc: UC_LT_01
+  muc:
+  - EX04
+  man:
+  - MB-QL-LT03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Lô thu hoạch 300 kg của thửa A-05 đang bị cảnh báo cách ly: Quản trị HTX đã điều chỉnh ngày phun của nhật ký Phun thuốc · Thửa A-05 lùi về 35 ngày trước (thuốc cách ly 7 ngày) như TC-MB-QL-NK02-17. Có cookie phiên của kythuat@htx-demo.local và id lô.'
+  buoc:
+  - Gửi POST /api/lot/lots/<id>/release với reason có nội dung (curl kèm cookie, X-XSRF-TOKEN).
+  - Mở chi tiết lô trên app bằng Quản trị HTX.
+  mong_doi: Backend từ chối với "Bạn không có quyền thực hiện thao tác này."; lô vẫn bị cảnh báo.
+  ghi_chu: Gửi trực tiếp API ngoài app nên chạy tay.
+- ma: TC-MB-QL-LT04-01
+  ten: Màn đóng gói hiện nhãn đủ cách ly, còn cách ly, cảnh báo cách ly
+  uc: UC_LT_02
+  muc:
+  - MH01
+  - BR04
+  - BR05
+  man:
+  - MB-QL-LT04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô thu hoạch 300 kg của thửa A-05 đang bị cảnh báo cách ly: Quản trị HTX đã điều chỉnh ngày phun của nhật ký Phun thuốc · Thửa A-05 lùi về 35 ngày trước (thuốc cách ly 7 ngày) như TC-MB-QL-NK02-17. Lô B-11 250 kg tạo bằng ghi đè (demo) còn cách ly. Đã tạo lô thu hoạch thửa A-06 (Sẵn sàng) ngày hôm nay, 500 kg, như TC-MB-QL-LT02-01.'
+  buoc:
+  - Mở deep link /quan-ly/dong-goi.
+  - Đọc nhãn từng lô.
+  mong_doi: Lô A-06 nhãn "Đủ cách ly"; lô B-11 nhãn "Còn cách ly N ngày" (N = 15); lô A-05 300 kg nhãn "Cảnh báo cách ly"; lô đã tách, đã đóng gói, đã hủy không xuất hiện.
+- ma: TC-MB-QL-LT04-02
+  ten: Bấm Tách trên một lô mở màn Tách lô với lô chọn sẵn
+  uc: UC_LT_02
+  muc:
+  - MF01
+  man:
+  - MB-QL-LT04
+  - MB-QL-LT05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg chưa đóng gói, không bị cảnh báo.
+  buoc:
+  - Mở /quan-ly/dong-goi.
+  - Bấm "Tách" ở dòng lô A-05 300 kg.
+  mong_doi: Mở màn "Tách lô", ô "Lô thu hoạch" chọn sẵn lô A-05, hiện khối lượng lô cha 300 kg.
+- ma: TC-MB-QL-LT05-04
+  ten: Lô con bằng 0 bị từ chối
+  uc: UC_LT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QL-LT05
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg chưa đóng gói.
+  du_lieu: 'Lô con 1: 0; Lô con 2: 300'
+  buoc:
+  - Mở màn Tách lô cho lô A-05 300 kg.
+  - Nhập Lô con 1 = 0, Lô con 2 = 300, bấm "Tách lô".
+  mong_doi: Báo "Khối lượng lô con phải lớn hơn 0."; không tách.
+- ma: TC-MB-QL-LT05-05
+  ten: Tách lô với khối lượng thập phân dấu phẩy
+  uc: UC_LT_02
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QL-LT05
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg chưa đóng gói.
+  du_lieu: 'Lô con 1: 150,5; Lô con 2: 149,5'
+  buoc:
+  - Mở màn Tách lô cho lô A-05 300 kg.
+  - Nhập Lô con 1 = 150,5, Lô con 2 = 149,5, bấm "Tách lô".
+  mong_doi: Tách được; hai lô con 150,5 kg và 149,5 kg.
+- ma: TC-MB-QL-LT05-08
+  ten: Mất mạng khi bấm Tách lô thì báo lỗi lưu, không có lô con dở dang
+  uc: UC_LT_02
+  muc:
+  - EX08
+  man:
+  - MB-QL-LT05
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg chưa đóng gói.
+  buoc:
+  - Mở màn Tách lô cho lô A-05 300 kg, nhập 180 + 120.
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable), bấm "Tách lô".
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), mở lại màn đóng gói.
+  mong_doi: Báo "Không lưu được. Vui lòng thử lại."; lô A-05 300 kg vẫn chưa tách, không có lô con nào.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http ở banner đỏ → dự kiến Fail
+- ma: TC-MB-QL-LT05-09
+  ten: Vai trò Chỉ xem không vào được màn Tách lô
+  uc: UC_LT_02
+  muc:
+  - EX07
+  man:
+  - MB-QL-LT05
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập chixem@htx-demo.local (Chỉ xem).
+  buoc:
+  - Mở deep link /quan-ly/dong-goi/tach.
+  mong_doi: Không hiện danh sách lô, không thao tác được; báo "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile dùng câu "Bạn không có quyền truy cập trang này." → dự kiến Fail
+- ma: TC-MB-QL-LT06-03
+  ten: Lô còn cách ly hiện số ngày và không tích được
+  uc: UC_LT_02
+  muc:
+  - BR04
+  man:
+  - MB-QL-LT06
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô B-11 250 kg tạo bằng ghi đè (demo), thửa B-11 còn cách ly 15 ngày.
+  buoc:
+  - Mở /quan-ly/dong-goi/goi.
+  - Chạm ô tích của lô B-11 250 kg.
+  mong_doi: Lô B-11 hiện "Còn cách ly N ngày" (N = 15), chữ mờ, không tích được.
+- ma: TC-MB-QL-LT06-04
+  ten: Lô tạo bằng ghi đè chọn được khi tới ngày được thu hoạch (đồng hồ demo)
+  uc: UC_LT_02
+  muc:
+  - BR04
+  man:
+  - MB-QL-LT06
+  loai: Boundary
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô B-11 250 kg tạo bằng ghi đè. Đặt đồng hồ demo (NFR08) = D0 + 15 (ngày được thu hoạch của B-11).
+  buoc:
+  - Mở /quan-ly/dong-goi/goi.
+  - Tích lô B-11 250 kg.
+  mong_doi: Lô B-11 nhãn "Đủ cách ly", tích được (D0 + 14 thì vẫn còn cách ly 1 ngày).
+- ma: TC-MB-QL-LT06-05
+  ten: Lô có cờ cảnh báo cách ly không tích được để đóng gói
+  uc: UC_LT_02
+  muc:
+  - BR05
+  man:
+  - MB-QL-LT06
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô thu hoạch 300 kg của thửa A-05 đang bị cảnh báo cách ly: Quản trị HTX đã điều chỉnh ngày phun của nhật ký Phun thuốc · Thửa A-05 lùi về 35 ngày trước (thuốc cách ly 7 ngày) như TC-MB-QL-NK02-17.'
+  buoc:
+  - Mở /quan-ly/dong-goi/goi.
+  - Chạm ô tích của lô A-05 300 kg.
+  mong_doi: Lô A-05 hiện nhãn "Cảnh báo cách ly", không tích được.
+- ma: TC-MB-QL-LT06-06
+  ten: Không chọn lô nguồn thì không đóng gói
+  uc: UC_LT_02
+  muc:
+  - EX03
+  man:
+  - MB-QL-LT06
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở /quan-ly/dong-goi/goi.
+  - Không tích lô nào; chọn sản phẩm, cơ sở, nhập 1 thùng × 10.
+  - Bấm "Đóng gói".
+  mong_doi: Báo "Vui lòng chọn ít nhất một lô thu hoạch nguồn."; không đóng gói.
+  ghi_chu: 'Đặc tả mobile: nút "Đóng gói" không khóa khi chưa chọn lô (SRS khóa nút).'
+- ma: TC-MB-QL-LT06-09
+  ten: Thiếu cơ sở đóng gói thì báo dưới trường
+  uc: UC_LT_02
+  muc:
+  - EX04
+  man:
+  - MB-QL-LT06
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg đủ cách ly.
+  buoc:
+  - Mở /quan-ly/dong-goi/goi, tích lô A-05, chọn sản phẩm.
+  - Không chọn cơ sở; 3 thùng × 100.
+  - Bấm "Đóng gói".
+  mong_doi: Báo "Vui lòng chọn cơ sở đóng gói."; không đóng gói.
+- ma: TC-MB-QL-LT06-10
+  ten: Số thùng 0 hoặc không nguyên bị từ chối
+  uc: UC_LT_02
+  muc:
+  - EX04
+  - BR07
+  man:
+  - MB-QL-LT06
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg đủ cách ly.
+  du_lieu: 'Số thùng: 0 rồi 1,5'
+  buoc:
+  - Mở /quan-ly/dong-goi/goi, tích lô A-05, chọn sản phẩm, cơ sở, Số đơn vị / thùng 100.
+  - Nhập Số thùng 0, bấm "Đóng gói".
+  - Đổi Số thùng thành 1,5, bấm lại.
+  mong_doi: Cả hai lần báo "Số thùng phải là số nguyên lớn hơn 0."; không đóng gói.
+- ma: TC-MB-QL-LT06-11
+  ten: Số đơn vị mỗi thùng bằng 0 bị từ chối
+  uc: UC_LT_02
+  muc:
+  - EX04
+  - BR07
+  man:
+  - MB-QL-LT06
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg đủ cách ly.
+  du_lieu: 'Số đơn vị / thùng: 0'
+  buoc:
+  - Mở /quan-ly/dong-goi/goi, tích lô A-05, chọn sản phẩm, cơ sở, Số thùng 3.
+  - Nhập Số đơn vị / thùng 0, bấm "Đóng gói".
+  mong_doi: Báo "Số đơn vị / thùng phải là số nguyên lớn hơn 0."; không đóng gói.
+- ma: TC-MB-QL-LT06-12
+  ten: Sản phẩm có GTIN sai thì không đóng gói
+  uc: UC_LT_02
+  muc:
+  - EX04
+  - BR06
+  man:
+  - MB-QL-LT06
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Đã sửa trực tiếp CSDL bản cô lập cho một sản phẩm của HTX Thí điểm có GTIN sai số kiểm tra. Lô A-05 300 kg đủ cách ly.
+  buoc:
+  - Mở /quan-ly/dong-goi/goi, tích lô A-05.
+  - Chọn sản phẩm có GTIN sai, chọn cơ sở, 3 thùng × 100.
+  - Bấm "Đóng gói".
+  mong_doi: Báo "Mã GTIN/GLN không hợp lệ, kiểm tra lại ở danh mục."; không đóng gói, không sinh SSCC.
+  ghi_chu: 'Danh mục chặn GTIN sai khi khai báo nên phải sửa CSDL để tạo dữ liệu: chạy tay.'
+- ma: TC-MB-QL-LT06-15
+  ten: Lỗi tải danh sách khi mở màn đóng gói báo lỗi kèm Thử lại
+  uc: UC_LT_02
+  muc:
+  - EX08
+  man:
+  - MB-QL-LT06
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Mở /quan-ly/dong-goi/goi.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng thì cả 3 danh sách (lô, sản phẩm, cơ sở) tải lại.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http khi mất mạng → dự kiến Fail
+- ma: TC-MB-QL-LT06-16
+  ten: Mất mạng khi bấm Đóng gói thì không sinh lô sản phẩm hay SSCC lẻ
+  uc: UC_LT_02
+  muc:
+  - EX08
+  man:
+  - MB-QL-LT06
+  loai: Network
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô A-05 300 kg đủ cách ly.
+  buoc:
+  - Mở /quan-ly/dong-goi/goi, tích lô A-05, chọn sản phẩm, cơ sở, 3 thùng × 100.
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable), bấm "Đóng gói".
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), mở mục "Lô sản phẩm"; kiểm bảng SSCC trong CSDL.
+  mong_doi: Báo "Không lưu được. Vui lòng thử lại."; không có lô sản phẩm mới, không có SSCC lẻ; lô A-05 vẫn chờ đóng gói.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http ở banner đỏ → dự kiến Fail
+- ma: TC-MB-QL-LT07-03
+  ten: Lô sản phẩm chưa phát hành tem ghi rõ chưa có tem
+  uc: UC_LT_02
+  muc:
+  - BR09
+  man:
+  - MB-QL-LT07
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Vừa đóng gói lô sản phẩm mới như TC-MB-QL-LT06-02, chưa tạo đợt tem.
+  buoc:
+  - Mở mục "Lô sản phẩm", chạm lô vừa đóng gói.
+  mong_doi: Thẻ đầu ghi "Chưa phát hành tem"; không có số tem.
+- ma: TC-MB-QL-LT07-04
+  ten: Lỗi tải đồ thị lô báo lỗi kèm Thử lại
+  uc: UC_LT_02
+  muc:
+  - EX08
+  man:
+  - MB-QL-LT07
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở mục "Lô sản phẩm".
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable), chạm một lô sản phẩm.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại"; có mạng thì đồ thị hiện.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http khi mất mạng → dự kiến Fail
+- ma: TC-MB-QL-LT08-02
+  ten: Loại SSCC tự điền số lượng bằng số thùng của lô, không sửa được
+  uc: UC_LT_03
+  muc:
+  - AF01
+  - BR01
+  man:
+  - MB-QL-LT08
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô sản phẩm A-05 có 12 thùng (demo).
+  buoc:
+  - Mở /quan-ly/tem/tao.
+  - Chọn loại "SSCC (00) · thùng".
+  - Chọn lô 12 thùng.
+  - Thử sửa ô Số lượng.
+  mong_doi: Ô sản phẩm ẩn; Số lượng tự điền 12, không sửa được; danh sách lô chỉ gồm lô đã có thùng SSCC.
+- ma: TC-MB-QL-LT08-04
+  ten: Tạo đợt GTIN + lô cần sản phẩm và lô sản phẩm
+  uc: UC_LT_03
+  muc:
+  - MF01
+  - BR01
+  man:
+  - MB-QL-LT08
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Lô sản phẩm A-05 không bị cảnh báo.
+  du_lieu: 'Số lượng: 100'
+  buoc:
+  - Mở /quan-ly/tem/tao, chọn loại "GTIN + lô (01 + 10)".
+  - Chọn sản phẩm Bưởi da xanh, lô A-05, Số lượng 100.
+  - Bấm "Tạo đợt tem".
+  mong_doi: Tạo được đợt 100 tem loại GTIN + lô gắn lô A-05, trạng thái "Đã tạo".
+- ma: TC-MB-QL-LT08-06
+  ten: GTIN + lô thiếu lô sản phẩm thì không tạo đợt
+  uc: UC_LT_03
+  muc:
+  - EX01
+  man:
+  - MB-QL-LT08
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở /quan-ly/tem/tao, chọn loại "GTIN + lô (01 + 10)".
+  - Chọn sản phẩm, không chọn lô, Số lượng 10, bấm "Tạo đợt tem".
+  mong_doi: Báo "Vui lòng chọn lô sản phẩm."; không tạo đợt.
+- ma: TC-MB-QL-LT08-07
+  ten: Số lượng 0 hoặc không nguyên bị từ chối
+  uc: UC_LT_03
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QL-LT08
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Số lượng: 0; 1,5; abc'
+  buoc:
+  - Mở /quan-ly/tem/tao, loại GTIN + serial, chọn sản phẩm.
+  - Nhập Số lượng 0, bấm "Tạo đợt tem".
+  - Đổi thành 1,5 rồi abc, bấm lại.
+  mong_doi: Mỗi lần báo "Số lượng phải là số nguyên lớn hơn 0."; không tạo đợt.
+- ma: TC-MB-QL-LT08-08
+  ten: Số lượng vượt giới hạn mỗi đợt bị từ chối
+  uc: UC_LT_03
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QL-LT08
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Số lượng: 5001'
+  buoc:
+  - Mở /quan-ly/tem/tao, loại GTIN + serial, chọn sản phẩm.
+  - Nhập Số lượng 5001, bấm "Tạo đợt tem".
+  mong_doi: 'Không tạo đợt; báo lỗi số lượng (SRS EX02: "Số lượng phải là số nguyên lớn hơn 0.").'
+  ghi_chu: Giới hạn tối đa là TBD04. Đặc tả mobile chặn 5.000 với câu riêng "Số lượng tối đa 5.000 tem mỗi đợt." (khác câu SRS, cần chốt).
+- ma: TC-MB-QL-LT08-09
+  ten: Số lượng đúng 5.000 tem tạo được
+  uc: UC_LT_03
+  muc:
+  - BR02
+  man:
+  - MB-QL-LT08
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  du_lieu: 'Số lượng: 5000'
+  buoc:
+  - Mở /quan-ly/tem/tao, loại GTIN + serial, chọn sản phẩm.
+  - Nhập Số lượng 5000, bấm "Tạo đợt tem".
+  mong_doi: Tạo được đợt 5.000 tem, trạng thái "Đã tạo".
+  ghi_chu: Mốc 5.000 theo giới hạn mobile (TBD04 chưa chốt).
+- ma: TC-MB-QL-LT08-10
+  ten: Lô bị cảnh báo cách ly không có trong danh sách chọn lô
+  uc: UC_LT_03
+  muc:
+  - BR07
+  - BR05
+  man:
+  - MB-QL-LT08
+  loai: Negative
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói). Một lô sản phẩm có cờ cảnh báo cách ly (lô nguồn bị gắn cờ sau khi đóng gói, như TC-MB-QL-LT09-03).
+  buoc:
+  - Mở /quan-ly/tem/tao, chọn loại "GTIN + lô (01 + 10)", chọn sản phẩm.
+  - Mở ô "Lô sản phẩm".
+  mong_doi: Lô sản phẩm bị cảnh báo không có trong danh sách.
+- ma: TC-MB-QL-LT09-02
+  ten: Gán lô cho đợt đã kích hoạt có bước xác nhận
+  uc: UC_LT_03
+  muc:
+  - MF02
+  - BR07
+  man:
+  - MB-QL-LT09
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đợt serial 20 tem vừa kích hoạt (TC-MB-QL-LT09-01). Lô sản phẩm A-05 cùng sản phẩm, không bị cảnh báo.
+  buoc:
+  - Mở chi tiết đợt 20 tem.
+  - Ở khung "Gán lô sản phẩm", chọn lô A-05, bấm "Gán lô".
+  - Xác nhận nếu có hộp xác nhận.
+  mong_doi: Có hộp xác nhận trước khi gán; sau đó báo "Đã gán lô cho đợt tem."; nhãn "Đã gán lô", thẻ "Đã gán lô" tăng 20; quét tem mở hành trình lô A-05.
+  ghi_chu: Đặc tả mobile ghi gán lô không có bước xác nhận → dự kiến Fail
+- ma: TC-MB-QL-LT09-08
+  ten: Cán bộ đóng gói không thấy nút thu hồi đợt tem
+  uc: UC_LT_03
+  muc:
+  - BR08
+  man:
+  - MB-QL-LT09
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập donggoi@htx-demo.local (Cán bộ đóng gói).
+  buoc:
+  - Mở mục "Đợt tem", chạm đợt serial 40 tem.
+  mong_doi: Không có nút "Thu hồi đợt tem".
+- ma: TC-MB-QL-LT09-09
+  ten: Gửi thẳng yêu cầu thu hồi bằng phiên Cán bộ đóng gói bị từ chối
+  uc: UC_LT_03
+  muc:
+  - EX07
+  - BR08
+  man:
+  - MB-QL-LT09
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Có cookie phiên donggoi@htx-demo.local, id đợt serial 40 tem.
+  buoc:
+  - Gửi POST /api/label/batches/<id>/revoke với reason có nội dung (curl).
+  mong_doi: Backend từ chối với "Bạn không có quyền thực hiện thao tác này."; đợt vẫn "Đã gán lô".
+  ghi_chu: Gửi trực tiếp API ngoài app nên chạy tay.
+- ma: TC-MB-QL-LT09-10
+  ten: Đợt đã thu hồi không còn nút kích hoạt, gán lô
+  uc: UC_LT_03
+  muc:
+  - BR06
+  - EX08
+  man:
+  - MB-QL-LT09
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đợt in lỗi 10 tem đã thu hồi (demo).
+  buoc:
+  - Mở chi tiết đợt 10 tem "Đã thu hồi".
+  mong_doi: Không có "Kích hoạt tem", "Gán lô", "Thu hồi đợt tem"; vòng đời chỉ đi một chiều.
+- ma: TC-MB-QL-LT09-13
+  ten: Tạo và tải file PDF in tem có tiến trình
+  uc: UC_LT_03
+  muc:
+  - MF04
+  - BR10
+  man:
+  - MB-QL-LT09
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đợt serial 2.000 tem đã tạo (TC-MB-QL-LT08-01).
+  buoc:
+  - Mở chi tiết đợt 2.000 tem.
+  - Bấm "Tạo file PDF in tem", quan sát tiến trình.
+  - Khi xong, bấm "Tải / chia sẻ file PDF", lưu vào Files, mở PDF.
+  mong_doi: Hiện tiến trình phần trăm; xong thì "File PDF đã sẵn sàng."; PDF có 2.000 tem, không có tem đã thu hồi.
+  ghi_chu: Bảng chia sẻ là hộp thoại hệ thống nên chạy tay. Mobile in qua chia sẻ PDF (đối chiếu Một phần).
+- ma: TC-MB-QL-LT09-14
+  ten: QR in trên PDF quét lại ra đúng URL tem
+  uc: UC_LT_03
+  muc:
+  - MF04
+  - BR10
+  man:
+  - MB-QL-LT09
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần máy thật có camera quét tem in thật; emulator không quét được giấy in.
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). File PDF đợt tem đã in ra giấy.
+  buoc:
+  - Dùng điện thoại thật quét QR trên tem in.
+  - So URL với URL ở khối "Xem trước tem".
+  mong_doi: URL quét được trùng URL trong QR của đợt, mở đúng hành trình.
+- ma: TC-MB-QL-LT09-16
+  ten: Tạo PDF lỗi thì báo lỗi và không có file
+  uc: UC_LT_03
+  muc:
+  - EX06
+  man:
+  - MB-QL-LT09
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đã dừng container kho tệp (S3/MinIO) của bản cô lập.
+  buoc:
+  - Mở chi tiết đợt 2.000 tem, bấm "Tạo file PDF in tem".
+  - Đợi tiến trình kết thúc.
+  mong_doi: Hiện "Không tạo được file PDF. Vui lòng thử lại."; không có nút tải file.
+  ghi_chu: Cần dừng dịch vụ kho tệp ngoài app nên chạy tay.
+- ma: TC-MB-QL-LT09-17
+  ten: Mất mạng khi mở chi tiết đợt báo lỗi tải kèm Thử lại
+  uc: UC_LT_03
+  muc:
+  - EX09
+  man:
+  - MB-QL-LT09
+  cau_hoi_mo:
+  - CH-QL-03
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đang ở mục "Đợt tem", danh sách đã tải.
+  buoc:
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable).
+  - Chạm một đợt tem.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu. Vui lòng thử lại." kèm "Thử lại", không báo đợt không tồn tại.
+  ghi_chu: Đặc tả mobile ghi lỗi tải hiện "Không tìm thấy đợt tem." → dự kiến Fail
+- ma: TC-MB-QL-LT10-01
+  ten: Nhập tay URL tem của đơn vị mở kết quả quét quản lý
+  uc: UC_LT_03
+  muc:
+  - BR11
+  - BR03
+  man:
+  - MB-QL-LT10
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đã chép URL trong QR của đợt serial 40 tem (khối Xem trước tem).
+  buoc:
+  - Mở tab "Quét".
+  - Nhập URL vào ô "URL trên tem hoặc GTIN-số lô", bấm "Tra mã".
+  mong_doi: 'Mở màn kết quả: Sản phẩm, GTIN, Số serial (21), Chữ ký "Có", nội dung QR; khối đợt tem của sản phẩm có đợt chứa tem; khối vòng đời 4 số khớp thẻ ở mục Đợt tem; không tính lượt quét.'
+- ma: TC-MB-QL-LT10-02
+  ten: Nhập tay mã sai dạng báo lỗi
+  uc: UC_LT_03
+  muc:
+  - BR03
+  man:
+  - MB-QL-LT10
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX).
+  du_lieu: 'Mã: abc123'
+  buoc:
+  - Mở tab "Quét".
+  - Nhập abc123 vào ô nhập mã, bấm "Tra mã".
+  mong_doi: Banner đỏ "Mã không đúng dạng tem GS1 Digital Link:" kèm mã đã nhập; không mở màn nào.
+- ma: TC-MB-QL-LT10-04
+  ten: Vai trò không có quyền tem tra mã thì mở hồ sơ hành trình
+  uc: UC_LT_03
+  muc:
+  - BR11
+  man:
+  - MB-QL-LT10
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập kythuat@htx-demo.local (Cán bộ kỹ thuật). Đã chép URL tem serial của đơn vị.
+  buoc:
+  - Mở tab "Quét".
+  - Nhập URL tem, bấm "Tra mã".
+  mong_doi: Không hiện khối đợt tem, vòng đời; mở thẳng trang hồ sơ hành trình như người mua (tính một lượt quét).
+- ma: TC-MB-QL-LT10-05
+  ten: Quét QR tem in thật bằng camera
+  uc: UC_LT_03
+  muc:
+  - BR03
+  man:
+  - MB-QL-LT10
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần máy thật có camera quét tem in thật; camera emulator không đọc tem giấy.
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Có tem serial in từ PDF đợt tem.
+  buoc:
+  - Mở tab "Quét", cho phép camera.
+  - Đưa tem in vào khung ngắm.
+  mong_doi: Nhận mã, mở màn kết quả quét của tem đơn vị.
+- ma: TC-MB-QL-LT10-06
+  ten: Từ chối quyền camera vẫn nhập mã tay được
+  uc: UC_LT_03
+  muc:
+  - BR03
+  man:
+  - MB-QL-LT10
+  loai: Permission
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Quyền camera của Expo Go chưa cấp.
+  buoc:
+  - Mở tab "Quét", ở hộp thoại hệ thống chọn Từ chối.
+  - Đọc màn.
+  mong_doi: Hiện "Cần quyền dùng camera để quét tem QR. Bạn vẫn có thể nhập mã ở dưới."; ô nhập mã vẫn dùng được.
+  ghi_chu: Hộp thoại quyền hệ thống nên chạy tay.
+- ma: TC-MB-QL-CB01-02
+  ten: Số cảnh báo đang mở khớp thẻ Tổng quan
+  uc: UC_LT_04
+  muc:
+  - BR03
+  man:
+  - MB-QL-CB01
+  - MB-QL-TQ01
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX).
+  buoc:
+  - Mở /quan-ly/canh-bao, đọc dòng "<N> cảnh báo đang mở".
+  - Mở tab "Tổng quan", đọc thẻ "Cảnh báo tem nghi giả".
+  mong_doi: Hai số bằng nhau và bằng số cảnh báo "Mới" + "Đang điều tra" của đơn vị.
+- ma: TC-MB-QL-CB01-03
+  ten: Chạm một cảnh báo mở chi tiết
+  uc: UC_LT_04
+  muc:
+  - MF02
+  man:
+  - MB-QL-CB01
+  - MB-QL-CB02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX).
+  buoc:
+  - Mở /quan-ly/canh-bao.
+  - Chạm cảnh báo serial.
+  mong_doi: 'Mở màn chi tiết cảnh báo: loại cảnh báo, sản phẩm, lô, mã tem, lượt quét, khối "Xử lý".'
+- ma: TC-MB-QL-CB01-05
+  ten: Không có cảnh báo thì hiện câu rỗng
+  uc: UC_LT_04
+  muc:
+  - MH01
+  man:
+  - MB-QL-CB01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Đăng nhập admin@htx-demo.local (Quản trị HTX). Chưa chạy demo-data (không có cảnh báo tem).
+  buoc:
+  - Mở /quan-ly/canh-bao.
+  mong_doi: Hiện "Không có cảnh báo cần xử lý."
+  ghi_chu: Đặc tả mobile ghi câu rỗng "Không có cảnh báo tem" → dự kiến Fail
+- ma: TC-MB-QL-CB02-01
+  ten: Bấm Điều tra chuyển cảnh báo Mới sang Đang điều tra
+  uc: UC_LT_04
+  muc:
+  - MF02
+  - BR04
+  man:
+  - MB-QL-CB02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Cảnh báo serial ở trạng thái "Mới".
+  buoc:
+  - Mở chi tiết cảnh báo serial.
+  - Bấm "Điều tra".
+  mong_doi: Nhãn đổi "Đang điều tra"; nút "Điều tra" biến mất; còn "Bỏ qua", "Thu hồi tem"; số cảnh báo đang mở không đổi.
+- ma: TC-MB-QL-CB02-03
+  ten: Bỏ qua cảnh báo có lý do
+  uc: UC_LT_04
+  muc:
+  - MF02
+  - BR05
+  man:
+  - MB-QL-CB02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Cảnh báo tem theo lô (nhiều tỉnh) đang mở.
+  du_lieu: 'Lý do: Đoàn khách du lịch mua mang đi nhiều tỉnh'
+  buoc:
+  - Mở chi tiết cảnh báo nhiều tỉnh.
+  - Bấm "Bỏ qua", nhập lý do, bấm "Bỏ qua" trong hộp.
+  mong_doi: Báo "Đã bỏ qua cảnh báo."; cảnh báo "Đã bỏ qua", rời danh sách đang mở; số cảnh báo giảm 1.
+- ma: TC-MB-QL-CB02-05
+  ten: Thu hồi tem từ cảnh báo có lý do
+  uc: UC_LT_04
+  muc:
+  - MF02
+  - BR06
+  man:
+  - MB-QL-CB02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Cảnh báo serial (22 lượt) đang mở, gắn một tem của đơn vị.
+  du_lieu: 'Lý do: Quét bất thường 22 lần'
+  buoc:
+  - Mở chi tiết cảnh báo serial.
+  - Bấm "Thu hồi tem", nhập lý do, bấm "Thu hồi".
+  mong_doi: Báo theo mẫu "Đã thu hồi tem [serial]." với serial của tem; cảnh báo "Đã thu hồi", rời danh sách; audit log "Thu hồi tem" đối tượng là serial.
+  ghi_chu: Đặc tả mobile ghi thông báo "Đã thu hồi tem." → dự kiến Fail
+- ma: TC-MB-QL-CB02-06
+  ten: Lý do thu hồi được gợi ý sẵn theo nội dung cảnh báo
+  uc: UC_LT_04
+  muc:
+  - BR06
+  man:
+  - MB-QL-CB02
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Cảnh báo serial đang mở.
+  buoc:
+  - Mở chi tiết cảnh báo serial.
+  - Bấm "Thu hồi tem", đọc ô lý do.
+  mong_doi: Ô lý do điền sẵn gợi ý theo nội dung cảnh báo (dạng "Quét bất thường 46 lần / 3 tỉnh" với số thật).
+  ghi_chu: Đặc tả mobile ghi lý do không điền sẵn, gợi ý chỉ hiện ở banner → dự kiến Fail
+- ma: TC-MB-QL-CB02-13
+  ten: Gửi thẳng yêu cầu bỏ qua cảnh báo bằng phiên Cán bộ kỹ thuật bị từ chối
+  uc: UC_LT_04
+  muc:
+  - EX05
+  man:
+  - MB-QL-CB02
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Có cookie phiên kythuat@htx-demo.local và id cảnh báo đang mở.
+  buoc:
+  - Gửi POST /api/label/alerts/<id>/dismiss với reason có nội dung (curl).
+  mong_doi: Backend từ chối với "Bạn không có quyền thực hiện thao tác này."; cảnh báo không đổi.
+  ghi_chu: Gửi trực tiếp API ngoài app nên chạy tay.
+- ma: TC-MB-QL-CB02-14
+  ten: Mất mạng khi bỏ qua cảnh báo thì báo lỗi lưu, trạng thái không đổi
+  uc: UC_LT_04
+  muc:
+  - EX06
+  man:
+  - MB-QL-CB02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Chi tiết một cảnh báo đang mở trên app.
+  buoc:
+  - Bấm "Bỏ qua", nhập lý do.
+  - Tắt mạng emulator (adb shell svc wifi disable && svc data disable), bấm "Bỏ qua" trong hộp.
+  - Bật lại mạng (adb shell svc wifi enable && svc data enable), kéo để tải lại.
+  mong_doi: Báo "Không lưu được. Vui lòng thử lại."; cảnh báo vẫn ở trạng thái cũ.
+  ghi_chu: Đặc tả mobile hiện câu lỗi http dưới ô lý do → dự kiến Fail
+- ma: TC-MB-QL-CB02-15
+  ten: Chi tiết cảnh báo có bản đồ vị trí các lượt quét
+  uc: UC_LT_04
+  muc:
+  - MH03
+  - BR08
+  man:
+  - MB-QL-CB02
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Cảnh báo tem theo lô (nhiều tỉnh) đang mở.
+  buoc:
+  - Mở chi tiết cảnh báo nhiều tỉnh.
+  - Tìm bản đồ lượt quét trong chi tiết.
+  mong_doi: Chi tiết có bản đồ vị trí lượt quét ở mức tỉnh/thành, vị trí gần đúng.
+  ghi_chu: Đọc bản đồ bằng mắt nên chạy tay. Đặc tả mobile ghi chưa làm bản đồ trong chi tiết (MH03 mục 5) → dự kiến Fail
+- ma: TC-MB-QL-CB03-02
+  ten: Bản đồ khi không có cảnh báo đang mở
+  uc: UC_LT_04
+  muc:
+  - AF02
+  man:
+  - MB-QL-CB03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Đăng nhập admin@htx-demo.local (Quản trị HTX). Chưa chạy demo-data (không có cảnh báo).
+  buoc:
+  - Mở deep link /quan-ly/canh-bao/ban-do.
+  mong_doi: Không vẽ ghim; hiện "Không có cảnh báo đang mở."
+- ma: TC-MB-QL-CB04-01
+  ten: Danh sách báo tem nghi giả hiện báo cáo người mua gửi, mới nhất trước
+  uc: UC_LT_04
+  muc:
+  - MF03
+  - BR07
+  man:
+  - MB-QL-CB04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Demo có báo cáo người mua tại Siêu thị mini Phường 1. Gửi thêm một báo cáo mới từ trang công khai.
+  buoc:
+  - Mở deep link /quan-ly/bao-tem-gia.
+  mong_doi: Báo cáo mới gửi ở đầu danh sách; mỗi dòng có mô tả, mã tem, nơi mua, thời điểm, nguồn mở form, số ảnh; không có thao tác sửa.
+- ma: TC-MB-QL-CB04-02
+  ten: Chưa có báo cáo thì hiện câu rỗng
+  uc: UC_LT_04
+  muc:
+  - MF03
+  man:
+  - MB-QL-CB04
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Đăng nhập admin@htx-demo.local (Quản trị HTX). Chưa chạy demo-data (không có báo cáo).
+  buoc:
+  - Mở /quan-ly/bao-tem-gia.
+  mong_doi: Hiện "Chưa có báo cáo tem nghi giả từ người mua."
+  ghi_chu: Đặc tả mobile ghi câu rỗng "Chưa có báo cáo tem nghi giả" → dự kiến Fail
+- ma: TC-MB-QL-CB05-01
+  ten: Chi tiết báo tem nghi giả hiện đủ trường, chỉ đọc
+  uc: UC_LT_04
+  muc:
+  - MF03
+  - BR07
+  man:
+  - MB-QL-CB05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Đã gửi từ trang công khai một báo cáo có mô tả, nơi mua, tỉnh, số điện thoại 0987654321 cho tem serial đang có cảnh báo.
+  buoc:
+  - Mở /quan-ly/bao-tem-gia, chạm báo cáo vừa gửi.
+  - Bấm "Xem cảnh báo liên quan".
+  mong_doi: Hiện mô tả, mã tem quét được, nơi mua, tỉnh/thành, số điện thoại, nguồn mở form, thời điểm; không có thao tác sửa; "Xem cảnh báo liên quan" mở chi tiết cảnh báo.
+- ma: TC-MB-QL-CB05-03
+  ten: Bấm Gọi mở trình gọi điện với số người báo
+  uc: UC_LT_04
+  muc:
+  - MF03
+  man:
+  - MB-QL-CB05
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: Cần máy thật có SIM để gọi; emulator không có trình gọi điện thật.
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed, đã chạy `scripts/demo-data.mjs`. Đăng nhập admin@htx-demo.local (Quản trị HTX). Báo cáo có số điện thoại 0987654321. Máy thật có SIM.
+  buoc:
+  - Mở chi tiết báo cáo, bấm nút gọi.
+  mong_doi: Mở trình gọi điện điền sẵn 0987654321.

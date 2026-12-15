@@ -1,0 +1,420 @@
+ma: UC_NK_01
+ten: Nông hộ ghi nhật ký canh tác
+nguon: docs/srs/srs.md:2486
+phien_ban_sut: 0f65843
+tom_tat:
+  Đủ: 18
+  Một phần: 3
+man:
+- ma: MB-NH-01
+  ten: Trang chính
+- ma: MB-NH-02
+  ten: Ghi nhật ký
+- ma: MB-NH-03
+  ten: Kiểm tra cách ly trước khi ghi thu hoạch
+- ma: MB-NH-04
+  ten: Nhật ký
+- ma: MB-NH-05
+  ten: Chi tiết nhật ký
+- ma: MB-NH-06
+  ten: Thửa của tôi
+- ma: MB-NH-07
+  ten: Chi tiết vụ
+- ma: MB-NH-08
+  ten: Tôi
+doi_chieu:
+- khu: NH
+  muc_srs: MF01 b1–2 (màn chính, chọn thửa)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-01
+  man_goc: MB-NH-01
+  trang_thai: Đủ
+  ghi_chu: Thêm mục "Việc cần bổ sung"; không có avatar
+  nguon: apps/mobile/docs/doi-chieu-srs.md:116
+- khu: NH
+  muc_srs: MF01 b3–4 (biểu mẫu, chọn thuốc)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Thuốc "hạn chế (hữu cơ)" vẫn chọn được
+  nguon: apps/mobile/docs/doi-chieu-srs.md:117
+- khu: NH
+  muc_srs: MF01 b5 (chụp ảnh, GPS, kiểm thửa)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Chỉ camera; GPS chờ tối đa 20 giây
+  nguon: apps/mobile/docs/doi-chieu-srs.md:118
+- khu: NH
+  muc_srs: MF01 b6 (xem trước ngày thu hoạch)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Offline dùng ngày máy
+  nguon: apps/mobile/docs/doi-chieu-srs.md:119
+- khu: NH
+  muc_srs: MF01 b7–8 (lưu, báo, quay về)
+  ma_muc:
+  - MF01
+  man:
+  - MB-NH-02
+  - MB-NH-01
+  man_goc: MB-NH-02 → MB-NH-01
+  trang_thai: Đủ
+  ghi_chu: Thông báo bằng hộp thoại
+  nguon: apps/mobile/docs/doi-chieu-srs.md:120
+- khu: NH
+  muc_srs: MF02 (bổ sung)
+  ma_muc:
+  - MF02
+  man:
+  - MB-NH-05
+  man_goc: MB-NH-05
+  trang_thai: Một phần
+  ghi_chu: Chỉ thêm ghi chú/ảnh; không sửa trường; cần mạng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:121
+- khu: NH
+  muc_srs: AF01 (ô khác)
+  ma_muc:
+  - AF01
+  man:
+  - MB-NH-01
+  - MB-NH-07
+  - MB-NH-02
+  man_goc: MB-NH-01/07 → MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:122
+- khu: NH
+  muc_srs: AF02 (Thu hoạch → UC_NK_02)
+  ma_muc:
+  - AF02
+  man:
+  - MB-NH-03
+  man_goc: MB-NH-03
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:123
+- khu: NH
+  muc_srs: AF03 (lưu tạm khi mất mạng)
+  ma_muc:
+  - AF03
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02, mục Lưu tạm
+  trang_thai: Đủ
+  ghi_chu: Cần mở màn khi có mạng trước để có biểu mẫu lưu sẵn
+  nguon: apps/mobile/docs/doi-chieu-srs.md:124
+- khu: NH
+  muc_srs: AF04 (tự gửi, giữ giờ gốc)
+  ma_muc:
+  - AF04
+  man: []
+  man_goc: OfflineSync
+  trang_thai: Đủ
+  ghi_chu: Thứ tự theo giờ mở biểu mẫu
+  nguon: apps/mobile/docs/doi-chieu-srs.md:125
+- khu: NH
+  muc_srs: AF05 (thanh điều hướng)
+  ma_muc:
+  - AF05
+  man:
+  - MB-NH-04
+  - MB-NH-06
+  - MB-NH-08
+  man_goc: Tab bar, MB-NH-04/06/08
+  trang_thai: Đủ
+  ghi_chu: TBD03 chốt theo code
+  nguon: apps/mobile/docs/doi-chieu-srs.md:126
+- khu: NH
+  muc_srs: BR11 (ghi một lần)
+  ma_muc:
+  - BR11
+  man: []
+  man_goc: Mục Lưu tạm
+  trang_thai: Đủ
+  ghi_chu: '`clientId` + ràng buộc duy nhất ở máy chủ'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:127
+- khu: NH
+  muc_srs: EX01 (chưa có thửa)
+  ma_muc:
+  - EX01
+  man:
+  - MB-NH-01
+  - MB-NH-04
+  - MB-NH-06
+  man_goc: MB-NH-01/04/06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:128
+- khu: NH
+  muc_srs: EX02 (quy trình thiếu bước)
+  ma_muc:
+  - EX02
+  man:
+  - MB-NH-01
+  - MB-NH-07
+  man_goc: MB-NH-01/07
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:129
+- khu: NH
+  muc_srs: EX03 (không có thuốc được phép)
+  ma_muc:
+  - EX03
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Banner + lỗi trường
+  nguon: apps/mobile/docs/doi-chieu-srs.md:130
+- khu: NH
+  muc_srs: EX04 (không lấy được vị trí)
+  ma_muc:
+  - EX04
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Chữ "ứng dụng" thay "trình duyệt"
+  nguon: apps/mobile/docs/doi-chieu-srs.md:131
+- khu: NH
+  muc_srs: EX05 (ngoài thửa)
+  ma_muc:
+  - EX05
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: 'Offline: kiểm lúc gửi, không báo ngay'
+  nguon: apps/mobile/docs/doi-chieu-srs.md:132
+- khu: NH
+  muc_srs: EX06, EX07 (thiếu trường, số không dương)
+  ma_muc:
+  - EX06
+  - EX07
+  man:
+  - MB-NH-02
+  man_goc: MB-NH-02
+  trang_thai: Đủ
+  ghi_chu: Cuộn tới trường lỗi đầu tiên
+  nguon: apps/mobile/docs/doi-chieu-srs.md:133
+- khu: NH
+  muc_srs: EX08 (lưu tạm bị từ chối)
+  ma_muc:
+  - EX08
+  man:
+  - MB-NH-01
+  man_goc: MB-NH-01 thẻ "Chưa gửi được"
+  trang_thai: Một phần
+  ghi_chu: Không có cách xóa/sửa bản bị từ chối
+  nguon: apps/mobile/docs/doi-chieu-srs.md:134
+- khu: NH
+  muc_srs: EX09 (lỗi tải màn chính)
+  ma_muc:
+  - EX09
+  man:
+  - MB-NH-01
+  man_goc: MB-NH-01
+  trang_thai: Một phần
+  ghi_chu: Thông điệp là lỗi thật, có "Thử lại"; không có khung xương
+  nguon: apps/mobile/docs/doi-chieu-srs.md:135
+- khu: NH
+  muc_srs: EX10 (không phải nông hộ)
+  ma_muc:
+  - EX10
+  man: []
+  man_goc: QuyenNongHo
+  trang_thai: Đủ
+  ghi_chu: Không vào được nhóm route nếu sai vai trò
+  nguon: apps/mobile/docs/doi-chieu-srs.md:136
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Ghi nhật ký phun thuốc
+  nguon: docs/srs/srs.md:2503
+- ma: MF02
+  ten: Bổ sung nhật ký bị yêu cầu bổ sung
+  nguon: docs/srs/srs.md:2516
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Nông hộ chọn ô Gieo trồng, Bón phân, Tưới hoặc Khác
+  Xử lý hệ thống: Mở biểu mẫu của bước tương ứng trong quy trình. Không có dòng ngày được thu hoạch
+  Điểm tiếp tục: MF01 – bước 5
+  nguon: docs/srs/srs.md:2529
+- ma: AF02
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Nông hộ chọn ô "Thu hoạch"
+  Xử lý hệ thống: Chuyển sang UC_NK_02
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:2530
+- ma: AF03
+  Rẽ nhánh từ: MF01 – bước 7
+  Điều kiện / Hành động: Thiết bị mất mạng khi bấm "Lưu nhật ký"
+  Xử lý hệ thống: Lưu tạm nhật ký trên máy, hiện trong "Đã ghi gần đây" với nhãn chờ gửi (TBD02). Tự gửi khi có sóng
+  Điểm tiếp tục: AF04
+  nguon: docs/srs/srs.md:2531
+- ma: AF04
+  Rẽ nhánh từ: AF03
+  Điều kiện / Hành động: Thiết bị có mạng trở lại
+  Xử lý hệ thống: Tự gửi từng nhật ký lưu tạm theo thứ tự ghi; giữ giờ ghi và giờ chụp gốc. Gửi thành công thì đổi sang Chờ duyệt
+  Điểm tiếp tục: MF01 – bước 8 / EX08
+  nguon: docs/srs/srs.md:2532
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện / Hành động: Nông hộ bấm mục trên thanh điều hướng dưới
+  Xử lý hệ thống: Chuyển tới màn tương ứng (TBD03)
+  Điểm tiếp tục: Kết thúc
+  nguon: docs/srs/srs.md:2533
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF01 – bước 1 / BR01
+  Điều kiện phát sinh: Nông hộ chưa được giao thửa có vụ đang canh tác
+  Thông báo: '"Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX."'
+  Xử lý hệ thống: Ẩn 6 ô công việc
+  nguon: docs/srs/srs.md:2616
+  thong_bao_nguyen_van:
+  - Bạn chưa có thửa nào đang canh tác. Hãy liên hệ HTX.
+- ma: EX02
+  Rẽ nhánh từ: MF01 – bước 3 / BR03
+  Điều kiện phát sinh: Quy trình của vụ không có bước tương ứng với ô đã chọn
+  Thông báo: '"Quy trình của vụ này không có bước [tên công việc]. Hãy liên hệ HTX."'
+  Xử lý hệ thống: Không mở biểu mẫu
+  nguon: docs/srs/srs.md:2617
+  thong_bao_nguyen_van:
+  - Quy trình của vụ này không có bước [tên công việc]. Hãy liên hệ HTX.
+- ma: EX03
+  Rẽ nhánh từ: MF01 – bước 4 / BR04
+  Điều kiện phát sinh: Danh mục không có thuốc được phép nào
+  Thông báo: '"Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX."'
+  Xử lý hệ thống: Không lưu được nhật ký phun thuốc
+  nguon: docs/srs/srs.md:2618
+  thong_bao_nguyen_van:
+  - Chưa có thuốc được phép trong danh mục. Hãy liên hệ HTX.
+- ma: EX04
+  Rẽ nhánh từ: MF01 – bước 5 / BR05
+  Điều kiện phát sinh: Không lấy được vị trí (từ chối quyền hoặc tắt định vị)
+  Thông báo: '"Chưa lấy được vị trí. Hãy bật định vị và cho phép trình duyệt dùng vị trí, rồi chụp lại."'
+  Xử lý hệ thống: Không nhận ảnh; giữ dữ liệu đã nhập
+  nguon: docs/srs/srs.md:2619
+  thong_bao_nguyen_van:
+  - Chưa lấy được vị trí. Hãy bật định vị và cho phép trình duyệt dùng vị trí, rồi chụp lại.
+- ma: EX05
+  Rẽ nhánh từ: MF01 – bước 5 / BR06
+  Điều kiện phát sinh: Vị trí ảnh nằm ngoài thửa
+  Thông báo: '"Ảnh được chụp ngoài thửa [mã]. Nhật ký vẫn lưu và ghi chú \"ngoài thửa\" để HTX kiểm tra."'
+  Xử lý hệ thống: Nhận ảnh, gắn nhãn; cho lưu tiếp
+  nguon: docs/srs/srs.md:2620
+  thong_bao_nguyen_van:
+  - Ảnh được chụp ngoài thửa [mã]. Nhật ký vẫn lưu và ghi chú \
+  - ' để HTX kiểm tra.'
+- ma: EX06
+  Rẽ nhánh từ: MF01 – bước 7
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc hoặc chưa có ảnh
+  Thông báo: 'Dưới trường: "Vui lòng nhập [tên trường]." / "Vui lòng chụp ít nhất 1 ảnh."'
+  Xử lý hệ thống: Không lưu; đưa con trỏ tới trường lỗi đầu tiên
+  nguon: docs/srs/srs.md:2621
+  thong_bao_nguyen_van:
+  - Vui lòng nhập [tên trường].
+  - Vui lòng chụp ít nhất 1 ảnh.
+- ma: EX07
+  Rẽ nhánh từ: MF01 – bước 7
+  Điều kiện phát sinh: Liều hoặc nước không phải số dương
+  Thông báo: '"[Tên trường] phải là số lớn hơn 0."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:2622
+  thong_bao_nguyen_van:
+  - '[Tên trường] phải là số lớn hơn 0.'
+- ma: EX08
+  Rẽ nhánh từ: AF04 / BR11
+  Điều kiện phát sinh: Gửi nhật ký lưu tạm bị từ chối (ví dụ thuốc đã chuyển sang Cấm, thửa không còn được giao)
+  Thông báo: '"Nhật ký [công việc] ngày dd/mm chưa gửi được: [lý do]. Hãy liên hệ HTX."'
+  Xử lý hệ thống: Giữ nhật ký trên máy với nhãn lỗi; không tính vào ngày được thu hoạch
+  nguon: docs/srs/srs.md:2623
+  thong_bao_nguyen_van:
+  - 'Nhật ký [công việc] ngày dd/mm chưa gửi được: [lý do]. Hãy liên hệ HTX.'
+- ma: EX09
+  Rẽ nhánh từ: MF01 – bước 1
+  Điều kiện phát sinh: Không tải được dữ liệu màn chính
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" tải lại
+  nguon: docs/srs/srs.md:2624
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+- ma: EX10
+  Rẽ nhánh từ: '3.1'
+  Điều kiện phát sinh: Tài khoản không phải Nông hộ mở màn nông hộ
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Không hiển thị dữ liệu
+  nguon: docs/srs/srs.md:2625
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Danh sách thửa
+  Quy tắc / Kết quả xử lý: Chỉ gồm thửa được giao cho nông hộ đang đăng nhập và có vụ đang canh tác. Mặc định chọn thửa ghi gần nhất; lần đầu chọn thửa đầu tiên theo mã thửa
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:2539
+- ma: BR02
+  Điều kiện / Sự kiện: Banner cách ly
+  Quy tắc / Kết quả xử lý: Hiện khi "hôm nay" trước ngày được thu hoạch của thửa (BR-C01, BR-C04). Ẩn khi đã tới hoặc qua ngày đó. Bản demo, "hôm nay" là ngày demo (NFR08)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2540
+- ma: BR03
+  Điều kiện / Sự kiện: Biểu mẫu của công việc
+  Quy tắc / Kết quả xử lý: Trường, kiểu dữ liệu và trường bắt buộc lấy từ bước tương ứng của quy trình mẫu mà vụ đang áp dụng (TBD-C10). Màn MH02 mô tả bước Phun thuốc làm mẫu
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:2541
+- ma: BR04
+  Điều kiện / Sự kiện: Danh sách thuốc
+  Quy tắc / Kết quả xử lý: Chỉ gồm thuốc BVTV được phép trong danh mục của đơn vị (BR-C10). Thuốc "Hạn chế (hữu cơ)" xử lý theo TBD-C08
+  Ngoại lệ: EX03
+  nguon: docs/srs/srs.md:2542
+- ma: BR05
+  Điều kiện / Sự kiện: Ảnh của nhật ký
+  Quy tắc / Kết quả xử lý: Bắt buộc ít nhất 1 ảnh chụp tại chỗ. Mỗi ảnh có giờ chụp và vị trí do thiết bị cung cấp; nông hộ không sửa được hai giá trị này. Nguồn ảnh (chỉ chụp hay được chọn từ thư viện) xem TBD01
+  Ngoại lệ: EX04
+  nguon: docs/srs/srs.md:2543
+- ma: BR06
+  Điều kiện / Sự kiện: Vị trí ảnh nằm ngoài thửa
+  Quy tắc / Kết quả xử lý: 'Theo TBD-C13: vẫn lưu, gắn nhãn "ngoài thửa" để HTX xem khi duyệt'
+  Ngoại lệ: EX05
+  nguon: docs/srs/srs.md:2544
+- ma: BR07
+  Điều kiện / Sự kiện: Dòng xem trước ngày được thu hoạch
+  Quy tắc / Kết quả xử lý: Tính theo BR-C01, gồm cả lần phun đang nhập. Cách đếm ngày phun theo TBD-C01
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2545
+- ma: BR08
+  Điều kiện / Sự kiện: Thời gian thực hiện
+  Quy tắc / Kết quả xử lý: Lấy giờ của thiết bị lúc mở biểu mẫu, hiển thị chỉ đọc. Nông hộ không ghi lùi ngày
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2546
+- ma: BR09
+  Điều kiện / Sự kiện: Nhật ký đã lưu
+  Quy tắc / Kết quả xử lý: Trạng thái Chờ duyệt. Không sửa, không xóa (BR-C05). Lần phun được tính ngay vào ngày được thu hoạch (BR-C04)
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2547
+- ma: BR10
+  Điều kiện / Sự kiện: Nhật ký Cần bổ sung
+  Quy tắc / Kết quả xử lý: Nông hộ thấy lý do HTX ghi. Bổ sung tạo bản ghi mới gắn với nhật ký gốc, không sửa nhật ký gốc (BR-C05). Trường được phép bổ sung xem TBD04
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:2548
+- ma: BR11
+  Điều kiện / Sự kiện: Lưu tạm khi mất mạng
+  Quy tắc / Kết quả xử lý: Mỗi nhật ký chỉ được ghi nhận một lần dù gửi lại nhiều lần. Nhật ký lưu tạm chưa tính vào ngày được thu hoạch tới khi gửi thành công
+  Ngoại lệ: EX08
+  nguon: docs/srs/srs.md:2549

@@ -1,0 +1,57 @@
+# TC-MB-XT-01-22: "Đổi số điện thoại" về bước nhập số (giữ số, xóa mã và lỗi); mã đã gửi hết hiệu lực: gửi lại
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# sau 60 giây rồi nhập mã cũ thì bị từ chối. Dùng 2 lượt gửi OTP của 0912345678.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/nhan-otp.yaml
+    env:
+      SDT: "0912345678"
+# Bước 1: ghi lại mã trong hộp thư
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: otp
+      SDT: "0912345678"
+      TU_GIAY: "60"
+- evalScript: ${output.maCu = output.otp}
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: "123"
+- hideKeyboard
+- takeScreenshot: 01-buoc-nhap-ma
+# Bước 2
+- tapOn: "Đổi số điện thoại"
+- extendedWaitUntil:
+    visible: "Nhận mã OTP"
+    timeout: 10000
+- assertVisible: "0912345678"
+- assertNotVisible: "Đổi số điện thoại"
+- takeScreenshot: 02-ve-buoc-nhap-so
+# Bước 3: gửi lại sau 60 giây (thời gian chờ gửi lại của backend), nhập mã cũ
+- evalScript: ${(function () { var d = Date.now() + 62000; while (Date.now() < d) {} })()}
+- tapOn: "Nhận mã OTP"
+- extendedWaitUntil:
+    visible: "Mã 6 số đã gửi tới.*"
+    timeout: 15000
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: ${output.maCu}
+- hideKeyboard
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Mã OTP không đúng.*"
+    timeout: 15000
+- assertNotVisible: "Trang chính"
+- takeScreenshot: 03-ma-cu-bi-tu-choi

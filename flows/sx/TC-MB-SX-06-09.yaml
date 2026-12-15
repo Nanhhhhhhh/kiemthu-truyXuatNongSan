@@ -1,0 +1,46 @@
+# TC-MB-SX-06-09: Ô Quy trình áp dụng của thửa chỉ liệt kê "Chưa gán" và quy trình của đơn vị, không có quy trình chuẩn dùng chung.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/vung-trong/00000000-0000-7000-8011-000000000001/thua/them
+- extendedWaitUntil:
+    visible: "Mã thửa"
+    timeout: 30000
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- swipe:
+    start: "2%,85%"
+    end: "2%,15%"
+- extendedWaitUntil:
+    visible: "Vụ hiện tại"
+    timeout: 15000
+- tapOn:
+    text: "Vụ hiện tại"
+    index: 1
+- inputText: "Vụ Thu 2026"
+- hideKeyboard
+- swipe:
+    start: "2%,85%"
+    end: "2%,25%"
+- extendedWaitUntil:
+    visible: "Quy trình áp dụng"
+    timeout: 15000
+- tapOn:
+    text: "Quy trình áp dụng"
+    index: 1
+- extendedWaitUntil:
+    visible: "Quy trình VietGAP bưởi.*mẫu.*"
+    timeout: 15000
+- takeScreenshot: 01-danh-sach-quy-trinh-thua
+- assertVisible: "Chưa gán"
+- assertVisible: "Quy trình VietGAP bưởi .*mẫu.*"
+- assertNotVisible: ".*chuẩn dùng chung.*"

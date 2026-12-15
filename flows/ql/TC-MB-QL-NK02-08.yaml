@@ -1,0 +1,41 @@
+# TC-MB-QL-NK02-08: Nhật ký Đã duyệt ẩn "Duyệt" và "Yêu cầu bổ sung", vẫn có "Điều chỉnh" (UC_NK_03 AF02).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- tapOn: "Nhật ký"
+- extendedWaitUntil:
+    visible: "Đã duyệt"
+    timeout: 20000
+- tapOn: "Đã duyệt"
+- scrollUntilVisible:
+    element: "Bón phân · Thửa A-03"
+    centerElement: true
+    speed: 80
+    timeout: 60000
+- tapOn:
+    text: "Bón phân · Thửa A-03"
+    index: 0
+- extendedWaitUntil:
+    visible: "Chi tiết nhật ký"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Xử lý"
+    centerElement: true
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Điều chỉnh"
+    centerElement: true
+    timeout: 10000
+- assertVisible: "Xử lý"
+- assertVisible: "Điều chỉnh"
+- assertNotVisible: "Duyệt"
+- assertNotVisible: "Yêu cầu bổ sung"
+- takeScreenshot: 01-khoi-xu-ly-da-duyet

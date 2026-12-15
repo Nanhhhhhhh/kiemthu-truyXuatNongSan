@@ -1,0 +1,2395 @@
+khu: QT-NT
+ten_khu: Quản trị đơn vị và nền tảng
+owner: Nam Anh
+ghi_chu: 'Ca dự phòng: bị loại khỏi vòng 1 bởi automation/rut_gon.py (đích phủ đã có ca khác). Không đẩy Zephyr. Ca gộp ''Bỏ'' giữ bản gốc ở đây.'
+cases:
+- ma: TC-MB-QT-01-01
+  ten: Quản trị HTX thấy đủ 13 mục quản trị ở menu Thêm, kể cả nhóm Đơn vị
+  uc: UC_NT_02
+  muc:
+  - BR01
+  - BR08
+  man:
+  - MB-QT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm).
+  buoc:
+  - Bấm tab "Thêm" ở thanh tab dưới cùng.
+  - Đọc thẻ đầu trang và các nhóm ô, cuộn tới cuối màn.
+  mong_doi: Thẻ đầu ghi vai trò "Quản trị HTX", họ tên Nguyễn Văn Quản Trị và tên đơn vị HTX Thí điểm. Nhóm "Sản xuất" có "Vùng trồng", "Nông hộ", "Nhập hộ nhật ký", "Danh mục vật tư", "Quy trình mẫu". Nhóm "Lô, sản phẩm & tem" có "Đóng gói & đồ thị lô", "Sản phẩm & chứng nhận", "Tem QR", "Cảnh báo tem", "Báo tem giả". Nhóm "Đơn vị" có "Hồ sơ đơn vị", "Tài khoản & phân quyền", "Audit log". Nhóm "Công cụ" có nút "Đăng xuất".
+- ma: TC-MB-QT-01-02
+  ten: Cán bộ kỹ thuật không thấy mục Tài khoản & phân quyền, Hồ sơ đơn vị, Audit log ở menu Thêm
+  uc: UC_NT_02
+  muc:
+  - BR01
+  man:
+  - MB-QT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng kythuat@htx-demo.local (Cán bộ kỹ thuật, HTX Thí điểm).
+  buoc:
+  - Bấm tab "Thêm".
+  - Đọc các nhóm ô, cuộn tới cuối màn.
+  mong_doi: Thẻ đầu ghi "Cán bộ kỹ thuật". Chỉ có 5 ô nhóm "Sản xuất" và ô "Đóng gói & đồ thị lô". Không có nhóm "Đơn vị" (không có "Tài khoản & phân quyền", "Hồ sơ đơn vị", "Audit log"). Có nút "Đăng xuất".
+- ma: TC-MB-QT-01-03
+  ten: Cán bộ đóng gói chỉ thấy ba mục lô, sản phẩm, tem ở menu Thêm
+  uc: UC_NT_02
+  muc:
+  - BR01
+  man:
+  - MB-QT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng donggoi@htx-demo.local (Cán bộ đóng gói, HTX Thí điểm).
+  buoc:
+  - Bấm tab "Thêm".
+  - Đọc các nhóm ô, cuộn tới cuối màn.
+  mong_doi: Thẻ đầu ghi "Cán bộ đóng gói". Chỉ có nhóm "Lô, sản phẩm & tem" với "Đóng gói & đồ thị lô", "Sản phẩm & chứng nhận", "Tem QR". Không có tiêu đề nhóm "Sản xuất" và "Đơn vị". Có nút "Đăng xuất".
+- ma: TC-MB-QT-01-04
+  ten: Vai trò Chỉ xem chỉ thấy thẻ thông tin và nút Đăng xuất ở menu Thêm
+  uc: UC_NT_02
+  muc:
+  - BR01
+  man:
+  - MB-QT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng chixem@htx-demo.local (Chỉ xem, HTX Thí điểm).
+  buoc:
+  - Bấm tab "Thêm".
+  - Đọc toàn bộ màn.
+  mong_doi: Thẻ đầu ghi "Chỉ xem". Không có ô quản trị nào, không có tiêu đề nhóm "Sản xuất", "Lô, sản phẩm & tem", "Đơn vị". Chỉ còn nhóm "Công cụ" với nút "Đăng xuất".
+- ma: TC-MB-QT-01-05
+  ten: 'Vai trò riêng chỉ có quyền xem audit log: thẻ đầu hiện tên vai trò riêng, menu chỉ có ô Audit log'
+  uc: UC_NT_02
+  muc:
+  - BR01
+  - BR07
+  man:
+  - MB-QT-01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Trên web, Quản trị HTX Thí điểm đã tạo vai trò riêng "Kiểm soát nội bộ" chỉ có quyền xem audit log và mời tài khoản kiemsoat@htx-demo.local với vai trò này; tài khoản đã kích hoạt.
+  du_lieu: 'Vai trò riêng: Kiểm soát nội bộ (quyền: xem audit log); Mật khẩu: Admin@123'
+  buoc:
+  - Đăng nhập app bằng kiemsoat@htx-demo.local.
+  - Bấm tab "Thêm".
+  mong_doi: Thẻ đầu ghi tên vai trò riêng Kiểm soát nội bộ (không phải nhãn vai trò gốc). Chỉ có nhóm "Đơn vị" với một ô "Audit log". Bấm ô này mở được màn "Audit log" của HTX Thí điểm.
+  ghi_chu: Cần tạo vai trò riêng trên web (MF04 chưa làm trên mobile).
+- ma: TC-MB-QT-01-07
+  ten: Cán bộ đóng gói không thấy tab Nhật ký ở thanh tab khu quản lý
+  uc: UC_NT_02
+  muc:
+  - BR08
+  man:
+  - MB-QT-01
+  cau_hoi_mo:
+  - CH-QT-NT-08
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng donggoi@htx-demo.local (Cán bộ đóng gói, HTX Thí điểm).
+  buoc:
+  - Vào khu quản lý, đọc thanh tab dưới cùng.
+  - Bấm tab "Nhật ký" nếu có.
+  mong_doi: Cán bộ đóng gói không có quyền duyệt hay nhập hộ nhật ký nên không thấy tab "Nhật ký". Các tab có quyền ("Tổng quan", "Lô & tem", "Quét", "Thêm") vẫn hiện.
+  ghi_chu: Đặc tả mobile ghi CB đóng gói vẫn thấy tab "Nhật ký" rồi gặp câu thiếu quyền → dự kiến Fail.
+- ma: TC-MB-QT-01-09
+  ten: Đăng xuất khi mất mạng vẫn xoá phiên trên máy
+  uc: UC_NT_01
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-QT-01
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm).
+  buoc:
+  - Tắt Wi-Fi và dữ liệu di động của emulator.
+  - Bấm tab "Thêm", bấm "Đăng xuất".
+  - Mở lại app.
+  mong_doi: App về màn đầu chưa đăng nhập. Mở lại app vẫn ở trạng thái chưa đăng nhập, không vào được khu quản lý khi chưa đăng nhập lại.
+- ma: TC-MB-QT-02-02
+  ten: Sửa người đại diện và địa chỉ rồi lưu thì hồ sơ được cập nhật
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR07
+  man:
+  - MB-QT-02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Người đại diện: Tran Van Moi; Địa chỉ trụ sở: Thon 2, xa Thi Diem'
+  buoc:
+  - Sửa ô Người đại diện và Địa chỉ trụ sở.
+  - Bấm "Lưu thay đổi".
+  - Thoát màn rồi mở lại Hồ sơ đơn vị.
+  mong_doi: 'Hiện "Đã lưu hồ sơ đơn vị." Nút "Lưu thay đổi" tắt lại. Mở lại màn thấy giá trị mới. Nhãn "Đã được nền tảng duyệt" vẫn còn (không phải duyệt lại). CSDL: bảng tenant của HTX Thí điểm có representative, address mới.'
+- ma: TC-MB-QT-02-03
+  ten: Nút Lưu thay đổi tắt khi chưa sửa và tắt lại khi sửa về giá trị cũ
+  uc: UC_NT_03
+  muc:
+  - MF01
+  man:
+  - MB-QT-02
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  buoc:
+  - Quan sát nút "Lưu thay đổi" khi vừa mở màn.
+  - Thêm một ký tự vào ô Địa chỉ trụ sở.
+  - Xoá ký tự vừa thêm.
+  mong_doi: 'Vừa mở màn: nút tắt. Sau khi thêm ký tự: nút bật. Sau khi xoá về giá trị cũ: nút tắt lại (SRS MH01 dòng 3 "Tắt khi chưa có thay đổi").'
+- ma: TC-MB-QT-02-05
+  ten: Để trống Số giấy ĐKKD thì báo lỗi bắt buộc và không lưu
+  uc: UC_NT_03
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Số giấy ĐKKD: (để trống)'
+  buoc:
+  - Xoá hết ô Số giấy ĐKKD, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Dưới ô hiện "Vui lòng nhập Số giấy ĐKKD." Ô có viền đỏ. Hồ sơ không được lưu.
+- ma: TC-MB-QT-02-06
+  ten: Để trống Mã số thuế thì báo lỗi bắt buộc và không lưu
+  uc: UC_NT_03
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Mã số thuế: (để trống)'
+  buoc:
+  - Xoá hết ô Mã số thuế (MST), chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Dưới ô hiện "Vui lòng nhập Mã số thuế." Ô có viền đỏ. Hồ sơ không được lưu.
+- ma: TC-MB-QT-02-08
+  ten: MST đúng 10 chữ số hiện dấu ✓ đúng định dạng
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Mã số thuế: 0000000099'
+  buoc:
+  - Nhập Mã số thuế 10 chữ số chưa thuộc đơn vị nào, chạm sang ô khác.
+  mong_doi: Dưới ô hiện gợi ý "✓ Đúng định dạng 10 số", không có lỗi. Nút "Lưu thay đổi" bật.
+- ma: TC-MB-QT-02-09
+  ten: MST 13 chữ số bị từ chối vì SRS chỉ nhận 10 chữ số
+  uc: UC_NT_03
+  muc:
+  - EX03
+  - BR03
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Mã số thuế: 0000000099001'
+  buoc:
+  - Nhập Mã số thuế 13 chữ số, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: 'Theo SRS BR03 (đúng 10 chữ số): hiện "Mã số thuế phải gồm 10 chữ số." và không lưu.'
+  ghi_chu: SRS để MST 13 số của chi nhánh là TBD01. Đặc tả mobile ghi app nhận cả 10 hoặc 13 số → dự kiến Fail (cần nhóm chốt TBD01).
+- ma: TC-MB-QT-02-12
+  ten: GLN 12 chữ số bị từ chối
+  uc: UC_NT_03
+  muc:
+  - EX05
+  - BR04
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'GLN trụ sở: 893123456000'
+  buoc:
+  - Sửa ô GLN trụ sở thành 12 chữ số, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: 'Dưới ô hiện "GLN không hợp lệ: cần 13 chữ số và đúng số kiểm tra GS1." Hồ sơ không được lưu.'
+- ma: TC-MB-QT-02-13
+  ten: GLN hợp lệ hiện dấu ✓ số kiểm tra hợp lệ
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR04
+  man:
+  - MB-QT-02
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'GLN trụ sở: 8931234560003'
+  buoc:
+  - Xoá rồi gõ lại GLN hợp lệ vào ô GLN trụ sở, chạm sang ô khác.
+  mong_doi: Dưới ô hiện "✓ Số kiểm tra hợp lệ" (SRS MH01 dòng 25), không có lỗi.
+  ghi_chu: Đặc tả mobile ghi GLN hợp lệ không hiện "✓ Số kiểm tra hợp lệ" → dự kiến Fail.
+- ma: TC-MB-QT-02-14
+  ten: Mã doanh nghiệp GS1 5 chữ số bị từ chối
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR04
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Mã doanh nghiệp GS1: 89312'
+  buoc:
+  - Sửa ô Mã doanh nghiệp GS1 thành 5 chữ số, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Dưới ô hiện "Mã doanh nghiệp GS1 phải gồm 6–12 chữ số." Hồ sơ không được lưu.
+  ghi_chu: SRS BR04 để quy tắc độ dài mã doanh nghiệp GS1 là TBD02; giới hạn 6–12 lấy theo đặc tả mobile.
+- ma: TC-MB-QT-02-16
+  ten: Ngày cấp ĐKKD sau hôm nay bị từ chối, hôm nay được nhận
+  uc: UC_NT_03
+  muc:
+  - EX06
+  - BR10
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị. Biết ngày hôm nay của máy chủ.
+  du_lieu: 'Ngày cấp ĐKKD: <ngày mai dd/mm/yyyy>, rồi <hôm nay dd/mm/yyyy>'
+  buoc:
+  - Nhập Ngày cấp ĐKKD là ngày mai, chạm sang ô khác.
+  - Sửa thành ngày hôm nay, chạm sang ô khác.
+  mong_doi: 'Ngày mai: hiện "Ngày cấp ĐKKD không hợp lệ." Ngày hôm nay: không có lỗi, lưu được.'
+- ma: TC-MB-QT-02-17
+  ten: Điện thoại 9 chữ số bị từ chối
+  uc: UC_NT_03
+  muc:
+  - EX06
+  - BR11
+  man:
+  - MB-QT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Điện thoại: 091234567'
+  buoc:
+  - Nhập Điện thoại 9 chữ số, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Dưới ô hiện "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0." Hồ sơ không được lưu.
+- ma: TC-MB-QT-02-18
+  ten: Điện thoại 10 chữ số có khoảng trắng được nhận
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR11
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Điện thoại: 0912 345 678'
+  buoc:
+  - Nhập Điện thoại có khoảng trắng, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Không có lỗi dưới ô. Hiện "Đã lưu hồ sơ đơn vị."
+- ma: TC-MB-QT-02-19
+  ten: Email hồ sơ sai định dạng bị từ chối
+  uc: UC_NT_03
+  muc:
+  - EX06
+  - BR11
+  man:
+  - MB-QT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Email: lienhe@donvi'
+  buoc:
+  - Nhập Email thiếu phần tên miền cấp cao, chạm sang ô khác.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Dưới ô hiện "Email không đúng định dạng." Hồ sơ không được lưu.
+- ma: TC-MB-QT-02-20
+  ten: Tên đơn vị nhận tối đa 255 ký tự
+  uc: UC_NT_03
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  du_lieu: 'Tên đơn vị: chuỗi 256 ký tự ''A'''
+  buoc:
+  - Xoá ô Tên đơn vị, dán chuỗi 256 ký tự.
+  - Bấm "Lưu thay đổi".
+  mong_doi: Ô chỉ giữ 255 ký tự đầu (SRS MH01 dòng 6 độ dài 255). Lưu được, hiện "Đã lưu hồ sơ đơn vị." CSDL lưu đúng 255 ký tự.
+- ma: TC-MB-QT-02-21
+  ten: Tải logo PNG dưới 2 MB rồi lưu thì logo mới được lưu cùng hồ sơ
+  uc: UC_NT_03
+  muc:
+  - MF02
+  - BR05
+  man:
+  - MB-QT-02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Thư viện ảnh của emulator có tệp logo.png 150 KB.
+  du_lieu: 'Tệp: logo.png, 150 KB'
+  buoc:
+  - Bấm "Tải logo lên", chọn logo.png trong thư viện ảnh.
+  - Bấm "Lưu thay đổi".
+  - Thoát rồi mở lại Hồ sơ đơn vị.
+  mong_doi: 'Ô logo hiện ảnh xem trước. Sau khi lưu hiện "Đã lưu hồ sơ đơn vị." Mở lại màn vẫn thấy logo mới. CSDL: tenant có logo_file_id mới.'
+- ma: TC-MB-QT-02-22
+  ten: Tải logo SVG được nhận như SRS cho phép
+  uc: UC_NT_03
+  muc:
+  - MF02
+  - BR05
+  man:
+  - MB-QT-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Thư viện/Tệp của emulator có logo.svg 20 KB.
+  du_lieu: 'Tệp: logo.svg, 20 KB'
+  buoc:
+  - Bấm "Tải logo lên", chọn logo.svg.
+  - Bấm "Lưu thay đổi".
+  mong_doi: 'Theo SRS BR05 (PNG hoặc SVG): logo SVG được nhận, hiện xem trước và lưu được. Chú thích dưới nút là "PNG/SVG, tối đa 2 MB · hiển thị trên trang tra cứu".'
+  ghi_chu: Đặc tả mobile ghi logo chỉ nhận PNG (chú thích "PNG, tối đa 2 MB…", lỗi "Logo phải là tệp PNG.") → dự kiến Fail.
+- ma: TC-MB-QT-02-25
+  ten: Thay bản scan ĐKKD bằng tệp PDF rồi lưu
+  uc: UC_NT_03
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-QT-02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Ứng dụng Tệp của emulator có dkkd-moi.pdf 1 MB.
+  du_lieu: 'Tệp: dkkd-moi.pdf, 1 MB'
+  buoc:
+  - Ở khối "Bản scan giấy ĐKKD", bấm "Thay tệp" (hoặc "Tải tệp lên"), chọn dkkd-moi.pdf.
+  - Bấm "Lưu thay đổi".
+  mong_doi: 'Sau khi chọn: khối hiện tên dkkd-moi.pdf và nhãn "chưa lưu". Sau khi lưu: hiện "Đã lưu hồ sơ đơn vị.", nhãn "chưa lưu" mất, có nút "Xem tệp". CSDL: tenant có business_reg_file_id mới.'
+- ma: TC-MB-QT-02-26
+  ten: Chọn bản scan .docx thì báo định dạng không hỗ trợ
+  uc: UC_NT_03
+  muc:
+  - EX07
+  - BR06
+  man:
+  - MB-QT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Ứng dụng Tệp có hoso.docx.
+  du_lieu: 'Tệp: hoso.docx'
+  buoc:
+  - Bấm "Thay tệp" (hoặc "Tải tệp lên"), chọn hoso.docx (nếu bộ chọn cho chọn).
+  mong_doi: Hiện "Định dạng tệp không được hỗ trợ." Khối bản scan giữ tệp cũ. Nếu bộ chọn không cho chọn tệp .docx thì ghi nhận và coi như tệp bị loại.
+- ma: TC-MB-QT-02-27
+  ten: Chọn bản scan trên 5 MB thì báo vượt dung lượng
+  uc: UC_NT_03
+  muc:
+  - EX08
+  - BR06
+  man:
+  - MB-QT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Ứng dụng Tệp có dkkd-lon.pdf 6 MB.
+  du_lieu: 'Tệp: dkkd-lon.pdf, 6 MB'
+  buoc:
+  - Bấm "Thay tệp" (hoặc "Tải tệp lên"), chọn dkkd-lon.pdf.
+  mong_doi: Hiện "Tệp vượt quá dung lượng cho phép." Khối bản scan giữ tệp cũ.
+  ghi_chu: SRS BR06 để dung lượng cho phép là TBD03; ngưỡng 5 MB lấy theo đặc tả mobile.
+- ma: TC-MB-QT-02-32
+  ten: Rời màn khi còn thay đổi chưa lưu, chọn Rời trang thì không lưu
+  uc: UC_NT_03
+  muc:
+  - AF01
+  man:
+  - MB-QT-02
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  buoc:
+  - Sửa ô Người đại diện, không lưu.
+  - Bấm nút quay lại.
+  - Chọn "Rời trang" ở hộp hỏi.
+  - Mở lại Hồ sơ đơn vị.
+  mong_doi: Hộp hỏi "Bạn có thay đổi chưa lưu. Rời trang?" hiện trước khi rời. Chọn "Rời trang" thì về menu Thêm; mở lại màn thấy giá trị cũ, CSDL không đổi.
+  ghi_chu: Đặc tả mobile ghi AF01 chưa làm (không có hộp hỏi) → dự kiến Fail.
+- ma: TC-MB-QT-02-34
+  ten: Lỗi tải hồ sơ khi mất mạng hiện câu lỗi và nút Thử lại
+  uc: UC_NT_03
+  muc:
+  - MH01
+  man:
+  - MB-QT-02
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). App vừa mở lại, chưa vào Hồ sơ đơn vị (chưa có cache).
+  buoc:
+  - Tắt mạng emulator.
+  - Bấm tab "Thêm", chạm "Hồ sơ đơn vị", chờ hết lượt thử lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Hiện "Không tải được hồ sơ đơn vị." kèm nút "Thử lại" (SRS MH01 dòng 27). Bấm "Thử lại" sau khi có mạng thì hiện hồ sơ.
+- ma: TC-MB-QT-02-35
+  ten: Màn Hồ sơ đơn vị có ghi chú lưu trữ dữ liệu tại Việt Nam
+  uc: UC_NT_03
+  muc:
+  - MH01
+  man:
+  - MB-QT-02
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Hồ sơ đơn vị.
+  buoc:
+  - Cuộn tới cuối thẻ "Mã GS1".
+  mong_doi: Có ghi chú "Dữ liệu của đơn vị được lưu trên máy chủ tại Việt Nam và tách riêng với các đơn vị khác." (SRS MH01 dòng 26).
+  ghi_chu: Đặc tả mobile ghi không có ghi chú lưu trữ (MH01 dòng 26 chưa làm) → dự kiến Fail.
+- ma: TC-MB-QT-02-36
+  ten: Cán bộ kỹ thuật gõ thẳng đường dẫn Hồ sơ đơn vị thì bị chặn với câu EX01
+  uc: UC_NT_03
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-02
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng kythuat@htx-demo.local (Cán bộ kỹ thuật, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/ho-so.
+  mong_doi: Không hiện dữ liệu hồ sơ, không có ô nhập hay nút lưu. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-02-37
+  ten: Cán bộ đóng gói gõ thẳng đường dẫn Hồ sơ đơn vị thì bị chặn
+  uc: UC_NT_03
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-02
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng donggoi@htx-demo.local (Cán bộ đóng gói, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/ho-so.
+  mong_doi: Không hiện dữ liệu hồ sơ. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-03-03
+  ten: Nhãn trạng thái và Đăng nhập gần nhất hiện đúng theo từng tài khoản
+  uc: UC_NT_02
+  muc:
+  - MH01
+  man:
+  - MB-QT-03
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đã mời moi01@htx-demo.local (Chờ kích hoạt) và đã khoá chixem@htx-demo.local. kythuat@htx-demo.local đã đăng nhập hôm nay.
+  buoc:
+  - Mở "Tài khoản & phân quyền", đọc từng dòng.
+  mong_doi: 'Dòng moi01 có nhãn vàng "Chờ kích hoạt" và "Đăng nhập gần nhất: —". Dòng chixem có nhãn đỏ "Đã khoá". Dòng kythuat có nhãn xanh "Hoạt động" và đăng nhập gần nhất dạng Hôm nay HH:mm.'
+- ma: TC-MB-QT-03-04
+  ten: Ma trận phân quyền hiện dạng bảng vai trò × quyền như SRS
+  uc: UC_NT_02
+  muc:
+  - MH01
+  - BR08
+  man:
+  - MB-QT-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm).
+  buoc:
+  - Mở "Tài khoản & phân quyền", chuyển sang mục "Ma trận phân quyền".
+  mong_doi: 'Theo SRS MH01 dòng 10–13: khối "Ma trận phân quyền (RBAC)", cột "Quyền" 10 dòng, mỗi vai trò mặc định (Quản trị HTX, Cán bộ kỹ thuật, Cán bộ đóng gói, Chỉ xem) một cột ký hiệu ✓ hoặc —, đúng bảng Phần I mục 5. Nút "+ Mời người dùng" ẩn khi ở mục này.'
+  ghi_chu: Đặc tả mobile ghi ma trận hiện thành thẻ theo vai trò, chỉ liệt kê quyền đang có, không phải bảng ✓/— (Một phần) → dự kiến Fail phần bố cục; vẫn đối chiếu đúng tập quyền từng vai trò.
+- ma: TC-MB-QT-03-05
+  ten: Vai trò riêng tạo trên web hiện trong ma trận với nhãn Vai trò riêng
+  uc: UC_NT_02
+  muc:
+  - MH01
+  - BR07
+  man:
+  - MB-QT-03
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trên web đã tạo vai trò riêng "Kiểm soát nội bộ" (quyền: xem audit log) cho HTX Thí điểm.'
+  buoc:
+  - Mở "Tài khoản & phân quyền", chuyển sang "Ma trận phân quyền", kéo xuống để làm mới.
+  mong_doi: 'Có thẻ/cột Kiểm soát nội bộ mang nhãn "Vai trò riêng", chỉ có quyền xem audit log. Đăng nhập admin@htx-b.local thì không thấy vai trò này (BR07: chỉ dùng trong đơn vị tạo ra).'
+- ma: TC-MB-QT-03-09
+  ten: Lỗi tải danh sách tài khoản hiện câu lỗi cố định và nút Thử lại
+  uc: UC_NT_02
+  muc:
+  - MH01
+  man:
+  - MB-QT-03
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  buoc:
+  - Tắt mạng emulator.
+  - Kéo xuống để làm mới, chờ hết lượt thử lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu." kèm nút "Thử lại" (SRS MH01 dòng 14). Bấm "Thử lại" khi có mạng thì danh sách hiện lại.
+  ghi_chu: 'Đặc tả mobile ghi câu lỗi lấy theo quy tắc chung (mất mạng: câu kết nối máy chủ), không cố định câu SRS → dự kiến Fail về câu chữ.'
+- ma: TC-MB-QT-03-11
+  ten: Cán bộ đóng gói gõ thẳng đường dẫn Tài khoản & phân quyền thì bị chặn
+  uc: UC_NT_02
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng donggoi@htx-demo.local (Cán bộ đóng gói, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/tai-khoan.
+  mong_doi: Không hiện danh sách tài khoản. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-03-12
+  ten: Vai trò Chỉ xem gõ thẳng đường dẫn Tài khoản & phân quyền thì bị chặn
+  uc: UC_NT_02
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng chixem@htx-demo.local (Chỉ xem, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/tai-khoan.
+  mong_doi: Không hiện danh sách tài khoản. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-03-13
+  ten: Quản trị HTX B chỉ thấy tài khoản của HTX B
+  uc: UC_NT_02
+  muc:
+  - BR09
+  man:
+  - MB-QT-03
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-b.local (Quản trị HTX B).
+  buoc:
+  - Mở "Tài khoản & phân quyền".
+  mong_doi: Chỉ có dòng Vũ Thị Quản Trị B (admin@htx-b.local). Không có tài khoản nào của HTX Thí điểm (BR-C06).
+- ma: TC-MB-QT-04-01
+  ten: Mời người dùng hợp lệ tạo tài khoản Chờ kích hoạt và gửi thư mời
+  uc: UC_NT_02
+  muc:
+  - MF01
+  - BR10
+  man:
+  - MB-QT-04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Họ tên: Do Van Moi; Email: moi01@htx-demo.local; Vai trò: Cán bộ kỹ thuật'
+  buoc:
+  - Nhập Họ tên, Email; chọn Vai trò "Cán bộ kỹ thuật".
+  - Bấm "Gửi lời mời".
+  mong_doi: 'Hiện hộp "Đã gửi lời mời tới" kèm moi01@htx-demo.local, quay về danh sách. Dòng mới có nhãn "Chờ kích hoạt" và "Đăng nhập gần nhất: —". CSDL: app_user mới thuộc HTX Thí điểm, vai trò TECHNICIAN, chưa có mật khẩu. Hộp thư giả lập có thư mời tới moi01@htx-demo.local.'
+- ma: TC-MB-QT-04-03
+  ten: Để trống Email thì báo lỗi dưới ô
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Họ tên: Le Thi Moi; Email: (trống); Vai trò: Chỉ xem'
+  buoc:
+  - Nhập Họ tên, để trống Email, chọn Vai trò.
+  - Bấm "Gửi lời mời".
+  mong_doi: Dưới ô Email hiện "Vui lòng nhập Email." Không tạo tài khoản.
+- ma: TC-MB-QT-04-04
+  ten: Không chọn Vai trò thì báo lỗi bắt buộc
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Họ tên: Le Thi Moi; Email: moi03@htx-demo.local'
+  buoc:
+  - Nhập Họ tên, Email, không chọn Vai trò (ô không có giá trị mặc định).
+  - Bấm "Gửi lời mời".
+  mong_doi: 'Ô Vai trò ban đầu trống (MH02 dòng 3: không có giá trị mặc định). Sau khi gửi, dưới ô hiện "Vui lòng chọn Vai trò." Không tạo tài khoản.'
+- ma: TC-MB-QT-04-05
+  ten: Họ tên 101 ký tự bị từ chối
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Họ tên: chuỗi 101 ký tự ''a''; Email: moi04@htx-demo.local; Vai trò: Chỉ xem'
+  buoc:
+  - Nhập Họ tên 101 ký tự, Email hợp lệ, chọn Vai trò.
+  - Bấm "Gửi lời mời".
+  mong_doi: Dưới ô Họ tên hiện "Họ tên tối đa 100 ký tự." Dữ liệu giữ nguyên, không tạo tài khoản.
+- ma: TC-MB-QT-04-06
+  ten: Họ tên đúng 100 ký tự được nhận
+  uc: UC_NT_02
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Họ tên: chuỗi 100 ký tự ''a''; Email: moi05@htx-demo.local; Vai trò: Chỉ xem'
+  buoc:
+  - Nhập Họ tên 100 ký tự, Email hợp lệ, chọn Vai trò.
+  - Bấm "Gửi lời mời".
+  mong_doi: Hiện "Đã gửi lời mời tới" kèm email. CSDL lưu đủ 100 ký tự họ tên.
+- ma: TC-MB-QT-04-07
+  ten: Email 255 ký tự bị từ chối
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Boundary
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Email: 243 ký tự ''a'' + ''@htx-demo.vn'' (tổng 255)'
+  buoc:
+  - Nhập Họ tên, Email dài 255 ký tự, chọn Vai trò.
+  - Bấm "Gửi lời mời".
+  mong_doi: Dưới ô Email hiện "Email tối đa 254 ký tự." Không tạo tài khoản.
+- ma: TC-MB-QT-04-10
+  ten: Mời email trùng nhưng khác hoa thường vẫn bị coi là trùng
+  uc: UC_NT_02
+  muc:
+  - EX04
+  - BR02
+  man:
+  - MB-QT-04
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  du_lieu: 'Email: KyThuat@HTX-Demo.local'
+  buoc:
+  - Nhập Họ tên, Email trùng tài khoản có sẵn nhưng viết hoa khác, chọn Vai trò.
+  - Bấm "Gửi lời mời".
+  mong_doi: 'Hiện "Email này đã có tài khoản." (BR02: email không phân biệt hoa thường). Không tạo tài khoản.'
+- ma: TC-MB-QT-04-11
+  ten: Danh sách Vai trò chỉ gồm vai trò mặc định và vai trò riêng của đơn vị
+  uc: UC_NT_02
+  muc:
+  - BR02
+  - BR08
+  man:
+  - MB-QT-04
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Mời người dùng (bấm "+ Mời người dùng" ở Tài khoản & phân quyền).
+  buoc:
+  - Chạm ô Vai trò, đọc danh sách lựa chọn.
+  mong_doi: Có đúng bốn vai trò mặc định Quản trị HTX, Cán bộ kỹ thuật, Cán bộ đóng gói, Chỉ xem (cộng vai trò riêng của HTX Thí điểm nếu có). Không có Quản trị nền tảng, Nông hộ hay vai trò riêng của đơn vị khác.
+- ma: TC-MB-QT-04-14
+  ten: Cán bộ kỹ thuật gõ thẳng đường dẫn Mời người dùng thì bị chặn
+  uc: UC_NT_02
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-04
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng kythuat@htx-demo.local (Cán bộ kỹ thuật, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/tai-khoan/moi.
+  mong_doi: Không hiện form mời. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-05-01
+  ten: Mở Sửa tài khoản hiện dữ liệu hiện tại, Email không sửa được
+  uc: UC_NT_02
+  muc:
+  - MF02
+  - BR02
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  buoc:
+  - Chạm dòng Trần Thị Kỹ Thuật.
+  mong_doi: Tiêu đề "Sửa tài khoản". Họ tên, Email kythuat@htx-demo.local, Vai trò Cán bộ kỹ thuật, Trạng thái "Hoạt động", Đăng nhập gần nhất. Ô Email khoá. Có nút "Khoá tài khoản" và "Lưu". Không có nút "Gửi lại lời mời" (tài khoản không ở Chờ kích hoạt). Không có nút xoá.
+- ma: TC-MB-QT-05-02
+  ten: Sửa Họ tên rồi lưu thì danh sách cập nhật
+  uc: UC_NT_02
+  muc:
+  - MF02
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  du_lieu: 'Họ tên mới: Pham Thi Chi Xem Moi'
+  buoc:
+  - Chạm dòng Phạm Thị Chỉ Xem.
+  - Sửa Họ tên, bấm "Lưu".
+  mong_doi: Hiện "Đã lưu thay đổi.", quay về danh sách, dòng hiện họ tên mới. CSDL app_user cập nhật full_name.
+- ma: TC-MB-QT-05-03
+  ten: Đổi vai trò Cán bộ kỹ thuật sang Cán bộ đóng gói thì lưu và ghi audit log
+  uc: UC_NT_02
+  muc:
+  - MF02
+  - BR04
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  buoc:
+  - Chạm dòng Trần Thị Kỹ Thuật.
+  - Chọn Vai trò "Cán bộ đóng gói", bấm "Lưu".
+  - Mở "Audit log", bấm tab "Phân quyền".
+  mong_doi: Hiện "Đã lưu thay đổi." Dòng kythuat hiện vai trò Cán bộ đóng gói. Audit log tab "Phân quyền" có dòng mới nhãn "Đổi vai trò", đối tượng kythuat@htx-demo.local, chi tiết vai trò cũ → mới, người thực hiện Nguyễn Văn Quản Trị.
+- ma: TC-MB-QT-05-04
+  ten: Vai trò mới có hiệu lực ngay ở thao tác kế tiếp của người được đổi
+  uc: UC_NT_02
+  muc:
+  - MF02
+  - BR04
+  man:
+  - MB-QT-05
+  - MB-QT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Máy 1 (emulator) đăng nhập kythuat@htx-demo.local, đang mở tab "Nhật ký". Máy 2 (web hoặc emulator khác) đăng nhập admin@htx-demo.local.
+  buoc:
+  - 'Máy 2: đổi vai trò kythuat sang Cán bộ đóng gói, lưu.'
+  - 'Máy 1: không đăng xuất, kéo làm mới tab "Nhật ký" rồi bấm tab "Thêm".'
+  mong_doi: 'Máy 1 mất quyền ngay ở thao tác kế tiếp: tab "Nhật ký" không còn hiện dữ liệu nhật ký, không cần đăng nhập lại. Ghi nhận menu "Thêm" đổi theo vai trò mới ở thời điểm nào.'
+  ghi_chu: Đặc tả mobile ghi phiên chỉ nạp lại lúc mở app hoặc đăng nhập nên menu Thêm có thể chưa đổi tới khi mở lại app (cần kiểm tra).
+- ma: TC-MB-QT-05-05
+  ten: Để trống Họ tên khi sửa thì báo lỗi
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-05
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  buoc:
+  - Chạm dòng Lê Văn Đóng Gói.
+  - Xoá hết Họ tên, bấm "Lưu".
+  mong_doi: Dưới ô Họ tên hiện "Vui lòng nhập Họ tên." Vẫn ở màn Sửa, CSDL không đổi.
+- ma: TC-MB-QT-05-06
+  ten: Họ tên 101 ký tự khi sửa bị từ chối
+  uc: UC_NT_02
+  muc:
+  - EX02
+  - BR02
+  man:
+  - MB-QT-05
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  du_lieu: 'Họ tên: chuỗi 101 ký tự ''b'''
+  buoc:
+  - Chạm dòng Lê Văn Đóng Gói.
+  - Nhập Họ tên 101 ký tự, bấm "Lưu".
+  mong_doi: Dưới ô Họ tên hiện "Họ tên tối đa 100 ký tự." CSDL không đổi.
+- ma: TC-MB-QT-05-08
+  ten: Gọi thẳng API đổi vai trò của chính mình thì server từ chối
+  uc: UC_NT_02
+  muc:
+  - EX06
+  - BR05
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Có công cụ gửi request với phiên của admin@htx-demo.local (ví dụ curl kèm cookie lấy từ phiên).
+  buoc:
+  - Gửi PUT /api/iam/users/<id của admin> với roleKey VIEWER.
+  - Mở lại Sửa tài khoản của chính mình trên app.
+  mong_doi: Server trả lỗi "Bạn không thể khoá hoặc đổi vai trò của chính mình." Vai trò vẫn là Quản trị HTX trong CSDL và trên app.
+- ma: TC-MB-QT-05-09
+  ten: Gọi thẳng API khoá chính mình thì server từ chối
+  uc: UC_NT_02
+  muc:
+  - EX06
+  - BR05
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Có công cụ gửi request với phiên của admin@htx-demo.local.
+  buoc:
+  - Gửi POST /api/iam/users/<id của admin>/lock.
+  - Thao tác tiếp trên app.
+  mong_doi: Server trả lỗi "Bạn không thể khoá hoặc đổi vai trò của chính mình." Tài khoản vẫn "Hoạt động", phiên trên app vẫn dùng được.
+- ma: TC-MB-QT-05-11
+  ten: Tài khoản đã khoá không đăng nhập được
+  uc: UC_NT_02
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. chixem@htx-demo.local đã bị khoá (ca khoá tài khoản). App chưa đăng nhập.
+  du_lieu: 'Tài khoản: chixem@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Đăng nhập bằng chixem@htx-demo.local.
+  mong_doi: Hiện "Tài khoản đã bị khoá. Vui lòng liên hệ quản trị đơn vị." Không vào được khu quản lý.
+- ma: TC-MB-QT-05-12
+  ten: Khoá tài khoản đang đăng nhập trên máy khác thì máy đó mất phiên ngay
+  uc: UC_NT_02
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Máy 1 (emulator) đăng nhập donggoi@htx-demo.local. Máy 2 (emulator khác hoặc web) đăng nhập admin@htx-demo.local.
+  buoc:
+  - 'Máy 2: khoá donggoi@htx-demo.local.'
+  - 'Máy 1: bấm sang một tab khác hoặc kéo làm mới.'
+  mong_doi: Máy 1 bị đưa về màn đăng nhập ở request kế tiếp (UC_NT_01 BR10). Dữ liệu do donggoi đã ghi vẫn giữ nguyên.
+- ma: TC-MB-QT-05-13
+  ten: Mở khoá tài khoản đã khoá thì về Hoạt động và đăng nhập lại được
+  uc: UC_NT_02
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền. chixem@htx-demo.local đang Đã khoá.
+  du_lieu: 'Tài khoản: chixem@htx-demo.local; Mật khẩu: Admin@123'
+  buoc:
+  - Chạm dòng Phạm Thị Chỉ Xem.
+  - Bấm "Mở khoá", bấm "Xác nhận".
+  - Đăng xuất, đăng nhập bằng chixem@htx-demo.local.
+  mong_doi: Hộp xác nhận tiêu đề "Mở khoá tài khoản", nội dung hỏi mở khoá kèm email. Sau xác nhận hiện "Đã mở khoá tài khoản.", nhãn "Hoạt động". chixem đăng nhập lại được.
+- ma: TC-MB-QT-05-15
+  ten: Gửi lại lời mời cho tài khoản Chờ kích hoạt
+  uc: UC_NT_02
+  muc:
+  - AF02
+  - BR10
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền. Đã mời moi01@htx-demo.local (Chờ kích hoạt).
+  buoc:
+  - Chạm dòng moi01.
+  - Bấm "Gửi lại lời mời".
+  mong_doi: 'Nút "Gửi lại lời mời" có hiện. Sau khi bấm: hộp "Đã gửi lời mời tới" kèm moi01@htx-demo.local, vẫn ở màn Sửa. Hộp thư giả lập có thư mời mới.'
+- ma: TC-MB-QT-05-16
+  ten: Thư mời cũ hết hiệu lực sau khi gửi lại lời mời
+  uc: UC_NT_02
+  muc:
+  - AF02
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền. Đã mời moi01@htx-demo.local, lưu lại đường dẫn kích hoạt trong thư mời đầu tiên; sau đó đã bấm "Gửi lại lời mời".
+  buoc:
+  - Mở đường dẫn kích hoạt của thư mời đầu tiên.
+  - Mở đường dẫn kích hoạt của thư mời mới.
+  mong_doi: 'Thư mời đầu tiên không kích hoạt được (SRS AF02: thư cũ hết hiệu lực). Thư mời mới kích hoạt được, tài khoản chuyển Hoạt động.'
+- ma: TC-MB-QT-05-17
+  ten: Khoá rồi mở khoá tài khoản chưa kích hoạt thì về Chờ kích hoạt
+  uc: UC_NT_02
+  muc:
+  - MF03
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền. Đã mời moi01@htx-demo.local (Chờ kích hoạt).
+  buoc:
+  - Chạm dòng moi01, bấm "Khoá tài khoản", xác nhận.
+  - Chạm lại dòng moi01, bấm "Mở khoá", xác nhận.
+  mong_doi: 'Sau khoá: nhãn "Đã khoá". Sau mở khoá: nhãn "Chờ kích hoạt" (SRS 3.2: khoá khi chưa kích hoạt thì mở về Chờ kích hoạt), nút "Gửi lại lời mời" hiện lại.'
+- ma: TC-MB-QT-05-20
+  ten: Mất mạng khi lưu sửa tài khoản thì báo lỗi và giữ dữ liệu
+  uc: UC_NT_02
+  muc:
+  - EX08
+  man:
+  - MB-QT-05
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  du_lieu: 'Họ tên mới: Le Van Dong Goi 2'
+  buoc:
+  - Chạm dòng Lê Văn Đóng Gói, sửa Họ tên.
+  - Tắt mạng emulator, bấm "Lưu".
+  mong_doi: Banner "Không lưu được thay đổi. Vui lòng thử lại." Họ tên vừa sửa vẫn còn trong ô. CSDL không đổi.
+- ma: TC-MB-QT-05-21
+  ten: Bấm quay lại khi đang sửa thì không lưu thay đổi
+  uc: UC_NT_02
+  muc:
+  - AF03
+  man:
+  - MB-QT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đang ở màn Tài khoản & phân quyền.
+  buoc:
+  - Chạm dòng Lê Văn Đóng Gói, sửa Họ tên và Vai trò.
+  - Bấm nút quay lại ở đầu màn (thay cho "Huỷ").
+  mong_doi: Về danh sách, dòng giữ họ tên và vai trò cũ. CSDL và audit log không đổi.
+  ghi_chu: 'SRS MH03 có nút "Huỷ"; đặc tả mobile ghi huỷ bằng nút quay lại (đã đối chiếu: Đủ).'
+- ma: TC-MB-QT-05-22
+  ten: Cán bộ kỹ thuật gõ thẳng đường dẫn Sửa tài khoản thì bị chặn
+  uc: UC_NT_02
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-05
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng kythuat@htx-demo.local (Cán bộ kỹ thuật, HTX Thí điểm). Biết id của chixem@htx-demo.local.
+  buoc:
+  - Mở deep link /quan-ly/tai-khoan/<id chixem>.
+  mong_doi: Không hiện dữ liệu tài khoản, không có nút Khoá/Lưu. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi thiếu quyền chỉ hiện khối "Bạn không có quyền truy cập trang này.", khác câu EX01 của SRS → dự kiến Fail.
+- ma: TC-MB-QT-05-23
+  ten: Quản trị HTX B mở đường dẫn tài khoản của HTX Thí điểm thì không thấy dữ liệu
+  uc: UC_NT_02
+  muc:
+  - BR09
+  man:
+  - MB-QT-05
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-b.local. Biết id của kythuat@htx-demo.local.
+  buoc:
+  - Mở deep link /quan-ly/tai-khoan/<id kythuat>.
+  mong_doi: Không hiện họ tên, email hay nút thao tác của kythuat (BR-C06). Màn hiện trạng thái không có dữ liệu, ví dụ "Không tìm thấy tài khoản."
+- ma: TC-MB-QT-06-01
+  ten: Mở Audit log với bộ lọc mặc định, dòng mới nhất trước
+  uc: UC_NT_07
+  muc:
+  - MF01
+  - BR03
+  - BR04
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  buoc:
+  - Bấm tab "Thêm", chạm "Audit log".
+  mong_doi: Tiêu đề "Audit log", mô tả "Ghi lại các thao tác nhạy cảm. Không thể sửa hay xoá." Tab "Tất cả" đang chọn. Từ ngày là 01 của tháng hiện tại, Đến ngày là hôm nay. Các dòng sắp thời gian mới nhất trước. Không có nút thêm, sửa, xoá dòng.
+- ma: TC-MB-QT-06-02
+  ten: Dòng audit log hiện đủ thời gian, người thực hiện, hành động, đối tượng, chi tiết
+  uc: UC_NT_07
+  muc:
+  - MF01
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  buoc:
+  - Mở "Audit log", đọc dòng đổi vai trò kythuat.
+  mong_doi: Dòng có nhãn "Đổi vai trò", thời gian dd/mm/yyyy HH:mm, đối tượng kythuat@htx-demo.local, người thực hiện họ tên kèm vai trò, chi tiết vai trò cũ → mới. Không hiện số CCCD ở bất kỳ dòng nào.
+- ma: TC-MB-QT-06-03
+  ten: Tab Phân quyền chỉ hiện đổi vai trò, khoá, mở khoá
+  uc: UC_NT_07
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  buoc:
+  - Mở "Audit log", bấm tab "Phân quyền".
+  mong_doi: Chỉ có dòng nhãn "Đổi vai trò", "Khóa tài khoản", "Mở khóa tài khoản". Tab "Phân quyền" ở trạng thái đang chọn.
+- ma: TC-MB-QT-06-04
+  ten: Xem CCCD một nông hộ thì có dòng mới ở đầu tab Xem CCCD
+  uc: UC_NT_07
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đã chạy scripts/demo-data.mjs; có nông hộ đã nhập CCCD.
+  buoc:
+  - Mở màn nông hộ, bấm xem CCCD đầy đủ của một nông hộ.
+  - Mở "Audit log", bấm tab "Xem CCCD".
+  mong_doi: Dòng đầu tiên là thao tác vừa làm, nhãn "Xem CCCD", đối tượng là nông hộ, người thực hiện Nguyễn Văn Quản Trị. Đối tượng không hiện số CCCD.
+- ma: TC-MB-QT-06-05
+  ten: Các tab Ghi đè chặn thu hoạch, Thu hồi tem, Sự kiện điều chỉnh lọc đúng nhóm
+  uc: UC_NT_07
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Đã chạy scripts/demo-data.mjs; trong tháng đã có ít nhất một ghi đè chặn thu hoạch, một thu hồi tem, một sự kiện điều chỉnh (làm thêm trên app hoặc web nếu dữ liệu mẫu chưa có).
+  buoc:
+  - Mở "Audit log".
+  - Bấm lần lượt tab "Ghi đè chặn thu hoạch", "Thu hồi tem", "Sự kiện điều chỉnh", "Tất cả".
+  mong_doi: Mỗi tab chỉ có dòng đúng nhóm (nhãn "Ghi đè chặn thu hoạch", "Thu hồi tem", "Sự kiện điều chỉnh"). Tab "Tất cả" có mọi loại, kể cả "Gỡ cảnh báo cách ly" nếu đã có.
+- ma: TC-MB-QT-06-06
+  ten: Lọc khoảng ngày hợp lệ thì danh sách đổi theo và về trang 1
+  uc: UC_NT_07
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-QT-06
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  du_lieu: 'Từ ngày: <hôm nay>; Đến ngày: <hôm nay>'
+  buoc:
+  - Mở "Audit log".
+  - Nhập Từ ngày và Đến ngày là hôm nay, bấm "Áp dụng".
+  mong_doi: Chỉ còn các dòng có thời gian trong ngày hôm nay (gồm trọn ngày theo giờ Việt Nam). Danh sách ở trang 1.
+- ma: TC-MB-QT-06-08
+  ten: Đến ngày là ngày mai thì báo khoảng ngày không hợp lệ
+  uc: UC_NT_07
+  muc:
+  - EX02
+  - BR03
+  man:
+  - MB-QT-06
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  du_lieu: 'Đến ngày: <ngày mai dd/mm/yyyy>'
+  buoc:
+  - Nhập Từ ngày là 01 tháng hiện tại, Đến ngày là ngày mai.
+  - Bấm "Áp dụng".
+  mong_doi: Hiện "Khoảng ngày không hợp lệ. Vui lòng chọn lại." Danh sách không đổi.
+- ma: TC-MB-QT-06-09
+  ten: Ngày không có thật trong ô ngày bị từ chối
+  uc: UC_NT_07
+  muc:
+  - EX02
+  - BR03
+  man:
+  - MB-QT-06
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  du_lieu: 'Từ ngày: 32/01/2026'
+  buoc:
+  - Nhập Từ ngày 32/01/2026, giữ Đến ngày.
+  - Bấm "Áp dụng".
+  mong_doi: Hiện "Khoảng ngày không hợp lệ. Vui lòng chọn lại." Danh sách không đổi.
+- ma: TC-MB-QT-06-10
+  ten: Để trống một ô ngày thì báo khoảng ngày không hợp lệ
+  uc: UC_NT_07
+  muc:
+  - EX02
+  - BR03
+  man:
+  - MB-QT-06
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  du_lieu: 'Đến ngày: (trống)'
+  buoc:
+  - Xoá hết ô Đến ngày.
+  - Bấm "Áp dụng".
+  mong_doi: Hiện "Khoảng ngày không hợp lệ. Vui lòng chọn lại." Danh sách không đổi.
+- ma: TC-MB-QT-06-13
+  ten: Hơn 20 dòng thì phân trang 20 dòng, đổi tab về trang 1
+  uc: UC_NT_07
+  muc:
+  - BR04
+  man:
+  - MB-QT-06
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng đã có ít nhất 21 dòng audit (ví dụ khoá rồi mở khoá chixem 11 lần).
+  buoc:
+  - Mở "Audit log", đếm dòng trang 1.
+  - Bấm "Sau ›".
+  - Bấm tab "Phân quyền".
+  mong_doi: Trang 1 có đúng 20 dòng, có phân trang "‹ Trước", "Sau ›" và số trang. Trang 2 có các dòng còn lại. Đổi tab thì về trang 1.
+- ma: TC-MB-QT-06-14
+  ten: Cột IP được che hai nhóm số cuối
+  uc: UC_NT_07
+  muc:
+  - BR07
+  man:
+  - MB-QT-06
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  buoc:
+  - Mở "Audit log", đọc dòng IP của các dòng.
+  mong_doi: Mọi IP hiện dạng che hai nhóm cuối, giống mẫu "113.161.x.x". Không có IP đầy đủ.
+- ma: TC-MB-QT-06-15
+  ten: Gửi yêu cầu sửa hoặc xoá dòng audit log thì bị từ chối
+  uc: UC_NT_07
+  muc:
+  - EX01
+  - BR06
+  man:
+  - MB-QT-06
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước). Có công cụ gửi request với phiên của admin@htx-demo.local; biết id một dòng audit.
+  buoc:
+  - Gửi PUT rồi DELETE tới /api/auditlog/entries/<id>.
+  - Mở lại "Audit log" trên app.
+  mong_doi: Cả hai yêu cầu bị từ chối (lỗi 4xx, không có endpoint ghi). Dòng audit vẫn nguyên trên app và trong CSDL.
+- ma: TC-MB-QT-06-17
+  ten: Cán bộ đóng gói gõ thẳng đường dẫn Audit log thì bị chặn
+  uc: UC_NT_07
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-06
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng donggoi@htx-demo.local (Cán bộ đóng gói, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/audit-log.
+  mong_doi: Không hiện dòng audit nào. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi câu "Bạn không có quyền thực hiện chức năng này." → dự kiến Fail.
+- ma: TC-MB-QT-06-18
+  ten: Vai trò Chỉ xem gõ thẳng đường dẫn Audit log thì bị chặn
+  uc: UC_NT_07
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-QT-06
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng chixem@htx-demo.local (Chỉ xem, HTX Thí điểm).
+  buoc:
+  - Mở deep link /quan-ly/audit-log.
+  mong_doi: Không hiện dòng audit nào. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi câu "Bạn không có quyền thực hiện chức năng này." → dự kiến Fail.
+- ma: TC-MB-QT-06-19
+  ten: Quản trị HTX B không thấy audit log của HTX Thí điểm
+  uc: UC_NT_07
+  muc:
+  - BR01
+  man:
+  - MB-QT-06
+  loai: Security
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. HTX Thí điểm đã có dòng audit trong tháng. App đã đăng nhập bằng admin@htx-b.local.
+  buoc:
+  - Mở "Audit log", tab "Tất cả".
+  mong_doi: Không có dòng nào của HTX Thí điểm (đối tượng kythuat, chixem...). Chỉ có thao tác của HTX B hoặc trạng thái rỗng.
+- ma: TC-MB-QT-06-26
+  ten: Lỗi tạo tệp khi xuất Excel
+  uc: UC_NT_07
+  muc:
+  - EX05
+  man:
+  - MB-QT-06
+  loai: Network
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_07 MF02 Xuất Excel: Bỏ theo phạm vi; đặc tả MB-QT-06 ghi bỏ MF02 kèm EX03, EX04).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm). Trong tháng hiện tại đã có thao tác đổi vai trò và khoá/mở khoá tài khoản (chạy các ca MB-QT-05 trước).
+  buoc:
+  - Tắt mạng, bấm "Xuất Excel".
+  mong_doi: Hiện "Không xuất được tệp. Vui lòng thử lại." Bộ lọc giữ nguyên.
+- ma: TC-MB-NT-01-02
+  ten: Nhãn tab có số đếm và đầu trang có dòng tổng số đơn vị
+  uc: UC_NT_05
+  muc:
+  - BR06
+  man:
+  - MB-NT-01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Đọc hàng tab trạng thái và phần đầu tab "Doanh nghiệp".
+  mong_doi: Nhãn tab dạng "Chờ duyệt · 3" (Đang hoạt động · 2, Bị từ chối · 1). Đầu trang có dòng "[n] doanh nghiệp đang hoạt động · [m] chờ duyệt" với n = 2, m = 3.
+  ghi_chu: Đặc tả mobile ghi nhãn dạng "Chờ duyệt (3)" và không có dòng tổng ở đầu trang (BR06 Một phần) → dự kiến Fail.
+- ma: TC-MB-NT-01-03
+  ten: Nhãn hồ sơ ĐKKD và chữ ký số theo đúng chữ của SRS
+  uc: UC_NT_05
+  muc:
+  - BR07
+  man:
+  - MB-NT-01
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Ở tab "Chờ duyệt", đọc nhãn bên phải từng dòng.
+  mong_doi: 'Theo SRS BR07: HTX A có nhãn xanh Đủ và Có. Công ty B có nhãn xanh Đủ và nhãn vàng Thiếu. HTX C có nhãn vàng "Thiếu ĐKKD" và nhãn xanh Có.'
+  ghi_chu: Đặc tả mobile ghi nhãn là "ĐKKD đủ"/"Thiếu ĐKKD" và "Có chữ ký số"/"Thiếu chữ ký số" → dự kiến Fail về chữ.
+- ma: TC-MB-NT-01-04
+  ten: Dòng ở tab Chờ duyệt có nút Duyệt và Từ chối
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - MH01
+  man:
+  - MB-NT-01
+  loai: Usability
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Ở tab "Chờ duyệt", đọc dòng HTX A.
+  mong_doi: Dòng có nút "Duyệt" và "Từ chối" (SRS MH01 dòng 11–12), bấm được ngay trên danh sách.
+  ghi_chu: Đặc tả mobile ghi không có nút "Duyệt"/"Từ chối" trên dòng, phải mở chi tiết → dự kiến Fail.
+- ma: TC-MB-NT-01-07
+  ten: Tab Tạm ngừng khi chưa có đơn vị nào tạm ngừng hiện trạng thái rỗng
+  uc: UC_NT_05
+  muc:
+  - BR08
+  man:
+  - MB-NT-01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Bấm tab "Tạm ngừng" (cuộn hàng tab sang phải nếu cần).
+  mong_doi: Hiện "Chưa có đơn vị nào."
+  ghi_chu: SRS chỉ có 3 tab; tab Tạm ngừng là phần thêm trên mobile cho BR08 (TBD03).
+- ma: TC-MB-NT-01-08
+  ten: Hết đơn vị chờ duyệt thì tab Chờ duyệt hiện câu rỗng
+  uc: UC_NT_05
+  muc:
+  - MH01
+  man:
+  - MB-NT-01
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đã duyệt hoặc từ chối cả HTX A, Công ty B, HTX C.
+  buoc:
+  - Bấm tab "Chờ duyệt", kéo xuống làm mới.
+  mong_doi: Hiện "Không có đơn vị nào chờ duyệt." Số đếm tab Chờ duyệt là 0.
+- ma: TC-MB-NT-01-09
+  ten: Lỗi tải danh sách đơn vị hiện câu lỗi cố định và Thử lại
+  uc: UC_NT_05
+  muc:
+  - MH01
+  man:
+  - MB-NT-01
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Tắt mạng emulator.
+  - Kéo xuống làm mới tab "Doanh nghiệp", chờ hết lượt thử lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu." kèm nút "Thử lại" (SRS MH01 dòng 13). Bấm "Thử lại" khi có mạng thì hiện lại danh sách.
+  ghi_chu: Đặc tả mobile ghi câu lỗi theo quy tắc chung, không cố định câu SRS → dự kiến Fail về câu chữ.
+- ma: TC-MB-NT-01-11
+  ten: Quản trị HTX gõ thẳng đường dẫn khu nền tảng thì bị chặn với câu EX01
+  uc: UC_NT_05
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-NT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng admin@htx-demo.local (Quản trị HTX, HTX Thí điểm).
+  buoc:
+  - Mở deep link /nen-tang.
+  mong_doi: Không hiện danh sách đơn vị đăng ký hay số đếm. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi khu nen-tang chặn bằng nhóm route theo vai trò, người dùng bị đưa về màn hợp lệ, không hiện câu EX01 → dự kiến Fail.
+- ma: TC-MB-NT-01-12
+  ten: Vai trò Chỉ xem gõ thẳng đường dẫn chi tiết đơn vị thì bị chặn
+  uc: UC_NT_05
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-NT-01
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng chixem@htx-demo.local (Chỉ xem, HTX Thí điểm).
+  buoc:
+  - Mở deep link /nen-tang/don-vi/00000000-0000-7000-8000-0000000000c1.
+  mong_doi: Không hiện hồ sơ HTX A, không có nút "Duyệt"/"Từ chối". Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi khu nen-tang chặn bằng nhóm route theo vai trò, người dùng bị đưa về màn hợp lệ, không hiện câu EX01 → dự kiến Fail.
+- ma: TC-MB-NT-01-13
+  ten: Nông hộ gõ thẳng đường dẫn khu nền tảng thì bị chặn
+  uc: UC_NT_05
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-NT-01
+  loai: Permission
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng nông hộ qua OTP số 0912345678 (mã lấy ở hộp thư giả lập).
+  buoc:
+  - Mở deep link /nen-tang.
+  mong_doi: Không hiện dữ liệu khu nền tảng. Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi khu nen-tang chặn bằng nhóm route theo vai trò, người dùng bị đưa về màn hợp lệ, không hiện câu EX01 → dự kiến Fail.
+- ma: TC-MB-NT-02-01
+  ten: Chi tiết đơn vị chờ duyệt hiện đủ hồ sơ đăng ký
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - MH02
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX A.
+  mong_doi: Tiêu đề HTX A (hồ sơ mẫu), nhãn "Chờ duyệt". Có "Mã số thuế" 0100000001, "Loại hình", "Số giấy ĐKKD", "Chữ ký số", người liên hệ Nguyễn Thị A, email, điện thoại, "Ngày đăng ký". Có nút "Duyệt" và "Từ chối".
+- ma: TC-MB-NT-02-02
+  ten: Duyệt đơn vị đủ hồ sơ tạo tài khoản Quản trị HTX và gửi thư mời
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - BR03
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX A, bấm "Duyệt".
+  - Bấm "Xác nhận duyệt".
+  - Quay lại danh sách.
+  mong_doi: 'Hiện "Đã duyệt" kèm tên đơn vị và "Thư mời đã gửi tới" lienhe.a@example.vn. Chi tiết chuyển "Đang hoạt động", có "Ngày duyệt", "Người duyệt". Số đếm Chờ duyệt giảm 1, Đang hoạt động tăng 1. CSDL: app_user TENANT_ADMIN lienhe.a@example.vn của HTX A chưa kích hoạt. Hộp thư giả lập có thư mời.'
+- ma: TC-MB-NT-02-03
+  ten: Hộp xác nhận duyệt nêu tên đơn vị và email liên hệ
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - MH03
+  man:
+  - MB-NT-02
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX A, bấm "Duyệt".
+  - Đọc hộp xác nhận rồi bấm "Huỷ".
+  mong_doi: Nội dung theo SRS MH03 "Duyệt [tên đơn vị]? Hệ thống sẽ tạo tài khoản quản trị và gửi thư mời tới [email liên hệ]." với tên HTX A và lienhe.a@example.vn.
+  ghi_chu: Đặc tả mobile ghi nội dung là "Hệ thống tạo tài khoản Quản trị HTX và gửi thư mời kích hoạt tới email liên hệ." (không có email cụ thể) → dự kiến Fail.
+- ma: TC-MB-NT-02-04
+  ten: Duyệt đơn vị thiếu ĐKKD vẫn được, hộp xác nhận nêu phần thiếu
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX C, bấm "Duyệt".
+  - Đọc hộp xác nhận, bấm "Xác nhận duyệt".
+  mong_doi: 'Hộp xác nhận có dòng "Hồ sơ còn thiếu: ĐKKD." Nút "Xác nhận duyệt" bấm được; sau khi bấm HTX C chuyển "Đang hoạt động".'
+- ma: TC-MB-NT-02-05
+  ten: Duyệt đơn vị thiếu chữ ký số, hộp xác nhận nêu thiếu chữ ký số
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - BR02
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng Công ty B, bấm "Duyệt".
+  - Đọc hộp xác nhận, bấm "Huỷ".
+  mong_doi: Hộp xác nhận có dòng "Hồ sơ còn thiếu:" kèm chữ ký số, không nêu ĐKKD.
+- ma: TC-MB-NT-02-09
+  ten: Để trống lý do từ chối thì báo lỗi
+  uc: UC_NT_05
+  muc:
+  - EX02
+  - BR04
+  man:
+  - MB-NT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX A, bấm "Từ chối".
+  - Không nhập gì, bấm "Xác nhận từ chối".
+  mong_doi: Hiện "Vui lòng nhập lý do từ chối (ít nhất 10 ký tự)." Hộp vẫn mở.
+- ma: TC-MB-NT-02-10
+  ten: Lý do 9 ký tự kèm khoảng trắng hai đầu vẫn bị từ chối
+  uc: UC_NT_05
+  muc:
+  - EX02
+  - BR04
+  man:
+  - MB-NT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  du_lieu: 'Lý do: ''   123456789   '''
+  buoc:
+  - Chạm dòng HTX A, bấm "Từ chối".
+  - Nhập lý do 9 ký tự có khoảng trắng hai đầu, bấm "Xác nhận từ chối".
+  mong_doi: Hiện "Vui lòng nhập lý do từ chối (ít nhất 10 ký tự)." (khoảng trắng hai đầu không tính). Bộ đếm hiện 9.
+- ma: TC-MB-NT-02-11
+  ten: Lý do đúng 10 ký tự được nhận
+  uc: UC_NT_05
+  muc:
+  - MF02
+  - BR04
+  man:
+  - MB-NT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  du_lieu: 'Lý do: 0123456789'
+  buoc:
+  - Chạm dòng HTX A, bấm "Từ chối".
+  - Nhập lý do đúng 10 ký tự, bấm "Xác nhận từ chối".
+  mong_doi: Hiện "Đã từ chối" kèm tên HTX A. HTX A sang "Bị từ chối".
+- ma: TC-MB-NT-02-12
+  ten: Lý do 500 ký tự được nhận, 501 ký tự bị từ chối
+  uc: UC_NT_05
+  muc:
+  - EX02
+  - BR04
+  man:
+  - MB-NT-02
+  loai: Boundary
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  du_lieu: 'Lý do: chuỗi 501 ký tự ''x'', rồi 500 ký tự'
+  buoc:
+  - Chạm dòng Công ty B, bấm "Từ chối".
+  - Dán lý do 501 ký tự, bấm "Xác nhận từ chối".
+  - Xoá 1 ký tự (còn 500), bấm "Xác nhận từ chối".
+  mong_doi: '501 ký tự: hiện "Lý do tối đa 500 ký tự.", hộp vẫn mở. 500 ký tự: hiện "Đã từ chối", CSDL lưu đủ 500 ký tự.'
+- ma: TC-MB-NT-02-13
+  ten: Bấm Huỷ ở hộp lý do từ chối thì không đổi và mở lại hộp trống
+  uc: UC_NT_05
+  muc:
+  - AF03
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  du_lieu: 'Lý do: Ly do thu nghiem huy'
+  buoc:
+  - Chạm dòng HTX A, bấm "Từ chối", nhập lý do.
+  - Bấm "Huỷ".
+  - Bấm "Từ chối" lần nữa.
+  mong_doi: Hộp đóng, HTX A vẫn "Chờ duyệt". Mở lại hộp thì ô lý do trống.
+- ma: TC-MB-NT-02-15
+  ten: Duyệt đơn vị vừa được người khác từ chối thì báo đã xử lý
+  uc: UC_NT_05
+  muc:
+  - EX03
+  - BR05
+  man:
+  - MB-NT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt". Máy 2 cũng đăng nhập platform@agri.local. Trên app đang mở chi tiết HTX C.
+  buoc:
+  - 'Máy 2: từ chối HTX C với lý do hợp lệ.'
+  - 'App: bấm "Duyệt", bấm "Xác nhận duyệt".'
+  mong_doi: Hiện "Đơn vị này đã được xử lý. Danh sách đã được cập nhật." Chi tiết tải lại, HTX C ở "Bị từ chối". Không tạo tài khoản quản trị cho HTX C.
+- ma: TC-MB-NT-02-18
+  ten: Mất mạng khi xác nhận duyệt thì báo lỗi và không đổi trạng thái
+  uc: UC_NT_05
+  muc:
+  - EX05
+  man:
+  - MB-NT-02
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX A, bấm "Duyệt".
+  - Tắt mạng emulator, bấm "Xác nhận duyệt".
+  mong_doi: Hiện "Không lưu được thay đổi. Vui lòng thử lại." HTX A vẫn "Chờ duyệt", không có thư mời.
+- ma: TC-MB-NT-02-19
+  ten: Tạm ngừng đơn vị đang hoạt động thì tài khoản đơn vị không đăng nhập được
+  uc: UC_NT_05
+  muc:
+  - BR08
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Đang hoạt động".
+  du_lieu: 'Lý do: Tam ngung de kiem tra; Tài khoản HTX B: admin@htx-b.local; Mật khẩu: Admin@123'
+  buoc:
+  - Chạm dòng HTX B, bấm "Tạm ngừng", nhập lý do, bấm "Xác nhận tạm ngừng".
+  - Đăng xuất, đăng nhập bằng admin@htx-b.local.
+  mong_doi: Hiện "Đã tạm ngừng" kèm tên HTX B; chi tiết có "Lý do tạm ngừng", "Tạm ngừng lúc"; HTX B sang tab "Tạm ngừng". Đăng nhập admin@htx-b.local bị từ chối với "Đơn vị của bạn chưa được duyệt hoặc đang tạm ngừng hoạt động trên nền tảng."
+  ghi_chu: SRS BR08 để người thực hiện, điều kiện và cách mở lại là TBD03; ca kiểm theo BR-C11.
+- ma: TC-MB-NT-02-20
+  ten: Lý do tạm ngừng dưới 10 ký tự thì báo lỗi
+  uc: UC_NT_05
+  muc:
+  - BR08
+  man:
+  - MB-NT-02
+  loai: Negative
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Đang hoạt động".
+  du_lieu: 'Lý do: Test'
+  buoc:
+  - Chạm dòng HTX B, bấm "Tạm ngừng".
+  - Nhập lý do 4 ký tự, bấm "Xác nhận tạm ngừng".
+  mong_doi: Hiện "Vui lòng nhập lý do tạm ngừng (ít nhất 10 ký tự)." Hộp vẫn mở. HTX B vẫn "Đang hoạt động".
+- ma: TC-MB-NT-02-21
+  ten: Tạm ngừng đơn vị làm phiên đang mở của đơn vị đó hết hiệu lực
+  uc: UC_NT_05
+  muc:
+  - BR08
+  man:
+  - MB-NT-02
+  loai: Security
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Máy 1 (emulator) đăng nhập admin@htx-b.local. Máy 2 đăng nhập platform@agri.local.
+  buoc:
+  - 'Máy 2: tạm ngừng HTX B với lý do hợp lệ.'
+  - 'Máy 1: bấm sang tab khác hoặc kéo làm mới.'
+  mong_doi: Máy 1 bị đưa về màn đăng nhập ở thao tác kế tiếp (BR-C11, UC_NT_01 BR10).
+- ma: TC-MB-NT-02-23
+  ten: Đơn vị không có tệp ĐKKD thì chi tiết hiện Chưa có tệp
+  uc: UC_NT_05
+  muc:
+  - MF01
+  - MH02
+  man:
+  - MB-NT-02
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Chờ duyệt".
+  buoc:
+  - Chạm dòng HTX C.
+  mong_doi: Khối bản scan hiện "Chưa có tệp", không có nút "Xem tệp".
+- ma: TC-MB-NT-02-24
+  ten: Xem tệp ĐKKD của đơn vị đăng ký mở được trên điện thoại
+  uc: UC_NT_05
+  muc:
+  - MF01
+  man:
+  - MB-NT-02
+  cau_hoi_mo:
+  - CH-QT-NT-07
+  loai: Compatibility
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có một đơn vị Chờ duyệt đã đăng ký thí điểm kèm tệp ĐKKD PDF (qua form đăng ký).
+  buoc:
+  - Mở chi tiết đơn vị đó, bấm "Xem tệp".
+  - Ghi lại host của URL được mở.
+  mong_doi: 'Tệp ĐKKD mở được và hiện đúng nội dung (MF01 b2: xem được bản scan ĐKKD). URL không trỏ host nội bộ như localhost hay minio.'
+- ma: TC-MB-NT-03-01
+  ten: Tab Danh mục hiện sáu thẻ với số lượng và dòng phụ
+  uc: UC_NT_06
+  muc:
+  - MH01
+  - BR09
+  man:
+  - MB-NT-03
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Bấm tab "Danh mục".
+  mong_doi: 'Có sáu thẻ "Thuốc BVTV", "Phân bón", "Cây trồng", "Loại chứng nhận", "Đơn vị tính", "Quy trình mẫu chuẩn", mỗi thẻ có số lượng kèm đơn vị đếm. Dòng phụ: Thuốc BVTV "Theo danh mục được phép của Bộ"; Loại chứng nhận "VietGAP, hữu cơ, MSVT…"; Quy trình mẫu chuẩn "HTX nhân bản và chỉnh sửa"; các thẻ khác ngày cập nhật dd/mm/yyyy.'
+- ma: TC-MB-NT-03-02
+  ten: Mỗi thẻ danh mục có liên kết Quản lý →
+  uc: UC_NT_06
+  muc:
+  - MH01
+  man:
+  - MB-NT-03
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Bấm tab "Danh mục", đọc chân từng thẻ.
+  mong_doi: Mỗi thẻ có liên kết "Quản lý →" (SRS MH01 dòng 8).
+  ghi_chu: Đặc tả mobile ghi nhãn là "Xem →" → dự kiến Fail về chữ.
+- ma: TC-MB-NT-03-03
+  ten: Số mục trên 1.000 hiện dấu chấm ngăn nghìn
+  uc: UC_NT_06
+  muc:
+  - BR09
+  man:
+  - MB-NT-03
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Danh mục Thuốc BVTV dùng chung có trên 1.000 mục (nhập Excel trên web).
+  buoc:
+  - Bấm tab "Danh mục", đọc thẻ "Thuốc BVTV".
+  mong_doi: Số lượng có dấu chấm ngăn nghìn theo BR-C13, dạng "1.284 mục".
+- ma: TC-MB-NT-03-04
+  ten: Chạm thẻ Thuốc BVTV mở danh sách thuốc dùng chung
+  uc: UC_NT_06
+  muc:
+  - MH01
+  man:
+  - MB-NT-03
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Bấm tab "Danh mục", chạm thẻ "Thuốc BVTV".
+  mong_doi: Mở màn danh sách Thuốc BVTV dùng chung, tiêu đề là tên danh mục, chỉ có mục nguồn dùng chung.
+- ma: TC-MB-NT-03-07
+  ten: Ngừng dùng một mục thì thẻ tổng hợp cập nhật số mục và ngày cập nhật
+  uc: UC_NT_06
+  muc:
+  - MF02
+  - BR09
+  man:
+  - MB-NT-03
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Ghi lại số và dòng phụ của thẻ "Phân bón".
+  buoc:
+  - Mở thẻ "Phân bón", ngừng dùng một mục, xác nhận.
+  - Quay lại tab "Danh mục".
+  mong_doi: 'Thẻ "Phân bón" cập nhật theo SRS (Kết quả UC_NT_06: thẻ cập nhật số mục và ngày cập nhật): dòng phụ là ngày hôm nay. Ghi nhận số trên thẻ đếm mục đang dùng hay tất cả.'
+- ma: TC-MB-NT-03-08
+  ten: Lỗi tải thẻ danh mục hiện câu lỗi và Thử lại
+  uc: UC_NT_06
+  muc:
+  - MH01
+  man:
+  - MB-NT-03
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Tắt mạng emulator.
+  - Bấm tab "Danh mục", kéo xuống làm mới, chờ hết lượt thử lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Hiện "Không tải được dữ liệu." kèm nút "Thử lại". Có mạng thì bấm "Thử lại" hiện lại sáu thẻ.
+- ma: TC-MB-NT-03-10
+  ten: Cán bộ kỹ thuật gõ thẳng đường dẫn danh sách thuốc dùng chung thì bị chặn
+  uc: UC_NT_06
+  muc:
+  - EX01
+  - BR01
+  man:
+  - MB-NT-03
+  loai: Permission
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng kythuat@htx-demo.local (Cán bộ kỹ thuật, HTX Thí điểm).
+  buoc:
+  - Mở deep link /nen-tang/danh-muc/thuoc-bvtv.
+  mong_doi: Không hiện danh sách, không có nút "Ngừng dùng"/"Dùng lại". Hiện "Bạn không có quyền thực hiện thao tác này."
+  ghi_chu: Đặc tả mobile ghi khu nen-tang chặn bằng nhóm route theo vai trò, người dùng bị đưa về màn hợp lệ, không hiện câu EX01 → dự kiến Fail.
+- ma: TC-MB-NT-04-01
+  ten: Danh sách thuốc BVTV hiện hoạt chất, cách ly, trạng thái pháp lý, trạng thái dùng
+  uc: UC_NT_06
+  muc:
+  - MH02
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Đọc các thẻ thuốc trên trang đầu.
+  mong_doi: Mỗi thẻ có tên, nhãn "Đang dùng" hoặc "Ngừng dùng", hoạt chất, thời gian cách ly "[n] ngày", nhãn "Được phép", "Cấm sử dụng" hoặc "Hạn chế (hữu cơ)". Thuốc cấm hiện cách ly là "—" (SRS MH02 dòng 5). Tối đa 20 dòng mỗi trang.
+  ghi_chu: Đặc tả mobile ghi thuốc cấm không có thời gian cách ly thì dòng phụ bỏ hẳn phần cách ly, không hiện —.
+- ma: TC-MB-NT-04-03
+  ten: Thuốc ngừng dùng không còn trong danh sách chọn, nhật ký cũ vẫn giữ tên
+  uc: UC_NT_06
+  muc:
+  - MF02
+  - BR05
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Đã chạy scripts/demo-data.mjs; có nhật ký phun dùng thuốc X (dùng chung). Quản trị nền tảng đã ngừng dùng thuốc X.
+  buoc:
+  - Đăng nhập nông hộ (OTP), mở form ghi lần phun, mở danh sách chọn thuốc.
+  - Mở nhật ký cũ đã dùng thuốc X.
+  mong_doi: Thuốc X không có trong danh sách chọn. Nhật ký cũ vẫn hiện đúng tên thuốc X.
+- ma: TC-MB-NT-04-04
+  ten: Dùng lại thuốc đã ngừng dùng
+  uc: UC_NT_06
+  muc:
+  - MF02
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV"). Có một thuốc ở trạng thái Ngừng dùng.
+  buoc:
+  - Bấm "Dùng lại" trên thuốc đó.
+  - Đọc hộp xác nhận, bấm "Dùng lại".
+  mong_doi: 'Hộp xác nhận có nội dung "Mục hiện lại trong danh sách chọn của các đơn vị." Sau khi xác nhận thẻ có nhãn "Đang dùng", nút "Ngừng dùng". CSDL: active = true.'
+- ma: TC-MB-NT-04-05
+  ten: Bấm Huỷ ở hộp xác nhận ngừng dùng thì không đổi
+  uc: UC_NT_06
+  muc:
+  - MF02
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Bấm "Ngừng dùng" trên một thuốc, bấm "Huỷ".
+  mong_doi: Hộp đóng, thuốc vẫn "Đang dùng". CSDL không đổi.
+- ma: TC-MB-NT-04-06
+  ten: Ngừng dùng một mục Cây trồng
+  uc: UC_NT_06
+  muc:
+  - MF02
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Tab "Danh mục", chạm thẻ "Cây trồng".
+  - Bấm "Ngừng dùng" trên một cây trồng, xác nhận.
+  mong_doi: 'Thẻ cây trồng có tên, mã, nhãn trạng thái. Sau khi xác nhận nhãn đổi "Ngừng dùng", nút "Dùng lại". CSDL: catalog item active = false.'
+- ma: TC-MB-NT-04-07
+  ten: Tìm thuốc theo tên hoặc hoạt chất
+  uc: UC_NT_06
+  muc:
+  - AF03
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV"). Biết tên và hoạt chất của một thuốc trong danh sách.
+  buoc:
+  - Gõ một phần tên thuốc vào ô tìm kiếm.
+  - Xoá, gõ một phần hoạt chất.
+  mong_doi: Mỗi lần chỉ còn các thuốc có tên (hoặc hoạt chất) chứa từ khoá, về trang 1.
+- ma: TC-MB-NT-04-08
+  ten: Tìm không có kết quả hiện trạng thái rỗng có hướng dẫn
+  uc: UC_NT_06
+  muc:
+  - AF03
+  man:
+  - MB-NT-04
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  du_lieu: 'Từ khoá: abcxyz'
+  buoc:
+  - Gõ abcxyz vào ô tìm kiếm.
+  mong_doi: 'Hiện trạng thái rỗng theo SRS MH02 dòng 7: "Chưa có mục nào." kèm hướng dẫn bấm "+ Thêm" để tạo mục đầu tiên.'
+  ghi_chu: Đặc tả mobile ghi câu rỗng chỉ là "Chưa có mục nào.", không có hướng dẫn "+ Thêm" → dự kiến Fail phần hướng dẫn.
+- ma: TC-MB-NT-04-10
+  ten: Sửa một mục danh mục dùng chung
+  uc: UC_NT_06
+  muc:
+  - MF01
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Chạm một dòng thuốc để mở form sửa.
+  - Sửa Hoạt chất, bấm "Lưu".
+  mong_doi: Form sửa mở dạng ngăn kéo. Sau khi lưu hiện "Đã lưu.", thẻ hiện hoạt chất mới.
+  ghi_chu: Đặc tả mobile ghi MF01 chưa làm trên mobile, thẻ không mở form sửa → dự kiến Fail.
+- ma: TC-MB-NT-04-11
+  ten: Nhập Excel thuốc BVTV vào danh mục dùng chung
+  uc: UC_NT_06
+  muc:
+  - AF02
+  man:
+  - MB-NT-04
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_06 AF02: Bỏ theo phạm vi).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Bấm "Nhập từ Excel", chọn tệp mẫu.
+  mong_doi: Các mục nhập vào có nguồn dùng chung theo luồng nhập Excel của UC_SX_03.
+- ma: TC-MB-NT-04-12
+  ten: Form mục danh mục thiếu trường bắt buộc hoặc cách ly ngoài khoảng
+  uc: UC_NT_06
+  muc:
+  - EX02
+  man:
+  - MB-NT-04
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_06 EX02: Bỏ, không có form trên mobile).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Mở form thêm thuốc, để trống Tên thương mại, nhập Thời gian cách ly 366, bấm "Lưu".
+  mong_doi: Hiện "Thời gian cách ly phải là số nguyên từ 0 đến 365." và lỗi bắt buộc; giữ form và dữ liệu.
+- ma: TC-MB-NT-04-13
+  ten: Thêm mục trùng trong danh mục dùng chung
+  uc: UC_NT_06
+  muc:
+  - EX03
+  man:
+  - MB-NT-04
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_06 EX03: Bỏ, không có form trên mobile).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Mở form thêm thuốc, nhập Tên thương mại và Hoạt chất trùng một thuốc có sẵn, bấm "Lưu".
+  mong_doi: Hiện "Mục này đã có trong danh mục dùng chung." Không lưu.
+- ma: TC-MB-NT-04-14
+  ten: Đóng form mục danh mục khi có thay đổi thì hỏi trước khi đóng
+  uc: UC_NT_06
+  muc:
+  - AF01
+  man:
+  - MB-NT-04
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Đã duyệt bỏ trên mobile (doi-chieu-srs.md, UC_NT_06 AF01: Bỏ, không có form trên mobile).'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở danh sách Thuốc BVTV dùng chung (tab "Danh mục" → thẻ "Thuốc BVTV").
+  buoc:
+  - Mở form sửa một mục, sửa tên, bấm "Huỷ".
+  mong_doi: Hiện "Bạn có thay đổi chưa lưu. Đóng form?"; chọn đóng thì không lưu.
+- ma: TC-MB-NT-04-16
+  ten: Mã danh mục không hợp lệ trên đường dẫn thì báo không tìm thấy
+  uc: UC_NT_06
+  muc:
+  - MH02
+  man:
+  - MB-NT-04
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Mở deep link /nen-tang/danh-muc/xyz.
+  mong_doi: Tiêu đề "Danh mục", nội dung "Không tìm thấy danh mục." Không lỗi, không đóng app.
+- ma: TC-MB-NT-04-17
+  ten: Mục do HTX tự thêm không hiện trong danh mục dùng chung
+  uc: UC_NT_06
+  muc:
+  - BR04
+  man:
+  - MB-NT-04
+  loai: Security
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. Quản trị HTX Thí điểm đã thêm thuốc riêng Thuoc Rieng HTX ở Danh mục vật tư. App đăng nhập platform@agri.local.
+  du_lieu: 'Từ khoá: Thuoc Rieng'
+  buoc:
+  - Mở danh sách Thuốc BVTV dùng chung, tìm Thuoc Rieng HTX.
+  mong_doi: Không có thuốc Thuoc Rieng HTX trong danh sách dùng chung, không ngừng dùng được mục riêng của HTX.
+- ma: TC-MB-NT-05-01
+  ten: Danh sách quy trình mẫu chuẩn hiện cây trồng, tiêu chuẩn, số bước
+  uc: UC_NT_06
+  muc:
+  - MF03
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Bấm tab "Danh mục", chạm thẻ "Quy trình mẫu chuẩn".
+  mong_doi: Tiêu đề "Quy trình mẫu chuẩn". Danh sách chỉ gồm quy trình chuẩn, mỗi thẻ có tên, nhãn "Đang dùng"/"Ngừng dùng", dòng cây trồng · VietGAP hoặc Hữu cơ · số bước.
+- ma: TC-MB-NT-05-02
+  ten: Ngừng dùng một quy trình mẫu chuẩn
+  uc: UC_NT_06
+  muc:
+  - MF02
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Đang ở màn Quy trình mẫu chuẩn.
+  buoc:
+  - Bấm "Ngừng dùng" trên một quy trình, bấm "Ngừng dùng" ở hộp xác nhận.
+  - Đăng nhập Quản trị HTX, mở danh sách nhân bản quy trình chuẩn.
+  mong_doi: Quy trình đổi nhãn "Ngừng dùng", nút "Dùng lại". Phía HTX không còn thấy quy trình này trong danh sách nhân bản.
+  ghi_chu: SRS MF02 chỉ nêu ngừng dùng mục danh mục; đặc tả mobile thêm thao tác này cho quy trình.
+- ma: TC-MB-NT-05-03
+  ten: Bấm nút Ngừng dùng trên thẻ không mở màn chi tiết
+  uc: UC_NT_06
+  muc:
+  - MF02
+  man:
+  - MB-NT-05
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Đang ở màn Quy trình mẫu chuẩn.
+  buoc:
+  - Bấm đúng nút "Ngừng dùng" trên một thẻ.
+  - Bấm "Huỷ".
+  mong_doi: Chỉ hộp xác nhận hiện ra, màn chi tiết quy trình không mở. Sau Huỷ vẫn ở danh sách, trạng thái không đổi.
+- ma: TC-MB-NT-05-04
+  ten: Tìm quy trình theo tên hoặc cây trồng
+  uc: UC_NT_06
+  muc:
+  - AF03
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Đang ở màn Quy trình mẫu chuẩn.
+  buoc:
+  - Gõ tên cây trồng của một quy trình vào ô tìm.
+  mong_doi: Chỉ còn các quy trình có tên hoặc cây trồng khớp từ khoá.
+- ma: TC-MB-NT-05-05
+  ten: Tìm quy trình không có kết quả hiện trạng thái rỗng
+  uc: UC_NT_06
+  muc:
+  - AF03
+  man:
+  - MB-NT-05
+  loai: Negative
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Đang ở màn Quy trình mẫu chuẩn.
+  du_lieu: 'Từ khoá: abcxyz'
+  buoc:
+  - Gõ abcxyz vào ô tìm.
+  mong_doi: Hiện "Chưa có quy trình nào."
+- ma: TC-MB-NT-05-07
+  ten: Mất mạng khi ngừng dùng quy trình thì báo lỗi và không đổi
+  uc: UC_NT_06
+  muc:
+  - EX04
+  man:
+  - MB-NT-05
+  loai: Network
+  uu_tien: Normal
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Đang ở màn Quy trình mẫu chuẩn.
+  buoc:
+  - Tắt mạng emulator.
+  - Bấm "Ngừng dùng" trên một quy trình, xác nhận.
+  mong_doi: Hiện "Không lưu được thay đổi. Vui lòng thử lại." Quy trình vẫn "Đang dùng".
+- ma: TC-MB-NT-05-08
+  ten: Tạo quy trình mẫu chuẩn mới
+  uc: UC_NT_06
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Chỉ xem trên mobile, thao tác ghi làm trên web (đã duyệt): doi-chieu-srs.md UC_NT_06 MF03 Chỉ xem, soạn kéo thả bỏ theo phạm vi.'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Bấm "+ Quy trình mới", thêm bước và trường biểu mẫu, bấm "Lưu quy trình".
+  mong_doi: Hiện "Đã lưu quy trình." Số quy trình trên thẻ tăng; HTX thấy quy trình trong danh sách nhân bản.
+- ma: TC-MB-NT-05-09
+  ten: Sửa, sắp xếp bước của quy trình mẫu chuẩn rồi lưu
+  uc: UC_NT_06
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Chỉ xem trên mobile, thao tác ghi làm trên web (đã duyệt): doi-chieu-srs.md UC_NT_06 MF03 Chỉ xem, soạn kéo thả bỏ theo phạm vi.'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Chọn một quy trình, kéo đổi thứ tự bước, sửa trường biểu mẫu, bấm "Lưu quy trình".
+  mong_doi: Hiện "Đã lưu quy trình." Thứ tự bước mới được lưu.
+- ma: TC-MB-NT-05-10
+  ten: Nhân bản quy trình mẫu chuẩn
+  uc: UC_NT_06
+  muc:
+  - MF03
+  man:
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: khong-chay
+  ly_do_khong_chay: 'Chỉ xem trên mobile, thao tác ghi làm trên web (đã duyệt): doi-chieu-srs.md UC_NT_06 MF03 Chỉ xem, soạn kéo thả bỏ theo phạm vi.'
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Chọn một quy trình, bấm "Nhân bản".
+  mong_doi: Tạo quy trình chuẩn mới từ quy trình đang chọn.
+- ma: TC-MB-NT-05-11
+  ten: Lỗi tải danh sách quy trình hiện câu lỗi và Thử lại
+  uc: UC_NT_06
+  muc:
+  - MF03
+  man:
+  - MB-NT-05
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Tắt mạng emulator.
+  - Mở màn Quy trình mẫu chuẩn, chờ hết lượt thử lại.
+  mong_doi: Hiện "Không tải được dữ liệu." kèm nút "Thử lại".
+- ma: TC-MB-NT-06-02
+  ten: Bước phun thuốc hiện nhãn kiểm cách ly hoặc chặn thu hoạch đúng cấu hình
+  uc: UC_NT_06
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-NT-06
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ. Biết cấu hình trên web của một quy trình có bước phun thuốc (kích hoạt chặn cách ly) và bước thu hoạch (kiểm tra cách ly).
+  buoc:
+  - Mở chi tiết quy trình đó, đọc các bước.
+  mong_doi: Bước phun thuốc có nhãn "Chặn thu hoạch", bước thu hoạch có nhãn "Kiểm cách ly", khớp cấu hình trên web.
+- ma: TC-MB-NT-06-03
+  ten: Loại việc của bước hiện bằng tiếng Việt
+  uc: UC_NT_06
+  muc:
+  - MF03
+  man:
+  - MB-NT-06
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Mở chi tiết một quy trình, đọc loại việc cạnh tên từng bước.
+  mong_doi: Loại việc hiện bằng tiếng Việt (NFR06), không hiện mã tiếng Anh của server.
+  ghi_chu: Đặc tả mobile ghi workType hiện nguyên giá trị server, có thể là mã tiếng Anh (cần kiểm tra).
+- ma: TC-MB-NT-06-04
+  ten: Lỗi tải chi tiết quy trình hiện câu lỗi và Thử lại
+  uc: UC_NT_06
+  muc:
+  - MF03
+  man:
+  - MB-NT-06
+  loai: Network
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Có ít nhất hai quy trình mẫu chuẩn (seed hoặc tạo trên web), một VietGAP và một Hữu cơ.
+  buoc:
+  - Tắt mạng emulator.
+  - Mở deep link /nen-tang/quy-trinh/<id quy trình>, chờ hết lượt thử lại.
+  - Bật mạng, bấm "Thử lại".
+  mong_doi: Tiêu đề "Quy trình", câu lỗi kèm nút "Thử lại". Có mạng thì bấm "Thử lại" hiện chi tiết.
+- ma: TC-MB-NT-07-01
+  ten: Danh sách bài viết hiện nhãn trạng thái, nổi bật và ngày
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-NT-07
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Trên web đã có một bài đã đăng có ảnh bìa và đánh dấu nổi bật, một bài nháp.
+  buoc:
+  - Bấm tab "Bài viết".
+  mong_doi: Bài đã đăng có nhãn "Đã đăng", "Nổi bật" và dòng ngày đăng dd/mm/yyyy. Bài nháp có nhãn "Nháp" và ngày sửa dd/mm/yyyy. Mỗi dòng có tiêu đề và tóm tắt.
+  ghi_chu: SRS để quản trị bài viết là TBD02 (UC_CK_01 AF08); mobile chỉ xem theo phạm vi đã duyệt.
+- ma: TC-MB-NT-07-02
+  ten: Chưa có bài viết thì hiện trạng thái rỗng
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-NT-07
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Chưa có bài viết nào.
+  buoc:
+  - Bấm tab "Bài viết".
+  mong_doi: Hiện "Chưa có bài viết." và dòng "Soạn bài viết trên bản web."
+- ma: TC-MB-NT-07-03
+  ten: Bài mới tạo trên web xuất hiện sau khi kéo làm mới
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-NT-07
+  loai: Compatibility
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Trên web đã có một bài đã đăng có ảnh bìa và đánh dấu nổi bật, một bài nháp. Đang ở tab "Bài viết".
+  buoc:
+  - Trên web, tạo một bài nháp mới.
+  - Trên app, kéo xuống làm mới.
+  mong_doi: Bài mới xuất hiện với nhãn "Nháp".
+- ma: TC-MB-NT-08-02
+  ten: Xem được chi tiết bài nháp
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-NT-08
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Trên web đã có một bài đã đăng có ảnh bìa và đánh dấu nổi bật, một bài nháp. Đang ở tab "Bài viết".
+  buoc:
+  - Chạm bài nháp.
+  mong_doi: Mở được chi tiết, nhãn "Nháp", dòng ngày cập nhật. Không có ảnh bìa nếu bài không có.
+- ma: TC-MB-NT-08-03
+  ten: Thân bài có markdown hiện dạng văn bản thường
+  uc: UC_CK_01
+  muc:
+  - AF08
+  man:
+  - MB-NT-08
+  loai: Usability
+  uu_tien: Low
+  thuc_thi: tay
+  tien_dieu_kien: 'Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Trên web đã có bài có thân chứa dấu # và ** (markdown).'
+  buoc:
+  - Mở chi tiết bài đó.
+  mong_doi: 'Thân bài hiện văn bản thường, ký tự # và ** hiện nguyên, không vỡ bố cục. Bài không có tóm tắt thì không có dòng trống thừa.'
+- ma: TC-MB-NT-09-01
+  ten: Tab Tôi hiện họ tên và vai trò Quản trị nền tảng
+  uc: UC_NT_01
+  muc:
+  - MH04
+  man:
+  - MB-NT-09
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng).
+  buoc:
+  - Bấm tab "Tôi".
+  mong_doi: Thẻ có họ tên Quản Trị Nền Tảng và vai trò "Quản trị viên nền tảng" (SRS UC_NT_01 AC05). Có mục "Quy trình mẫu chuẩn" và nút "Đăng xuất".
+  ghi_chu: Đặc tả mobile ghi dòng vai trò là "Quản trị nền tảng" → dự kiến Fail về chữ.
+- ma: TC-MB-NT-09-02
+  ten: Từ tab Tôi chạm Quy trình mẫu chuẩn mở màn quy trình chuẩn
+  uc: UC_NT_05
+  muc:
+  - AF05
+  man:
+  - MB-NT-09
+  - MB-NT-05
+  loai: Positive
+  uu_tien: Normal
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Tôi".
+  buoc:
+  - Chạm mục "Quy trình mẫu chuẩn".
+  mong_doi: Mở màn "Quy trình mẫu chuẩn" (UC_NT_06).
+- ma: TC-MB-NT-09-03
+  ten: Bấm Huỷ ở hộp xác nhận đăng xuất thì vẫn đăng nhập
+  uc: UC_NT_01
+  muc:
+  - MF03
+  man:
+  - MB-NT-09
+  cau_hoi_mo:
+  - CH-QT-NT-12
+  loai: Positive
+  uu_tien: Low
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Tôi".
+  buoc:
+  - Bấm "Đăng xuất".
+  - Bấm "Huỷ".
+  mong_doi: Hộp xác nhận có nội dung "Bạn muốn đăng xuất khỏi ứng dụng?" Sau Huỷ vẫn ở tab "Tôi", phiên còn.
+- ma: TC-MB-NT-09-04
+  ten: Đăng xuất khu nền tảng kết thúc phiên, bấm Back không quay lại
+  uc: UC_NT_01
+  muc:
+  - MF03
+  - BR06
+  man:
+  - MB-NT-09
+  cau_hoi_mo:
+  - CH-QT-NT-12
+  loai: Positive
+  uu_tien: High
+  thuc_thi: tu-dong
+  tien_dieu_kien: Bản cô lập đang chạy, CSDL vừa seed. App đã đăng nhập bằng platform@agri.local (Quản trị nền tảng). Đang ở tab "Tôi".
+  buoc:
+  - Bấm "Đăng xuất", bấm "Đăng xuất" ở hộp xác nhận.
+  - Bấm nút Back của Android.
+  mong_doi: 'App về màn đầu chưa đăng nhập. Back không mở lại khu nền tảng. CSDL: refresh_token của phiên bị thu hồi.'
+  ghi_chu: Khu quản lý (MB-QT-01) đăng xuất không hỏi xác nhận; ghi nhận khác biệt giữa hai khu (SRS không yêu cầu hộp xác nhận).

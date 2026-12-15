@@ -1,0 +1,78 @@
+# TC-MB-XT-01-12: nông hộ đăng nhập bằng OTP đọc ở "Hộp thư giả lập (xem mã OTP)" của app → vào khu nông dân.
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# Dùng 1 lượt gửi OTP của 0912345678. Số che dạng "0912 *** 678" (4 số đầu, ***, 3 số cuối) kiểm bằng
+# extendedWaitUntil vì mong_doi chỉ tả, không ghi nguyên văn.
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "dang-nhap"
+- extendedWaitUntil:
+    visible: "Cán bộ HTX"
+    timeout: 15000
+- runFlow:
+    file: ../_chung/nhan-otp.yaml
+    env:
+      SDT: "0912345678"
+- extendedWaitUntil:
+    visible: "Mã 6 số đã gửi tới 0912 \\*\\*\\* 678"
+    timeout: 5000
+# Chưa nhập mã: nút "Xác nhận" tắt
+- assertVisible:
+    text: "Xác nhận"
+    enabled: false
+- takeScreenshot: 01-da-gui-ma
+- scrollUntilVisible:
+    element: "Hộp thư giả lập \\(xem mã OTP\\)"
+- tapOn: "Hộp thư giả lập \\(xem mã OTP\\)"
+# Tin SMS đi qua hàng đợi job, có thể chậm vài chục giây; màn hộp thư tự tải lại 5 giây một lần
+# Hộp thư giả lập còn tin OTP cũ (của số này ở ca trước, của số khác do demo-data gửi), tin mới qua hàng đợi job có
+# thể chậm vài chục giây: lần chạy 23:52 sao chép nhầm mã của 0987000006. Biết mã mới qua API (tin tới 0912345678
+# tạo sau lúc gửi) chỉ để nhận ra đúng tin; mã nhập vẫn sao chép từ tin trên màn hộp thư của app.
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: otp
+      SDT: "0912345678"
+      TU_GIAY: "30"
+- extendedWaitUntil:
+    visible: "Mã OTP đăng nhập.*${output.otp}.*"
+    timeout: 90000
+- takeScreenshot: 02-hop-thu
+- copyTextFrom: "Mã OTP đăng nhập.*${output.otp}.*"
+- evalScript: ${output.otp = maestro.copiedText.match(/\d{6}/)[0]}
+- tapOn: "Navigate up"
+- extendedWaitUntil:
+    visible: "Đổi số điện thoại"
+    timeout: 10000
+# Ô "Mã OTP" không bắt buộc: nhãn và ô cùng chữ, index 1 là ô nhập
+- tapOn:
+    text: "Mã OTP"
+    index: 1
+- inputText: ${output.otp.substring(0, 5)}
+# Bàn phím số che nút "Xác nhận" trên màn 320×640: ẩn bàn phím trước khi kiểm, rồi chạm lại ô để gõ số cuối
+- hideKeyboard
+- assertVisible:
+    text: "Xác nhận"
+    enabled: false
+# Chạm lại vào giữa ô đặt con trỏ giữa chuỗi (lần chạy 23:52 và 00:05 ra 196839 thay vì 198396): chạm mép phải
+# bên trong ô (màn 320×640, ô ở [41,385][279,429]) để con trỏ về cuối, rồi kiểm ô đúng đủ 6 số trước khi xác nhận
+- tapOn:
+    point: "270,407"
+- inputText: ${output.otp.substring(5)}
+- hideKeyboard
+- assertNotVisible:
+    text: "Xác nhận"
+    enabled: false
+- extendedWaitUntil:
+    visible: "${output.otp}"
+    timeout: 3000
+- takeScreenshot: 03-du-6-so
+- tapOn: "Xác nhận"
+- extendedWaitUntil:
+    visible: "Trang chính"
+    timeout: 20000
+- takeScreenshot: 04-khu-nong-dan

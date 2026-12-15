@@ -1,0 +1,50 @@
+# TC-MB-NT-02-16: không tạo được tài khoản quản trị khi duyệt HTX A (trùng email liên hệ lienhe.a@example.vn)
+# -> báo lỗi EX04 "Không duyệt được đơn vị. Vui lòng thử lại." và giữ HTX A ở "Chờ duyệt".
+# Tiền điều kiện mời lienhe.a@example.vn làm Chỉ xem qua api.js (VIEC: moi, sẵn có và chạy lại được).
+# Nên chạy SAU các ca MB-QT-03 (vì tạo thêm một tài khoản chờ kích hoạt trong HTX Thí điểm).
+# App dùng actionError nên 409 trả câu trùng email thay vì câu EX04 của SRS (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: moi
+      EMAIL: "lienhe.a@example.vn"
+      TEN: "Lien He A"
+      VAI_TRO: "VIEWER"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "platform@agri.local"
+- extendedWaitUntil:
+    visible: "Duyệt HTX / doanh nghiệp trước khi được dùng nền tảng."
+    timeout: 60000
+- scrollUntilVisible:
+    element: "HTX A.*"
+    timeout: 15000
+- tapOn: "HTX A.*"
+- extendedWaitUntil:
+    visible: "Mã số thuế"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Duyệt"
+    timeout: 15000
+- tapOn: "Duyệt"
+- extendedWaitUntil:
+    visible: "Xác nhận duyệt"
+    timeout: 10000
+- tapOn: "Xác nhận duyệt"
+- extendedWaitUntil:
+    visible: "OK"
+    timeout: 15000
+- takeScreenshot: 01-loi-duyet-don-vi
+- assertVisible: "Không duyệt được đơn vị. Vui lòng thử lại."
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Chờ duyệt"
+    direction: UP
+    timeout: 10000
+- assertVisible: "Chờ duyệt"
+- takeScreenshot: 02-van-cho-duyet

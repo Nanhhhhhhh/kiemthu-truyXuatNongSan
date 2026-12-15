@@ -1,0 +1,35 @@
+# TC-MB-QL-TQ01-19: Chọn vụ mới chưa có dữ liệu thì thẻ bằng 0, hiện câu hướng dẫn EX03, khóa "Xuất Excel" (UC_CK_05 EX03).
+# Tiền điều kiện dùng VIEC: ql-vu-rong (tạo thửa KT-TQ19 thuộc "Vụ rỗng KT 2026" chưa có nhật ký, lô, tem; idempotent).
+# Lưu ý: trạng thái khóa của nút "Xuất Excel" kiểm bằng mắt trên ảnh (React Native bỏ enabled trên nút bị khóa).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: ql-vu-rong
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 60000
+# Chạm vào giá trị đang hiện của ô chọn vụ ("<tên vụ> (đang chạy)")
+- tapOn: ".*đang chạy.*"
+- extendedWaitUntil:
+    visible: "Chọn"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "${output.tenVu}.*"
+    timeout: 15000
+- tapOn: "${output.tenVu}.*"
+- extendedWaitUntil:
+    visible: "Lô đang mở"
+    timeout: 20000
+- takeScreenshot: 01-vu-chua-co-du-lieu
+- assertVisible: "Vụ này chưa có dữ liệu. Hãy tạo vùng trồng và ghi nhật ký để bắt đầu."
+- assertVisible: "0"
+- assertVisible: "Xuất Excel"
+- takeScreenshot: 02-kiem-tra-trang-thai-rong

@@ -1,0 +1,391 @@
+ma: UC_SX_01
+ten: Quản lý vùng trồng, cơ sở và thửa
+nguon: docs/srs/srs.md:1573
+phien_ban_sut: 0f65843
+tom_tat:
+  Một phần: 3
+  Đủ: 9
+  Bỏ: 1
+man:
+- ma: MB-SX-01
+  ten: Thêm (mục dẫn vào khu Sản xuất)
+- ma: MB-SX-02
+  ten: Vùng trồng & cơ sở
+- ma: MB-SX-03
+  ten: Chi tiết vùng / cơ sở
+- ma: MB-SX-04
+  ten: Thêm vùng / cơ sở; Sửa vùng / cơ sở
+- ma: MB-SX-05
+  ten: Chi tiết thửa
+- ma: MB-SX-06
+  ten: Thêm thửa; Sửa thửa
+- ma: TP-BĐ
+  ten: Bản đồ vẽ ranh (`features/san-xuat/ban-do.tsx`, `hinh-hoc.ts`)
+doi_chieu:
+- khu: SX
+  muc_srs: MF01 Xem và tìm vùng / cơ sở
+  ma_muc:
+  - MF01
+  man:
+  - MB-SX-02
+  - MB-SX-03
+  man_goc: MB-SX-02, 03
+  trang_thai: Một phần
+  ghi_chu: Tách danh sách / chi tiết; câu rỗng chung một câu; thiếu nhãn chứng nhận, cây trồng trên dòng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:157
+- khu: SX
+  muc_srs: MF02 Thêm / sửa vùng hoặc cơ sở
+  ma_muc:
+  - MF02
+  man:
+  - MB-SX-04
+  man_goc: MB-SX-04
+  trang_thai: Đủ
+  ghi_chu: Không có nút "Vẽ polygon"; nút Lưu luôn sáng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:158
+- khu: SX
+  muc_srs: MF03 Thêm / sửa thửa, gán nông hộ, vụ
+  ma_muc:
+  - MF03
+  man:
+  - MB-SX-06
+  man_goc: MB-SX-06
+  trang_thai: Đủ
+  ghi_chu: Sửa từ chi tiết thửa, không có link "Sửa ranh" ở dòng
+  nguon: apps/mobile/docs/doi-chieu-srs.md:159
+- khu: SX
+  muc_srs: MF04 Nhập ranh từ KML / GeoJSON
+  ma_muc:
+  - MF04
+  man:
+  - MB-SX-04
+  - MB-SX-06
+  - TP-BĐ
+  man_goc: TP-BĐ (MB-SX-04, 06)
+  trang_thai: Đủ
+  ghi_chu: Cũng dùng được cho ranh thửa
+  nguon: apps/mobile/docs/doi-chieu-srs.md:160
+- khu: SX
+  muc_srs: AF01 Không có mục khớp
+  ma_muc:
+  - AF01
+  man:
+  - MB-SX-02
+  man_goc: MB-SX-02
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:161
+- khu: SX
+  muc_srs: AF02 Cơ sở đóng gói / kho ẩn MSVT, thửa
+  ma_muc:
+  - AF02
+  man:
+  - MB-SX-03
+  - MB-SX-04
+  - MB-SX-06
+  man_goc: MB-SX-03, 04, 06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:162
+- khu: SX
+  muc_srs: AF03 Kéo đỉnh sửa ranh có sẵn
+  ma_muc:
+  - AF03
+  man:
+  - TP-BĐ
+  man_goc: TP-BĐ
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:163
+- khu: SX
+  muc_srs: AF04 Hỏi khi có thay đổi chưa lưu
+  ma_muc:
+  - AF04
+  man:
+  - MB-SX-04
+  - MB-SX-06
+  man_goc: MB-SX-04, 06
+  trang_thai: Đủ
+  ghi_chu: ''
+  nguon: apps/mobile/docs/doi-chieu-srs.md:164
+- khu: SX
+  muc_srs: AF05 Nút +/− bản đồ
+  ma_muc:
+  - AF05
+  man:
+  - TP-BĐ
+  man_goc: TP-BĐ
+  trang_thai: Bỏ
+  ghi_chu: Dùng cử chỉ chụm ngón
+  nguon: apps/mobile/docs/doi-chieu-srs.md:165
+- khu: SX
+  muc_srs: EX01, EX04–EX07, EX09, EX10, EX12, EX13 (kiểm ở app)
+  ma_muc:
+  - EX01
+  - EX04
+  - EX05
+  - EX06
+  - EX07
+  - EX09
+  - EX10
+  - EX12
+  - EX13
+  man:
+  - MB-SX-04
+  - MB-SX-06
+  - TP-BĐ
+  man_goc: MB-SX-04, 06, TP-BĐ
+  trang_thai: Đủ
+  ghi_chu: Đúng câu SRS
+  nguon: apps/mobile/docs/doi-chieu-srs.md:166
+- khu: SX
+  muc_srs: EX02, EX03, EX08 (trùng, backend)
+  ma_muc:
+  - EX02
+  - EX03
+  - EX08
+  man:
+  - MB-SX-04
+  - MB-SX-06
+  man_goc: MB-SX-04, 06
+  trang_thai: Đủ
+  ghi_chu: Hộp thoại lỗi với câu backend
+  nguon: apps/mobile/docs/doi-chieu-srs.md:167
+- khu: SX
+  muc_srs: EX11 Không quyền
+  ma_muc:
+  - EX11
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Câu "Bạn không có quyền truy cập trang này."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:168
+- khu: SX
+  muc_srs: EX14 Lỗi tải
+  ma_muc:
+  - EX14
+  man: []
+  man_goc: Mọi màn
+  trang_thai: Một phần
+  ghi_chu: Câu theo loại lỗi, không phải "Không tải được dữ liệu. Vui lòng thử lại."
+  nguon: apps/mobile/docs/doi-chieu-srs.md:169
+muc_srs_chua_doi_chieu: []
+luong_chinh:
+- ma: MF01
+  ten: Xem và tìm vùng / cơ sở
+  nguon: docs/srs/srs.md:1588
+- ma: MF02
+  ten: Thêm / sửa vùng hoặc cơ sở
+  nguon: docs/srs/srs.md:1596
+- ma: MF03
+  ten: Thêm / sửa thửa và gán nông hộ, vụ
+  nguon: docs/srs/srs.md:1605
+- ma: MF04
+  ten: Nhập ranh giới từ tệp KML / GeoJSON
+  nguon: docs/srs/srs.md:1613
+luong_thay_the:
+- ma: AF01
+  Rẽ nhánh từ: MF01 – bước 2
+  Điều kiện / Hành động: Không có mục khớp từ khóa
+  Xử lý hệ thống: Hiện "Không tìm thấy vùng / cơ sở phù hợp."
+  Điểm tiếp tục: MF01 – bước 2
+  nguon: docs/srs/srs.md:1625
+- ma: AF02
+  Rẽ nhánh từ: MF02 – bước 2
+  Điều kiện / Hành động: Loại cơ sở là "Cơ sở đóng gói" hoặc "Kho"
+  Xử lý hệ thống: Ẩn MSVT, cây trồng; ẩn nút "+ Thêm thửa" và bảng thửa
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:1626
+- ma: AF03
+  Rẽ nhánh từ: MF02 – bước 3
+  Điều kiện / Hành động: Vùng đã có ranh, bấm "Vẽ polygon"
+  Xử lý hệ thống: Cho kéo đỉnh để sửa ranh hiện có
+  Điểm tiếp tục: MF02 – bước 3
+  nguon: docs/srs/srs.md:1627
+- ma: AF04
+  Rẽ nhánh từ: MF02, MF03, MF04
+  Điều kiện / Hành động: Bấm "Hủy" hoặc chọn mục khác khi có thay đổi chưa lưu
+  Xử lý hệ thống: Hỏi "Bạn có thay đổi chưa lưu. Bỏ thay đổi?"; đồng ý thì bỏ, không thì ở lại
+  Điểm tiếp tục: Bước trước đó
+  nguon: docs/srs/srs.md:1628
+- ma: AF05
+  Rẽ nhánh từ: MF01 – bước 3
+  Điều kiện / Hành động: Bấm "+" / "−" trên bản đồ
+  Xử lý hệ thống: Phóng to / thu nhỏ bản đồ
+  Điểm tiếp tục: MF01 – bước 3
+  nguon: docs/srs/srs.md:1629
+ngoai_le:
+- ma: EX01
+  Rẽ nhánh từ: MF02, MF03 – bước 2 / BR02
+  Điều kiện phát sinh: Bỏ trống trường bắt buộc
+  Thông báo: '"Vui lòng nhập {tên trường}."'
+  Xử lý hệ thống: Đánh dấu ô lỗi; không lưu
+  nguon: docs/srs/srs.md:1711
+  thong_bao_nguyen_van:
+  - Vui lòng nhập {tên trường}.
+- ma: EX02
+  Rẽ nhánh từ: MF02 – bước 2 / BR03
+  Điều kiện phát sinh: MSVT đã có trong đơn vị
+  Thông báo: '"Mã số vùng trồng đã tồn tại trong đơn vị."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:1712
+  thong_bao_nguyen_van:
+  - Mã số vùng trồng đã tồn tại trong đơn vị.
+- ma: EX03
+  Rẽ nhánh từ: MF02 – bước 2 / BR12
+  Điều kiện phát sinh: GLN đã dùng cho vùng / cơ sở khác của đơn vị
+  Thông báo: '"GLN đã được dùng cho vùng hoặc cơ sở khác."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:1713
+  thong_bao_nguyen_van:
+  - GLN đã được dùng cho vùng hoặc cơ sở khác.
+- ma: EX04
+  Rẽ nhánh từ: MF02 – bước 3, MF03, MF04 / BR04
+  Điều kiện phát sinh: Cạnh ranh giới cắt nhau
+  Thông báo: '"Ranh giới không hợp lệ: các cạnh không được cắt nhau."'
+  Xử lý hệ thống: Không nhận ranh; giữ ranh cũ
+  nguon: docs/srs/srs.md:1714
+  thong_bao_nguyen_van:
+  - 'Ranh giới không hợp lệ: các cạnh không được cắt nhau.'
+- ma: EX05
+  Rẽ nhánh từ: MF02 – bước 3, MF03 / BR04
+  Điều kiện phát sinh: Khép vòng khi chưa đủ 3 đỉnh
+  Thông báo: '"Ranh giới cần ít nhất 3 điểm."'
+  Xử lý hệ thống: Tiếp tục chế độ vẽ
+  nguon: docs/srs/srs.md:1715
+  thong_bao_nguyen_van:
+  - Ranh giới cần ít nhất 3 điểm.
+- ma: EX06
+  Rẽ nhánh từ: MF03 – bước 2 / BR08
+  Điều kiện phát sinh: Ranh thửa vượt ra ngoài ranh vùng
+  Thông báo: '"Thửa phải nằm trọn trong ranh giới vùng."'
+  Xử lý hệ thống: Không lưu thửa
+  nguon: docs/srs/srs.md:1716
+  thong_bao_nguyen_van:
+  - Thửa phải nằm trọn trong ranh giới vùng.
+- ma: EX07
+  Rẽ nhánh từ: MF02 – bước 4 / BR06
+  Điều kiện phát sinh: Lưu vùng trồng chưa có ranh
+  Thông báo: '"Vui lòng vẽ ranh giới vùng trồng trước khi lưu."'
+  Xử lý hệ thống: Không lưu
+  nguon: docs/srs/srs.md:1717
+  thong_bao_nguyen_van:
+  - Vui lòng vẽ ranh giới vùng trồng trước khi lưu.
+- ma: EX08
+  Rẽ nhánh từ: MF03 – bước 2 / BR09
+  Điều kiện phát sinh: Mã thửa đã có trong đơn vị
+  Thông báo: '"Mã thửa đã tồn tại trong đơn vị."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:1718
+  thong_bao_nguyen_van:
+  - Mã thửa đã tồn tại trong đơn vị.
+- ma: EX09
+  Rẽ nhánh từ: MF04 – bước 1 / BR11
+  Điều kiện phát sinh: Tệp sai đuôi hoặc không đọc được
+  Thông báo: '"Tệp không đúng định dạng KML hoặc GeoJSON."'
+  Xử lý hệ thống: Không thay đổi bản đồ
+  nguon: docs/srs/srs.md:1719
+  thong_bao_nguyen_van:
+  - Tệp không đúng định dạng KML hoặc GeoJSON.
+- ma: EX10
+  Rẽ nhánh từ: MF04 – bước 1 / BR11
+  Điều kiện phát sinh: Tệp không có polygon
+  Thông báo: '"Tệp không có ranh giới (polygon) nào để nhập."'
+  Xử lý hệ thống: Không thay đổi bản đồ
+  nguon: docs/srs/srs.md:1720
+  thong_bao_nguyen_van:
+  - Tệp không có ranh giới (polygon) nào để nhập.
+- ma: EX11
+  Rẽ nhánh từ: MF01 – bước 1 / 3.1
+  Điều kiện phát sinh: Vai trò không được phép mở màn hoặc gửi thao tác
+  Thông báo: '"Bạn không có quyền thực hiện thao tác này."'
+  Xử lý hệ thống: Từ chối; không thay đổi dữ liệu
+  nguon: docs/srs/srs.md:1721
+  thong_bao_nguyen_van:
+  - Bạn không có quyền thực hiện thao tác này.
+- ma: EX12
+  Rẽ nhánh từ: MF02 – bước 2 / BR-C09
+  Điều kiện phát sinh: GLN sai độ dài hoặc số kiểm tra
+  Thông báo: '"GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1."'
+  Xử lý hệ thống: Không lưu; cho sửa
+  nguon: docs/srs/srs.md:1722
+  thong_bao_nguyen_van:
+  - 'GLN không hợp lệ: cần đủ 13 số và đúng số kiểm tra GS1.'
+- ma: EX13
+  Rẽ nhánh từ: MF02 – bước 4 / BR08
+  Điều kiện phát sinh: Ranh vùng mới làm thửa nằm ngoài vùng
+  Thông báo: '"Không thể lưu ranh vùng: thửa {mã thửa} nằm ngoài ranh mới."'
+  Xử lý hệ thống: Không lưu; giữ ranh cũ
+  nguon: docs/srs/srs.md:1723
+  thong_bao_nguyen_van:
+  - 'Không thể lưu ranh vùng: thửa {mã thửa} nằm ngoài ranh mới.'
+- ma: EX14
+  Rẽ nhánh từ: MF01 – bước 1 / BR-C14
+  Điều kiện phát sinh: Không tải được dữ liệu
+  Thông báo: '"Không tải được dữ liệu. Vui lòng thử lại." kèm nút "Thử lại"'
+  Xử lý hệ thống: Giữ màn; bấm "Thử lại" thì tải lại
+  nguon: docs/srs/srs.md:1724
+  thong_bao_nguyen_van:
+  - Không tải được dữ liệu. Vui lòng thử lại.
+  - Thử lại
+quy_tac:
+- ma: BR01
+  Điều kiện / Sự kiện: Tìm vùng / cơ sở
+  Quy tắc / Kết quả xử lý: Tìm theo tên hoặc MSVT, chứa chuỗi, không phân biệt hoa thường
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1635
+- ma: BR02
+  Điều kiện / Sự kiện: Loại cơ sở = Vùng trồng
+  Quy tắc / Kết quả xử lý: Bắt buộc MSVT và cây trồng. Loại khác không có hai trường này
+  Ngoại lệ: EX01
+  nguon: docs/srs/srs.md:1636
+- ma: BR03
+  Điều kiện / Sự kiện: MSVT
+  Quy tắc / Kết quả xử lý: Không trùng trong đơn vị. Định dạng MSVT xem TBD02
+  Ngoại lệ: EX02
+  nguon: docs/srs/srs.md:1637
+- ma: BR04
+  Điều kiện / Sự kiện: Ranh giới (vùng hoặc thửa)
+  Quy tắc / Kết quả xử lý: Polygon có ít nhất 3 đỉnh, các cạnh không cắt nhau
+  Ngoại lệ: EX04, EX05
+  nguon: docs/srs/srs.md:1638
+- ma: BR05
+  Điều kiện / Sự kiện: Diện tích
+  Quy tắc / Kết quả xử lý: Hệ thống tự tính từ ranh, đơn vị ha, một chữ số thập phân (BR-C13). Người dùng không nhập tay
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1639
+- ma: BR06
+  Điều kiện / Sự kiện: Lưu vùng trồng
+  Quy tắc / Kết quả xử lý: Bắt buộc có ranh giới. Cơ sở đóng gói, kho không bắt buộc
+  Ngoại lệ: EX07
+  nguon: docs/srs/srs.md:1640
+- ma: BR07
+  Điều kiện / Sự kiện: Thửa
+  Quy tắc / Kết quả xử lý: Chỉ tạo trong vùng trồng; cơ sở đóng gói và kho không có thửa
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1641
+- ma: BR08
+  Điều kiện / Sự kiện: Ranh thửa
+  Quy tắc / Kết quả xử lý: Nằm trọn trong ranh vùng. Sửa ranh vùng làm thửa nằm ngoài thì không lưu được. Thửa chồng lấn nhau xem TBD03
+  Ngoại lệ: EX06, EX13
+  nguon: docs/srs/srs.md:1642
+- ma: BR09
+  Điều kiện / Sự kiện: Mã thửa
+  Quy tắc / Kết quả xử lý: Không trùng trong đơn vị
+  Ngoại lệ: EX08
+  nguon: docs/srs/srs.md:1643
+- ma: BR10
+  Điều kiện / Sự kiện: Gán nông hộ
+  Quy tắc / Kết quả xử lý: Mỗi thửa thuộc đúng một nông hộ; một nông hộ có nhiều thửa. Chỉ chọn nông hộ của đơn vị
+  Ngoại lệ: —
+  nguon: docs/srs/srs.md:1644
+- ma: BR11
+  Điều kiện / Sự kiện: Nhập tệp
+  Quy tắc / Kết quả xử lý: Chấp nhận `.kml`, `.geojson`, `.json`; tệp phải chứa polygon. Tệp có nhiều polygon xem TBD04
+  Ngoại lệ: EX09, EX10
+  nguon: docs/srs/srs.md:1645
+- ma: BR12
+  Điều kiện / Sự kiện: GLN
+  Quy tắc / Kết quả xử lý: Không bắt buộc. Có nhập thì kiểm theo BR-C09 và không trùng trong đơn vị
+  Ngoại lệ: EX03, EX12
+  nguon: docs/srs/srs.md:1646

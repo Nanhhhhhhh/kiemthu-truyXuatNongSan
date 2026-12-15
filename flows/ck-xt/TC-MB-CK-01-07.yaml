@@ -1,0 +1,26 @@
+# TC-MB-CK-01-07: từ Trang chủ tra mã đúng định dạng nhưng không có trong hệ thống (8938500123450-L0412)
+# → thông báo "Không tìm thấy sản phẩm".
+appId: host.exp.exponent
+---
+# Tiền điều kiện "đang ở Trang chủ": mở thẳng nhóm (cong-khai) (BUG-01).
+- runFlow:
+    file: ../_chung/mo.yaml
+    env:
+      ROUTE: "(cong-khai)"
+- extendedWaitUntil:
+    visible: "Nhập mã in dưới tem"
+    timeout: 15000
+- tapOn: "Nhập mã in dưới tem"
+- extendedWaitUntil:
+    visible: "Mã truy xuất"
+    timeout: 10000
+- tapOn: "8938500123450-L0412"
+- inputText: "8938500123450-L0412"
+- hideKeyboard
+- tapOn: "Tra cứu"
+- extendedWaitUntil:
+    visible: "Không tìm thấy sản phẩm"
+    timeout: 30000
+- assertVisible: "Không tìm thấy sản phẩm"
+- assertVisible: "Không tìm thấy sản phẩm với mã này. Hãy kiểm tra lại dãy số in dưới mã QR."
+- takeScreenshot: 01-khong-tim-thay

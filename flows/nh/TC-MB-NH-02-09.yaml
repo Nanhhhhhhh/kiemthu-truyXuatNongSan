@@ -1,0 +1,34 @@
+# TC-MB-NH-02-09: bỏ trống ô chọn bắt buộc "Nguồn nước" của bước Tưới rồi bấm "Lưu nhật ký" → không lưu,
+# dưới ô hiện lỗi bắt buộc. Câu đầy đủ ("Vui lòng nhập nguồn nước.") không có nguyên văn trong `mong_doi`
+# (mẫu ghi "[tên trường]"), nên flow kiểm phần cố định "Vui lòng nhập"; chữ thực tế đọc trên ảnh 02 (CH-NH-08).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "nongho@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Thửa đang ghi"
+    timeout: 60000
+- tapOn: "A-04 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+    timeout: 10000
+- tapOn: "A-03 · Bưởi · Vụ Đông Xuân 2026"
+- extendedWaitUntil:
+    visible: "Ghi nhật ký hôm nay"
+    timeout: 20000
+- tapOn: "Tưới"
+- extendedWaitUntil:
+    visible: "Lưu nhật ký"
+    timeout: 30000
+- takeScreenshot: 01-bieu-mau-tuoi
+- tapOn: "Lưu nhật ký"
+- extendedWaitUntil:
+    visible: "Vui lòng nhập.*"
+    timeout: 15000
+- assertVisible: "Vui lòng nhập.*"
+- assertNotVisible: "Đã lưu nhật ký"
+- takeScreenshot: 02-loi-bat-buoc

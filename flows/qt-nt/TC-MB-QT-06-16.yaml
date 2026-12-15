@@ -1,0 +1,20 @@
+# TC-MB-QT-06-16: cán bộ kỹ thuật mở thẳng /quan-ly/audit-log bị chặn và hiện câu EX01 của SRS.
+# App hiện "Bạn không có quyền thực hiện chức năng này." khác câu EX01 của SRS (ghi_chu: dự kiến Fail).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "kythuat@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 60000
+- openLink: exp://127.0.0.1:${METRO}/--/quan-ly/audit-log
+- extendedWaitUntil:
+    visible: "Bạn không có quyền.*"
+    timeout: 20000
+- takeScreenshot: 01-ky-thuat-bi-chan-audit
+- assertNotVisible: "Ghi lại các thao tác nhạy cảm.*"
+- assertVisible: "Bạn không có quyền thực hiện thao tác này."

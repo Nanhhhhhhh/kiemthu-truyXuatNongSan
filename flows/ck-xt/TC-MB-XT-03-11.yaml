@@ -1,0 +1,28 @@
+# TC-MB-XT-03-11: đang đăng nhập admin@htx-demo.local, mở liên kết đặt lại mật khẩu (còn hạn) của
+# chay-lai: khong  (ca tiêu hạn mức hoặc vướng cooldown của backend; runner không tự chạy lại)
+# kythuat@htx-demo.local → màn đặt lại mật khẩu mở, hoặc app báo phải đăng xuất; không im lặng bỏ qua.
+# Đăng nhập dựng bằng đăng nhập nhanh; liên kết lấy qua API (quên mật khẩu + hộp thư giả lập).
+appId: host.exp.exponent
+onFlowComplete:
+  - runFlow: ../_chung/dang-xuat-sach.yaml
+---
+- runScript:
+    file: ../_chung/api.js
+    env:
+      VIEC: dat-lai
+      EMAIL: "kythuat@htx-demo.local"
+- runFlow:
+    file: ../_chung/dang-nhap-nhanh.yaml
+    env:
+      EMAIL: "admin@htx-demo.local"
+- extendedWaitUntil:
+    visible: "Tổng quan"
+    timeout: 20000
+- takeScreenshot: 01-da-dang-nhap
+- openLink: ${output.link}
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 02-sau-khi-mo-lien-ket
+# Màn "Đặt lại mật khẩu" (Maestro không phân biệt hoa thường)
+- assertVisible: "đặt lại mật khẩu"
+- takeScreenshot: 03-man-dat-lai
