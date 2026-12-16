@@ -353,7 +353,7 @@ def render_html(d: ProjectSummary) -> str:
     <section id="tong-quan" class="section">
       <div class="sec-head">
         <h2>1. Tóm tắt điều hành (Executive Summary)</h2>
-        <span class="sec-sub">Dữ liệu trích tự động khớp 100% với BAO_CAO_KIEM_THU.md, Slide 20 trang và Dashboard 10034</span>
+        <span class="sec-sub">Dữ liệu trích tự động khớp 100% với BAO_CAO_KIEM_THU.md, Slide 25 trang và Dashboard 10034</span>
       </div>
       <div class="gauge-grid">
         <div class="gauge-card">

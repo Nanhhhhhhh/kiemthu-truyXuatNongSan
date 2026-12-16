@@ -1,6 +1,17 @@
 # HANDOFF: kiemthu-truyXuatNongSan
 
-Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-15 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 20 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo riêng tư `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`; PR #1 đã gộp vào `main` bằng merge commit `879d9c6` ngày 2026-12-16, `main` và `buoc-1-4` cùng nội dung; làm tiếp trên `main` hoặc nhánh mới từ `main`)).
+Đọc hết tệp này trước khi làm tiếp. Cập nhật: 2026-12-16 (**HOÀN TẤT TOÀN BỘ 7 BƯỚC VÒNG 1 + BỘ 25 SLIDE PPTX + BÁO CÁO HTML CHI TIẾT** — đã kiểm 0 lỗi và dừng sạch mọi tiến trình/container; nhánh `buoc-1-4`; **đã push** lên repo công khai `https://github.com/Nanhhhhhhh/kiemthu-truyXuatNongSan` (remote `origin`; PR #1 đã gộp vào `main` bằng merge commit `879d9c6` ngày 2026-12-16, `main` và `buoc-1-4` cùng nội dung; làm tiếp trên `main` hoặc nhánh mới từ `main`)).
+
+## Mở rộng bộ thuyết trình từ 20 lên 25 slide (2026-12-16)
+
+- Mở rộng bộ slide tại `presentation/BaoCao_KiemThu_truyXuatNongSan.pptx` từ 20 lên **25 trang** (+5 trang mới), giữ nguyên mọi chỉnh sửa trước đó (lọc công khai 0 lộ chi tiết nội bộ, 3 ảnh chụp thật Jira/Zephyr tự cắt lấp đầy khung ở Slide 20–22, bỏ dòng "Mời đặt câu hỏi" ở Slide 25, giữ `presentation/` và `BAO_CAO_KIEM_THU.*` ngoài git theo `.git/info/exclude`):
+  - **Slide 03 (mới):** Bản đồ hệ thống SUT (4 vai trò nối tiếp 6 khu, 78 màn hình + 2 thành phần dùng chung, sơ đồ `ban_do_sut.png`).
+  - **Slide 06 (mới):** Kế hoạch kiểm thử 10 mục trên Test Plan `TXNS-P1` (Trong/Ngoài phạm vi, 3 cổng Bắt đầu / Dừng / Phát hành, 3 rủi ro & cách đỡ).
+  - **Slide 11 (mới):** Kiến trúc môi trường cô lập `verify-agritrace` và 10 thao tác `api.js` (sơ đồ 3 lớp `kien_truc_moi_truong.png`).
+  - **Slide 14 (mới):** Tiến độ thực thi theo ngày (08–13/12, biểu đồ cột chồng gốc) và cơ cấu minh bạch 130 ca Not Executed (22 không chạy + 108 ca tay phân theo 6 khu).
+  - **Slide 23 (mới):** Truy vết hai chiều 5 mắt xích (`truy_vet_kiem_chung.png`), kiểm chứng 1 lệnh (`kiem_tat_ca.py`) và chế độ trình diễn trực tiếp trên Android (`CUA_SO=1` + `chay_ca.py --demo`).
+- Chia gọn mã sinh slide thành 3 mô-đun `automation/slide_phan1.py` (01–08), `automation/slide_phan2.py` (09–16), `automation/slide_phan3.py` (17–25); cập nhật `kiem_slide.py` và `kiem_tat_ca.py` đọc số slide động từ `sinh_slide.BUILDERS` (không còn gán cứng 20); cập nhật `do_hoa_slide.py`, `bao_cao_html.py`, `html_noi_dung.py` và `README.md` sang 25 slide.
+- Kiểm chứng: `kiem_slide.py` → `0 lỗi OOXML, 0 lỗi nội dung` (25/25 trang đã duyệt ảnh PNG trực quan), `ruff check` → `0 lỗi`, `python3 automation/kiem_tat_ca.py --offline` → `7/7 OK, 0 mục lệch`.
 
 ## Làm sạch sản phẩm công khai (2026-12-16)
 

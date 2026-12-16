@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
-"""Nội dung Slide 11 đến Slide 20: Effort, Bug, Showcase điện thoại thật, Browser Jira, Bài học, Kết luận."""
+"""Nội dung Slide 09 đến Slide 16: Tại sao chọn, Môi trường cô lập, Chống lỗi vặt, Kết quả theo khu/ngày, Effort và 56 Bug."""
 from __future__ import annotations
 
 from pptx.enum.chart import XL_CHART_TYPE
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.slide import Slide
+from pptx.util import Inches
 
-from du_lieu_trinh_bay import (
-    JIRA_PLACEHOLDERS,
-    KHU_ORDER,
-    OWNERS,
-    ProjectSummary,
-    find_jira_screenshot,
-    fmt_hrs,
-    fmt_min,
-    fmt_num,
-    resolve_bug_image,
-)
+from do_hoa_slide import ASSET_DIR
+from du_lieu_trinh_bay import KHU_ORDER, OWNERS, ProjectSummary, fmt_hrs, fmt_min, fmt_num
 from pptx_khung import (
     C_ACCENT,
     C_BODY,
@@ -25,15 +19,16 @@ from pptx_khung import (
     C_GOLD,
     C_GOLD_BG,
     C_GOLD_LIGHT,
+    C_GRAY_BAR,
     C_MINT,
     C_MUTED,
     C_PRIMARY,
     C_RED,
+    C_RED_BG,
     C_SAGE_BG,
     C_TINT,
     C_TITLE,
     C_WHITE,
-    add_browser_jira_slot,
     add_card,
     add_chrome,
     add_footer,
@@ -41,34 +36,277 @@ from pptx_khung import (
     add_icon,
     add_native_bar_chart,
     add_notes,
-    add_phone_mockup,
     add_pill,
     add_split_left,
     add_takeaway_banner,
     add_textbox,
     clear_all_shapes,
+    set_shape_text,
     set_slide_bg,
 )
 
 
-def build_slide_11(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 11: Soft Sage Canvas — Biểu đồ Effort gốc + Thẻ nổi bật màu Vàng thu hoạch (4,4x)."""
+def build_slide_09(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 09: Pure White Canvas — 2x2 Thẻ đối chiếu (Battlecards) 'Tại sao chọn X thay vì Y'."""
+    clear_all_shapes(slide)
+    set_slide_bg(slide, C_WHITE)
+    add_chrome(slide, "PHẦN 3 · TẠI SAO CHỌN", "Tại sao chọn công cụ và môi trường này?", "Bốn quyết định kỹ thuật chốt bằng đo đạc thực tế ngay ở Bước 1 (Prototype)", 9)
+
+    cards = [
+        (0.58, 1.68, "phone_green", "TỰ ĐỘNG HÓA MOBILE", "Maestro 2.13.0", "adb / Appium", "adb input text từ chối tiếng Việt có dấu. Maestro gõ nguyên văn xanh 2/2 lần (40s/lần), YAML gọn."),
+        (6.82, 1.68, "database_green", "MÔI TRƯỜNG MÁY CHỦ", "Cô lập (verify-agritrace)", "Server demo chung", "CSDL sạch mỗi run, có hộp thư OTP giả và PUT /dev/clock để thử ngày biên hết cách ly."),
+        (0.58, 4.02, "target_green", "THIẾT BỊ CHẠY", "Android 11 (320x640)", "Nhiều máy thật", "Dễ tái lập 261 flow; khổ màn nhỏ 320x640 giúp lộ sớm lỗi bàn phím che nút bấm."),
+        (6.82, 4.02, "zap_gold", "DỰNG TIỀN ĐIỀU KIỆN", "Script api.js nội bộ", "Tạo tay qua UI", "Ghim đồng hồ, chuyển thửa, lấy OTP tức thì; vẫn giữ thao tác UI cho bước cần chứng minh."),
+    ]
+    for cx, cy, ico, tag, pick, rej, why in cards:
+        add_card(slide, cx, cy, 5.92, 2.12, fill=C_SAGE_BG, border=C_BORDER, radius=0.07, shadow=True)
+        add_icon(slide, ico, cx + 0.22, cy + 0.22, 0.50)
+        add_textbox(slide, cx + 0.86, cy + 0.20, 4.85, 0.26, tag, size=10, bold=True, color=C_MUTED)
+        add_pill(slide, cx + 0.86, cy + 0.50, 2.55, 0.34, f"✓  {pick}", fill=C_PRIMARY, size=11)
+        add_pill(slide, cx + 3.52, cy + 0.50, 2.18, 0.34, f"✕  {rej}", fill=C_RED_BG, color=C_RED, size=10.5, border=C_RED)
+        add_textbox(slide, cx + 0.24, cy + 1.04, 5.44, 0.92, why, size=12.5, color=C_BODY)
+
+    add_takeaway_banner(slide, "Kiểm chứng công cụ bằng lát dọc nhỏ ở Bước 1 giúp nhóm tránh bẫy gõ tiếng Việt và rò rỉ dữ liệu.", y=6.36)
+    add_notes(slide, (
+        "Mọi công cụ đều được chọn dựa trên bằng chứng đo thật ở Bước 1. "
+        "Maestro thắng adb và Appium vì nhập được tiếng Việt có dấu xanh 2 lần liên tiếp và kiểm lại bằng uiautomator khớp hoàn toàn. "
+        "Môi trường cô lập verify-agritrace vượt trội máy chủ demo chung vì cho phép đặt lại CSDL trống, đọc hộp thư OTP giả và chỉnh đồng hồ máy chủ qua /dev/clock."
+    ))
+
+
+def build_slide_10(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 10: Soft Sage Canvas — 3 Cột trụ quản trị kiểm thử (Governance Pillars)."""
     clear_all_shapes(slide)
     set_slide_bg(slide, C_SAGE_BG)
-    add_chrome(slide, "PHẦN 4 · HIỆU QUẢ", "Hiệu quả tự động hóa: Effort ước lượng và thực tế", "So sánh ước lượng thủ công 261 ca tự động với thời gian máy Maestro đo thật (phút)", 11)
+    add_chrome(slide, "PHẦN 3 · TẠI SAO CHỌN", "Ba trụ cột quản trị và kỷ luật kiểm thử", "Giữ tính khách quan độc lập, truy vết hai chiều chặt và minh bạch tuyệt đối số liệu", 10)
 
-    add_card(slide, 0.58, 1.66, 8.02, 4.52, fill=C_WHITE, border=C_BORDER, radius=0.05, shadow=True)
+    pillars = [
+        ("01", "target_green", "SRS là thước đo chuẩn", "Đối chiếu trực tiếp docs/srs/srs.md, không hợp thức hóa các mục mobile tự làm thiếu hoặc chưa làm.", "Phát hiện 25 mục SRS thiếu đối chiếu & 1 lỗi cộng sai tài liệu SUT."),
+        ("02", "layers_green", "Jira Classic + Zephyr API", "Dùng dự án Company-managed (TXNS) để tương thích đủ 13 gadget. Đẩy API giữ nguyên liên kết Coverage và estimate.", "Khắc phục hạn chế mất liên kết khi nhập tay CSV; --kiem báo 0 lệch."),
+        ("03", "lock_green", "Trung thực 130 ca NE", "Không điền Pass cho 108 ca tay chưa chạy và 22 ca bỏ hoặc hạ tầng. Mọi Pass/Fail đều có ảnh chụp đối chứng.", "Tách 2 kho mã độc lập, SUT chỉ đọc tại commit 0f65843."),
+    ]
+    for idx, (num, ico, title, desc, proof) in enumerate(pillars):
+        x = 0.58 + idx * 4.14
+        add_card(slide, x, 1.72, 3.88, 4.46, fill=C_WHITE, border=C_BORDER, radius=0.07, shadow=True)
+        add_icon(slide, ico, x + 0.24, 1.96, 0.56)
+        add_textbox(slide, x + 3.00, 1.98, 0.65, 0.50, num, size=24, bold=True, color=C_BORDER, align=PP_ALIGN.RIGHT)
+        add_textbox(slide, x + 0.24, 2.72, 3.40, 0.42, title, size=17.5, bold=True, color=C_TITLE)
+        add_textbox(slide, x + 0.24, 3.22, 3.40, 1.55, desc, size=13, color=C_BODY)
+        add_card(slide, x + 0.20, 4.94, 3.48, 1.04, fill=C_SAGE_BG, border=C_BORDER, radius=0.08)
+        add_textbox(slide, x + 0.34, 5.04, 3.20, 0.86, proof, size=11.5, bold=True, color=C_PRIMARY, valign=MSO_ANCHOR.MIDDLE)
+
+    add_takeaway_banner(slide, "Minh bạch ranh giới đã kiểm và chưa kiểm tạo độ tin cậy cao hơn việc tô hồng tỷ lệ Pass.", y=6.38)
+    add_notes(slide, (
+        "Về quản trị quy trình, nhóm giữ vững ba nguyên tắc. "
+        "Một là lấy SRS làm oracle duy nhất thay vì nghe theo hành vi app. "
+        "Hai là dựng Jira Company-managed TXNS và đồng bộ hoàn toàn qua REST API để giữ trọn liên kết truy vết và tái kiểm tra tự động. "
+        "Ba là trung thực với 130 ca Not Executed và tách hẳn 2 kho mã để không bao giờ can thiệp vào SUT."
+    ))
+
+
+def build_slide_11(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 11 (MỚI): Dark Stage — Kiến trúc môi trường cô lập verify-agritrace và 10 thao tác api.js."""
+    clear_all_shapes(slide)
+    add_full_bg(slide, "bg_dark_stage.jpg")
+    add_chrome(slide, "PHẦN 2 · HẠ TẦNG CHẠY CA", "Môi trường cô lập verify-agritrace & 10 thao tác api.js", "Kiến trúc 3 lớp giúp kiểm thử ngày biên cách ly, OTP và dữ liệu sạch mà không chạm server chung", 11, dark=True)
+
+    slide.shapes.add_picture(str(ASSET_DIR / "kien_truc_moi_truong.png"), Inches(0.58), Inches(1.66), width=Inches(12.16))
+
+    chips = [
+        ("clock_gold", "Ghim ngày biên /dev/clock", "Ca TC-MB-NH-03-05 dịch đồng hồ sang 10/12/2026 để kiểm đúng ngày biên hết cách ly 3 ngày."),
+        ("lock_green", "Nguyên tắc dựng dữ liệu", "api.js chỉ chuẩn bị tiền điều kiện (thuốc, thửa, OTP), không bao giờ thay bước kiểm UI chính."),
+        ("check_green", "Dọn sạch 0 tiến trình thừa", "Sau mỗi đợt đều trả lại trạng thái gốc; kết thúc vòng 1 dừng sạch 0 container và 0 emulator."),
+    ]
+    for idx, (ico, head, desc) in enumerate(chips):
+        x = 0.58 + idx * 4.12
+        add_card(slide, x, 5.58, 3.92, 1.20, fill=C_DARK_CARD, border=C_DARK_BDR, radius=0.09)
+        add_icon(slide, ico, x + 0.16, 5.76, 0.42)
+        add_textbox(slide, x + 0.70, 5.70, 3.08, 0.28, head, size=12.5, bold=True, color=C_GOLD_LIGHT)
+        add_textbox(slide, x + 0.70, 6.02, 3.08, 0.66, desc, size=11, color=C_MINT)
+
+    add_notes(slide, (
+        "Môi trường cô lập verify-agritrace gồm 3 lớp rõ ràng. Lớp 1 chạy PostgreSQL, MinIO S3 và Spring Boot API cục bộ kèm hộp thư OTP giả và endpoint PUT /dev/clock. "
+        "Lớp 2 là script api.js với 10 thao tác tiền điều kiện như lấy URL tem có chữ ký, đọc OTP, chuyển thửa, cấm hết thuốc và tự trả lại trạng thái ban đầu. "
+        "Lớp 3 là máy ảo Android 11 Pixel_API_30 chạy Expo Go nhận lệnh tuần tự từ Maestro 2.13 và lưu ảnh PNG mọi ca."
+    ))
+
+
+def build_slide_12(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 12: Split Two-Tone — Trái Deep Pine (Thách thức 261 flow), Phải 3 lớp lá chắn chống flakiness."""
+    clear_all_shapes(slide)
+    add_split_left(slide, width=4.45)
+
+    add_pill(slide, 0.48, 0.48, 2.50, 0.30, "PHẦN 2 · TỰ ĐỘNG HÓA", fill=C_DARK_CARD, color=C_GOLD_LIGHT, size=9.5, border=C_DARK_BDR)
+    add_icon(slide, "zap_gold", 0.48, 1.06, 0.64)
+    add_textbox(slide, 0.48, 1.88, 3.55, 1.15, "Chạy ổn định\n261 flow", size=34, bold=True, color=C_WHITE)
+    add_textbox(slide, 0.48, 3.22, 3.55, 1.00, "Runner chay_ca.py bảo vệ kết quả trên một Android 11 emulator duy nhất bằng 3 lớp kiểm soát.", size=13.5, color=C_MINT)
+
+    add_card(slide, 0.48, 4.55, 3.48, 1.95, fill=C_DARK_CARD, border=C_DARK_BDR, radius=0.08)
+    add_textbox(slide, 0.68, 4.72, 3.08, 0.30, "KẾT QUẢ KIỂM CHỨNG", size=10.5, bold=True, color=C_GOLD_LIGHT)
+    add_textbox(slide, 0.68, 5.08, 3.08, 1.30, [
+        "261/261 flow đạt chuẩn lint",
+        "0 lỗi rò rỉ phiên đăng nhập",
+        "71/71 ca Fail tái hiện 100%",
+    ], size=13, bold=True, color=C_WHITE, space_after=8)
+
+    add_textbox(slide, 4.88, 0.45, 7.88, 0.46, "Ba lớp chống lỗi vặt trong chay_ca.py", size=23, bold=True, color=C_TITLE)
+    add_textbox(slide, 4.88, 0.96, 7.88, 0.32, "Tách biệt tuyệt đối giữa lỗi kịch bản tự động và lỗi thật của sản phẩm", size=13, color=C_MUTED)
+
+    layers = [
+        ("01", "lock_green", "Cô lập phiên & Tiền điều kiện", "Mở đầu bằng dang-xuat-sach.yaml (xóa SecureStore, đóng menu Expo Go), nhảy thẳng màn bằng deep link và dựng dữ liệu qua api.js."),
+        ("02", "filter_green", "Lint thước đo & Tự chạy lại", "Chặn chạy nếu chuỗi assertVisible lệch nguyên văn mong_doi của ca. Chạy tuần tự cả khu; ca đỏ tự chạy lại 1 lần để loại nhiễu."),
+        ("03", "check_green", "Dọn sạch & Lưu chứng cứ", "Hook onFlowComplete trả lại /dev/clock, thuốc và thửa dù flow đỏ. Lưu ảnh PNG mọi ca và giữ logcat cho ca Fail để xem mắt."),
+    ]
+    for idx, (num, ico, head, body) in enumerate(layers):
+        y = 1.56 + idx * 1.72
+        add_card(slide, 4.88, y, 7.88, 1.50, fill=C_WHITE, border=C_BORDER, radius=0.08, shadow=True)
+        add_icon(slide, ico, 5.10, y + 0.44, 0.56)
+        add_pill(slide, 5.84, y + 0.18, 0.62, 0.26, f"LỚP {num}", fill=C_TINT, color=C_PRIMARY, size=9)
+        add_textbox(slide, 6.56, y + 0.14, 5.95, 0.34, head, size=16, bold=True, color=C_TITLE)
+        add_textbox(slide, 5.84, y + 0.54, 6.72, 0.84, body, size=12.5, color=C_BODY)
+
+    add_footer(slide, 12, split_left=4.45)
+    add_notes(slide, (
+        "Chạy hàng trăm flow UI trên một emulator rất dễ gặp fail giả do dính phiên đăng nhập hoặc dữ liệu chưa dọn. "
+        "Nhóm xây dựng 3 lớp phòng vệ trong runner chay_ca.py: cô lập phiên sạch trước mỗi ca, lint tự động bắt buộc chuỗi assertVisible khớp nguyên văn mong đợi SRS, "
+        "và hook onFlowComplete trả lại dữ liệu dùng chung ngay cả khi flow Fail."
+    ))
+
+
+def build_slide_13(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 13: Pure White Canvas — Biểu đồ cột chồng 6 Component + 2 thẻ phân tích nổi bật."""
+    clear_all_shapes(slide)
+    set_slide_bg(slide, C_WHITE)
+    add_chrome(slide, "PHẦN 4 · KẾT QUẢ", "Kết quả thực thi theo 6 Component và 10 loại kiểm thử", "Phân bổ Pass, Fail và Not Executed trên từng khu vực nghiệp vụ (tổng 391 ca)", 13)
+
+    add_card(slide, 0.58, 1.66, 8.02, 4.52, fill=C_SAGE_BG, border=C_BORDER, radius=0.05)
+    add_textbox(slide, 0.80, 1.80, 7.50, 0.32, "Trạng thái thực thi trên 6 Component", size=14, bold=True, color=C_TITLE)
+    cats = list(KHU_ORDER)
+    add_native_bar_chart(
+        slide, 0.72, 2.16, 7.74, 3.92,
+        chart_type=XL_CHART_TYPE.COLUMN_STACKED,
+        categories=cats,
+        series=[
+            ("Pass", [d.by_khu[k]["Pass"] for k in cats], C_PRIMARY),
+            ("Fail", [d.by_khu[k]["Fail"] for k in cats], C_RED),
+            ("Not Executed", [d.by_khu[k]["Not Executed"] for k in cats], C_GRAY_BAR),
+        ],
+        title="",
+        stacked=True,
+        max_val=120,
+        major_unit=20,
+    )
+
+    add_card(slide, 8.84, 1.66, 3.90, 2.02, fill=C_RED_BG, border=C_RED, radius=0.07)
+    add_icon(slide, "bug_red", 9.04, 1.84, 0.44)
+    add_textbox(slide, 9.60, 1.88, 2.95, 0.34, "Điểm nóng khu QL & CK-XT", size=14.5, bold=True, color=C_RED)
+    add_textbox(slide, 9.04, 2.38, 3.50, 1.15, [
+        "QL: 28/77 ca Fail (Pass 63,6%).",
+        "CK-XT: 17/66 ca Fail (Pass 74,2%).",
+        "Hai khu chiếm 45/71 ca Fail (63,4%).",
+    ], size=12, color=C_BODY, space_after=6)
+
+    add_card(slide, 8.84, 3.88, 3.90, 2.30, fill=C_SAGE_BG, border=C_BORDER, radius=0.07)
+    add_textbox(slide, 9.04, 4.04, 3.50, 0.30, "PHỦ ĐỦ 10 LOẠI KIỂM THỬ", size=11, bold=True, color=C_PRIMARY)
+    for idx, (tname, cnt) in enumerate(d.by_type[:10]):
+        col = idx % 2
+        row = idx // 2
+        add_pill(slide, 9.02 + col * 1.80, 4.42 + row * 0.33, 1.70, 0.27, f"{tname}: {cnt}", fill=C_WHITE, color=C_TITLE, size=9.5, border=C_BORDER)
+
+    add_takeaway_banner(slide, "Bộ 391 ca phủ cả chức năng lẫn phi chức năng (34 Network, 23 Security, 22 Permission, 22 Usability).", y=6.36)
+    add_notes(slide, (
+        "Biểu đồ cột chồng cho thấy rõ mật độ Fail tập trung mạnh nhất ở khu QL (28 ca) và CK-XT (17 ca), chiếm 63,4% tổng số ca Fail. "
+        "Ở cột phải, 391 ca không chỉ là Positive và Negative mà còn bao phủ 8 loại kiểm thử phi chức năng và biên như Network, Security, Permission, Usability và Boundary."
+    ))
+
+
+def build_slide_14(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 14 (MỚI): Soft Sage Canvas — Tiến độ thực thi theo ngày (08–13/12) & Minh bạch 130 ca Not Executed."""
+    clear_all_shapes(slide)
+    set_slide_bg(slide, C_SAGE_BG)
+    add_chrome(slide, "PHẦN 4 · TIẾN ĐỘ & RANH GIỚI", "Tiến độ theo ngày & Minh bạch 130 ca Not Executed", "Nhịp hoàn tất 261 ca tự động qua 4 ngày chạy và phân tách rạch ròi 22 ca không chạy với 108 ca tay", 14)
+
+    # Trái: Biểu đồ cột chồng số ca hoàn tất theo ngày
+    add_card(slide, 0.58, 1.66, 6.82, 4.52, fill=C_WHITE, border=C_BORDER, radius=0.06, shadow=True)
+    add_textbox(slide, 0.80, 1.80, 6.38, 0.34, "A. Số ca hoàn tất theo ngày (261 ca tự động)", size=14.5, bold=True, color=C_TITLE)
+    day_labels = [f"{day[8:10]}/{day[5:7]}" for day, _, _ in d.by_date]
+    add_native_bar_chart(
+        slide, 0.72, 2.18, 6.54, 3.30,
+        chart_type=XL_CHART_TYPE.COLUMN_STACKED,
+        categories=day_labels,
+        series=[
+            ("Pass", [p for _, p, _ in d.by_date], C_PRIMARY),
+            ("Fail", [f for _, _, f in d.by_date], C_RED),
+        ],
+        title="",
+        stacked=True,
+        max_val=150,
+        major_unit=50,
+    )
+    add_textbox(slide, 0.80, 5.56, 6.38, 0.48, "08–09/12: chốt CK-XT & NH · 12/12: chốt SX & QT-NT đợt 1 · 13/12: tăng tốc chốt QL, QT-NT & CHUNG (126 ca).", size=11, color=C_MUTED)
+
+    # Phải: Minh bạch 130 ca Not Executed (22 khong-chay vs 108 tay)
+    add_card(slide, 7.64, 1.66, 5.10, 4.52, fill=C_WHITE, border=C_BORDER, radius=0.06, shadow=True)
+    add_textbox(slide, 7.86, 1.80, 4.66, 0.34, f"B. Cơ cấu {d.n_ne} ca Not Executed ({fmt_num(d.n_ne * 100 / d.n_tc)}%)", size=14.5, bold=True, color=C_TITLE)
+
+    # Thanh tỷ lệ 22 vs 108
+    bx, by, bw, bh = 7.86, 2.26, 4.66, 0.38
+    w_kc = bw * d.n_khong_chay / d.n_ne
+    w_tay = bw - w_kc
+    for sx, sw, col, txt in (
+        (bx, w_kc, C_GOLD, f"{d.n_khong_chay}"),
+        (bx + w_kc, w_tay, C_GRAY_BAR, f"Ca tay tạm gác Vòng 1: {d.n_tay} ca (83,1%)"),
+    ):
+        seg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(sx), Inches(by), Inches(sw), Inches(bh))
+        seg.fill.solid()
+        seg.fill.fore_color.rgb = col
+        seg.line.fill.background()
+        set_shape_text(seg, txt, size=10.5, bold=True, color=C_WHITE if col == C_GOLD else C_TITLE, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+
+    # Khối 22 ca không chạy được
+    add_card(slide, 7.86, 2.80, 4.66, 1.38, fill=C_GOLD_BG, border=C_GOLD, radius=0.08)
+    add_textbox(slide, 8.02, 2.90, 4.34, 0.28, f"{d.n_khong_chay} CA KHÔNG CHẠY ĐƯỢC (ĐÃ GHI LÝ DO)", size=10.5, bold=True, color=C_GOLD)
+    add_textbox(slide, 8.02, 3.22, 4.34, 0.88, [
+        "Mục SRS đã duyệt 'Bỏ' trên mobile (doi-chieu-srs.md).",
+        "Camera quét tem QR in thật, hạ tầng server, bố cục web 1280px.",
+    ], size=11.5, color=C_BODY, space_after=4)
+
+    # Khối 108 ca tay phân theo 6 khu
+    add_card(slide, 7.86, 4.32, 4.66, 1.66, fill=C_SAGE_BG, border=C_BORDER, radius=0.08)
+    add_textbox(slide, 8.02, 4.42, 4.34, 0.28, f"{d.n_tay} CA CHẠY TAY SANG VÒNG 2 (PHÂN THEO 6 KHU)", size=10.5, bold=True, color=C_PRIMARY)
+    add_textbox(slide, 8.02, 4.72, 4.34, 0.44, "Gồm camera thật, Google Maps API key, GPS, mạng chập chờn và thiết bị iOS:", size=11, color=C_MUTED)
+    for idx, k in enumerate(KHU_ORDER):
+        col = idx % 3
+        row = idx // 3
+        add_pill(slide, 8.02 + col * 1.48, 5.22 + row * 0.34, 1.38, 0.27, f"{k}: {d.by_khu[k]['tay']}", fill=C_WHITE, color=C_TITLE, size=9.5, border=C_BORDER)
+
+    add_takeaway_banner(slide, "100% trong 130 ca Not Executed đều có comment ghi rõ lý do trên Zephyr Cycle TXNS-R1, không suy đoán Pass.", y=6.36)
+    add_notes(slide, (
+        "Slide này trả lời hai câu hỏi lớn về tiến độ và ranh giới phạm vi. "
+        "Bên trái là nhịp thực thi thật trong 4 ngày chạy 08, 09, 12 và 13 tháng 12, tăng tốc mạnh nhất ngày 13 với 126 ca nhờ runner ổn định. "
+        "Bên phải giải trình rạch ròi 130 ca Not Executed: 22 ca không thể chạy trên emulator hoặc đã duyệt bỏ trên mobile, và 108 ca chạy tay đã lập sẵn danh sách phân theo 6 khu cho Vòng 2."
+    ))
+
+
+def build_slide_15(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 15: Pure White Canvas — Biểu đồ Effort gốc + Thẻ nổi bật màu Vàng thu hoạch (4,4x)."""
+    clear_all_shapes(slide)
+    set_slide_bg(slide, C_WHITE)
+    add_chrome(slide, "PHẦN 4 · HIỆU QUẢ", "Hiệu quả tự động hóa: Effort ước lượng và thực tế", "So sánh ước lượng thủ công 261 ca tự động với thời gian máy Maestro đo thật (phút)", 15)
+
+    add_card(slide, 0.58, 1.66, 8.02, 4.52, fill=C_SAGE_BG, border=C_BORDER, radius=0.05)
+    add_textbox(slide, 0.80, 1.80, 7.50, 0.32, "Effort 261 ca tự động theo từng thành viên (phút)", size=14, bold=True, color=C_TITLE)
     est_run_mins = [round(d.by_owner[ow]["est_run_ms"] / 60_000, 1) for ow in OWNERS]
     act_mins = [round(d.by_owner[ow]["act_ms"] / 60_000, 1) for ow in OWNERS]
     add_native_bar_chart(
-        slide, 0.72, 1.80, 7.74, 4.24,
+        slide, 0.72, 2.16, 7.74, 3.92,
         chart_type=XL_CHART_TYPE.COLUMN_CLUSTERED,
         categories=OWNERS,
         series=[
             ("Ước lượng 261 ca (phút)", est_run_mins, C_ACCENT),
             ("Thực tế Maestro (phút)", act_mins, C_PRIMARY),
         ],
-        title="Effort 261 ca tự động theo từng thành viên (phút)",
+        title="",
         number_format="0.0",
         max_val=260,
         major_unit=50,
@@ -81,7 +319,7 @@ def build_slide_11(slide: Slide, d: ProjectSummary) -> None:
     add_textbox(slide, 9.04, 2.64, 3.50, 0.34, "Nhanh hơn khi chạy lặp hồi quy", size=14, bold=True, color=C_TITLE)
     add_textbox(slide, 9.04, 3.04, 3.50, 0.68, f"{fmt_min(d.act_ms)} phút ({fmt_hrs(d.act_ms)} giờ) chạy máy so với {fmt_min(d.est_run_ms)} phút ({fmt_hrs(d.est_run_ms)} giờ) ước lượng.", size=12, color=C_BODY)
 
-    add_card(slide, 8.84, 4.10, 3.90, 2.08, fill=C_WHITE, border=C_BORDER, radius=0.07, shadow=True)
+    add_card(slide, 8.84, 4.10, 3.90, 2.08, fill=C_SAGE_BG, border=C_BORDER, radius=0.07)
     add_textbox(slide, 9.04, 4.26, 3.50, 0.30, "LƯU Ý MINH BẠCH PHẠM VI ĐO", size=10.5, bold=True, color=C_PRIMARY)
     add_textbox(slide, 9.04, 4.62, 3.50, 1.40, [
         f"Ước lượng đủ 391 ca: {fmt_min(d.est_all_ms)} phút ({fmt_hrs(d.est_all_ms)} giờ).",
@@ -95,14 +333,13 @@ def build_slide_11(slide: Slide, d: ProjectSummary) -> None:
     ))
 
 
-def build_slide_12(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 12: Pure White Canvas — 2 thẻ biểu đồ Bug đối xứng + thanh chỉ số tóm tắt."""
+def build_slide_16(slide: Slide, d: ProjectSummary) -> None:
+    """Slide 16: Soft Sage Canvas — 2 thẻ biểu đồ Bug đối xứng + thanh chỉ số tóm tắt."""
     clear_all_shapes(slide)
-    set_slide_bg(slide, C_WHITE)
-    add_chrome(slide, "PHẦN 4 · PHÂN TÍCH LỖI", f"Tổng hợp {d.n_bugs} Bug trên Jira: Mức độ và khu vực", "Quy ước Priority = Severity (High = Major · Medium = Minor · Low = Trivial), trạng thái To Do", 12)
+    set_slide_bg(slide, C_SAGE_BG)
+    add_chrome(slide, "PHẦN 4 · PHÂN TÍCH LỖI", f"Tổng hợp {d.n_bugs} Bug trên Jira: Mức độ và khu vực", "Quy ước Priority = Severity (High = Major · Medium = Minor · Low = Trivial), trạng thái To Do", 16)
 
-    # Trái: Biểu đồ mức độ nghiêm trọng
-    add_card(slide, 0.58, 1.66, 5.92, 4.52, fill=C_SAGE_BG, border=C_BORDER, radius=0.06)
+    add_card(slide, 0.58, 1.66, 5.92, 4.52, fill=C_WHITE, border=C_BORDER, radius=0.06, shadow=True)
     add_textbox(slide, 0.80, 1.80, 5.48, 0.34, "A. Phân bổ theo mức độ nghiêm trọng", size=14.5, bold=True, color=C_TITLE)
     ch_sev = add_native_bar_chart(
         slide, 0.76, 2.22, 5.56, 3.25,
@@ -121,8 +358,7 @@ def build_slide_12(slide: Slide, d: ProjectSummary) -> None:
     ch_sev.plots[0].gap_width = 80
     add_textbox(slide, 0.80, 5.54, 5.48, 0.50, f"{d.bugs_high} lỗi High chặn phát hành; {d.bugs_low} lỗi Low chủ yếu lệch câu thông báo hoặc thiếu nút phụ.", size=11.5, color=C_MUTED)
 
-    # Phải: Biểu đồ Bug theo Component
-    add_card(slide, 6.82, 1.66, 5.92, 4.52, fill=C_SAGE_BG, border=C_BORDER, radius=0.06)
+    add_card(slide, 6.82, 1.66, 5.92, 4.52, fill=C_WHITE, border=C_BORDER, radius=0.06, shadow=True)
     add_textbox(slide, 7.04, 1.80, 5.48, 0.34, "B. Mật độ Bug theo 6 Component", size=14.5, bold=True, color=C_TITLE)
     khu_sorted = sorted(KHU_ORDER, key=lambda k: d.bugs_by_khu[k]["total"])
     add_native_bar_chart(
@@ -135,270 +371,10 @@ def build_slide_12(slide: Slide, d: ProjectSummary) -> None:
         major_unit=5,
     )
     top2 = d.bugs_by_khu["QL"]["total"] + d.bugs_by_khu["CK-XT"]["total"]
-    add_textbox(slide, 7.04, 5.54, 5.48, 0.50, f"QL ({d.bugs_by_khu['QL']['total']}) và CK-XT ({d.bugs_by_khu['CK-XT']['total']}) chiếm {top2}/{d.n_bugs} Bug ({fmt_num(top2*100/d.n_bugs)}%), tập trung ở luồng tem và tra cứu.", size=11.5, color=C_MUTED)
+    add_textbox(slide, 7.04, 5.54, 5.48, 0.50, f"QL ({d.bugs_by_khu['QL']['total']}) và CK-XT ({d.bugs_by_khu['CK-XT']['total']}) chiếm {top2}/{d.n_bugs} Bug ({fmt_num(top2 * 100 / d.n_bugs)}%), tập trung ở luồng tem và tra cứu.", size=11.5, color=C_MUTED)
 
     add_takeaway_banner(slide, "Ưu tiên sửa dứt điểm 14 Bug mức High và Medium trước khi xử lý 42 Bug Low về câu chữ giao diện.", y=6.36)
     add_notes(slide, (
         "Phân bố 56 Bug cho thấy 5 lỗi High và 9 lỗi Medium là nhóm ưu tiên sửa ngay, còn 42 lỗi Low chủ yếu liên quan tới câu chữ theo SRS và nút thao tác phụ. "
         "Hai khu QL (22 Bug) và CK-XT (16 Bug) chiếm gần 68% tổng lượng lỗi vì tập trung nhiều quy tắc nghiệp vụ phức tạp về tem QR và truy xuất."
-    ))
-
-
-def build_slide_13(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 13: Dark Stage Apple-Keynote Phone Showcase — Ảnh chụp thật BUG-01 & BUG-14."""
-    clear_all_shapes(slide)
-    add_full_bg(slide, "bg_dark_stage.jpg")
-    add_chrome(slide, "PHẦN 4 · BẰNG CHỨNG THẬT", "Ví dụ 1: Bug High phía người tiêu dùng", "Ảnh chụp trực tiếp trên Android 11 emulator khi chạy Maestro (khu CK-XT · Bá Bách)", 13, dark=True)
-
-    img01, _ = resolve_bug_image("BUG-01")
-    img14, _ = resolve_bug_image("BUG-14")
-
-    items = [
-        (0.58, img01, "BUG-01 · TXNS-27", "Kẹt màn Đăng nhập khi mở app", "Chưa đăng nhập mở app rơi thẳng vào 'Đăng nhập', bấm Back thoát ra ngoài.", "SRS (UC_CK_01): Mở thẳng Trang chủ cho khách quét tem QR ngay."),
-        (6.82, img14, "BUG-14 · TXNS-40", "Báo 'Tem chính hãng' trước khi kiểm", "Khối 'Tem chính hãng' hiện sẵn ngay trên nút 'Tự kiểm chứng' chưa bấm.", "SRS (UC_CK_03 BR01): Chỉ khẳng định chính hãng sau khi kiểm khớp chữ ký."),
-    ]
-    for cx, img_p, badge, head, actual, expect in items:
-        add_card(slide, cx, 1.66, 5.92, 4.54, fill=C_DARK_CARD, border=C_DARK_BDR, radius=0.07)
-        add_phone_mockup(slide, img_p, cx + 0.22, 1.84, 2.08, 4.18)
-        add_pill(slide, cx + 2.52, 1.92, 2.05, 0.34, f"HIGH · {badge}", fill=C_RED, size=10.5)
-        add_textbox(slide, cx + 2.52, 2.38, 3.18, 0.62, head, size=16.5, bold=True, color=C_WHITE)
-
-        add_textbox(slide, cx + 2.52, 3.16, 3.18, 0.24, "THỰC TẾ TRÊN APP", size=9.5, bold=True, color=C_GOLD_LIGHT)
-        add_textbox(slide, cx + 2.52, 3.42, 3.18, 0.96, actual, size=12, color=C_WHITE)
-
-        add_textbox(slide, cx + 2.52, 4.52, 3.18, 0.24, "MONG ĐỢI THEO SRS", size=9.5, bold=True, color=C_MINT)
-        add_textbox(slide, cx + 2.52, 4.78, 3.18, 1.05, expect, size=12, color=C_MINT)
-
-    add_takeaway_banner(slide, "Cả hai lỗi chặn trực tiếp trải nghiệm và niềm tin chống hàng giả của người tiêu dùng cuối.", y=6.36, dark=True)
-    add_notes(slide, (
-        "Hai màn hình điện thoại thật minh họa rõ BUG-01 và BUG-14 ở khu Công khai. "
-        "Bên trái: khách mở app bị chặn tại màn Đăng nhập mà không có nút về Trang chủ. "
-        "Bên phải: ứng dụng khẳng định đậm 'Tem chính hãng' trước cả khi người dùng bấm nút 'Tự kiểm chứng', kể cả khi tra cứu bằng mã gõ tay không có chữ ký số."
-    ))
-
-
-def build_slide_14(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 14: Soft Sage Canvas — 3 khung điện thoại thật cho BUG-17, BUG-30, BUG-48."""
-    clear_all_shapes(slide)
-    set_slide_bg(slide, C_SAGE_BG)
-    add_chrome(slide, "PHẦN 4 · BẰNG CHỨNG THẬT", "Ví dụ 2: Bug High kỹ thuật và an toàn thực phẩm", "Ảnh chụp thật ở khu Nông hộ (NH), Nền tảng (QT-NT) và Lô & Tem (QL)", 14)
-
-    cols = [
-        (0.58, resolve_bug_image("BUG-17")[0], "BUG-17 · TXNS-43", "NH", "Mất cảnh báo cách ly (React Native)", "Hộp lỗi '<Text>' che chân màn và làm biến mất ngày hết cách ly thuốc."),
-        (4.74, resolve_bug_image("BUG-30")[0], "BUG-30 · TXNS-56", "QT-NT", "Sập API HTTP 500 hồ sơ đơn vị", "Mở đơn vị đã xử lý ném IllegalStateException đổi tenant trong giao dịch."),
-        (8.90, resolve_bug_image("BUG-48")[0], "BUG-48 · TXNS-74", "QL", "Lọt kích hoạt tem thửa cách ly", "Đợt #T-0010 gắn P-2026-0002 vẫn báo 'Đã kích hoạt tem.' dù thửa A-05 vi phạm."),
-    ]
-    for cx, img_p, badge, khu, head, cap in cols:
-        add_card(slide, cx, 1.62, 3.84, 4.58, fill=C_WHITE, border=C_BORDER, radius=0.07, shadow=True)
-        add_pill(slide, cx + 0.18, 1.78, 1.85, 0.30, badge, fill=C_RED, size=10)
-        add_pill(slide, cx + 2.12, 1.78, 0.82, 0.30, khu, fill=C_TINT, color=C_PRIMARY, size=9.5)
-        add_textbox(slide, cx + 0.18, 2.16, 3.48, 0.36, head, size=13.5, bold=True, color=C_TITLE)
-        add_phone_mockup(slide, img_p, cx + 1.18, 2.56, 1.48, 2.74)
-        add_textbox(slide, cx + 0.18, 5.40, 3.48, 0.68, cap, size=11, color=C_BODY)
-
-    add_takeaway_banner(slide, "Kết hợp ảnh chụp UI, uiautomator dump (BUG-17) và api.log (BUG-30) giúp khoanh vùng lỗi tới đúng dòng mã SUT.", y=6.36, alert=True)
-    add_notes(slide, (
-        "Ba lỗi High tiếp theo nằm ở các khu nghiệp vụ lõi. "
-        "BUG-17 làm mất toàn bộ cảnh báo cách ly của nông hộ và hiện hộp lỗi đỏ React Native ở chân màn. "
-        "BUG-30 gây lỗi máy chủ HTTP 500 ngay khi quản trị nền tảng mở chi tiết đơn vị đã duyệt hoặc từ chối. "
-        "BUG-48 bỏ lọt kiểm soát an toàn thực phẩm khi vẫn cho kích hoạt tem QR cho lô đóng gói từ thửa đang bị cảnh báo cách ly."
-    ))
-
-
-def build_slide_15(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 15: Pure White Canvas — 5 thẻ Bug Medium nổi bật + Khối Vàng 'Điểm mở'."""
-    clear_all_shapes(slide)
-    set_slide_bg(slide, C_WHITE)
-    add_chrome(slide, "PHẦN 4 · LỖI NGHIỆP VỤ & ĐIỂM MỞ", "Ví dụ 3: 5 Bug Medium tiêu biểu và 2 điểm mở", "Các lỗi sai lệch nghiệp vụ cần ưu tiên sau 5 Bug High cùng 2 điểm cần chốt với đội phát triển", 15)
-
-    meds = [
-        ("BUG-20 · TXNS-46", "NH", "Liều lượng nhận 0 & chữ", "Không áp EX07 (> 0), sai lệch nhật ký phun thuốc."),
-        ("BUG-25 · TXNS-51", "SX", "Đổi vật tư dính nhóm cũ", "Đổi sang Phân bón vẫn lưu nhóm 'Trừ sâu' của thuốc BVTV."),
-        ("BUG-45 · TXNS-71", "QL", "Ô tìm kiếm Lô không lọc", "Backend bỏ qua tham số truy vấn q ở danh sách Lô & tem."),
-        ("BUG-50 · TXNS-76", "QL", "Từ chối tem thùng SSCC", "Quét nội bộ báo lỗi với URL tem thùng GS1 AI 00 hợp lệ."),
-        ("BUG-56 · TXNS-82", "CHUNG", "Audit log thiếu cũ → mới", "Hàm describeDetail bỏ sót giá trị cũ, mới và lý do sửa."),
-    ]
-    # Cột trái: 3 thẻ Bug Medium; Cột phải: 2 thẻ Bug Medium + 1 thẻ Vàng Điểm mở
-    positions = [
-        (0.58, 1.66), (0.58, 3.24), (0.58, 4.82),
-        (6.82, 1.66), (6.82, 3.24),
-    ]
-    for (x, y), (badge, khu, head, desc) in zip(positions, meds):
-        add_card(slide, x, y, 5.92, 1.38, fill=C_SAGE_BG, border=C_BORDER, radius=0.08)
-        add_pill(slide, x + 0.18, y + 0.16, 1.85, 0.28, badge, fill=C_GOLD, size=10)
-        add_pill(slide, x + 2.12, y + 0.16, 0.85, 0.28, khu, fill=C_WHITE, color=C_PRIMARY, size=9.5, border=C_BORDER)
-        add_textbox(slide, x + 0.18, y + 0.52, 5.54, 0.30, head, size=14.5, bold=True, color=C_TITLE)
-        add_textbox(slide, x + 0.18, y + 0.86, 5.54, 0.42, desc, size=12, color=C_BODY)
-
-    # Thẻ Vàng nổi bật: Điểm mở & Lỗi tài liệu SUT (vị trí góc phải dưới)
-    add_card(slide, 6.82, 4.82, 5.92, 1.38, fill=C_GOLD_BG, border=C_GOLD, radius=0.08, shadow=True)
-    add_icon(slide, "alert_amber", 7.00, 4.98, 0.44)
-    add_textbox(slide, 7.56, 4.96, 5.02, 0.30, "2 Điểm mở chờ chốt & 1 lỗi tài liệu SUT", size=13.5, bold=True, color=C_GOLD)
-    add_textbox(slide, 7.56, 5.30, 5.02, 0.82, [
-        "1. BUG-06: MST 10 hay 13 số · 2. Ngày dd/mm hay dd/MM/yyyy.",
-        "3. Lỗi cộng sai bảng SX trong doi-chieu-srs.md (tự phát hiện).",
-    ], size=11.5, color=C_BODY, space_after=4)
-
-    add_takeaway_banner(slide, "Nhóm tách bạch lỗi đã chốt với 2 điểm SRS tự mâu thuẫn để hai đội thống nhất trước Vòng 2.", y=6.38)
-    add_notes(slide, (
-        "Ngoài 5 Bug High, 5 Bug Medium này đều ảnh hưởng trực tiếp đến vận hành hằng ngày: nhập liều thuốc bằng 0, "
-        "lưu sai nhóm vật tư, tìm kiếm bị backend bỏ qua, từ chối tem thùng SSCC hợp lệ và mất dấu vết điều chỉnh trên Audit log. "
-        "Ở góc phải dưới là hai điểm mở chờ đội phát triển xác nhận cùng lỗi cộng sai trong tài liệu đối chiếu SUT do trich_yeu_cau.py tự bắt được."
-    ))
-
-
-def _build_jira_showcase(
-    slide: Slide,
-    *,
-    page_num: int,
-    bg_sage: bool,
-    slot_key: str,
-    schematic: str,
-    title: str,
-    subtitle: str,
-    card1: tuple[str, str, str],
-    card2: tuple[str, str, str],
-    takeaway: str,
-    notes: str,
-) -> None:
-    clear_all_shapes(slide)
-    set_slide_bg(slide, C_SAGE_BG if bg_sage else C_WHITE)
-    add_chrome(slide, "PHẦN 4 · MINH CHỨNG JIRA & ZEPHYR", title, subtitle, page_num)
-
-    slot = JIRA_PLACEHOLDERS[slot_key]
-    add_browser_jira_slot(
-        slide, find_jira_screenshot(slot_key), 0.58, 1.66, 8.08, 4.52,
-        slot_title=slot["title"], url=slot["url"], hint=slot["hint"], schematic=schematic,
-    )
-
-    for idx, (ico, head, body) in enumerate((card1, card2)):
-        y = 1.66 + idx * 2.36
-        add_card(slide, 8.90, y, 3.84, 2.16, fill=C_WHITE if bg_sage else C_SAGE_BG, border=C_BORDER, radius=0.07, shadow=bg_sage)
-        add_icon(slide, ico, 9.10, y + 0.20, 0.44)
-        add_textbox(slide, 9.66, y + 0.24, 2.92, 0.36, head, size=14.5, bold=True, color=C_TITLE)
-        add_textbox(slide, 9.10, y + 0.78, 3.46, 1.24, body, size=12, color=C_BODY)
-
-    add_takeaway_banner(slide, takeaway, y=6.36)
-    add_notes(slide, notes)
-
-
-def build_slide_16(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 16: Soft Sage Canvas — Browser Mockup Dashboard 10034."""
-    _build_jira_showcase(
-        slide,
-        page_num=16,
-        bg_sage=True,
-        slot_key="dashboard",
-        schematic="dashboard",
-        title="Ví dụ trên Jira: Dashboard TXNS (13 gadget)",
-        subtitle="Dựng hoàn toàn bằng jira_dash.py với bố cục BA (67% trái · 33% phải) và 3 màu ngữ nghĩa",
-        card1=("layers_green", "Bố cục BA (67% / 33%)", "Cột trái 67% (6 gadget): Bảng điểm TXNS-R1, Bug High, Kết quả 6 Component, Ma trận Bug, Truy vết 26 Story, Danh mục 56 Bug."),
-        card2=("check_green", "3 màu ngữ nghĩa · 0 lệch", "Xanh: tiến độ & chất lượng. Đỏ: rủi ro & Bug High. Xám: tra cứu & effort. Cột phải 33% gồm 7 biểu đồ gọn. jira_dash.py --kiem báo 0 lệch."),
-        takeaway="Dashboard dựng và đối chiếu hoàn toàn bằng script: jira_dash.py --kiem kiểm lại bố cục, màu và cấu hình bất cứ lúc nào.",
-        notes="Dashboard TXNS 10034 gồm 5 gadget Jira và 8 gadget Zephyr, tách rõ hai cột rộng 67% và gọn 33% theo 3 màu ngữ nghĩa. Số trên ảnh khớp báo cáo: 190 Pass, 71 Fail, 130 Not Executed và 56 Bug (5 High, 9 Medium, 42 Low).",
-    )
-
-
-def build_slide_17(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 17: Pure White Canvas — Browser Mockup Zephyr Cycle TXNS-R1."""
-    _build_jira_showcase(
-        slide,
-        page_num=17,
-        bg_sage=False,
-        slot_key="zephyr_cycle",
-        schematic="cycle",
-        title="Ví dụ trên Zephyr Scale: Plan TXNS-P1 & Cycle TXNS-R1",
-        subtitle="Quản lý trọn vòng đời 391 Test Case, 391 Execution và liên kết hai chiều với Jira",
-        card1=("target_green", "Đủ 391 Execution", f"Cycle TXNS-R1 ghi nhận {d.n_pass} Pass, {d.n_fail} Fail và {d.n_ne} Not Executed, phân thư mục chuẩn theo 6 Component và 25 UC."),
-        card2=("award_gold", "Truy vết 100% tới Bug", "71/71 ca Fail gắn trực tiếp tới mã Bug Jira. Kế thừa đúng estimatedTime, ghi executionTime theo giây đo thật. zephyr_exec.py --kiem báo 0 lệch."),
-        takeaway="Mỗi test case trên Zephyr khớp từng trường với YAML nguồn: zephyr_kiem.py đối chiếu 391 ca, 0 chỗ lệch.",
-        notes="Test Plan TXNS-P1 gắn Cycle TXNS-R1 chứa đủ 391 execution với liên kết Coverage tới 26 Story và 71 liên kết Bug. Toàn bộ dữ liệu được kiểm chéo bởi zephyr_exec.py --kiem với 0 chỗ lệch.",
-    )
-
-
-def build_slide_18(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 18: Soft Sage Canvas — Browser Mockup Chi tiết Issue Bug Jira."""
-    _build_jira_showcase(
-        slide,
-        page_num=18,
-        bg_sage=True,
-        slot_key="jira_bug",
-        schematic="bug",
-        title="Ví dụ Bug trên Jira: Chi tiết Issue & 252 bằng chứng",
-        subtitle="56 phiếu Bug (TXNS-27 đến TXNS-82) chuẩn hóa bố cục tái hiện kèm ảnh chụp và log gốc",
-        card1=("bug_red", "Phiếu Bug chuẩn 7 mục", "Đủ Môi trường, Test case Fail, Bước tái hiện, Thực tế, Mong đợi SRS, Ảnh hưởng và Nguyên nhân nghi ngờ từ mã nguồn SUT."),
-        card2=("check_green", "252 tệp đính kèm · 8,25 MB", "Tự đoán MIME type, chống tải trùng. Gắn đủ 56 liên kết Relates tới 26 Story, nhãn BUG-nn, severity-* và Component. jira_bugs.py --kiem báo 0 lệch."),
-        takeaway="Đội phát triển có thể đọc thẳng phiếu Jira kèm ảnh và stack trace để sửa lỗi mà không cần hỏi lại.",
-        notes="Toàn bộ 56 Bug trên Jira được đẩy tự động từ results/bugs.yaml bằng jira_bugs.py. Mỗi Bug có ảnh bằng chứng đính kèm, liên kết Relates tới Story và phân tích nguyên nhân nghi ngờ giúp rút ngắn thời gian sửa lỗi.",
-    )
-
-
-def build_slide_19(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 19: Split Two-Tone — Trái Deep Pine (Đúc kết), Phải lưới 2x2 bài học có icon."""
-    clear_all_shapes(slide)
-    add_split_left(slide, width=4.35)
-
-    add_pill(slide, 0.46, 0.48, 2.25, 0.30, "PHẦN 5 · BÀI HỌC", fill=C_DARK_CARD, color=C_GOLD_LIGHT, size=9.5, border=C_DARK_BDR)
-    add_icon(slide, "award_gold", 0.46, 1.00, 0.62)
-    add_textbox(slide, 0.46, 1.78, 3.45, 1.08, "Bài học\nthực chiến", size=32, bold=True, color=C_WHITE)
-    add_textbox(slide, 0.46, 3.04, 3.45, 0.80, "Rút trực tiếp từ các bẫy kỹ thuật thật gặp phải trong 7 ngày chạy 261 flow.", size=13, color=C_MINT)
-
-    add_card(slide, 0.46, 4.10, 3.42, 1.25, fill=C_DARK_CARD, border=C_DARK_BDR, radius=0.08)
-    add_textbox(slide, 0.64, 4.22, 3.06, 0.26, "ĐIỂM NÊN GIỮ LẠI", size=10, bold=True, color=C_MINT)
-    add_textbox(slide, 0.64, 4.52, 3.06, 0.74, "Đi lát dọc 5 ca ổn định rồi mới nhân rộng; xem ảnh trực tiếp mọi ca Fail.", size=11.5, color=C_WHITE)
-
-    add_card(slide, 0.46, 5.52, 3.42, 1.25, fill=C_DARK_CARD, border=C_GOLD, radius=0.08)
-    add_textbox(slide, 0.64, 5.64, 3.06, 0.26, "ĐIỂM CẦN KHẮC PHỤC", size=10, bold=True, color=C_GOLD_LIGHT)
-    add_textbox(slide, 0.64, 5.94, 3.06, 0.74, "Chưa chạy 108 ca tay trong Vòng 1; demo-data.mjs nhạy trước mốc 08:30.", size=11.5, color=C_WHITE)
-
-    add_textbox(slide, 4.78, 0.45, 8.00, 0.46, "4 kinh nghiệm kỹ thuật và quy trình nổi bật", size=24, bold=True, color=C_TITLE)
-    add_textbox(slide, 4.78, 0.96, 8.00, 0.32, "Chuyển mọi bẫy gặp phải thành quy tắc tự động để không lặp lại", size=13, color=C_MUTED)
-
-    lessons = [
-        (4.78, 1.56, "01", "phone_green", "Đặc thù Maestro ở 320x640", "assertVisible khớp regex toàn chuỗi và bỏ qua hoa thường; luôn hideKeyboard trước khi bấm và kiểm hoa thường bằng ảnh."),
-        (8.90, 1.56, "02", "lock_green", "Bất biến phiên Stack.Protected", "2 tiến trình Maestro làm sập device server; phiên sót trong SecureStore chặn route (auth) khiến ca sau đỏ oan."),
-        (4.78, 4.18, "03", "database_green", "Tránh lỗi 409 khi đẩy song song", "8 luồng Zephyr cùng tạo nhãn mới gây lỗi HTTP 409; khởi tạo tuần tự nhãn trước giúp script chạy lại idempotent."),
-        (8.90, 4.18, "04", "terminal_green", "Mã hóa quy tắc thành --kiem", "Chống bịa mong đợi, coverage 100%, lint flow và khớp Jira đều chạy bằng lệnh, chặn lệch ngay lập tức."),
-    ]
-    for lx, ly, num, ico, head, body in lessons:
-        add_card(slide, lx, ly, 3.86, 2.38, fill=C_WHITE, border=C_BORDER, radius=0.08, shadow=True)
-        add_icon(slide, ico, lx + 0.20, ly + 0.20, 0.48)
-        add_pill(slide, lx + 3.04, ly + 0.24, 0.60, 0.28, num, fill=C_TINT, color=C_PRIMARY, size=10)
-        add_textbox(slide, lx + 0.20, ly + 0.80, 3.46, 0.34, head, size=14.5, bold=True, color=C_TITLE)
-        add_textbox(slide, lx + 0.20, ly + 1.18, 3.46, 1.08, body, size=12, color=C_BODY)
-
-    add_footer(slide, 19, split_left=4.35)
-    add_notes(slide, (
-        "Nhóm đúc kết bốn bài học thực tế: nắm chắc hành vi regex và bàn phím của Maestro trên màn 320x640, "
-        "bảo vệ bất biến phiên đăng nhập trước Stack.Protected, tránh tranh chấp 409 khi gọi API Zephyr song song, "
-        "và quan trọng nhất là biến mọi quy tắc kiểm soát chất lượng thành lệnh --kiem tự động."
-    ))
-
-
-def build_slide_20(slide: Slide, d: ProjectSummary) -> None:
-    """Slide 20: Dark Hero Finale — Lộ trình 3 ưu tiên Vòng 2 + Cảm ơn."""
-    clear_all_shapes(slide)
-    add_full_bg(slide, "bg_dark_hero.jpg")
-    add_chrome(slide, "PHẦN 5 · KẾT LUẬN & VÒNG 2", "Lộ trình hành động trước khi phát hành", "Ba bước ưu tiên cụ thể để đưa truyXuatNongSan từ No-Go sang sẵn sàng phát hành", 20, dark=True)
-
-    roadmap = [
-        ("ƯU TIÊN 1", "shield_red", "Khắc phục 5 Bug High", "Sửa BUG-01, BUG-14, BUG-17, BUG-30, BUG-48 và chốt 2 điểm mở với đội phát triển.", C_RED),
-        ("ƯU TIÊN 2", "phone_green", "Chạy bổ sung 108 ca tay", "Kiểm camera quét tem in thật, Google Maps API key, iOS và mạng chập chờn theo 4 owner.", C_ACCENT),
-        ("ƯU TIÊN 3", "rocket_gold", "Retest tự động Vòng 2", "Chạy lại 261 flow Maestro (~3 giờ máy), tạo Cycle TXNS-R2 và đánh giá lại Go/No-Go.", C_GOLD),
-    ]
-    for idx, (tag, ico, title, desc, bdr) in enumerate(roadmap):
-        x = 0.58 + idx * 4.13
-        add_card(slide, x, 1.78, 3.88, 2.38, fill=C_DARK_CARD, border=bdr, radius=0.08)
-        add_icon(slide, ico, x + 0.22, 1.96, 0.50)
-        add_pill(slide, x + 2.48, 2.02, 1.18, 0.28, tag, fill=bdr, color=C_WHITE, size=9.5)
-        add_textbox(slide, x + 0.22, 2.60, 3.44, 0.38, title, size=17, bold=True, color=C_WHITE)
-        add_textbox(slide, x + 0.22, 3.06, 3.44, 0.96, desc, size=12.5, color=C_MINT)
-
-    add_textbox(slide, 0.58, 4.66, 12.15, 0.62, "Cảm ơn thầy cô và các bạn đã lắng nghe", size=34, bold=True, color=C_WHITE)
-    add_textbox(slide, 0.58, 5.42, 12.15, 0.36, f"Nhóm 4 thành viên: Bá Bách · Đoàn Huy · Hoàng Nam · Nam Anh   |   Dashboard: {d.dash['url']}", size=12.5, color=C_MINT)
-
-    add_notes(slide, (
-        "Tổng kết lại, Vòng 1 đã hoàn tất trọn vẹn quy trình 7 bước với phán quyết No-Go có bằng chứng đầy đủ. "
-        "Lộ trình Vòng 2 gồm 3 ưu tiên rõ ràng: sửa 5 Bug High và chốt 2 điểm mở, chạy bổ sung 108 ca tay trên thiết bị thật, "
-        "và retest toàn bộ 261 flow tự động chỉ trong 3 giờ máy. Cảm ơn thầy cô và các bạn đã lắng nghe, nhóm sẵn sàng trả lời câu hỏi."
     ))

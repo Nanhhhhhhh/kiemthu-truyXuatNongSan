@@ -14,7 +14,7 @@ Bài tập nhóm môn Kiểm thử. Nhóm 4 người kiểm toàn bộ app mobil
 
 ## Xem gì trước
 
-- **Báo cáo kiểm thử và slide thuyết trình:** nộp riêng, không để trên repo. Repo giữ các script sinh ra chúng (xem cuối trang).
+- **Báo cáo kiểm thử và slide thuyết trình:** nộp riêng, không để trên repo. Repo giữ các script sinh ra chúng trong `automation/`.
 - **Jira và Zephyr Scale** (site `nanhyeager.atlassian.net`, project `TXNS`):
   - Dashboard thống kê: https://nanhyeager.atlassian.net/jira/dashboards/10034
   - Test Cycle `TXNS-R1` (391 execution) thuộc Test Plan `TXNS-P1`
@@ -38,23 +38,15 @@ Bài tập nhóm môn Kiểm thử. Nhóm 4 người kiểm toàn bộ app mobil
 
 ```bash
 python3 automation/kiem_tat_ca.py --offline   # khoảng 10 giây, không cần mạng
-python3 automation/kiem_tat_ca.py             # đủ 10 mục, có gọi API Jira/Zephyr, mất vài phút
+python3 automation/kiem_tat_ca.py             # đủ 11 mục, có gọi API Jira/Zephyr, mất vài phút
 ```
 
 Lệnh này đối chiếu theo hai chiều, cùng lấy `testcases/` và `results/` làm nguồn chuẩn:
 
 1. **Nguồn với Jira/Zephyr:** test case, 391 execution, 56 bug kèm tệp đính kèm, bộ lọc và dashboard trên site phải khớp nguồn.
-2. **Nguồn với báo cáo:** trên máy có báo cáo và slide thì sinh lại báo cáo Markdown, báo cáo HTML và chữ của 20 slide rồi so với tệp đang có. Lệnh cũng đếm độc lập số Pass/Fail/Not Executed/Bug để so với con số các bộ sinh dùng.
+2. **Nguồn với báo cáo:** trên máy có báo cáo và slide thì sinh lại báo cáo Markdown, báo cáo HTML và chữ của 25 slide rồi so với tệp đang có. Lệnh cũng đếm độc lập số Pass/Fail/Not Executed/Bug để so với con số các bộ sinh dùng.
 
 Nếu có chỗ lệch, lệnh in dòng `LỆCH` và trả mã thoát 1. Các lệnh gọi API đọc token từ `~/jira_token.txt` và `~/zephyr_token.txt`. Không token nào nằm trong repo.
-
-Sinh lại sản phẩm sau khi đổi nguồn:
-
-```bash
-python3 automation/bao_cao.py        # BAO_CAO_KIEM_THU.md
-python3 automation/bao_cao_html.py   # BAO_CAO_KIEM_THU.html
-python3 automation/sinh_slide.py     # bộ slide .pptx
-```
 
 ## Thành viên
 

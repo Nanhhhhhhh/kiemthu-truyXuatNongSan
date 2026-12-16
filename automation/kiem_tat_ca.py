@@ -106,7 +106,7 @@ def kiem_bao_cao():
             khop = chu_slide(sinh_slide.OUT_PATH) == chu_slide(deck)
         finally:
             sinh_slide.OUT_PATH = deck
-    kq.append(("Chữ + Speaker Notes 20 slide khớp nguồn", khop, "chạy lại automation/sinh_slide.py"))
+    kq.append((f"Chữ + Speaker Notes {len(sinh_slide.BUILDERS)} slide khớp nguồn", khop, "chạy lại automation/sinh_slide.py"))
     return kq + kiem_dem(data)
 
 

@@ -77,7 +77,7 @@ def _png_to_jpg(png_path: Path, jpg_path: Path, quality: int = 92) -> None:
 
 def _build_backgrounds() -> None:
     """Sinh các nền gradient xanh rừng sâu kèm họa tiết lưới QR và đường cong lá tinh tế."""
-    # 1. Nền Dark Hero cho Bìa (Slide 01) và Kết (Slide 20)
+    # 1. Nền Dark Hero cho Bìa (Slide 01) và Kết (Slide 25)
     svg_hero = """
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1333 750">
       <defs>
@@ -334,7 +334,7 @@ def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int, auto
         <circle cx="40" cy="42" r="20" fill="#8FE0BC"/><text x="40" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#10251E">07</text>
         <text x="74" y="47" font-size="17" font-weight="800" fill="#fff">Dashboard 13 gadget &amp; Báo cáo</text>
         <text x="22" y="90" font-size="13.5" fill="#D7EFE3">Dashboard 10034 bố cục BA (3 màu ngữ nghĩa)</text>
-        <text x="22" y="112" font-size="13.5" fill="#D7EFE3">Đồng bộ MD · 20 Slide PPTX · Báo cáo HTML</text>
+        <text x="22" y="112" font-size="13.5" fill="#D7EFE3">Đồng bộ MD · 25 Slide PPTX · Báo cáo HTML</text>
         <rect x="20" y="130" width="234" height="24" rx="12" fill="#10251E"/>
         <text x="32" y="146" font-size="11.5" font-weight="700" fill="#8FE0BC">✓ jira_dash &amp; kiem_slide · 0 lệch</text>
       </g>
@@ -343,13 +343,271 @@ def _build_infographics(pass_n: int, fail_n: int, ne_n: int, total_tc: int, auto
     _render_svg_png(svg_pipe, ASSET_DIR / "pipeline_7_steps.png", 1200, 420, transparent=True)
 
 
-def ensure_assets(pass_n: int, fail_n: int, ne_n: int, total_tc: int, auto_n: int, tay_n: int, kc_n: int) -> None:
+def _build_extra_diagrams(total_tc: int, auto_n: int, n_bugs: int) -> None:
+    """Sinh 3 sơ đồ mở rộng cho bộ 25 slide: Bản đồ SUT (Slide 03), Kiến trúc cô lập (Slide 11), Truy vết (Slide 23)."""
+    # 1. Bản đồ hệ thống truyXuatNongSan: 4 vai trò x 6 khu x 78 màn (Slide 03, nền trắng)
+    svg_sut = """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" font-family="Arial, sans-serif">
+      <!-- Dải tiêu đề dòng chảy nghiệp vụ phía trên -->
+      <rect x="10" y="6" width="1180" height="44" rx="22" fill="#E4EEE8" stroke="#CFDCD4" stroke-width="1.5"/>
+      <text x="155" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#1F634B">1. CANH TÁC &amp; NHẬT KÝ</text>
+      <polygon points="300,22 316,28 300,34" fill="#D98A1C"/>
+      <text x="475" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#1F634B">2. THU HOẠCH, LÔ &amp; TEM QR</text>
+      <polygon points="635,22 651,28 635,34" fill="#D98A1C"/>
+      <text x="805" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#1F634B">3. QUÉT TEM &amp; CHỐNG GIẢ</text>
+      <polygon points="948,22 964,28 948,34" fill="#D98A1C"/>
+      <text x="1078" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#142E25">4. QUẢN TRỊ &amp; BẢO MẬT</text>
+
+      <!-- Thẻ 1: Nông hộ (NH) -->
+      <g transform="translate(10,68)">
+        <rect width="278" height="292" rx="16" fill="#EEF4F0" stroke="#CFDCD4" stroke-width="1.8"/>
+        <rect width="278" height="62" rx="16" fill="#2E8B67"/>
+        <rect y="44" width="278" height="18" fill="#2E8B67"/>
+        <text x="20" y="29" font-size="11" font-weight="700" fill="#FEF7EC">VAI TRÒ 01 · NH</text>
+        <text x="20" y="51" font-size="17" font-weight="800" fill="#FFFFFF">Nông hộ</text>
+        <rect x="20" y="78" width="112" height="26" rx="13" fill="#FFFFFF" stroke="#CFDCD4"/>
+        <text x="76" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#142E25">8 màn hình</text>
+        <rect x="142" y="78" width="116" height="26" rx="13" fill="#142E25"/>
+        <text x="200" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">34 Test Case</text>
+        <text x="20" y="136" font-size="13.5" font-weight="700" fill="#142E25">Luồng chính kiểm thử:</text>
+        <text x="20" y="164" font-size="13" fill="#25322D">• Danh sách thửa được giao</text>
+        <text x="20" y="190" font-size="13" fill="#25322D">• Ghi nhật ký phun, tưới, bón phân</text>
+        <text x="20" y="216" font-size="13" fill="#25322D">• Cảnh báo cách ly thuốc BVTV</text>
+        <text x="20" y="242" font-size="13" fill="#25322D">• Báo HTX kiểm tra sai ngày phun</text>
+        <rect x="20" y="258" width="238" height="22" rx="8" fill="#FDF1F0"/>
+        <text x="139" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#C83E37">1 Bug High: BUG-17 (cảnh báo)</text>
+      </g>
+
+      <!-- Thẻ 2: Quản lý HTX (SX + QL) -->
+      <g transform="translate(310,68)">
+        <rect width="278" height="292" rx="16" fill="#EEF4F0" stroke="#D98A1C" stroke-width="2"/>
+        <rect width="278" height="62" rx="16" fill="#D98A1C"/>
+        <rect y="44" width="278" height="18" fill="#D98A1C"/>
+        <text x="20" y="29" font-size="11" font-weight="700" fill="#FEF7EC">VAI TRÒ 02 · SX + QL</text>
+        <text x="20" y="51" font-size="17" font-weight="800" fill="#FFFFFF">Quản lý sản xuất &amp; HTX</text>
+        <rect x="20" y="78" width="118" height="26" rx="13" fill="#FFFFFF" stroke="#CFDCD4"/>
+        <text x="79" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#142E25">39 màn (19+20)</text>
+        <rect x="148" y="78" width="110" height="26" rx="13" fill="#142E25"/>
+        <text x="203" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">169 Test Case</text>
+        <text x="20" y="136" font-size="13.5" font-weight="700" fill="#142E25">Luồng chính kiểm thử:</text>
+        <text x="20" y="164" font-size="13" fill="#25322D">• Vùng trồng, thửa, vụ, vật tư, SP</text>
+        <text x="20" y="190" font-size="13" fill="#25322D">• Tổng quan, điều chỉnh &amp; nhập hộ</text>
+        <text x="20" y="216" font-size="13" fill="#25322D">• Tạo/tách/đóng gói lô, mã SSCC</text>
+        <text x="20" y="242" font-size="13" fill="#25322D">• Kích hoạt, thu hồi tem &amp; cảnh báo</text>
+        <rect x="20" y="258" width="238" height="22" rx="8" fill="#FDF1F0"/>
+        <text x="139" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#C83E37">1 Bug High: BUG-48 · 28 Bug SX+QL</text>
+      </g>
+
+      <!-- Thẻ 3: Khách tiêu dùng (CK-XT) -->
+      <g transform="translate(610,68)">
+        <rect width="278" height="292" rx="16" fill="#EEF4F0" stroke="#CFDCD4" stroke-width="1.8"/>
+        <rect width="278" height="62" rx="16" fill="#1F634B"/>
+        <rect y="44" width="278" height="18" fill="#1F634B"/>
+        <text x="20" y="29" font-size="11" font-weight="700" fill="#F6C873">VAI TRÒ 03 · CK-XT</text>
+        <text x="20" y="51" font-size="17" font-weight="800" fill="#FFFFFF">Khách tiêu dùng</text>
+        <rect x="20" y="78" width="112" height="26" rx="13" fill="#FFFFFF" stroke="#CFDCD4"/>
+        <text x="76" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#142E25">16 màn hình</text>
+        <rect x="142" y="78" width="116" height="26" rx="13" fill="#142E25"/>
+        <text x="200" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">97 Test Case</text>
+        <text x="20" y="136" font-size="13.5" font-weight="700" fill="#142E25">Luồng chính kiểm thử:</text>
+        <text x="20" y="164" font-size="13" fill="#25322D">• Quét QR &amp; nhập mã dưới tem</text>
+        <text x="20" y="190" font-size="13" fill="#25322D">• Hồ sơ hành trình &amp; kiểm chữ ký</text>
+        <text x="20" y="216" font-size="13" fill="#25322D">• Báo tem nghi giả &amp; bài viết</text>
+        <text x="20" y="242" font-size="13" fill="#25322D">• Đăng nhập, OTP, đặt lại mật khẩu</text>
+        <rect x="20" y="258" width="238" height="22" rx="8" fill="#FDF1F0"/>
+        <text x="139" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#C83E37">2 Bug High: BUG-01, BUG-14</text>
+      </g>
+
+      <!-- Thẻ 4: Quản trị & Nền tảng (QT-NT + CHUNG) -->
+      <g transform="translate(910,68)">
+        <rect width="280" height="292" rx="16" fill="#EEF4F0" stroke="#CFDCD4" stroke-width="1.8"/>
+        <rect width="280" height="62" rx="16" fill="#142E25"/>
+        <rect y="44" width="280" height="18" fill="#142E25"/>
+        <text x="20" y="29" font-size="11" font-weight="700" fill="#8FE0BC">VAI TRÒ 04 · QT-NT + CHUNG</text>
+        <text x="20" y="51" font-size="17" font-weight="800" fill="#FFFFFF">Quản trị &amp; Phi chức năng</text>
+        <rect x="20" y="78" width="122" height="26" rx="13" fill="#FFFFFF" stroke="#CFDCD4"/>
+        <text x="81" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#142E25">15 màn + Toàn app</text>
+        <rect x="150" y="78" width="110" height="26" rx="13" fill="#142E25"/>
+        <text x="205" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">91 Test Case</text>
+        <text x="20" y="136" font-size="13.5" font-weight="700" fill="#142E25">Luồng chính kiểm thử:</text>
+        <text x="20" y="164" font-size="13" fill="#25322D">• Hồ sơ đơn vị &amp; ma trận vai trò</text>
+        <text x="20" y="190" font-size="13" fill="#25322D">• Duyệt đăng ký &amp; danh mục BVTV</text>
+        <text x="20" y="216" font-size="13" fill="#25322D">• Tách dữ liệu đa HTX &amp; Audit log</text>
+        <text x="20" y="242" font-size="13" fill="#25322D">• Mất mạng, trợ năng, khổ 320x640</text>
+        <rect x="20" y="258" width="240" height="22" rx="8" fill="#FDF1F0"/>
+        <text x="140" y="273" text-anchor="middle" font-size="11" font-weight="700" fill="#C83E37">1 Bug High: BUG-30 (HTTP 500)</text>
+      </g>
+    </svg>"""
+    _render_svg_png(svg_sut, ASSET_DIR / "ban_do_sut.png", 1200, 370, transparent=True)
+
+    # 2. Kiến trúc môi trường cô lập verify-agritrace & 10 thao tác api.js (Slide 11, nền tối)
+    svg_env = f"""
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 375" font-family="Arial, sans-serif">
+      <defs>
+        <linearGradient id="envDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E4B3B"/>
+          <stop offset="100%" stop-color="#15352A"/>
+        </linearGradient>
+        <linearGradient id="envMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#275C48"/>
+          <stop offset="100%" stop-color="#1A4234"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Lớp 1: Backend & Dữ liệu cô lập -->
+      <g transform="translate(12,18)">
+        <rect width="358" height="338" rx="18" fill="url(#envDark)" stroke="#4A8E74" stroke-width="1.8"/>
+        <rect x="20" y="20" width="160" height="26" rx="13" fill="#10251E"/>
+        <text x="100" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8FE0BC">LỚP 1 · HẠ TẦNG CÔ LẬP</text>
+        <text x="20" y="76" font-size="20" font-weight="800" fill="#FFFFFF">verify-agritrace (Docker)</text>
+        <text x="20" y="102" font-size="12.5" fill="#C8E1D3">Tách biệt hoàn toàn server demo chung</text>
+
+        <rect x="20" y="122" width="318" height="44" rx="10" fill="#10251E" stroke="#36705B"/>
+        <text x="34" y="149" font-size="13" font-weight="700" fill="#FFFFFF">PostgreSQL + MinIO S3 (CSDL sạch/run)</text>
+
+        <rect x="20" y="176" width="318" height="44" rx="10" fill="#10251E" stroke="#36705B"/>
+        <text x="34" y="203" font-size="13" font-weight="700" fill="#FFFFFF">Spring Boot API · localhost:54000</text>
+
+        <rect x="20" y="230" width="318" height="44" rx="10" fill="#10251E" stroke="#D98A1C"/>
+        <text x="34" y="257" font-size="13" font-weight="700" fill="#F6C873">Hộp thư OTP giả &amp; PUT /dev/clock</text>
+
+        <rect x="20" y="284" width="318" height="36" rx="10" fill="#1C4235"/>
+        <text x="179" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#D7EFE3">Seed Admin@123 + demo-data.mjs (sau 08:30)</text>
+      </g>
+
+      <!-- Mũi tên 1 <-> 2 -->
+      <line x1="372" y1="186" x2="416" y2="186" stroke="#F6C873" stroke-width="3"/>
+      <polygon points="408,177 422,186 408,195" fill="#F6C873"/>
+      <polygon points="380,177 366,186 380,195" fill="#8FE0BC"/>
+
+      <!-- Lớp 2: Cầu nối api.js (10 thao tác) -->
+      <g transform="translate(422,18)">
+        <rect width="356" height="338" rx="18" fill="url(#envMid)" stroke="#D98A1C" stroke-width="2"/>
+        <rect x="20" y="20" width="186" height="26" rx="13" fill="#D98A1C"/>
+        <text x="113" y="37" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">LỚP 2 · 10 THAO TÁC API.JS</text>
+        <text x="20" y="76" font-size="20" font-weight="800" fill="#FFFFFF">Tiền điều kiện &amp; Dọn sạch</text>
+        <text x="20" y="102" font-size="12.5" fill="#FEF7EC">Chỉ dựng dữ liệu đầu vào, không bỏ bước UI</text>
+
+        <!-- Nhóm chỉ đọc -->
+        <rect x="20" y="122" width="316" height="62" rx="10" fill="#10251E"/>
+        <text x="34" y="143" font-size="11" font-weight="700" fill="#8FE0BC">CHỈ ĐỌC (KHÔNG ĐỔI TRẠNG THÁI)</text>
+        <text x="34" y="169" font-size="13" fill="#FFFFFF">tem (QR ký số) · otp (đọc mã OTP mới nhất)</text>
+
+        <!-- Nhóm đổi trạng thái + trả lại -->
+        <rect x="20" y="194" width="316" height="84" rx="10" fill="#10251E"/>
+        <text x="34" y="215" font-size="11" font-weight="700" fill="#F6C873">ĐỔI TRẠNG THÁI + TRẢ LẠI TRONG onFlowComplete</text>
+        <text x="34" y="241" font-size="12.5" fill="#FFFFFF">dong-ho (NGAY) · cam-het-thuoc · chuyen-thua</text>
+        <text x="34" y="263" font-size="12.5" fill="#D7EFE3">tam-ngung-htx-b · bat-nhac · dong-bao-htx</text>
+
+        <rect x="20" y="288" width="316" height="32" rx="10" fill="#1C4235"/>
+        <text x="178" y="309" text-anchor="middle" font-size="12" font-weight="700" fill="#F6C873">+ dat-lai / dat-mat-khau · moi (tài khoản mới)</text>
+      </g>
+
+      <!-- Mũi tên 2 <-> 3 -->
+      <line x1="780" y1="186" x2="824" y2="186" stroke="#8FE0BC" stroke-width="3"/>
+      <polygon points="816,177 830,186 816,195" fill="#8FE0BC"/>
+      <polygon points="788,177 774,186 788,195" fill="#F6C873"/>
+
+      <!-- Lớp 3: Android 11 Emulator + Maestro -->
+      <g transform="translate(830,18)">
+        <rect width="358" height="338" rx="18" fill="url(#envDark)" stroke="#8FE0BC" stroke-width="1.8"/>
+        <rect x="20" y="20" width="166" height="26" rx="13" fill="#10251E"/>
+        <text x="103" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8FE0BC">LỚP 3 · THIẾT BỊ &amp; RUNNER</text>
+        <text x="20" y="76" font-size="20" font-weight="800" fill="#FFFFFF">Android 11 &amp; Maestro</text>
+        <text x="20" y="102" font-size="12.5" fill="#C8E1D3">Pixel_API_30 (320x640) · Expo Go + Metro</text>
+
+        <rect x="20" y="122" width="318" height="44" rx="10" fill="#10251E" stroke="#36705B"/>
+        <text x="34" y="149" font-size="13" font-weight="700" fill="#FFFFFF">Maestro 2.13.0 · {auto_n} flow YAML tuần tự</text>
+
+        <rect x="20" y="176" width="318" height="44" rx="10" fill="#10251E" stroke="#36705B"/>
+        <text x="34" y="203" font-size="13" font-weight="700" fill="#FFFFFF">Flow chung: dang-xuat-sach, dang-nhap-nhanh</text>
+
+        <rect x="20" y="230" width="318" height="44" rx="10" fill="#10251E" stroke="#8FE0BC"/>
+        <text x="34" y="257" font-size="13" font-weight="700" fill="#8FE0BC">Bằng chứng: ảnh PNG mọi ca + logcat ca Fail</text>
+
+        <rect x="20" y="284" width="318" height="36" rx="10" fill="#1C4235"/>
+        <text x="179" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Ghi results/vong1_execution.json (0 lỗi)</text>
+      </g>
+    </svg>"""
+    _render_svg_png(svg_env, ASSET_DIR / "kien_truc_moi_truong.png", 1200, 375, transparent=True)
+
+    # 3. Chuỗi truy vết hai chiều 5 mắt xích (Slide 23, nền tối)
+    svg_trace = f"""
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" font-family="Arial, sans-serif">
+      <defs>
+        <linearGradient id="trBox" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#215240"/>
+          <stop offset="100%" stop-color="#16392C"/>
+        </linearGradient>
+      </defs>
+      <!-- Đường nối hai chiều chạy dọc trung tâm -->
+      <line x1="120" y1="92" x2="1080" y2="92" stroke="#D98A1C" stroke-width="3.5"/>
+
+      <!-- 5 mắt xích -->
+      <g transform="translate(10,16)">
+        <rect width="212" height="152" rx="15" fill="url(#trBox)" stroke="#4A8E74" stroke-width="1.6"/>
+        <text x="106" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#8FE0BC">01 · YÊU CẦU SRS</text>
+        <text x="106" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF">26 Story</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#D7EFE3">TXNS-1..26 (25 UC+CHUNG)</text>
+        <text x="106" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">6 Component chuẩn</text>
+      </g>
+      <polygon points="227,82 243,92 227,102" fill="#D98A1C"/>
+
+      <g transform="translate(252,16)">
+        <rect width="212" height="152" rx="15" fill="url(#trBox)" stroke="#4A8E74" stroke-width="1.6"/>
+        <text x="106" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#8FE0BC">02 · ZEPHYR SCALE</text>
+        <text x="106" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF">{total_tc} TC</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#D7EFE3">100% Approved · 0 thừa</text>
+        <text x="106" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">Coverage tới 26 Story</text>
+      </g>
+      <polygon points="469,82 485,92 469,102" fill="#D98A1C"/>
+
+      <g transform="translate(494,16)">
+        <rect width="212" height="152" rx="15" fill="url(#trBox)" stroke="#D98A1C" stroke-width="2"/>
+        <text x="106" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#F6C873">03 · PLAN &amp; CYCLE</text>
+        <text x="106" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">P1 &amp; R1</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#D7EFE3">391 Exec · Pass/Fail từng bước</text>
+        <text x="106" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8FE0BC">Link 26 Story + Dash</text>
+      </g>
+      <polygon points="711,82 727,92 711,102" fill="#D98A1C"/>
+
+      <g transform="translate(736,16)">
+        <rect width="212" height="152" rx="15" fill="url(#trBox)" stroke="#C83E37" stroke-width="2"/>
+        <text x="106" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#F6C873">04 · BUG JIRA</text>
+        <text x="106" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF">{n_bugs} Bug</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#D7EFE3">252 tệp (8,25 MB) · Relates</text>
+        <text x="106" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F6C873">71/71 Fail trỏ link ảnh</text>
+      </g>
+      <polygon points="953,82 969,92 953,102" fill="#D98A1C"/>
+
+      <g transform="translate(978,16)">
+        <rect width="212" height="152" rx="15" fill="url(#trBox)" stroke="#8FE0BC" stroke-width="2"/>
+        <text x="106" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#8FE0BC">05 · ĐẦU RA ĐỒNG BỘ</text>
+        <text x="106" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">0 chỗ lệch</text>
+        <text x="106" y="106" text-anchor="middle" font-size="12.5" fill="#D7EFE3">Dash 10034 · MD · HTML</text>
+        <text x="106" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8FE0BC">25 Slide PPTX tất định</text>
+      </g>
+    </svg>"""
+    _render_svg_png(svg_trace, ASSET_DIR / "truy_vet_kiem_chung.png", 1200, 185, transparent=True)
+
+
+def ensure_assets(
+    pass_n: int,
+    fail_n: int,
+    ne_n: int,
+    total_tc: int,
+    auto_n: int,
+    tay_n: int,
+    kc_n: int,
+    n_bugs: int = 56,
+) -> None:
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     _build_backgrounds()
     _build_icons()
     _build_infographics(pass_n, fail_n, ne_n, total_tc, auto_n, tay_n, kc_n)
+    _build_extra_diagrams(total_tc, auto_n, n_bugs)
 
 
 if __name__ == "__main__":
-    ensure_assets(190, 71, 130, 391, 261, 108, 22)
+    ensure_assets(190, 71, 130, 391, 261, 108, 22, 56)
     print("Đã sinh tài nguyên đồ họa:", len(list(ASSET_DIR.glob("*.png"))), "tệp PNG")

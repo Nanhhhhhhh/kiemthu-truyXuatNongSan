@@ -56,7 +56,7 @@ FOOTER_TEXT = "Kiểm thử App Mobile truyXuatNongSan · Vòng 1 · SUT 0f65843
 
 
 def clone_template_skeleton(template_path: Path, out_path: Path, template_indices: Sequence[int]) -> None:
-    """Nhân bản 20 trang từ template MIT mã nguồn mở, chuẩn hóa font sang Arial."""
+    """Nhân bản các trang từ template MIT mã nguồn mở, chuẩn hóa font sang Arial."""
     ns_rel = "http://schemas.openxmlformats.org/package/2006/relationships"
     ns_ct = "http://schemas.openxmlformats.org/package/2006/content-types"
     ns_r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"

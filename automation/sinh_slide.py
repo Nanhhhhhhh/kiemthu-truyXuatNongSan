@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh bộ 20 slide PowerPoint (.pptx) từ template mã nguồn mở `minimal_elegant_template.pptx`.
+"""Sinh bộ 25 slide PowerPoint (.pptx) từ template mã nguồn mở `minimal_elegant_template.pptx`.
 
 Nguồn template: MIT License (sky-awe/minimal-elegant-ppt-skill), lưu tại
 `presentation/templates/minimal_elegant_template.pptx`.
@@ -30,47 +30,59 @@ from slide_phan1 import (  # noqa: E402
     build_slide_06,
     build_slide_07,
     build_slide_08,
-    build_slide_09,
-    build_slide_10,
 )
 from slide_phan2 import (  # noqa: E402
+    build_slide_09,
+    build_slide_10,
     build_slide_11,
     build_slide_12,
     build_slide_13,
     build_slide_14,
     build_slide_15,
     build_slide_16,
+)
+from slide_phan3 import (  # noqa: E402
     build_slide_17,
     build_slide_18,
     build_slide_19,
     build_slide_20,
+    build_slide_21,
+    build_slide_22,
+    build_slide_23,
+    build_slide_24,
+    build_slide_25,
 )
 
 TEMPLATE_PATH = ROOT / "presentation/templates/minimal_elegant_template.pptx"
 OUT_PATH = ROOT / "presentation/BaoCao_KiemThu_truyXuatNongSan.pptx"
 
-# Ánh xạ 20 slide đích tới chỉ số trang (1-based) trong template gốc
+# Ánh xạ 25 slide đích tới chỉ số trang (1-based) trong template gốc
 TEMPLATE_MAP: tuple[int, ...] = (
     1,   # 01 Cover
     4,   # 02 Bối cảnh & Phán quyết No-Go
-    3,   # 03 Tổng quan 4 KPI
-    10,  # 04 Quy trình 7 bước
-    8,   # 05 Tổ chức nhóm 4 thành viên
-    9,   # 06 Thiết kế Test Case
-    8,   # 07 Tại sao chọn Công cụ & Môi trường
-    3,   # 08 Tại sao chọn Quy trình & Quản trị
-    9,   # 09 Cơ chế tự động hóa & Chống flakiness
-    7,   # 10 Kết quả 6 Component & 10 loại kiểm thử
-    7,   # 11 Hiệu quả Effort ước lượng vs Thực tế
-    6,   # 12 Tổng hợp 56 Bug (Mức độ & Khu vực)
-    6,   # 13 Ví dụ 1: BUG-01 & BUG-14 (ảnh emulator)
-    6,   # 14 Ví dụ 2: BUG-17, BUG-30, BUG-48 (ảnh emulator)
-    8,   # 15 Ví dụ 3: Bug Medium & Điểm mở
-    5,   # 16 Ví dụ Jira: Dashboard 10034
-    5,   # 17 Ví dụ Zephyr: Plan TXNS-P1 & Cycle TXNS-R1
-    5,   # 18 Ví dụ Jira: Chi tiết Bug & 252 bằng chứng
-    11,  # 19 Bài học rút ra
-    12,  # 20 Kết luận, Lộ trình Vòng 2 & Q&A
+    9,   # 03 Bản đồ hệ thống SUT (4 vai trò · 6 khu · 78 màn)
+    3,   # 04 Tổng quan 4 KPI & Donut
+    10,  # 05 Quy trình 7 bước
+    8,   # 06 Kế hoạch kiểm thử 10 mục (TXNS-P1) & Tiêu chí
+    8,   # 07 Tổ chức nhóm 4 thành viên
+    9,   # 08 Thiết kế 391 Test Case phủ 100% SRS
+    8,   # 09 Tại sao chọn Công cụ & Môi trường
+    3,   # 10 Tại sao chọn Quy trình & Quản trị
+    10,  # 11 Kiến trúc môi trường cô lập & 10 thao tác api.js
+    9,   # 12 Cơ chế tự động hóa & 3 lớp chống lỗi vặt
+    7,   # 13 Kết quả 6 Component & 10 loại kiểm thử
+    7,   # 14 Tiến độ theo ngày & Minh bạch 130 ca Not Executed
+    7,   # 15 Hiệu quả Effort ước lượng vs Thực tế
+    6,   # 16 Tổng hợp 56 Bug (Mức độ & Khu vực)
+    6,   # 17 Ví dụ 1: BUG-01 & BUG-14 (ảnh emulator)
+    6,   # 18 Ví dụ 2: BUG-17, BUG-30, BUG-48 (ảnh emulator)
+    8,   # 19 Ví dụ 3: 5 Bug Medium & 2 Điểm mở
+    5,   # 20 Ví dụ Jira: Dashboard 10034
+    5,   # 21 Ví dụ Zephyr: Plan TXNS-P1 & Cycle TXNS-R1
+    5,   # 22 Ví dụ Jira: Chi tiết Bug & 252 bằng chứng
+    10,  # 23 Truy vết hai chiều, kiem_tat_ca.py & Demo trực tiếp
+    11,  # 24 Bài học thực chiến
+    12,  # 25 Kết luận & Lộ trình Vòng 2
 )
 
 BUILDERS = (
@@ -94,6 +106,11 @@ BUILDERS = (
     build_slide_18,
     build_slide_19,
     build_slide_20,
+    build_slide_21,
+    build_slide_22,
+    build_slide_23,
+    build_slide_24,
+    build_slide_25,
 )
 
 
@@ -101,7 +118,16 @@ def main() -> None:
     if not TEMPLATE_PATH.exists():
         sys.exit(f"Thiếu tệp template: {TEMPLATE_PATH}")
     data = collect_data()
-    ensure_assets(data.n_pass, data.n_fail, data.n_ne, data.n_tc, data.n_auto, data.n_tay, data.n_khong_chay)
+    ensure_assets(
+        data.n_pass,
+        data.n_fail,
+        data.n_ne,
+        data.n_tc,
+        data.n_auto,
+        data.n_tay,
+        data.n_khong_chay,
+        data.n_bugs,
+    )
     clone_template_skeleton(TEMPLATE_PATH, OUT_PATH, TEMPLATE_MAP)
     prs = Presentation(str(OUT_PATH))
     if len(prs.slides) != len(BUILDERS):

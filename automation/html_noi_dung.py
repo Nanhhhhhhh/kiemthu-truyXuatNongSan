@@ -92,7 +92,7 @@ PIPELINE_STEPS: list[dict[str, object]] = [
         "why": "Cung cấp góc nhìn trực quan cho giảng viên và quản lý dự án cùng bộ tài liệu giải trình đầy đủ.",
         "how": [
             "Tạo 4 bộ lọc JQL (10039..10042) và Dashboard 10034 bố cục BA (trái 67% rộng, phải 33% gọn) với 13 gadget (5 Jira + 8 Zephyr) theo 3 màu ngữ nghĩa xanh, đỏ, xám.",
-            "Sinh đồng bộ báo cáo Markdown (BAO_CAO_KIEM_THU.md), bộ 20 slide PowerPoint (BaoCao_KiemThu_truyXuatNongSan.pptx) và báo cáo tương tác HTML này từ cùng một nguồn dữ liệu.",
+            "Sinh đồng bộ báo cáo Markdown (BAO_CAO_KIEM_THU.md), bộ 25 slide PowerPoint (BaoCao_KiemThu_truyXuatNongSan.pptx) và báo cáo tương tác HTML này từ cùng một nguồn dữ liệu.",
         ],
         "artifacts": ["automation/jira_dash.py", "BAO_CAO_KIEM_THU.md", "presentation/BaoCao_KiemThu_truyXuatNongSan.pptx", "BAO_CAO_KIEM_THU.html"],
     },
@@ -207,7 +207,7 @@ AUTOMATION_SCRIPTS: list[tuple[str, str, str]] = [
     ("automation/zephyr_exec.py", "Tạo Plan TXNS-P1, Cycle TXNS-R1, 391 execution và liên kết 71/71 ca Fail tới Bug Jira.", "zephyr_exec.py --kiem: 0 chỗ lệch"),
     ("automation/jira_dash.py", "Tạo 4 bộ lọc JQL (10039..10042) và Dashboard 10034 (layout BA, 13 gadget, 3 màu ngữ nghĩa).", "jira_dash.py --kiem: 0 chỗ lệch"),
     ("automation/bao_cao.py", "Sinh báo cáo Markdown BAO_CAO_KIEM_THU.md hoàn toàn từ dữ liệu nguồn.", "296 dòng, 0 nhập tay"),
-    ("automation/sinh_slide.py & bao_cao_html.py", "Sinh bộ 20 slide PPTX từ template MIT và báo cáo tương tác HTML độc lập này.", "kiem_slide.py: 0 lỗi OOXML/nội dung"),
+    ("automation/sinh_slide.py & bao_cao_html.py", "Sinh bộ 25 slide PPTX từ template MIT và báo cáo tương tác HTML độc lập này.", "kiem_slide.py: 0 lỗi OOXML/nội dung"),
 ]
 
 DEFENSE_QA: list[dict[str, str]] = [

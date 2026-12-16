@@ -20,7 +20,11 @@ from lxml import etree
 from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "automation"))
+from sinh_slide import BUILDERS  # noqa: E402
+
 DECK = ROOT / "presentation/BaoCao_KiemThu_truyXuatNongSan.pptx"
+EXPECTED_SLIDES = len(BUILDERS)
 
 RE_CJK = re.compile(r"[\u4e00-\u9fff]")
 RE_LEFTOVER = re.compile(r"(lorem|ipsum|\bTODO\b|\[insert|\bx{3,}\b|Microsoft YaHei)", re.I)
@@ -77,8 +81,8 @@ def audit_content(path: Path) -> tuple[list[str], list[tuple[int, int, int]]]:
     prs = Presentation(str(path))
     errs: list[str] = []
     stats: list[tuple[int, int, int]] = []
-    if len(prs.slides) != 20:
-        errs.append(f"Số slide phải là 20, hiện có {len(prs.slides)}")
+    if len(prs.slides) != EXPECTED_SLIDES:
+        errs.append(f"Số slide phải là {EXPECTED_SLIDES}, hiện có {len(prs.slides)}")
 
     for idx, slide in enumerate(prs.slides, 1):
         chunks: list[str] = []
