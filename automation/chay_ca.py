@@ -15,6 +15,7 @@ Script:
 
 Chạy: python3 automation/chay_ca.py TC-MB-CK-01-01 TC-MB-CK-01-05   # một vài ca
       python3 automation/chay_ca.py --khu CK-XT [--khong-chay-lai] # mọi flow của khu
+      python3 automation/chay_ca.py --demo TC-MB-XT-01-02           # chạy thật để trình diễn, không ghi kết quả
       python3 automation/chay_ca.py --kiem                          # chỉ kiểm flow + kết quả, không chạy
       python3 automation/chay_ca.py --ghi <mã> --ghi-chu "..." [--bug BUG-nn --phan-loai]
       python3 automation/chay_ca.py --ghi <mã> --trang-thai Blocked --ghi-chu "lý do"
@@ -194,6 +195,7 @@ def main():
     ap.add_argument("--khu")
     ap.add_argument("--khong-chay-lai", action="store_true", help="không tự chạy lại ca đỏ")
     ap.add_argument("--kiem", action="store_true")
+    ap.add_argument("--demo", action="store_true", help="chạy và in kết quả nhưng không ghi results/vong1_execution.json")
     ap.add_argument("--ghi", metavar="MA", help="ghi phần người viết cho một ca rồi thoát (cùng --ghi-chu ...)")
     ap.add_argument("--ghi-chu")
     ap.add_argument("--bug")
@@ -230,10 +232,12 @@ def main():
         kq = chay_dot(cac_ma, ca, run, st, mb)
         ket_qua = json.loads(KQ.read_text()) if KQ.exists() else {}  # đọc lại: giữ phần người viết trong lúc chạy
         for ma in cac_ma:
-            ghi(ket_qua, ma, kq[ma])
+            if not a.demo:
+                ghi(ket_qua, ma, kq[ma])
             print(f"{nhan} {ma} {'XANH' if kq[ma]['rc'] == 0 else 'ĐỎ'} {kq[ma]['sec']}s  {kq[ma]['evidence']}"
                   + (f"\n   {kq[ma]['hong']}" if kq[ma]["hong"] else ""), flush=True)
-        KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
+        if not a.demo:
+            KQ.write_text(json.dumps(ket_qua, ensure_ascii=False, indent=1, sort_keys=True))
         return [ma for ma in cac_ma if kq[ma]["rc"] != 0]
 
     do = dot(chon, "lần 1")
