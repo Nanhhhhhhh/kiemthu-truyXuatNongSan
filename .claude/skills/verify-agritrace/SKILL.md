@@ -127,7 +127,7 @@ App `apps/mobile` chạy **native** trong Android emulator qua Expo Go (Metro ph
 M up
 ```
 
-Boot AVD bằng `-read-only -no-snapshot-save -no-window` trên cổng console trống từ 5584 (serial `emulator-<cổng>`), nên AVD không bị ghi và mỗi run là máy sạch. Sau đó `adb reverse` cổng API và Metro (app gọi `http://localhost:<api>` như ở máy chủ), rồi `expo start --android --localhost --port <metro>` với `CI=1`, `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEVTOOLS=true`. Expo CLI tự cài Expo Go (máy read-only nên mỗi run cài lại, từ cache) và mở dự án. **Sẵn sàng** khi in `[mobile] SẴN SÀNG`, tức là app đã vẽ màn đầu ("Đăng nhập" hoặc "Truy xuất nông sản"), không chỉ là Metro trả lời. Lần đầu khoảng 3–5 phút, lần sau khoảng 1–2 phút. Log ở `logs/emulator.log`, `logs/metro.log`.
+Boot AVD bằng `-read-only -no-snapshot-save -no-window` (đặt `CUA_SO=1` trước `M up` để hiện cửa sổ khi trình diễn) trên cổng console trống từ 5584 (serial `emulator-<cổng>`), nên AVD không bị ghi và mỗi run là máy sạch. Sau đó `adb reverse` cổng API và Metro (app gọi `http://localhost:<api>` như ở máy chủ), rồi `expo start --android --localhost --port <metro>` với `CI=1`, `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_DEVTOOLS=true`. Expo CLI tự cài Expo Go (máy read-only nên mỗi run cài lại, từ cache) và mở dự án. **Sẵn sàng** khi in `[mobile] SẴN SÀNG`, tức là app đã vẽ màn đầu ("Đăng nhập" hoặc "Truy xuất nông sản"), không chỉ là Metro trả lời. Lần đầu khoảng 3–5 phút, lần sau khoảng 1–2 phút. Log ở `logs/emulator.log`, `logs/metro.log`.
 
 **Doctor**: `M doctor` kiểm emulator và Metro của bản này còn sống, `adb` thấy serial, `adb reverse` có cả hai cổng, Metro `/status` chạy, backend UP, Expo Go ở tiền cảnh.
 

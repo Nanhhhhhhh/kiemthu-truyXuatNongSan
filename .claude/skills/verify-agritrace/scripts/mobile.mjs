@@ -186,7 +186,9 @@ async function up() {
 
   // -read-only: không ghi vào AVD (dùng chung được, mọi thay đổi mất khi tắt) => máy sạch mỗi run
   const emu = spawn(join(sdk, 'emulator', 'emulator'),
-    ['-avd', avd, '-port', String(consolePort), '-read-only', '-no-snapshot-save', '-no-window', '-no-audio', '-no-boot-anim'],
+    // CUA_SO=1: hiện cửa sổ emulator (để trình diễn); mặc định chạy không cửa sổ cho đợt chạy tự động
+    ['-avd', avd, '-port', String(consolePort), '-read-only', '-no-snapshot-save',
+      ...(process.env.CUA_SO === '1' ? [] : ['-no-window']), '-no-audio', '-no-boot-anim'],
     { env, detached: true, stdio: ['ignore', openSync(join(logs, 'emulator.log'), 'a'), openSync(join(logs, 'emulator.log'), 'a')] });
   emu.unref();
   S.mobile.pgids.emulator = emu.pid;
