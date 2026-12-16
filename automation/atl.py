@@ -53,19 +53,29 @@ def jira(method, path, body=None):
 def jira_attach(issue_key, file_path, name, retries=4):
     """Đính kèm một tệp vào issue (multipart/form-data, tên tệp `name`). Trả về danh sách attachment Jira."""
     auth = base64.b64encode(f"{CFG['email']}:{_tok('jira_token.txt')}".encode()).decode()
+    return _gui_tep(f"{SITE}/rest/api/3/issue/{issue_key}/attachments", file_path, name, retries,
+                    {"Authorization": f"Basic {auth}", "Accept": "application/json", "X-Atlassian-Token": "no-check"})
+
+
+def zephyr_attach(execution_key, file_path, name, retries=4):
+    """Đính kèm một tệp vào test execution của Zephyr Scale (multipart/form-data)."""
+    return _gui_tep(f"{ZEPHYR}/testexecutions/{execution_key}/attachments", file_path, name, retries,
+                    {"Authorization": f"Bearer {_tok('zephyr_token.txt')}", "Accept": "application/json"})
+
+
+def _gui_tep(url, file_path, name, retries, headers):
     ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
     boundary = f"----kiemthu{time.time_ns()}"
     data = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n"
             f"Content-Type: {ctype}\r\n\r\n").encode() + Path(file_path).read_bytes() + \
         f"\r\n--{boundary}--\r\n".encode()
-    url = f"{SITE}/rest/api/3/issue/{issue_key}/attachments"
-    headers = {"Authorization": f"Basic {auth}", "Accept": "application/json", "X-Atlassian-Token": "no-check",
-               "Content-Type": f"multipart/form-data; boundary={boundary}"}
+    headers = {**headers, "Content-Type": f"multipart/form-data; boundary={boundary}"}
     for attempt in range(retries):
         r = urllib.request.Request(url, data=data, method="POST", headers=headers)
         try:
             with urllib.request.urlopen(r, timeout=120) as resp:
-                return json.loads(resp.read().decode())
+                body = resp.read().decode()
+                return json.loads(body) if body.strip() else None
         except urllib.error.HTTPError as e:
             text = e.read().decode(errors="replace")
             if e.code == 429 and attempt < retries - 1:

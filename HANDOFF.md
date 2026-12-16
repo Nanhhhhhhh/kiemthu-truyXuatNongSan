@@ -19,6 +19,12 @@
 - `TXNS-R1` và `TXNS-P1` liên kết tới 26 Story và web link Dashboard 10034 (`ensure_links` trong `zephyr_exec.py`, chạy lại không tạo trùng; `--kiem` báo nếu thiếu). Plan không có endpoint `GET /links`, đọc liên kết từ `GET /testplans/{key}`.
 - Zephyr chỉ còn đúng 391 test case của bộ vòng 1 (người dùng đã archive các ca thừa trên giao diện 2026-12-16; API không liệt kê ca đã archive). `zephyr_kiem.py` → 391 ca, 0 chỗ lệch.
 
+## Bằng chứng và kết quả từng bước trên execution Zephyr (2026-12-16)
+
+- API Zephyr v2 không cho tải tệp lên execution (`POST`/`PUT .../attachments` trả 405, chỉ `GET` được). Thay vào đó comment của 71 execution Fail có link tới từng ảnh của đúng ca đó trên bug Jira (lọc tên tệp theo mã ca). Kiểm 2026-12-16: 71/71 ca Fail có link ảnh.
+- Kết quả từng bước: Pass thì mọi bước Pass; Fail thì các bước trước Pass, bước cuối Fail với Actual result = phần thực tế của bug kèm mã Jira. Not Executed giữ nguyên.
+- Bẫy: ghi `PUT /testexecutions/{key}/teststeps` làm Zephyr đặt executedBy = tài khoản gọi API; `zephyr_exec.py` ghi bước trước rồi ghi lại execution. `--kiem` so cả comment và từng bước → 0 chỗ lệch.
+
 ## Kiểm tổng và README (2026-12-15)
 
 - **`python3 automation/kiem_tat_ca.py`**: một lệnh kiểm 10 mục, thoát 1 nếu có chỗ lệch. Nó chạy song song 5 lệnh `--kiem` có sẵn và `kiem_slide.py`, sinh lại báo cáo MD, báo cáo HTML và chữ slide trong bộ nhớ để so với tệp trong repo, rồi đếm độc lập Pass/Fail/NE/Bug. Thêm `--offline` thì bỏ 4 lệnh gọi API, chạy khoảng 8 giây; chạy đủ mất khoảng 9 phút, chủ yếu do API Zephyr. Lần chạy 2026-12-15 cho 10/10 OK. Đã thử sửa tay một số trong `BAO_CAO_KIEM_THU.md`: lệnh báo `LỆCH` và thoát 1.

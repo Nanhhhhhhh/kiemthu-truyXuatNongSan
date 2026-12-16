@@ -27,7 +27,9 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from atl import CFG, ROOT, HTTPError, zephyr, zephyr_all
+import yaml
+
+from atl import CFG, ROOT, HTTPError, jira, zephyr, zephyr_all
 from testcase import load_cases
 from zephyr_import import estimate_ms
 
@@ -67,6 +69,19 @@ class Dich:
     end: str | None
     comment: str
     bug: str | None
+    thuc_te: str | None = None  # "Actual result" của bước cuối khi Fail
+
+
+def anh_bug() -> dict[str, list[dict]]:
+    """Ảnh bằng chứng trên từng bug Jira (Zephyr API không cho tải tệp lên execution, nên execution trỏ link tới đây)."""
+    keys = json.loads(BUGS_JIRA.read_text())
+
+    def mot(bug: str) -> tuple[str, list[dict]]:
+        a = jira("GET", f"/rest/api/3/issue/{keys[bug]['key']}?fields=attachment")["fields"]["attachment"]
+        return bug, sorted((x for x in a if x["mimeType"].startswith("image/")), key=lambda x: x["filename"])
+
+    with ThreadPoolExecutor(max_workers=LUONG) as pool:
+        return dict(pool.map(mot, keys))
 
 
 def h(text: str) -> str:
@@ -78,6 +93,9 @@ def utc(luc: str) -> str:
 
 
 def dich() -> dict[str, Dich]:
+    anh = anh_bug()
+    bugs = yaml.safe_load((ROOT / "results/bugs.yaml").read_text())
+    jira_key = {b: v["key"] for b, v in json.loads(BUGS_JIRA.read_text()).items()}
     keys: dict[str, str] = json.loads((ROOT / "automation/zephyr_keys.json").read_text())
     kq: dict[str, dict] = json.loads((ROOT / "results/vong1_execution.json").read_text())
     out: dict[str, Dich] = {}
@@ -96,10 +114,17 @@ def dich() -> dict[str, Dich]:
                            None)
             continue
         text = f"{r['status']}. {r['comment']}\nBằng chứng (máy chạy, ngoài git): {r['evidence']}"
+        thuc_te = None
         if r["bug"]:
-            text += f"\nBug: {r['bug']} (results/bugs.yaml)"
-        out[ma] = Dich(ma, keys[ma], r["status"], owner, est, int(r["sec"]) * 1000, utc(r["lan"][-1]["luc"]), h(text),
-                       r["bug"])
+            text += f"\nBug: {r['bug']} = {jira_key[r['bug']]}"
+            thuc_te = " ".join(bugs[r["bug"]]["thuc_te"].split()) + f" ({r['bug']} = {jira_key[r['bug']]})"
+        cmt = h(text)
+        cua_ca = [x for x in anh.get(r["bug"] or "", []) if f"_{ma}_" in "_" + x["filename"]]
+        if cua_ca:
+            cmt += "<br>Ảnh bằng chứng (đính trên " + jira_key[r["bug"]] + "): " + ", ".join(
+                f'<a href="{x["content"]}">{html.escape(x["filename"])}</a>' for x in cua_ca)
+        out[ma] = Dich(ma, keys[ma], r["status"], owner, est, int(r["sec"]) * 1000, utc(r["lan"][-1]["luc"]), cmt,
+                       r["bug"], thuc_te)
     return out
 
 
@@ -177,6 +202,25 @@ def jira_ids() -> dict[str, int]:
     return {b: int(v["id"]) for b, v in json.loads(BUGS_JIRA.read_text()).items()}
 
 
+def buoc_dich(d: Dich, n: int) -> list[tuple[str, str]]:
+    """Kết quả từng bước: Pass thì mọi bước Pass; Fail thì các bước trước Pass, bước cuối (mang kết quả mong đợi) Fail."""
+    if d.status == "Pass":
+        return [("Pass", "")] * n
+    if d.status == "Fail":
+        return [("Pass", "")] * (n - 1) + [("Fail", d.thuc_te or "")]
+    return []
+
+
+def buoc_lech(e: dict, d: Dich, st_name: dict[int, str]) -> list[tuple[str, str]] | None:
+    """Trả về các bước cần ghi nếu trên Zephyr khác mong muốn, None nếu đã khớp."""
+    if d.status not in ("Pass", "Fail"):
+        return None
+    vals = zephyr("GET", f"/testexecutions/{e['key']}/teststeps?maxResults=100")["values"]
+    muon = buoc_dich(d, len(vals))
+    co = [(st_name.get(v["inline"]["status"]["id"]), html.unescape(v["inline"].get("actualResult") or "")) for v in vals]
+    return None if co == muon else muon
+
+
 def kiem(cycle: str | None, want: dict[str, Dich], st_name: dict[int, str], ids: dict[str, int]) -> list[str]:
     if cycle is None:
         return [f"Chưa có cycle '{CYCLE_NAME}'"]
@@ -184,6 +228,7 @@ def kiem(cycle: str | None, want: dict[str, Dich], st_name: dict[int, str], ids:
     for e in zephyr_all(f"/testexecutions?projectKey={KEY}&testCycle={cycle}"):
         by_tc.setdefault(tc_key_of(e), []).append(e)
     errs: list[str] = []
+    cap: list[tuple[dict, Dich]] = []
     for d in want.values():
         es = by_tc.pop(d.tc_key, [])
         if len(es) != 1:
@@ -197,6 +242,9 @@ def kiem(cycle: str | None, want: dict[str, Dich], st_name: dict[int, str], ids:
                "executedBy": d.owner_id if d.status != "Not Executed" else None, "estimate": d.est_ms,
                "thời gian chạy": d.ms}
         errs += [f"{d.ma} ({e['key']}): {k} = {got[k]!r}, cần {exp[k]!r}" for k in exp if got[k] != exp[k]]
+        if (e.get("comment") or "") != d.comment:
+            errs.append(f"{d.ma} ({e['key']}): comment khác nguồn")
+        cap.append((e, d))
         links = sorted(i["issueId"] for i in e["links"]["issues"])
         need = [ids[d.bug]] if d.bug and d.bug in ids else []
         if d.bug and d.bug not in ids:
@@ -204,6 +252,9 @@ def kiem(cycle: str | None, want: dict[str, Dich], st_name: dict[int, str], ids:
         elif links != need:
             errs.append(f"{d.ma} ({e['key']}): link issue {links}, cần {need}")
     errs += [f"{k}: execution thừa trong cycle" for k in by_tc]
+    with ThreadPoolExecutor(max_workers=LUONG) as pool:
+        errs += [f"{d.ma} ({e['key']}): kết quả từng bước chưa khớp" for (e, d), lech in
+                 zip(cap, pool.map(lambda x: buoc_lech(x[0], x[1], st_name), cap)) if lech is not None]
     return errs
 
 
@@ -228,10 +279,17 @@ def ghi(cycle: str, want: dict[str, Dich], st_name: dict[int, str], ids: dict[st
                                                     "testCycleKey": cycle, **b})
             e["links"] = {"issues": []}
             did.append("mới")
-        elif (st_name[e["testExecutionStatus"]["id"]], e["executedById"], e["assignedToId"]) != (
-                d.status, body(d)["executedById"], d.owner_id):
-            zephyr("PUT", f"/testexecutions/{e['key']}", body(d))
-            did.append("sửa")
+        else:
+            # Ghi bước làm Zephyr đặt executedBy = tài khoản gọi API, nên ghi bước trước rồi ghi lại execution.
+            muon = buoc_lech(e, d, st_name)
+            if muon is not None:
+                zephyr("PUT", f"/testexecutions/{e['key']}/teststeps",
+                       {"steps": [{"statusName": st, "actualResult": h(ac)} for st, ac in muon]})
+                did.append("bước")
+            if muon is not None or (st_name[e["testExecutionStatus"]["id"]], e["executedById"], e["assignedToId"],
+                                    e.get("comment") or "") != (d.status, body(d)["executedById"], d.owner_id, d.comment):
+                zephyr("PUT", f"/testexecutions/{e['key']}", body(d))
+                did.append("sửa")
         linked = {i["issueId"] for i in e["links"]["issues"]}
         if d.bug in ids and ids[d.bug] not in linked:
             zephyr("POST", f"/testexecutions/{e['id']}/links/issues", {"issueId": ids[d.bug]})
